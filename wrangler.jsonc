@@ -1,5 +1,10 @@
 {
   "name": "summer-bush-a219",
+  "main": "worker.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "." }
+  "assets": { "directory": ".", "binding": "ASSETS" },
+  "durable_objects": { "bindings": [{ "name": "HUB", "class_name": "Hub" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Hub"] }],
+  "triggers": { "crons": ["*/15 1-4 * * *"] },
+  "observability": { "enabled": true }
 }
