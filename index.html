@@ -757,7 +757,50 @@ main section { scroll-margin-top: calc(var(--navh, 120px) + 8px); }
     <div id="pb-mcq" class="lvl4 pb-pane" hidden></div>
     <div id="pb-fit" class="lvl4 pb-pane" hidden></div>
     <div id="pb-plan" class="lvl4 pb-pane" hidden></div>
-    <div id="pb-diet" class="lvl4 pb-pane" hidden></div>
+    <div id="pb-diet" class="lvl4 pb-pane" hidden>
+      <div class="trk-card" id="prot-calc">
+        <h3 style="margin-top:0">🥚 माझे वजन, माझी प्रथिने: रोज किती प्रोटीन लागेल?</h3>
+        <p class="sub" style="margin-top:0">तुमचे वजन आणि रोजचा सराव निवडा. लगेच रोजची प्रथिनांची (प्रोटीन) गरज आणि घरच्या पदार्थांतून ती कशी पूर्ण करायची ते दिसेल.</p>
+        <div class="trk-top" style="flex-wrap:wrap">
+          <label>वजन (किलो)<input type="number" id="prot-wt" inputmode="decimal" min="25" max="160" step="0.5" placeholder="उदा. 60"></label>
+          <label>रोजचा सराव<select id="prot-lvl">
+            <option value="0">व्यायाम नाही / बसून काम (0.83 ग्रॅम/किलो)</option>
+            <option value="1">हलका व्यायाम, आठवड्यातून 2-3 दिवस (1.0 ते 1.2 ग्रॅम/किलो)</option>
+            <option value="2" selected>रोज मैदानी सराव, भरतीची तयारी (1.2 ते 1.7 ग्रॅम/किलो)</option>
+          </select></label>
+          <label>आहार<select id="prot-veg"><option value="v">शाकाहारी</option><option value="n">मांसाहारी (अंडी, मासे, मटण)</option></select></label>
+        </div>
+        <div id="prot-out" aria-live="polite"><p class="sub">वर वजन टाका.</p></div>
+        <p class="sub" style="margin-top:8px">ही सर्वसाधारण माहिती आहे, वैद्यकीय सल्ला नाही. आकडे ICMR-NIN (2020) व ACSM च्या शिफारशींवर आधारित आहेत. मूत्रपिंडाचा (किडनी) किंवा इतर कोणताही आजार असल्यास प्रथिने वाढवण्यापूर्वी डॉक्टरांचा सल्ला घ्या.</p>
+      </div>
+      <script>
+      (function () {
+        var L = [[0.83, 0.83], [1.0, 1.2], [1.2, 1.7]];
+        var VEG = [["2 ग्लास दूध", 15], ["1 वाटी वरण (तूर डाळ)", 6.5], ["1 वाटी मुगाची उसळ", 7], ["3 चपात्या", 11], ["2 बाजरी / ज्वारीच्या भाकरी", 11], ["1 वाटी दही", 3], ["मूठभर शेंगदाणे (30 ग्रॅम)", 7.5], ["मूठभर फुटाणे / हरभरे (30 ग्रॅम)", 5], ["रात्री 1 वाटी डाळ / उसळ", 7], ["50 ग्रॅम पनीर", 9], ["30 ग्रॅम सोयाबीन (उसळ / चंक्स)", 13], ["1 वाटी मसूर", 7.5], ["आणखी 1 ग्लास दूध", 7.5], ["आणखी 30 ग्रॅम सोयाबीन", 13]];
+        var NON = [["2 ग्लास दूध", 15], ["2 उकडलेली अंडी", 13], ["1 वाटी वरण (तूर डाळ)", 6.5], ["3 चपात्या", 11], ["2 बाजरी / ज्वारीच्या भाकरी", 11], ["1 वाटी दही", 3], ["मूठभर शेंगदाणे (30 ग्रॅम)", 7.5], ["100 ग्रॅम मासे / चिकन / मटण", 17], ["1 वाटी मुगाची उसळ", 7], ["आणखी 2 अंडी", 13], ["आणखी 100 ग्रॅम मासे / मटण", 17], ["30 ग्रॅम सोयाबीन", 13]];
+        var wt = document.getElementById("prot-wt"), lvl = document.getElementById("prot-lvl"), veg = document.getElementById("prot-veg"), out = document.getElementById("prot-out");
+        try { var sv = JSON.parse(localStorage.getItem("vd-prot") || "{}"); if (sv.w) wt.value = sv.w; if (sv.l != null) lvl.value = sv.l; if (sv.v) veg.value = sv.v; } catch (e) {}
+        function r(x) { return Math.round(x); }
+        function calc() {
+          var w = parseFloat(wt.value);
+          try { localStorage.setItem("vd-prot", JSON.stringify({ w: wt.value, l: lvl.value, v: veg.value })); } catch (e) {}
+          if (!(w >= 25 && w <= 160)) { out.innerHTML = '<p class="sub">' + (wt.value ? "वजन 25 ते 160 किलोच्या दरम्यान टाका." : "वर वजन टाका.") + "</p>"; return; }
+          var f = L[+lvl.value], lo = r(w * f[0]), hi = r(w * f[1]), tgt = r((lo + hi) / 2);
+          var rng = lo === hi ? lo + " ग्रॅम" : lo + " ते " + hi + " ग्रॅम";
+          var list = veg.value === "n" ? NON : VEG, pick = [], tot = 0;
+          for (var i = 0; i < list.length && tot < tgt; i++) { pick.push(list[i]); tot += list[i][1]; }
+          var meal = r(tgt / 4);
+          out.innerHTML = '<p class="callout" style="font-size:1.08rem;margin:10px 0">तुम्हाला रोज सुमारे <b>' + rng + "</b> प्रथिने लागतील.</p>" +
+            '<p class="sub">ही गरज नाश्ता, दुपारचे जेवण, संध्याकाळचा नाश्ता आणि रात्रीचे जेवण अशी 4 वेळा विभागा: प्रत्येक वेळी सुमारे <b>' + meal + " ग्रॅम</b>." + (+lvl.value ? " सरावानंतरच्या जेवणात प्रथिने नक्की ठेवा." : "") + "</p>" +
+            '<h4 style="margin:10px 0 4px">घरच्या आहारातून सुमारे ' + tgt + " ग्रॅम कसे मिळवायचे? (उदाहरण)</h4>" +
+            '<ul class="bullets">' + pick.map(function (p) { return "<li>" + p[0] + " ≈ " + p[1] + " ग्रॅम</li>"; }).join("") + "</ul>" +
+            '<p class="sub">एकूण सुमारे <b>' + r(tot) + " ग्रॅम</b>. पदार्थ आपल्या आवडीनुसार बदला; खालील तक्त्यात कोणत्या पदार्थातून किती प्रथिने मिळतात ते पाहा. घरच्या आहारातून गरज पूर्ण होत असल्यास प्रोटीन पावडरची गरज नाही.</p>";
+        }
+        [wt, lvl, veg].forEach(function (e) { e.addEventListener("input", calc); e.addEventListener("change", calc); });
+        calc();
+      })();
+      </script>
+    </div>
     <div id="pb-docs" class="lvl4 pb-pane" hidden></div>
     <div id="pb-trk" class="lvl4 pb-pane" hidden>
       <p class="sub">रोजचा सराव आणि आहार इथे नोंदवा. सर्व नोंदी फक्त तुमच्या या मोबाईल / संगणकावरच साठवल्या जातात; त्या कोणालाही दिसत नाहीत. फोन बदलण्यापूर्वी खालील "बॅकअप" बटण वापरा.</p>
