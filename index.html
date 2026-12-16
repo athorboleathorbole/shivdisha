@@ -176,6 +176,11 @@ h2 { font-family: var(--f-display); font-weight: 400; font-size: 1.75rem; margin
 .gk.hide .a.show { filter: none; }
 .chip { font: inherit; font-size: .9rem; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--third-soft); background: var(--third-soft); color: var(--third); cursor: pointer; }
 .chip[aria-pressed="true"] { background: var(--third); color: var(--on-third); border-color: var(--third); }
+.gk-grp { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); }
+.gk-grp .chip { font-weight: 700; font-size: .95rem; padding: 10px 12px; border-radius: 12px; text-align: left; }
+.gk-sub { background: var(--card); border: 1px dashed var(--line); border-radius: 12px; padding: 10px; }
+.gk-sub .chip { font-size: .85rem; }
+a.chip.gk-link { text-decoration: none; background: var(--card); border-color: var(--third); font-weight: 600; }
 .lvl4 .chip { background: var(--fourth-soft); border-color: var(--fourth-soft); color: var(--fourth); }
 .lvl4 .chip[aria-pressed="true"] { background: var(--fourth); color: var(--on-fourth); border-color: var(--fourth); }
 .lvl5 .chip { background: var(--fifth-soft); border-color: var(--fifth-soft); color: var(--fifth); }
@@ -1920,12 +1925,36 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
     const all = []; g.categories.forEach((c) => c.items.forEach(([q, a, dt]) => all.push({ c: c.id, cn: c.name, q, a, dt })));
     byRecent(all, (x) => x.q + " " + x.a, (x) => x.dt);
     all.forEach((x, i) => { x.n = i + 1; x.id = bmReg(p, x.q, x.a); });
-    $(p + "-tabs").innerHTML = `<button class="chip" data-${p}c="" aria-pressed="true">सर्व (${num.format(all.length)})</button>` +
+    let cat = "", grpSet = null;
+    const GKG = p === "gk" ? [
+      ["इतिहास", "🏛️", ["india-history", "mh-history", "bb-hist"]],
+      ["भूगोल व पर्यावरण", "🌍", ["india-geo", "mh-geo", "bb-geo", "bb-env", "bb-evs"]],
+      ["राज्यघटना व राज्यशास्त्र", "⚖️", ["polity", "polity-gc", "bb-civ", "bb-pol"], [["ghatna", "📜 भारतीय राज्यघटना"], ["adhikar", "⚖️ माहिती अधिकार व सेवा हक्क"]]],
+      ["अर्थव्यवस्था", "💰", ["economy", "es-fin", "es-def"]],
+      ["महाराष्ट्र विशेष", "🚩", ["es-mh", "es-pop", "es-eco", "es-agri", "es-ind", "es-infra", "es-soc", "es-dist", "es-hist"], [["mahagk", "🚩 महाराष्ट्र विशेष"], ["jilha", "📍 माझा जिल्हा"]]],
+      ["विज्ञान व तंत्रज्ञान", "🔬", ["science", "sci-phy", "sci-chem", "sci-bio", "sci-misc", "sci-bb", "computer"]],
+      ["मराठी साहित्य व संस्कृती", "📚", ["marathi"]],
+      ["प्रकीर्ण व चालू", "🗞️", ["current", "firsts-awards", "world"]]] : null;
+    if (GKG) {
+      const known = new Set(GKG.flatMap((x) => x[2])), rest = g.categories.filter((c) => !known.has(c.id)).map((c) => c.id);
+      if (rest.length) GKG[7][2].push(...rest);
+      const byId = Object.fromEntries(g.categories.map((c) => [c.id, c]));
+      GKG.forEach((x) => { x[2] = x[2].filter((id) => byId[id]); x.n = x[2].reduce((s, id) => s + byId[id].items.length, 0); });
+      $(p + "-tabs").outerHTML = `<div class="filters gk-grp" id="${p}-grp"><button class="chip" data-gkg="" aria-pressed="true">सर्व (${num.format(all.length)})</button>${GKG.map((x, i) => `<button class="chip" data-gkg="${i}" aria-pressed="false">${x[1]} ${esc(x[0])} (${num.format(x.n)})</button>`).join("")}</div><div class="filters gk-sub" id="${p}-tabs" hidden></div>`;
+      chipTabs(p + "-grp", "gkg", (gi) => {
+        const box = $(p + "-tabs");
+        if (gi === "") { grpSet = null; cat = ""; box.hidden = true; box.innerHTML = ""; draw(); return; }
+        const x = GKG[+gi]; grpSet = new Set(x[2]); cat = "";
+        box.innerHTML = `<button class="chip" data-${p}c="" aria-pressed="true">सर्व ${esc(x[0])} (${num.format(x.n)})</button>` +
+          x[2].map((id) => `<button class="chip" data-${p}c="${id}" aria-pressed="false">${esc(byId[id].name)} (${num.format(byId[id].items.length)})</button>`).join("") +
+          (x[3] || []).map(([h, t]) => `<a class="chip gk-link" href="#${h}">${t} →</a>`).join("");
+        box.hidden = false; draw();
+      });
+    } else $(p + "-tabs").innerHTML = `<button class="chip" data-${p}c="" aria-pressed="true">सर्व (${num.format(all.length)})</button>` +
       g.categories.map((c) => `<button class="chip" data-${p}c="${c.id}" aria-pressed="false">${esc(c.name)} (${num.format(c.items.length)})</button>`).join("");
-    let cat = "";
     const draw = () => {
       const t = $(p + "-q").value.trim().toLowerCase(), tm = BIL.make(t);
-      const list = all.filter((x) => (!cat || x.c === cat) && (!t || tm(x.q + " " + x.a + " " + x.cn)));
+      const list = all.filter((x) => (cat ? x.c === cat : !grpSet || grpSet.has(x.c)) && (!t || tm(x.q + " " + x.a + " " + x.cn)));
       $(p + "-count").textContent = `${num.format(list.length)} वन-लायनर दिसत आहेत.` + (t ? BIL.note(BIL.parse(t).used) : "");
       const li = (x) => `<li><b>${num.format(x.n)}.</b><span>${kw(x.q)}${x.a ? ` – <span class="a">${esc(x.a)}</span>` : ""}${cat || p === "dn" ? "" : `<span class="c">${esc(x.cn)}</span>`}</span>${star(x.id)}</li>`;
       if (p === "dn" && list.length) {
