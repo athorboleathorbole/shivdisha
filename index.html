@@ -2609,7 +2609,7 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
   (function mock() {
     const box = $("mk-box"); let POOL = null, timer = null;
     const SUBJ = [{ id: "mr", n: "मराठी व्याकरण", sets: ["marathi"], go: "sarav" }, { id: "ga", n: "अंकगणित", sets: ["ganit"], go: "sarav" }, { id: "bu", n: "बुद्धिमत्ता चाचणी", sets: ["buddhi"], go: "sarav" },
-      { id: "gk", n: "सामान्य ज्ञान", sets: ["mpsc", "police", "talathi"], go: "gk" }, { id: "ca", n: "चालू घडामोडी", dq: true, go: "dainik" }];
+      { id: "gk", n: "सामान्य ज्ञान", sets: ["mpsc", "police", "talathi", "vidnyan"], go: "gk" }, { id: "ca", n: "चालू घडामोडी", dq: true, go: "dainik" }];
     const MODES = { full: { n: "पूर्ण परीक्षा", per: 20, min: 90 }, mini: { n: "लघु परीक्षा", per: 10, min: 45 }, prac: { n: "विषयवार सराव", per: 20, min: 0 } };
     const sn = (id) => SUBJ.find((s) => s.id === id).n;
     const seen = () => new Set(LS.get("vd-mk-seen", []));
@@ -2740,7 +2740,7 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
       if (st.q) $("dz-score").textContent = "आजचे प्रश्न आधीच सोडवले आहेत. पुन्हा सराव करू शकता.";
     }).catch(() => { $("dz-quiz").innerHTML = `<p class="sub">प्रश्न लोड झाले नाहीत.</p>`; });
     get("data/gk.json").then((g) => {
-      const want = ["es-def", "polity", "economy", "science"];
+      const want = ["es-def", "polity", "economy", "science", "sci-bb"];
       const pool = g.categories.filter((c) => want.includes(c.id)).flatMap((c) => c.items.map((it) => ({ it, cn: c.name })));
       const x = pick(pool, 1, seeded(today * 13 + 5))[0]; if (!x) return;
       const [q, a] = x.it; const id = bmReg("gk", q, a);
