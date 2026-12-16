@@ -669,6 +669,9 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
       <button class="chip" data-ent="pg" aria-pressed="false">पदव्युत्तरनंतर</button>
     </div>
     <div class="tablebox"><table class="dtable" id="entrance"></table></div>
+    <h3 class="sec">प्रवेश परीक्षांचा अभ्यासक्रम व स्वरूप</h3>
+    <div class="filters" id="ent-exam-tabs"></div>
+    <div id="ent-exam-list"></div>
   </section>
 
   <section id="patrata" hidden>
@@ -1777,13 +1780,17 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
   const PKIND = { official: "अधिकृत", private: "खाजगी", search: "शोध" };
   function renderExams(ex) {
     $("exam-note").textContent = ex.note;
-    $("exam-tabs").innerHTML = `<button class="chip" data-exam="all" aria-pressed="true">सर्व</button>` + ex.exams.map((e) => `<button class="chip" data-exam="${e.id}" aria-pressed="false">${esc(e.name.split(" (")[0])}</button>`).join("");
+    const ENT = ["mhtcet", "neet", "jee"];
+    const mk = (tabs, list, key, arr) => {
+    $(tabs).innerHTML = `<button class="chip" data-${key}="all" aria-pressed="true">सर्व</button>` + arr.map((e) => `<button class="chip" data-${key}="${e.id}" aria-pressed="false">${esc(e.name.split(" (")[0])}</button>`).join("");
     const show = (id) => {
-      $("exam-list").innerHTML = ex.exams.filter((e) => id === "all" || e.id === id).map((e) => `<article class="exam"><h3>${esc(e.name)}</h3><p class="by">${esc(e.body)} · पात्रता: ${esc(e.level)} · ${link(e.official, "अधिकृत संकेतस्थळ")} · <a href="#prashnapatrika" data-pp="${e.id}">मागील प्रश्नपत्रिका</a></p>
+      $(list).innerHTML = arr.filter((e) => id === "all" || e.id === id).map((e) => `<article class="exam"><h3>${esc(e.name)}</h3><p class="by">${esc(e.body)} · पात्रता: ${esc(e.level)} · ${link(e.official, "अधिकृत संकेतस्थळ")} · <a href="#prashnapatrika" data-pp="${e.id}">मागील प्रश्नपत्रिका</a></p>
         <div class="tablebox"><table class="dtable"><thead><tr><th>टप्पा / विषय</th><th>प्रश्न</th><th>गुण</th><th>वेळ</th></tr></thead><tbody>${e.pattern.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
         <h4 style="margin:6px 0 4px">अभ्यासक्रम</h4><ul class="bullets">${e.topics.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><p class="note">${esc(e.notes)}</p></article>`).join("");
     };
-    show("all"); chipTabs("exam-tabs", "exam", show);
+    show("all"); chipTabs(tabs, key, show); };
+    mk("exam-tabs", "exam-list", "exam", ex.exams.filter((e) => !ENT.includes(e.id)));
+    if ($("ent-exam-list")) mk("ent-exam-tabs", "ent-exam-list", "entx", ex.exams.filter((e) => ENT.includes(e.id)));
     $("paper-list").innerHTML = ex.exams.map((e) => `<div class="ppr" id="pp-${e.id}"><h3>${esc(e.name)}</h3>${e.papers.length ? "" : `<p class="sub">मागील प्रश्नांसाठी वरचा ‘पोलीस प्रशासन’ टॅब आणि <a href="#policebharti">पोलीस भरती → जिल्हानिहाय सराव परीक्षा</a> पाहा.</p>`}<div class="list">${e.papers.map((p) => `<a class="item" href="${esc(p.url)}" target="_blank" rel="noopener"><em class="k-${p.kind}">${PKIND[p.kind]}${p.years ? " · " + esc(p.years) : ""}</em><strong>${esc(p.name)}</strong><span>${esc(p.what)}</span></a>`).join("")}</div></div>`).join("");
     document.addEventListener("click", (ev) => { const a = ev.target.closest("[data-pp]"); if (!a) return; setTimeout(() => { const t = $("pp-" + a.dataset.pp); if (t) t.scrollIntoView({ block: "start" }); }, 50); });
   }
@@ -3207,8 +3214,8 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
   })();
 
   /* अभ्यासक्रम ट्रॅकर */
-  (function sylTrack() {
-    const list = $("exam-list"); if (!list) return;
+  (function sylTrack() { ["exam-list", "ent-exam-list"].forEach((lid) => {
+    const list = $(lid); if (!list) return;
     const deco = () => {
       const S = LS.get("vd-syl", {});
       list.querySelectorAll("article.exam").forEach((art) => {
@@ -3223,7 +3230,7 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
       if (el) el.innerHTML = `<span class="syl-bar"><span style="width:${p}%"></span></span> <b>${num.format(p)}% पूर्ण</b> <small>(${num.format(c)} / ${num.format(n)} विषय; पूर्ण झालेला विषय टिक करा)</small>`; };
     list.addEventListener("change", (e) => { const b = e.target.closest("[data-sx]"); if (!b) return; const S = LS.get("vd-syl", {}), id = b.dataset.sx, k = +b.dataset.sk; const s = new Set(S[id] || []); b.checked ? s.add(k) : s.delete(k); S[id] = [...s]; LS.set("vd-syl", S); upd(b.closest("article"), id); drawGoal(); });
     new MutationObserver(deco).observe(list, { childList: true }); deco();
-  })();
+  }); })();
 
   /* पात्रता तपासणी: जन्मतारीख, प्रवर्ग व वयातील सवलत */
   (function elig() {
