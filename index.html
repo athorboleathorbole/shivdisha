@@ -1930,14 +1930,18 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
     all.forEach((x, i) => { x.n = i + 1; x.id = bmReg(p, x.q, x.a); });
     let cat = "", grpSet = null;
     const GKG = p === "gk" ? [
-      ["इतिहास", "🏛️", ["india-history", "mh-history", "bb-hist"]],
-      ["भूगोल व पर्यावरण", "🌍", ["india-geo", "mh-geo", "bb-geo", "bb-env", "bb-evs"]],
-      ["राज्यघटना व राज्यशास्त्र", "⚖️", ["polity", "polity-gc", "bb-civ", "bb-pol"], [["ghatna", "📜 भारतीय राज्यघटना"], ["adhikar", "⚖️ माहिती अधिकार व सेवा हक्क"]]],
+      ["इतिहास", "🏛️", ["india-history", "mh-history"]],
+      ["भूगोल व पर्यावरण", "🌍", ["india-geo", "mh-geo", "bb-env"]],
+      ["राज्यघटना व राज्यशास्त्र", "⚖️", ["polity", "polity-gc"], [["ghatna", "📜 भारतीय राज्यघटना"], ["adhikar", "⚖️ माहिती अधिकार व सेवा हक्क"]]],
       ["अर्थव्यवस्था", "💰", ["economy", "es-fin", "es-def"]],
       ["महाराष्ट्र विशेष", "🚩", ["es-mh", "es-pop", "es-eco", "es-agri", "es-ind", "es-infra", "es-soc", "es-dist", "es-hist"], [["mahagk", "🚩 महाराष्ट्र विशेष"], ["jilha", "📍 माझा जिल्हा"]]],
-      ["विज्ञान व तंत्रज्ञान", "🔬", ["science", "sci-phy", "sci-chem", "sci-bio", "sci-misc", "sci-bb", "computer"]],
+      ["विज्ञान व तंत्रज्ञान", "🔬", ["science", "sci-phy", "sci-chem", "sci-bio", "sci-misc", "computer"]],
       ["मराठी साहित्य व संस्कृती", "📚", ["marathi"]],
-      ["प्रकीर्ण व चालू", "🗞️", ["current", "firsts-awards", "world"]]] : null;
+      ["प्रकीर्ण व चालू", "🗞️", ["current", "firsts-awards", "world"]],
+      ["मराठी", "🔤", ["mr-niyam", "mr-q"], [["vyakaran", "🔤 व्याकरण सराव (रोज 10)"]]],
+      ["इंग्रजी", "🅰️", ["en-niyam", "en-q"], [["vyakaran", "🔤 व्याकरण सराव (रोज 10)"]]],
+      ["अंकगणित", "➗", ["ga-sutre", "ga-q"], [["sarav", "✍️ सराव चाचणी व सूत्रे"]]],
+      ["बुद्धिमत्ता", "🧩", ["bu-tricks", "bu-q"], [["sarav", "✍️ सराव चाचणी व सूत्रे"]]]] : null;
     if (GKG) {
       const known = new Set(GKG.flatMap((x) => x[2])), rest = g.categories.filter((c) => !known.has(c.id)).map((c) => c.id);
       if (rest.length) GKG[7][2].push(...rest);
@@ -2589,7 +2593,7 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
     const MODES = { f: { t: "पूर्ण परीक्षा", n: 100, s: 90 * 60, mix: [["jd", "जिल्हा विशेष", 25], ["pl", "पोलीस प्रशासन व कायदे", 15], ["gk", "सामान्य ज्ञान", 10], ["ga", "अंकगणित", 17], ["bu", "बुद्धिमत्ता", 17], ["mr", "मराठी व्याकरण", 16]] },
                     m: { t: "छोटी परीक्षा", n: 50, s: 45 * 60, mix: [["jd", "जिल्हा विशेष", 15], ["pl", "पोलीस प्रशासन व कायदे", 7], ["gk", "सामान्य ज्ञान", 5], ["ga", "अंकगणित", 8], ["bu", "बुद्धिमत्ता", 8], ["mr", "मराठी व्याकरण", 7]] },
                     j: { t: "फक्त जिल्हा विशेष", n: 30, s: 25 * 60, mix: [["jd", "जिल्हा विशेष", 30]] } };
-    const SETS = { gk: ["mpsc", "vidnyan", "bb-ib", "police"], ga: ["ganit"], bu: ["buddhi"], mr: ["marathi", "bb-mr"] };
+    const SETS = { gk: ["mpsc", "vidnyan", "bb-ib", "police"], ga: ["ganit"], bu: ["buddhi"], mr: ["marathi"] };
     let IDX = null, QZ = null, PL = null, QS = [], ans = [], done = false, timer = 0, t0 = 0;
     const st = LS.get("vd-pjt", { d: "", m: "m" });
     const SEEN = () => LS.get("vd-pjt-seen", {});
@@ -2776,7 +2780,7 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
   /* ---------- पूर्ण सराव परीक्षा व विषयवार सराव ---------- */
   (function mock() {
     const box = $("mk-box"); let POOL = null, timer = null;
-    const SUBJ = [{ id: "mr", n: "मराठी व्याकरण", sets: ["marathi", "bb-mr"], go: "sarav" }, { id: "ga", n: "अंकगणित", sets: ["ganit"], go: "sarav" }, { id: "bu", n: "बुद्धिमत्ता चाचणी", sets: ["buddhi"], go: "sarav" },
+    const SUBJ = [{ id: "mr", n: "मराठी व्याकरण", sets: ["marathi"], go: "sarav" }, { id: "ga", n: "अंकगणित", sets: ["ganit"], go: "sarav" }, { id: "bu", n: "बुद्धिमत्ता चाचणी", sets: ["buddhi"], go: "sarav" },
       { id: "gk", n: "सामान्य ज्ञान", sets: ["mpsc", "police", "talathi", "vidnyan", "bb-ib"], go: "gk" }, { id: "ca", n: "चालू घडामोडी", dq: true, go: "dainik" }];
     const MODES = { full: { n: "पूर्ण परीक्षा", per: 20, min: 90 }, mini: { n: "लघु परीक्षा", per: 10, min: 45 }, prac: { n: "विषयवार सराव", per: 20, min: 0 } };
     const sn = (id) => SUBJ.find((s) => s.id === id).n;
@@ -2908,7 +2912,7 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
       if (st.q) $("dz-score").textContent = "आजचे प्रश्न आधीच सोडवले आहेत. पुन्हा सराव करू शकता.";
     }).catch(() => { $("dz-quiz").innerHTML = `<p class="sub">प्रश्न लोड झाले नाहीत.</p>`; });
     get("data/gk.json").then((g) => {
-      const want = ["es-def", "polity", "economy", "science", "sci-bb"];
+      const want = ["es-def", "polity", "economy", "science"];
       const pool = g.categories.filter((c) => want.includes(c.id)).flatMap((c) => c.items.map((it) => ({ it, cn: c.name })));
       const x = pick(pool, 1, seeded(today * 13 + 5))[0]; if (!x) return;
       const [q, a] = x.it; const id = bmReg("gk", q, a);
