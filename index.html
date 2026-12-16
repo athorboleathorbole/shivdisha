@@ -1557,7 +1557,7 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
       const c = g.certificates;
       $("cert-caveat").innerHTML = esc(c.caveat) + " " + link(c.portal, "aaplesarkar.mahaonline.gov.in");
       if (c.verify) $("cert-caveat").innerHTML += `<br><br><b>तपासणी (${esc(fmt.format(d(c.verify.checked)))}):</b> ${esc(c.verify.summary)}<ol style="margin:6px 0 0">${c.verify.how.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>`;
-      $("certs").innerHTML = c.items.map((i) => `<article><span class="verify ${i.verified ? "ok" : "pending"}">${i.verified ? "✔ अधिकृत यादीशी तपासले" : "⚠ अधिकृत यादीशी तपासणे बाकी"}</span>${i.verifyNote ? `<div class="full" style="font-size:.8rem">${esc(i.verifyNote)}</div>` : ""}<h3>${esc(i.name)}</h3><div class="full">${esc(i.use)}</div>
+      $("certs").innerHTML = c.items.map((i) => `<article><h3>${esc(i.name)}</h3><div class="full">${esc(i.use)}</div>
         <span class="for">${esc(i.authority)}${i.days ? " · " + i.days + " दिवसांत" : ""}</span>
         <ul>${i.docs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>${i.note ? `<p class="full" style="margin:0 0 8px">${esc(i.note)}</p>` : ""}
         <div class="contact">${i.official ? link(i.official, "अधिकृत माहिती") : link(c.portal, "आपले सरकार पोर्टल")}${i.src.map((u, n) => link(u, "संदर्भ " + (n + 1))).join("")}</div></article>`).join("");
