@@ -1837,7 +1837,7 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
       if (id === "police") return get("data/pjt/index.json").then((ix) => {
         const L = ix.d.length, ds = [0, 1, 2, 3, 4].map((k) => ix.d[(dayNo * 3 + k * 7) % L]);
         return Promise.all(ds.map((d) => get("data/pjt/" + d.s + ".json")).concat(get("data/pjt/_police.json"))).then((A) => {
-          const P = A.pop(), dq = A.map((D, i) => rot(D.qs, 1, 13 + i)[0]).filter(Boolean);
+          const P = A.pop(), dq = A.map((D, i) => { const q = rot(D.qs, 1, 13 + i)[0]; return q && (q.w || q.q.includes(D.district) ? q : Object.assign({}, q, { q: `(${D.district} जिल्हा) ` + q.q })); }).filter(Boolean);
           const qs = [].concat(rot(SET("marathi"), 3, 1), rot(SET("ganit"), 2, 2), rot(SET("buddhi"), 3, 3), dq, days ? rot(days[0].qs, 2, 5) : [], rot(SET("police"), 3, 6), rot(P.qs, 2 + (days ? 0 : 2) + (5 - dq.length), 7));
           return [{ name: set.name, sub: `जिल्हा माहितीचे प्रश्न: ${ds.map((d) => d.n).join(", ")} (प्रत्येक जिल्ह्यावर एक प्रश्न)` }, qs.slice(0, 20)];
         });
