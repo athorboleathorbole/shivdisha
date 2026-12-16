@@ -2609,7 +2609,7 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
   (function mock() {
     const box = $("mk-box"); let POOL = null, timer = null;
     const SUBJ = [{ id: "mr", n: "मराठी व्याकरण", sets: ["marathi"], go: "sarav" }, { id: "ga", n: "अंकगणित", sets: ["ganit"], go: "sarav" }, { id: "bu", n: "बुद्धिमत्ता चाचणी", sets: ["buddhi"], go: "sarav" },
-      { id: "gk", n: "सामान्य ज्ञान", sets: ["mpsc", "police", "talathi", "vidnyan"], go: "gk" }, { id: "ca", n: "चालू घडामोडी", dq: true, go: "dainik" }];
+      { id: "gk", n: "सामान्य ज्ञान", sets: ["mpsc", "police", "talathi", "vidnyan", "bb-ib"], go: "gk" }, { id: "ca", n: "चालू घडामोडी", dq: true, go: "dainik" }];
     const MODES = { full: { n: "पूर्ण परीक्षा", per: 20, min: 90 }, mini: { n: "लघु परीक्षा", per: 10, min: 45 }, prac: { n: "विषयवार सराव", per: 20, min: 0 } };
     const sn = (id) => SUBJ.find((s) => s.id === id).n;
     const seen = () => new Set(LS.get("vd-mk-seen", []));
