@@ -1,0 +1,16 @@
+{
+  "name": "विद्यार्थी दिशा पोर्टल",
+  "short_name": "विद्यार्थी दिशा",
+  "description": "भरती, स्पर्धा परीक्षा, सराव चाचणी, करिअर, शिष्यवृत्ती आणि दाखल्यांची माहिती",
+  "lang": "mr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff8f1",
+  "theme_color": "#d9600c",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

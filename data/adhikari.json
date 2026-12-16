@@ -1,0 +1,1389 @@
+{
+"asOf": "2026-12-16",
+"note": "नावे बदल्यांमुळे वारंवार बदलतात. प्रत्येक नावापुढे ते ज्या बातमी/स्रोतावर आधारित आहे त्याची तारीख दिली आहे. ‘तपासणे बाकी’ म्हणजे 2026 चा ताजा स्रोत मिळाला नाही किंवा नाव मिळाले नाही.",
+"districts": {
+"Mumbai City": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "आशिमा मित्तल",
+"d": "2026-12-03",
+"s": "https://indianmasterminds.com/news/maharashtra-ias-transfers-ashima-mittal-mumbai-collector-255453/",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (कोकण विभाग)",
+"n": "रुबल अग्रवाल",
+"d": "2026-06-14",
+"s": "https://www.freepressjournal.in/mumbai/konkan-divisional-commissioner-reviews-key-development-projects-revenue-administration-in-thane-district",
+"v": 1
+},
+{
+"k": "पोलीस आयुक्त (बृहन्मुंबई)",
+"n": "देवेन भारती",
+"d": "2026-11-21",
+"s": "https://indianmasterminds.com/news/maharashtra-government-deven-bharti-ashutosh-dumbre-dgp-promotion-252313/",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "एकनाथ शिंदे (उपमुख्यमंत्री)",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+},
+{
+"k": "कुलगुरू, मुंबई विद्यापीठ",
+"n": "प्रा. रवींद्र कुलकर्णी",
+"d": "2026-05-05",
+"s": "https://rajbhavan-maharashtra.gov.in/?p=65677",
+"v": 1
+},
+{
+"k": "कुलगुरू, श्रीमती नाथीबाई दामोदर ठाकरसी महिला विद्यापीठ (प्रभारी)",
+"n": "प्रा. हेमलता बागला",
+"d": "2026-09-17",
+"s": "https://lokbhavan.maharashtra.gov.in/en/17-09-2026-dr-hemlata-bagla-given-additional-charge-of-vice-chancellor-of-sndt-womens-university/",
+"v": 1
+}
+]
+},
+"Mumbai Suburban": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "सौरभ कटियार",
+"d": "2026-11-20",
+"s": "https://thesecretariat.in/bureautrack/saurabh-katiyar-01mh115n07",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (कोकण विभाग)",
+"n": "रुबल अग्रवाल",
+"d": "2026-06-14",
+"s": "https://www.freepressjournal.in/mumbai/konkan-divisional-commissioner-reviews-key-development-projects-revenue-administration-in-thane-district",
+"v": 1
+},
+{
+"k": "पोलीस आयुक्त (बृहन्मुंबई)",
+"n": "देवेन भारती",
+"d": "2026-11-21",
+"s": "https://indianmasterminds.com/news/maharashtra-government-deven-bharti-ashutosh-dumbre-dgp-promotion-252313/",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "ॲड. आशिष शेलार; सह-पालकमंत्री: मंगलप्रभात लोढा",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+}
+]
+},
+"Thane": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "डॉ. श्रीकृष्ण पांचाळ",
+"d": "2026-07-17",
+"s": "https://freepressjournal.in/mumbai/thane-collector-warns-of-criminal-action-over-irregularities-as-bhiwandi-hosts-review-of-special-voter-list-revision-drive",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (कोकण विभाग)",
+"n": "रुबल अग्रवाल",
+"d": "2026-06-14",
+"s": "https://www.freepressjournal.in/mumbai/konkan-divisional-commissioner-reviews-key-development-projects-revenue-administration-in-thane-district",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक (ग्रामीण)",
+"n": "डॉ. विनयकुमार राठोड",
+"d": "2026-08-06",
+"s": "https://www.mahapolice.gov.in/uploads/posting_details/be63db846f01fbde3fef5066673080ef.pdf",
+"v": 1
+},
+{
+"k": "पोलीस आयुक्त (ठाणे शहर)",
+"n": "आशुतोष डुंबरे",
+"d": "2026-11-21",
+"s": "https://indianmasterminds.com/news/maharashtra-government-deven-bharti-ashutosh-dumbre-dgp-promotion-252313/",
+"v": 1
+},
+{
+"k": "पोलीस आयुक्त (नवी मुंबई)",
+"n": "मिलिंद भारंबे",
+"d": "2026-08-06",
+"s": "https://www.mahapolice.gov.in/uploads/posting_details/be63db846f01fbde3fef5066673080ef.pdf",
+"v": 1
+},
+{
+"k": "पोलीस आयुक्त (मीरा-भाईंदर वसई-विरार)",
+"n": "निकेत कौशिक",
+"d": "2026-08-06",
+"s": "https://www.mahapolice.gov.in/uploads/posting_details/be63db846f01fbde3fef5066673080ef.pdf",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "एकनाथ शिंदे (उपमुख्यमंत्री)",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+}
+]
+},
+"Palghar": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "डॉ. इंदू राणी जाखड",
+"d": "2026-07-14",
+"s": "https://www.freepressjournal.in/mumbai/palghar-district-warns-strict-action-against-negligent-blos-over-electoral-roll-revision",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (कोकण विभाग)",
+"n": "रुबल अग्रवाल",
+"d": "2026-06-14",
+"s": "https://www.freepressjournal.in/mumbai/konkan-divisional-commissioner-reviews-key-development-projects-revenue-administration-in-thane-district",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक",
+"n": "यतीश देशमुख",
+"d": "2026-08-06",
+"s": "https://www.mahapolice.gov.in/uploads/posting_details/be63db846f01fbde3fef5066673080ef.pdf",
+"v": 1
+},
+{
+"k": "पोलीस आयुक्त (मीरा-भाईंदर वसई-विरार)",
+"n": "निकेत कौशिक",
+"d": "2026-08-06",
+"s": "https://www.mahapolice.gov.in/uploads/posting_details/be63db846f01fbde3fef5066673080ef.pdf",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "गणेश नाईक",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+}
+]
+},
+"Raigad": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "किशन जावळे",
+"d": "2026-09-01",
+"s": "https://www.freepressjournal.in/mumbai/raigad-sir-584-lakh-enumeration-forms-uncollected-198-lakh-voters-unmapped-in-draft-rolls",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (कोकण विभाग)",
+"n": "रुबल अग्रवाल",
+"d": "2026-06-14",
+"s": "https://www.freepressjournal.in/mumbai/konkan-divisional-commissioner-reviews-key-development-projects-revenue-administration-in-thane-district",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक",
+"n": "आंचल दलाल",
+"d": "2026-08-06",
+"s": "https://www.mahapolice.gov.in/uploads/posting_details/be63db846f01fbde3fef5066673080ef.pdf",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "भरत गोगावले",
+"d": "2026-08-17",
+"s": "https://www.freepressjournal.in/mumbai/maharashtra-ends-standoff-over-raigad-nashik-guardian-ministers-gogawale-mahajan-get-charge",
+"v": 1
+},
+{
+"k": "कुलगुरू, डॉ. बाबासाहेब आंबेडकर तंत्रशास्त्र विद्यापीठ, लोणेरे (प्रभारी)",
+"n": "डॉ. रजनीश कामत",
+"d": "2026-09-03",
+"s": "https://dbatu.ac.in/",
+"v": 1
+}
+]
+},
+"Ratnagiri": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "मनुज जिंदल",
+"d": "2026-03-18",
+"s": "https://thecsrjournal.in/ratnagiri-maharashtra-development-index-manuj-jindal-hindi/",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (कोकण विभाग)",
+"n": "रुबल अग्रवाल",
+"d": "2026-06-14",
+"s": "https://www.freepressjournal.in/mumbai/konkan-divisional-commissioner-reviews-key-development-projects-revenue-administration-in-thane-district",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक",
+"n": "नितीन बगाटे",
+"d": "2026-08-06",
+"s": "https://www.mahapolice.gov.in/uploads/posting_details/be63db846f01fbde3fef5066673080ef.pdf",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "उदय सामंत",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+},
+{
+"k": "कुलगुरू, डॉ. बाळासाहेब सावंत कोकण कृषी विद्यापीठ, दापोली",
+"n": "डॉ. संजय भावे",
+"d": "2026-11",
+"s": "https://en.wikipedia.org/wiki/Dr._Balasaheb_Sawant_Konkan_Krishi_Vidyapeeth",
+"v": 1
+}
+]
+},
+"Sindhudurg": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "अनिल पाटील",
+"d": "2024-06-09",
+"s": "https://thesecretariat.in/bureautrack/anil-annasaheb-patil-01mh819109",
+"v": 0
+},
+{
+"k": "विभागीय आयुक्त (कोकण विभाग)",
+"n": "रुबल अग्रवाल",
+"d": "2026-06-14",
+"s": "https://www.freepressjournal.in/mumbai/konkan-divisional-commissioner-reviews-key-development-projects-revenue-administration-in-thane-district",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक",
+"n": "मोहन दहीकर",
+"d": "2026-08-06",
+"s": "https://www.mahapolice.gov.in/uploads/posting_details/be63db846f01fbde3fef5066673080ef.pdf",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "नितेश राणे",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+}
+]
+},
+"Pune": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "जितेंद्र डुडी",
+"d": "2026-10-16",
+"s": "https://www.punekarnews.in/?p=247289",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (पुणे विभाग)",
+"n": "शीतल तेली-उगले",
+"d": "2026-10-16",
+"s": "https://www.punekarnews.in/?p=247289",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक (ग्रामीण)",
+"n": "संदीप सिंह गिल",
+"d": "2026-08-06",
+"s": "https://www.mahapolice.gov.in/uploads/posting_details/be63db846f01fbde3fef5066673080ef.pdf",
+"v": 1
+},
+{
+"k": "पोलीस आयुक्त (पुणे शहर)",
+"n": "अमितेश कुमार",
+"d": "2026-09-04",
+"s": "https://www.punekarnews.in/pune-cp-reprimands-four-police-station-in-charges-after-dummy-complaint-test-exposes-lapses/",
+"v": 1
+},
+{
+"k": "पोलीस आयुक्त (पिंपरी-चिंचवड)",
+"n": "विनयकुमार चौबे",
+"d": "2026-10-09",
+"s": "https://www.punekarnews.in/?p=246689",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "सुनेत्रा पवार (उपमुख्यमंत्री)",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+},
+{
+"k": "कुलगुरू, सावित्रीबाई फुले पुणे विद्यापीठ",
+"n": "प्रा. डॉ. सुरेश गोसावी",
+"d": "2026-08-19",
+"s": "https://www.freepressjournal.in/pune/jalgaon-kbcnmu-has-evolved-into-an-institution-creating-opportunities-for-students-says-sppu-vc-prof-suresh-gosavi",
+"v": 1
+}
+]
+},
+"Satara": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "संतोष पाटील",
+"d": "2026-12-16",
+"s": "https://thesecretariat.in/bureautrack/santosh-c-patil-01mh820n04",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (पुणे विभाग)",
+"n": "शीतल तेली-उगले",
+"d": "2026-10-16",
+"s": "https://www.punekarnews.in/?p=247289",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक",
+"n": "निखिल पिंगळे",
+"d": "2026-04-21",
+"s": "https://indianmasterminds.com/news/maharashtra-ips-transfers-nikhil-pingle-sp-satara-199164/",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "शंभूराज देसाई",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+},
+{
+"k": "कुलगुरू, कर्मवीर भाऊराव पाटील विद्यापीठ",
+"n": "डॉ. ज्ञानदेव म्हस्के",
+"d": "2026-04-13",
+"s": "https://rajbhavan-maharashtra.gov.in/?p=64981",
+"v": 1
+}
+]
+},
+"Sangli": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "",
+"d": "",
+"s": "",
+"v": -1
+},
+{
+"k": "विभागीय आयुक्त (पुणे विभाग)",
+"n": "शीतल तेली-उगले",
+"d": "2026-10-16",
+"s": "https://www.punekarnews.in/?p=247289",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक",
+"n": "तुषार दोशी",
+"d": "2026-04-21",
+"s": "https://indianmasterminds.com/news/maharashtra-ips-transfers-nikhil-pingle-sp-satara-199164/",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "चंद्रकांत पाटील",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+}
+]
+},
+"Solapur": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "कार्तिकेयन एस.",
+"d": "2026-04-02",
+"s": "https://www.lokmattimes.com/national/maharashtra-govt-transfers-25-ias-officers-in-major-reshuffle/amp",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (पुणे विभाग)",
+"n": "शीतल तेली-उगले",
+"d": "2026-10-16",
+"s": "https://www.punekarnews.in/?p=247289",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक (ग्रामीण)",
+"n": "अतुल कुलकर्णी",
+"d": "2026-08-06",
+"s": "https://www.mahapolice.gov.in/uploads/posting_details/be63db846f01fbde3fef5066673080ef.pdf",
+"v": 1
+},
+{
+"k": "पोलीस आयुक्त (सोलापूर शहर)",
+"n": "एम. राजकुमार",
+"d": "2026-12-16",
+"s": "https://solapurcitypolice.gov.in",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "जयकुमार गोरे",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+},
+{
+"k": "कुलगुरू, पुण्यश्लोक अहिल्यादेवी होळकर सोलापूर विद्यापीठ",
+"n": "डॉ. प्रकाश महानवर",
+"d": "2026-07-30",
+"s": "https://rajbhavan-maharashtra.gov.in/?p=67746",
+"v": 1
+}
+]
+},
+"Kolhapur": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "डॉ. विजय राठोड",
+"d": "2026-04-02",
+"s": "https://www.lokmattimes.com/national/maharashtra-govt-transfers-25-ias-officers-in-major-reshuffle/amp",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (पुणे विभाग)",
+"n": "शीतल तेली-उगले",
+"d": "2026-10-16",
+"s": "https://www.punekarnews.in/?p=247289",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक",
+"n": "निलोत्पल",
+"d": "2026-04-21",
+"s": "https://indianmasterminds.com/news/maharashtra-ips-transfers-nikhil-pingle-sp-satara-199164/",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "प्रकाश आबिटकर; सह-पालकमंत्री: माधुरी मिसाळ",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+},
+{
+"k": "कुलगुरू, शिवाजी विद्यापीठ",
+"n": "डॉ. रजनीश कामत",
+"d": "2026-05-21",
+"s": "https://rajbhavan-maharashtra.gov.in/?p=66097",
+"v": 1
+}
+]
+},
+"Nashik": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "आयुष प्रसाद",
+"d": "2026-11",
+"s": "https://deshdoot.com/ban-on-the-transport-and-sale-of-fodder-outside-nashik-district-district-collector-ayush-prasad/",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (नाशिक विभाग)",
+"n": "डॉ. प्रवीण गेडाम",
+"d": "2026-05-06",
+"s": "https://www.freepressjournal.in/pune/nashik-kumbh-to-drive-major-industrial-growth-says-divisional-commissioner-dr-praveen-gedam-at-industry-conclave",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक (ग्रामीण)",
+"n": "डॉ. धोंडोपंत स्वामी",
+"d": "2026-04-30",
+"s": "https://deshdoot.com/nashik-rural-superintendent-of-police-balasaheb-patil-transferred-dr-dhondopant-swami-was-newly-appointed-superintendent-of-police/",
+"v": 1
+},
+{
+"k": "पोलीस आयुक्त (नाशिक शहर)",
+"n": "संदीप कर्णिक",
+"d": "2026-10-15",
+"s": "https://www.freepressjournal.in/pune/nashik-cp-sandeep-karnik-surveys-godavari-ghat-ahead-of-presidents-visit-for-simhastha-ceremony",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "गिरीश महाजन",
+"d": "2026-08-17",
+"s": "https://www.freepressjournal.in/mumbai/maharashtra-ends-standoff-over-raigad-nashik-guardian-ministers-gogawale-mahajan-get-charge",
+"v": 1
+},
+{
+"k": "कुलगुरू, महाराष्ट्र आरोग्य विज्ञान विद्यापीठ",
+"n": "डॉ. व्यंकट गिते",
+"d": "2026-07-29",
+"s": "https://rajbhavan-maharashtra.gov.in/?p=67721",
+"v": 1
+},
+{
+"k": "कुलगुरू, यशवंतराव चव्हाण महाराष्ट्र मुक्त विद्यापीठ",
+"n": "प्रा. संजीव सोनवणे",
+"d": "2026-07-29",
+"s": "https://rajbhavan-maharashtra.gov.in/?p=67721",
+"v": 1
+}
+]
+},
+"Dhule": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "भाग्यश्री विसपुते",
+"d": "2026-10-31",
+"s": "https://ummid.com/news/2026/10/30/meet-bhagyashree-vispute-who-takes-addl-charge-as-commissioner-malegaon.html",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (नाशिक विभाग)",
+"n": "डॉ. प्रवीण गेडाम",
+"d": "2026-05-06",
+"s": "https://www.freepressjournal.in/pune/nashik-kumbh-to-drive-major-industrial-growth-says-divisional-commissioner-dr-praveen-gedam-at-industry-conclave",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक",
+"n": "विशाल आनंद सिंगुरी",
+"d": "2026-08-06",
+"s": "https://www.mahapolice.gov.in/uploads/posting_details/be63db846f01fbde3fef5066673080ef.pdf",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "जयकुमार रावल",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+}
+]
+},
+"Nandurbar": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "डॉ. मित्ताली सेठी",
+"d": "2026-11-01",
+"s": "https://www.esakal.com/uttar-maharashtra/nashik/nandangar-rally-sardar-patel-legacy",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (नाशिक विभाग)",
+"n": "डॉ. प्रवीण गेडाम",
+"d": "2026-05-06",
+"s": "https://www.freepressjournal.in/pune/nashik-kumbh-to-drive-major-industrial-growth-says-divisional-commissioner-dr-praveen-gedam-at-industry-conclave",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक",
+"n": "अश्विनी सानप",
+"d": "2026-11-01",
+"s": "https://www.esakal.com/uttar-maharashtra/nashik/nandangar-rally-sardar-patel-legacy",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "देवेंद्र फडणवीस (मुख्यमंत्री, अतिरिक्त कार्यभार)",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+}
+]
+},
+"Jalgaon": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "रोहन घुगे",
+"d": "2026-12-08",
+"s": "https://www.freepressjournal.in/pune/jalgaon-collector-urges-departments-to-achieve-120-of-armed-forces-flag-day-fund-target",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (नाशिक विभाग)",
+"n": "डॉ. प्रवीण गेडाम",
+"d": "2026-05-06",
+"s": "https://www.freepressjournal.in/pune/nashik-kumbh-to-drive-major-industrial-growth-says-divisional-commissioner-dr-praveen-gedam-at-industry-conclave",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक",
+"n": "श्रीकांत धिवरे",
+"d": "2026",
+"s": "https://mahapolicenews.com/ips-officers-transfer-in-maharashtra-2026/",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "गुलाबराव पाटील",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+},
+{
+"k": "कुलगुरू, कवयित्री बहिणाबाई चौधरी उत्तर महाराष्ट्र विद्यापीठ",
+"n": "प्रा. डॉ. विजय माहेश्वरी",
+"d": "2026-08-19",
+"s": "https://www.freepressjournal.in/pune/jalgaon-kbcnmu-has-evolved-into-an-institution-creating-opportunities-for-students-says-sppu-vc-prof-suresh-gosavi",
+"v": 1
+}
+]
+},
+"Ahilyanagar": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "डॉ. पंकज आशिया",
+"d": "2026-11-18",
+"s": "https://deshdoot.com/scarcity-crisis-out-of-district-fodder-transport-ban-ahilyanagar/",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (नाशिक विभाग)",
+"n": "डॉ. प्रवीण गेडाम",
+"d": "2026-05-06",
+"s": "https://www.freepressjournal.in/pune/nashik-kumbh-to-drive-major-industrial-growth-says-divisional-commissioner-dr-praveen-gedam-at-industry-conclave",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक",
+"n": "सुदर्शन मुम्मका",
+"d": "2026-12",
+"s": "https://www.mazamaharashtra.in/2026/12/ahilyanagar-shrirampur-sangamner-loni-police-officers-transfer.html",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "राधाकृष्ण विखे पाटील",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+},
+{
+"k": "कुलगुरू, महात्मा फुले कृषी विद्यापीठ, राहुरी",
+"n": "डॉ. विलास खर्चे",
+"d": "2026-06-12",
+"s": "https://mpkv.ac.in/",
+"v": 1
+}
+]
+},
+"Chhatrapati Sambhajinagar": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "विनय गौडा",
+"d": "2026-04-02",
+"s": "https://www.lokmattimes.com/maharashtra/maharashtra-govt-transfers-25-ias-officers-ahead-of-census-work-a517",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (छत्रपती संभाजीनगर विभाग)",
+"n": "जी. श्रीकांत",
+"d": "2026-04-16",
+"s": "https://www.lokmattimes.com/aurangabad/g-sreekanth-appointed-divisional-commissioner-papalkar-transferred-to-mumbai/",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक (ग्रामीण)",
+"n": "प्रकाश जाधव",
+"d": "2026-08-06",
+"s": "https://www.mahapolice.gov.in/uploads/posting_details/be63db846f01fbde3fef5066673080ef.pdf",
+"v": 1
+},
+{
+"k": "पोलीस आयुक्त (छत्रपती संभाजीनगर शहर)",
+"n": "प्रवीण पवार",
+"d": "2026-08-11",
+"s": "https://www.freepressjournal.in/pune/26-police-personnel-penalised-as-helmet-drive-begins-in-chhatrapati-sambhajinagar",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "संजय शिरसाट",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+},
+{
+"k": "कुलगुरू, डॉ. बाबासाहेब आंबेडकर मराठवाडा विद्यापीठ",
+"n": "डॉ. विजय फुलारी",
+"d": "2026-03-10",
+"s": "https://www.bamu.ac.in/en/administrationpage/officers-of-the-university/?tab=1",
+"v": 1
+}
+]
+},
+"Jalna": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "अनमोल सागर",
+"d": "2026-12-03",
+"s": "https://indianmasterminds.com/news/maharashtra-ias-transfers-ashima-mittal-mumbai-collector-255453/",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (छत्रपती संभाजीनगर विभाग)",
+"n": "जी. श्रीकांत",
+"d": "2026-04-16",
+"s": "https://www.lokmattimes.com/aurangabad/g-sreekanth-appointed-divisional-commissioner-papalkar-transferred-to-mumbai/",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक",
+"n": "तेगबीरसिंह संधू",
+"d": "2026-04-30",
+"s": "https://www.amarujala.com/india-news/maharashtra-police-transfer-list-21-sp-dcp-officers-10-districts-new-chiefs-2026-2026-04-30",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "पंकजा मुंडे",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+}
+]
+},
+"Beed": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "विवेक जॉन्सन",
+"d": "2026-11",
+"s": "https://www.tejwarta.in/2026/11/blog-post_508.html",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (छत्रपती संभाजीनगर विभाग)",
+"n": "जी. श्रीकांत",
+"d": "2026-04-16",
+"s": "https://www.lokmattimes.com/aurangabad/g-sreekanth-appointed-divisional-commissioner-papalkar-transferred-to-mumbai/",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक",
+"n": "नवनीत काँवत",
+"d": "2026-08-06",
+"s": "https://www.mahapolice.gov.in/uploads/posting_details/be63db846f01fbde3fef5066673080ef.pdf",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "सुनेत्रा पवार (उपमुख्यमंत्री)",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+}
+]
+},
+"Dharashiv": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "कीर्ती किरण पुजार",
+"d": "2026-11",
+"s": "https://www.lokrajyalive.com/2026/11/blog-post_456.html",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (छत्रपती संभाजीनगर विभाग)",
+"n": "जी. श्रीकांत",
+"d": "2026-04-16",
+"s": "https://www.lokmattimes.com/aurangabad/g-sreekanth-appointed-divisional-commissioner-papalkar-transferred-to-mumbai/",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक",
+"n": "रितू खोखर",
+"d": "2026-08-06",
+"s": "https://www.mahapolice.gov.in/uploads/posting_details/be63db846f01fbde3fef5066673080ef.pdf",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "प्रताप सरनाईक",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+}
+]
+},
+"Latur": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "डॉ. भारत बास्टेवाड",
+"d": "2026-07-21",
+"s": "https://marathi.hindusthansamachar.in/Encyc/2026/7/21/District-Collector-inspects-th.php",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (छत्रपती संभाजीनगर विभाग)",
+"n": "जी. श्रीकांत",
+"d": "2026-04-16",
+"s": "https://www.lokmattimes.com/aurangabad/g-sreekanth-appointed-divisional-commissioner-papalkar-transferred-to-mumbai/",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक",
+"n": "अमोल तांबे",
+"d": "2026-08-06",
+"s": "https://www.mahapolice.gov.in/uploads/posting_details/be63db846f01fbde3fef5066673080ef.pdf",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "शिवेंद्रराजे भोसले",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+}
+]
+},
+"Nanded": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "राहुल कर्डिले",
+"d": "2026-09",
+"s": "https://www.zunjarzep.in/2026/09/blog-post_21.html",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (छत्रपती संभाजीनगर विभाग)",
+"n": "जी. श्रीकांत",
+"d": "2026-04-16",
+"s": "https://www.lokmattimes.com/aurangabad/g-sreekanth-appointed-divisional-commissioner-papalkar-transferred-to-mumbai/",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक",
+"n": "नीलाभ रोहन",
+"d": "2026-08-06",
+"s": "https://www.mahapolice.gov.in/uploads/posting_details/be63db846f01fbde3fef5066673080ef.pdf",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "अतुल सावे",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+},
+{
+"k": "कुलगुरू, स्वामी रामानंद तीर्थ मराठवाडा विद्यापीठ",
+"n": "डॉ. मनोहर चासकर",
+"d": "2026-01-01",
+"s": "https://www.freepressjournal.in/pune/university-committed-to-all-round-development-of-students-says-vc-chaskar-at-dnyantirth-2026",
+"v": 1
+}
+]
+},
+"Parbhani": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "संजयसिंह चव्हाण",
+"d": "2026-09-25",
+"s": "https://pudhari.news/maharashtra/marathwada/parbhani/district-collector-chavan-visited-the-fields-to-inspect-the-crops",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (छत्रपती संभाजीनगर विभाग)",
+"n": "जी. श्रीकांत",
+"d": "2026-04-16",
+"s": "https://www.lokmattimes.com/aurangabad/g-sreekanth-appointed-divisional-commissioner-papalkar-transferred-to-mumbai/",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक",
+"n": "पंकज कुमावत",
+"d": "2026-08-06",
+"s": "https://www.mahapolice.gov.in/uploads/posting_details/be63db846f01fbde3fef5066673080ef.pdf",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "मेघना बोर्डीकर",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+},
+{
+"k": "कुलगुरू, वसंतराव नाईक मराठवाडा कृषी विद्यापीठ (प्रभारी)",
+"n": "डॉ. मनोहर चासकर",
+"d": "2026-12-16",
+"s": "https://www.vnmkv.ac.in/",
+"v": 0
+}
+]
+},
+"Hingoli": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "राहुल गुप्ता",
+"d": "2026-08-31",
+"s": "http://diohingoli.blogspot.com/2026/08/",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (छत्रपती संभाजीनगर विभाग)",
+"n": "जी. श्रीकांत",
+"d": "2026-04-16",
+"s": "https://www.lokmattimes.com/aurangabad/g-sreekanth-appointed-divisional-commissioner-papalkar-transferred-to-mumbai/",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक",
+"n": "श्रेणिक लोढा",
+"d": "2026-08-06",
+"s": "https://www.mahapolice.gov.in/uploads/posting_details/be63db846f01fbde3fef5066673080ef.pdf",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "नरहरी झिरवाळ",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+}
+]
+},
+"Amravati": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "आशिष येरेकर",
+"d": "2026-07",
+"s": "https://navbharatlive.com/maharashtra/amravati/chandrashekhar-bawankule-ultimatum-to-amravati-collector-ashish-yerekar-dpc-meeting-fund-issue-1877562.html",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (अमरावती विभाग)",
+"n": "श्वेता सिंघल",
+"d": "2025-02",
+"s": "https://egov.eletsonline.com/2025/02/13-ias-transferred-in-maharashtra-shweta-singhal-appointed-amravati-divisional-commissioner/",
+"v": 0
+},
+{
+"k": "पोलीस अधीक्षक (ग्रामीण)",
+"n": "निकेतन कदम",
+"d": "2026-07-02",
+"s": "https://navbharatlive.com/maharashtra/amravati/rural-police-17-pi-transfers-sp-niketan-kadam-order-2026-amravati-1834957.html",
+"v": 1
+},
+{
+"k": "पोलीस आयुक्त (अमरावती शहर)",
+"n": "राकेश ओला",
+"d": "2026-08-06",
+"s": "https://www.mahapolice.gov.in/uploads/posting_details/be63db846f01fbde3fef5066673080ef.pdf",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "चंद्रशेखर बावनकुळे",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+},
+{
+"k": "कुलगुरू, संत गाडगे बाबा अमरावती विद्यापीठ",
+"n": "डॉ. मिलिंद बारहाते",
+"d": "2026-12-16",
+"s": "https://sgbau.ac.in",
+"v": 1
+}
+]
+},
+"Akola": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "वर्षा मीना",
+"d": "2026-07",
+"s": "https://navbharatlive.com/maharashtra/akola/patur-dm-varsha-meena-sir-voter-revision-review-instructions-1842595.html",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (अमरावती विभाग)",
+"n": "श्वेता सिंघल",
+"d": "2025-02",
+"s": "https://egov.eletsonline.com/2025/02/13-ias-transferred-in-maharashtra-shweta-singhal-appointed-amravati-divisional-commissioner/",
+"v": 0
+},
+{
+"k": "पोलीस अधीक्षक",
+"n": "अर्चित चांडक",
+"d": "2026-12-05",
+"s": "https://akolapolice.gov.in/",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "आकाश फुंडकर",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+},
+{
+"k": "कुलगुरू, डॉ. पंजाबराव देशमुख कृषी विद्यापीठ (प्रभारी)",
+"n": "डॉ. विलास खर्चे",
+"d": "2026-12-15",
+"s": "https://www.pdkv.ac.in/",
+"v": 0
+}
+]
+},
+"Washim": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "योगेश कुंभेजकर",
+"d": "",
+"s": "https://thesecretariat.in/bureautrack/yogesh-vijay-kumbhejkar-01mh115n01",
+"v": 0
+},
+{
+"k": "विभागीय आयुक्त (अमरावती विभाग)",
+"n": "श्वेता सिंघल",
+"d": "2025-02",
+"s": "https://egov.eletsonline.com/2025/02/13-ias-transferred-in-maharashtra-shweta-singhal-appointed-amravati-divisional-commissioner/",
+"v": 0
+},
+{
+"k": "पोलीस अधीक्षक",
+"n": "निकेश खटमोडे",
+"d": "2026-12-14",
+"s": "https://washimpolice.gov.in/",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "हसन मुश्रीफ",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+}
+]
+},
+"Yavatmal": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "विकास मीना",
+"d": "2026-12",
+"s": "https://thesecretariat.in/bureautrack/vikas-meena-01mh117n06",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (अमरावती विभाग)",
+"n": "श्वेता सिंघल",
+"d": "2025-02",
+"s": "https://egov.eletsonline.com/2025/02/13-ias-transferred-in-maharashtra-shweta-singhal-appointed-amravati-divisional-commissioner/",
+"v": 0
+},
+{
+"k": "पोलीस अधीक्षक",
+"n": "कुमार चिंथा",
+"d": "2026-06-03",
+"s": "https://navbharatlive.com/maharashtra/yavatmal/yavatmal-police-transfers-api-psi-reshuffle-list-2026-1772844.html",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "संजय राठोड",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+}
+]
+},
+"Buldhana": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "प्रवीणकुमार देवरे",
+"d": "2026-04-02",
+"s": "https://indianmasterminds.com/news/maharashtra-ias-transfers-25-officers-kumar-ashirwad-nagpur-collector-195572/",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (अमरावती विभाग)",
+"n": "श्वेता सिंघल",
+"d": "2025-02",
+"s": "https://egov.eletsonline.com/2025/02/13-ias-transferred-in-maharashtra-shweta-singhal-appointed-amravati-divisional-commissioner/",
+"v": 0
+},
+{
+"k": "पोलीस अधीक्षक",
+"n": "निलेश तांबे",
+"d": "2026-12-09",
+"s": "https://buldhanapolice.gov.in/",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "मकरंद जाधव-पाटील",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+}
+]
+},
+"Nagpur": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "कुमार आशीर्वाद",
+"d": "2026-04-02",
+"s": "https://indianmasterminds.com/news/maharashtra-ias-transfers-25-officers-kumar-ashirwad-nagpur-collector-195572/",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (नागपूर विभाग)",
+"n": "विजयलक्ष्मी बिदरी",
+"d": "2026-01-30",
+"s": "https://www.thehitavada.com/Encyc/2026/1/30/mhaiskar-couple-tops-150-day-performance-in-mantralaya-bidari-in-divnl-commissionerates.html",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक (ग्रामीण)",
+"n": "डॉ. हर्ष पोद्दार",
+"d": "2026-10-28",
+"s": "https://nagpurgraminpolice.gov.in",
+"v": 1
+},
+{
+"k": "पोलीस आयुक्त (नागपूर शहर)",
+"n": "विश्वास नांगरे पाटील",
+"d": "2026-08-26",
+"s": "https://www.thehitavada.com/Encyc/2026/8/26/police-chowkis-to-become-mini-police-stations.html",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "चंद्रशेखर बावनकुळे",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+},
+{
+"k": "कुलगुरू, राष्ट्रसंत तुकडोजी महाराज नागपूर विद्यापीठ",
+"n": "डॉ. मनाली क्षीरसागर",
+"d": "2025-12-01",
+"s": "https://rajbhavan-maharashtra.gov.in/?p=62270",
+"v": 0
+},
+{
+"k": "कुलगुरू, महाराष्ट्र पशु व मत्स्य विज्ञान विद्यापीठ (प्रभारी)",
+"n": "डॉ. मनाली क्षीरसागर",
+"d": "2026-12-15",
+"s": "https://www.mafsu.ac.in/",
+"v": 0
+},
+{
+"k": "कुलगुरू, कविकुलगुरू कालिदास संस्कृत विद्यापीठ, रामटेक",
+"n": "प्रा. विजयकुमार सी. जी.",
+"d": "2026-12-11",
+"s": "https://lokbhavan.maharashtra.gov.in/",
+"v": 1
+}
+]
+},
+"Wardha": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "वानमथी सी.",
+"d": "2026-12-14",
+"s": "https://thesecretariat.in/bureautrack/vanmathi-c-01mh114n03",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (नागपूर विभाग)",
+"n": "विजयलक्ष्मी बिदरी",
+"d": "2026-01-30",
+"s": "https://www.thehitavada.com/Encyc/2026/1/30/mhaiskar-couple-tops-150-day-performance-in-mantralaya-bidari-in-divnl-commissionerates.html",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक",
+"n": "सौरभ कुमार अग्रवाल",
+"d": "2026-06-17",
+"s": "https://navbharatlive.com/maharashtra/wardha/police-preparedness-for-wardha-monsoon-flood-disaster-management-1803808.html",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "डॉ. पंकज भोयर",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+},
+{
+"k": "कुलगुरू, महात्मा गांधी अंतरराष्ट्रीय हिंदी विश्वविद्यालय",
+"n": "प्रा. कुमुद शर्मा",
+"d": "2026-12-02",
+"s": "https://www.hindivishwa.org/",
+"v": 1
+}
+]
+},
+"Bhandara": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "सावन कुमार",
+"d": "2026-04",
+"s": "https://navbharatlive.com/maharashtra/bhandara/bhandara-dm-sawan-kumar-warns-officials-over-illegal-work-allotment-1706728.html",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (नागपूर विभाग)",
+"n": "विजयलक्ष्मी बिदरी",
+"d": "2026-01-30",
+"s": "https://www.thehitavada.com/Encyc/2026/1/30/mhaiskar-couple-tops-150-day-performance-in-mantralaya-bidari-in-divnl-commissionerates.html",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक",
+"n": "नुरुल हसन",
+"d": "2026-04-27",
+"s": "https://navbharatlive.com/maharashtra/bhandara/police-s-all-out-operation-1700157.html",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "संजय सावकारे",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+}
+]
+},
+"Gondia": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "मंदार पत्की",
+"d": "2026-07",
+"s": "https://navbharatlive.com/maharashtra/gondia/gondia-news-door-to-door-survey-in-gondia-no-child-should-be-deprived-of-education-statement-of-district-magistrate-mandar-patki-1885937.html",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (नागपूर विभाग)",
+"n": "विजयलक्ष्मी बिदरी",
+"d": "2026-01-30",
+"s": "https://www.thehitavada.com/Encyc/2026/1/30/mhaiskar-couple-tops-150-day-performance-in-mantralaya-bidari-in-divnl-commissionerates.html",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक",
+"n": "गोरख भामरे",
+"d": "2026-08-06",
+"s": "https://www.mahapolice.gov.in/uploads/posting_details/be63db846f01fbde3fef5066673080ef.pdf",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "इंद्रनील नाईक",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+}
+]
+},
+"Chandrapur": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "वसुमना पंत",
+"d": "2026-04-02",
+"s": "https://indianmasterminds.com/news/maharashtra-ias-transfers-25-officers-kumar-ashirwad-nagpur-collector-195572/",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (नागपूर विभाग)",
+"n": "विजयलक्ष्मी बिदरी",
+"d": "2026-01-30",
+"s": "https://www.thehitavada.com/Encyc/2026/1/30/mhaiskar-couple-tops-150-day-performance-in-mantralaya-bidari-in-divnl-commissionerates.html",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक",
+"n": "आयुष नोपानी",
+"d": "2026-11-16",
+"s": "https://chandrapurpolice.gov.in/",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "डॉ. अशोक उईके",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+}
+]
+},
+"Gadchiroli": {
+"rows": [
+{
+"k": "जिल्हाधिकारी",
+"n": "अविश्यांत पांडा",
+"d": "2026-06-25",
+"s": "https://navbharatlive.com/maharashtra/garchiroli/gadchiroli-collector-fake-signature-dmf-fund-forgery-fir-registered-2026-1819934.html",
+"v": 1
+},
+{
+"k": "विभागीय आयुक्त (नागपूर विभाग)",
+"n": "विजयलक्ष्मी बिदरी",
+"d": "2026-01-30",
+"s": "https://www.thehitavada.com/Encyc/2026/1/30/mhaiskar-couple-tops-150-day-performance-in-mantralaya-bidari-in-divnl-commissionerates.html",
+"v": 1
+},
+{
+"k": "पोलीस अधीक्षक",
+"n": "एम. रमेश",
+"d": "2026-07-30",
+"s": "https://www.freepressjournal.in/mumbai/no-armed-maoists-left-in-gadchiroli-announces-sp-ramesh-while-speaking-on-success-of-operation-antim-prahar",
+"v": 1
+},
+{
+"k": "पालकमंत्री",
+"n": "देवेंद्र फडणवीस (मुख्यमंत्री); सह-पालकमंत्री: ॲड. आशिष जयस्वाल",
+"d": "2026-10",
+"s": "https://en.wikipedia.org/wiki/Guardian_minister_(Maharashtra)",
+"v": 1
+},
+{
+"k": "कुलगुरू, गोंडवाना विद्यापीठ (प्रभारी)",
+"n": "विजयलक्ष्मी बिदरी",
+"d": "2026-12-11",
+"s": "https://unigug.ac.in/",
+"v": 1
+}
+]
+}
+}
+}

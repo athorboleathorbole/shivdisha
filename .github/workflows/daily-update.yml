@@ -1,0 +1,34 @@
+name: रोजची माहिती अपडेट
+
+on:
+  schedule:
+    - cron: "30 1 * * *"   # रोज सकाळी 7:00 (भारतीय वेळ)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: ताजी माहिती गोळा करा
+        run: python3 scripts/update_feeds.py
+      - name: Telegram चॅनेलवर भरती अलर्ट (फक्त सकाळी)
+        if: github.event.schedule == '30 1 * * *'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PORTAL_URL: ${{ vars.PORTAL_URL }}
+        run: python3 scripts/telegram_alert.py
+      - name: बदल सेव्ह करा
+        run: |
+          git config user.name "portal-bot"
+          git config user.email "portal-bot@users.noreply.github.com"
+          git add data/feeds.json
+          git diff --cached --quiet || git commit -m "रोजची अपडेट $(date -u +%F)"
+          git push

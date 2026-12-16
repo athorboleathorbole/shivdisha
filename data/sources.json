@@ -1,0 +1,52 @@
+{
+  "_note": "दररोज आपोआप माहिती गोळा करण्यासाठी स्रोत. नवीन स्रोत जोडण्यासाठी याच यादीत एक ओळ जोडा. type: gnews = Google News शोध, rss = थेट RSS फीड, youtube = YouTube चॅनेल ID.",
+  "max_per_category": 25,
+  "max_age_days": 21,
+  "categories": {
+    "jobs": {
+      "label": "नवीन भरती",
+      "sources": [
+        {"type": "gnews", "q": "MPSC भरती", "lang": "mr"},
+        {"type": "gnews", "q": "पोलीस भरती महाराष्ट्र", "lang": "mr"},
+        {"type": "gnews", "q": "जिल्हा परिषद भरती", "lang": "mr"},
+        {"type": "gnews", "q": "SSC recruitment notification", "lang": "en"},
+        {"type": "gnews", "q": "RRB railway recruitment notification", "lang": "en"},
+        {"type": "gnews", "q": "IBPS OR SBI recruitment notification", "lang": "en"},
+        {"type": "gnews", "q": "government jobs Maharashtra apply online", "lang": "en"}
+      ]
+    },
+    "exams": {
+      "label": "स्पर्धा परीक्षा बातम्या",
+      "sources": [
+        {"type": "gnews", "q": "MPSC परीक्षा वेळापत्रक", "lang": "mr"},
+        {"type": "gnews", "q": "UPSC notification exam date", "lang": "en"},
+        {"type": "gnews", "q": "MPSC admit card OR result", "lang": "en"},
+        {"type": "gnews", "q": "SSC exam calendar OR admit card", "lang": "en"}
+      ]
+    },
+    "lectures": {
+      "label": "नवीन लेक्चर्स आणि कोर्सेस",
+      "sources": [
+        {"type": "youtube", "channel_id": "UC640y4UvDAlya_WOj5U4pfA", "name": "NPTEL"},
+        {"type": "gnews", "q": "NPTEL OR SWAYAM new courses", "lang": "en"},
+        {"type": "gnews", "q": "free online course government students", "lang": "en"}
+      ]
+    },
+    "career": {
+      "label": "करिअर आणि शिष्यवृत्ती",
+      "sources": [
+        {"type": "gnews", "q": "शिष्यवृत्ती विद्यार्थी महाराष्ट्र", "lang": "mr"},
+        {"type": "gnews", "q": "internship scheme students India", "lang": "en"},
+        {"type": "gnews", "q": "career guidance after 12th", "lang": "en"}
+      ]
+    },
+    "industry": {
+      "label": "उद्योग आणि स्टार्टअप",
+      "sources": [
+        {"type": "gnews", "q": "महाराष्ट्र स्टार्टअप योजना", "lang": "mr"},
+        {"type": "gnews", "q": "Maharashtra startup scheme OR grant", "lang": "en"},
+        {"type": "gnews", "q": "PMEGP OR Mudra loan scheme youth", "lang": "en"}
+      ]
+    }
+  }
+}

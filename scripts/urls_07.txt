@@ -1,0 +1,43 @@
+# MARATHI July (have)
+M 2026-07-16 https://newsonair.gov.in/wp-content/uploads/2026/07/marahi-2005.pdf
+M 2026-07-17 https://newsonair.gov.in/wp-content/uploads/2026/07/maaarthi.pdf
+M 2026-07-18 https://newsonair.gov.in/wp-content/uploads/2026/07/nsd-marathi-7.pdf
+M 2026-07-19 https://newsonair.gov.in/wp-content/uploads/2026/07/marrthui.pdf
+M 2026-07-20 https://newsonair.gov.in/wp-content/uploads/2026/07/Marathi-6.pdf
+M 2026-07-24 https://newsonair.gov.in/wp-content/uploads/2026/07/National-marathi.pdf
+M 2026-07-25 https://newsonair.gov.in/wp-content/uploads/2026/07/NATIONAL-marathi-1.pdf
+M 2026-07-26 https://newsonair.gov.in/wp-content/uploads/2026/07/mum-text-200255.pdf
+M 2026-07-27 https://newsonair.gov.in/wp-content/uploads/2026/07/mum-tex-2005.pdf
+M 2026-07-28 https://newsonair.gov.in/wp-content/uploads/2026/07/Marathi-9.pdf
+M 2026-07-29 https://newsonair.gov.in/wp-content/uploads/2026/07/nsd-205.pdf
+M 2026-07-30 https://newsonair.gov.in/wp-content/uploads/2026/07/mum-text-2005-2.pdf
+M 2026-07-31 https://newsonair.gov.in/wp-content/uploads/2026/07/nsd-mum-2005-2.pdf
+# Marathi missing: 07-01..07-15, 07-21..07-23 (listing pages 4,7-12 of date-filtered July search)
+P 2026-07-02 https://newsonair.gov.in/wp-content/uploads/2026/07/Pune-1.pdf
+P 2026-07-03 https://newsonair.gov.in/wp-content/uploads/2026/07/Pune-2.pdf
+P 2026-07-04 https://newsonair.gov.in/wp-content/uploads/2026/07/Pune-3.pdf
+P 2026-07-05 https://newsonair.gov.in/wp-content/uploads/2026/07/pune-text-1.pdf
+P 2026-07-06 https://newsonair.gov.in/wp-content/uploads/2026/07/Pune-6.pdf
+P 2026-07-07 https://newsonair.gov.in/wp-content/uploads/2026/07/Pune-1800.pdf
+P 2026-07-08 https://newsonair.gov.in/wp-content/uploads/2026/07/pune710.pdf
+P 2026-07-09 https://newsonair.gov.in/wp-content/uploads/2026/07/pune-0710-1.pdf
+P 2026-07-12 https://newsonair.gov.in/wp-content/uploads/2026/07/pune-text-2.pdf
+P 2026-07-13 https://newsonair.gov.in/wp-content/uploads/2026/07/fm-pune-1800.pdf
+P 2026-07-14 https://newsonair.gov.in/wp-content/uploads/2026/07/Pune-9.pdf
+P 2026-07-15 https://newsonair.gov.in/wp-content/uploads/2026/07/Pune-11.pdf
+P 2026-07-16 https://newsonair.gov.in/wp-content/uploads/2026/07/pune33.pdf
+P 2026-07-18 https://newsonair.gov.in/wp-content/uploads/2026/07/pune-1.pdf
+P 2026-07-19 https://newsonair.gov.in/wp-content/uploads/2026/07/pune-text-5.pdf
+P 2026-07-20 https://newsonair.gov.in/wp-content/uploads/2026/07/Pune-13.pdf
+P 2026-07-21 https://newsonair.gov.in/wp-content/uploads/2026/07/Pune-14.pdf
+P 2026-07-22 https://newsonair.gov.in/wp-content/uploads/2026/07/Pune-15.pdf
+P 2026-07-23 https://newsonair.gov.in/wp-content/uploads/2026/07/Pune-16.pdf
+P 2026-07-24 https://newsonair.gov.in/wp-content/uploads/2026/07/Pune-17.pdf
+P 2026-07-25 https://newsonair.gov.in/wp-content/uploads/2026/07/pune-2.pdf
+P 2026-07-26 https://newsonair.gov.in/wp-content/uploads/2026/07/pune-3.pdf
+P 2026-07-27 https://newsonair.gov.in/wp-content/uploads/2026/07/pune-4.pdf
+P 2026-07-28 https://newsonair.gov.in/wp-content/uploads/2026/07/Pune-20.pdf
+P 2026-07-29 https://newsonair.gov.in/wp-content/uploads/2026/07/pune-6.pdf
+P 2026-07-30 https://newsonair.gov.in/wp-content/uploads/2026/07/pune-7.pdf
+P 2026-07-31 https://newsonair.gov.in/wp-content/uploads/2026/07/Pune-21.pdf
+# Pune missing: 07-01, 07-10, 07-11 (pages 6, 9-11); 07-17 unclear

@@ -1,0 +1,32 @@
+{
+ "updated": "2026-11-21T07:45:00+00:00",
+ "_note": "ही पहिली प्रत हाताने तयार केली आहे. GitHub वर ठेवल्यानंतर scripts/update_feeds.py ती रोज आपोआप बदलेल.",
+ "categories": {
+  "jobs": {"label": "नवीन भरती", "items": [
+   {"title": "MPSC Group-C Vacancies Increased to 16,717; Preliminary Exam Rescheduled to January 24", "link": "https://www.careerindia.com/news/mpsc-group-c-vacancy-2026-increased-to-16-717-prelims-on-january-24-068291.html", "source": "CareerIndia", "date": "2026-11-07T00:00:00+00:00"},
+   {"title": "MPSC Talathi Bharti 2026 Notification Out, 1,840 Vacancies, Apply Online From 13 November", "link": "https://www.karmasandhan.com/mpsc-talathi-recruitment-2026/", "source": "Karmasandhan", "date": "2026-11-07T00:00:00+00:00"},
+   {"title": "Top 10 Upcoming Govt Job Vacancy in November 2026", "link": "https://www.pw.live/railway/exams/top-10-upcoming-govt-job-vacancy-in-november-2026", "source": "Physics Wallah", "date": "2026-11-17T00:00:00+00:00"},
+   {"title": "MPSC Group C Notification 2026 Out For 2,619 Posts", "link": "https://www.freepressjournal.in/amp/education/mpsc-group-c-notification-2026-out-for-2619-posts-applications-open-from-tomorrow", "source": "Free Press Journal", "date": null},
+   {"title": "MPSC Recruitment 2026 for 552 State Tax Inspector, Police Sub-Inspector Posts", "link": "https://www.mysarkarinaukri.com/find/maharashtra-public-service-commission-jobs/157471", "source": "MySarkariNaukri", "date": null},
+   {"title": "Latest Government Jobs 2026", "link": "https://competition.careers360.com/articles/latest-government-jobs", "source": "Careers360", "date": null}
+  ]},
+  "exams": {"label": "स्पर्धा परीक्षा बातम्या", "items": [
+   {"title": "UPSC Releases 2027 Examination Calendar: Civil Services Prelims On May 23, Mains From August 20", "link": "https://www.freepressjournal.in/education/upsc-releases-2027-examination-calendar-civil-services-prelims-on-may-23-mains-from-august-20-download-pdf-now", "source": "Free Press Journal", "date": "2026-05-21T00:00:00+00:00"},
+   {"title": "UPSC exam calendar 2027 out; Engineering Services prelims on January 31", "link": "https://news.careers360.com/upsc-exam-calendar-2027-out-upsc-gov-in-cse-ifs-prelims-on-may-23-recruitment-exam-nda-na-cds-ii", "source": "Careers360", "date": "2026-05-20T00:00:00+00:00"},
+   {"title": "MPSC Combined Group B 2026 Notification", "link": "https://www.pw.live/state-psc/exams/mpsc-combined-group-b-2026-notification", "source": "Physics Wallah", "date": null},
+   {"title": "MPSC Rajyaseva 2026", "link": "https://www.pw.live/state-psc/exams/mpsc-rajyaseva-2026", "source": "Physics Wallah", "date": null}
+  ]},
+  "lectures": {"label": "नवीन लेक्चर्स आणि कोर्सेस", "items": [
+   {"title": "NPTEL चे सर्व कोर्सेस आणि व्हिडिओ लेक्चर्स", "link": "https://nptel.ac.in/courses", "source": "NPTEL", "date": null},
+   {"title": "SWAYAM वरील चालू कोर्सेस", "link": "https://swayam.gov.in/explorer", "source": "SWAYAM", "date": null}
+  ]},
+  "career": {"label": "करिअर आणि शिष्यवृत्ती", "items": [
+   {"title": "Upcoming Government Exams 2026-27", "link": "https://competition.careers360.com/articles/upcoming-government-exams", "source": "Careers360", "date": null}
+  ]},
+  "industry": {"label": "उद्योग आणि स्टार्टअप", "items": [
+   {"title": "Startup Grants and Funding Programs in Maharashtra — November 2026", "link": "https://www.startupgrantsindia.com/blog/maharashtra-startup-grants-2026-w45", "source": "Startup Grants India", "date": "2026-11-13T00:00:00+00:00"},
+   {"title": "Maharashtra Launches Taluka-level Startup Push, VCs Back Grassroots Innovation", "link": "https://www.newkerala.com/news/a/maharashtra-launches-taluka-level-startup-push-vcs-back-grassroots-788.htm", "source": "NewKerala", "date": "2026-07-10T00:00:00+00:00"},
+   {"title": "Maharashtra Launches CM's Mega Fund To Boost Youth Entrepreneurship & Innovation", "link": "https://www.freepressjournal.in/mumbai/maharashtra-launches-cms-mega-fund-to-boost-youth-entrepreneurship-innovation", "source": "Free Press Journal", "date": null}
+  ]}
+ }
+}
