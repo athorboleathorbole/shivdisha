@@ -1785,7 +1785,9 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
     const today = new Date(); const dayNo = Math.floor(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 864e5);
     $("quiz-note").textContent = `${fmt.format(today)} ची चाचणी. ` + qz.note;
     const days = dq && dq.days && dq.days.length ? dq.days : null;
-    const sets = (days ? [{ id: "dca", name: "दैनंदिन चालू घडामोडी चाचणी" }] : []).concat(qz.sets);
+    const QG = [["gk", "सामान्य ज्ञान चाचणी", ["mpsc", "vidnyan", "bb-ib", "talathi"]], ["police", "पोलीस भरती चाचणी", ["police"]], ["marathi", "मराठी व्याकरण चाचणी", ["marathi"]], ["en", "इंग्रजी चाचणी", ["bb-en"]], ["gb", "अंकगणित व बुद्धिमत्ता एकत्रित चाचणी", ["ganit", "buddhi"]]]
+      .map(([id, name, src]) => ({ id, name, src: src.map((k) => qz.sets.find((x) => x.id === k)).filter(Boolean) })).filter((g) => g.src.length);
+    const sets = (days ? [{ id: "dca", name: "चालू घडामोडी चाचणी" }] : []).concat(QG);
     $("quiz-tabs").innerHTML = sets.map((x, i) => `<button class="chip" data-qset="${x.id}" aria-pressed="${i === 0}">${esc(x.name)}</button>`).join("");
     if (days) { $("quiz-date").innerHTML = days.map((d0, i) => `<option value="${i}">${esc(fmt.format(new Date(d0.date)))} (${num.format(d0.qs.length)} प्रश्न)</option>`).join(""); $("quiz-date").onchange = () => show("dca"); }
     const show = (id) => {
@@ -1793,9 +1795,9 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
       let set, qs;
       if (id === "dca") { const day = days[+$("quiz-date").value || 0]; set = { name: "दैनंदिन चालू घडामोडी (" + fmt.format(new Date(day.date)) + ")" }; qs = day.qs; }
       else {
-      set = qz.sets.find((x) => x.id === id); const n = Math.min(qz.perDay, set.qs.length);
-      const start = (dayNo * n) % set.qs.length;
-      qs = Array.from({ length: n }, (_, k) => set.qs[(start + k) % set.qs.length]);
+      set = QG.find((x) => x.id === id); qs = [];
+      const per = Math.max(qz.perDay, Math.ceil(10 / set.src.length));
+      set.src.forEach((ss) => { const n = Math.min(per, ss.qs.length), start = (dayNo * n) % ss.qs.length; for (let k = 0; k < n; k++) qs.push(ss.qs[(start + k) % ss.qs.length]); });
       }
       let done = 0, right = 0;
       $("quiz-score").textContent = ""; $("quiz-share").innerHTML = "";
