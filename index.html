@@ -2832,7 +2832,7 @@ main section { scroll-margin-top: calc(var(--navh, 120px) + 8px); }
         if (dist && !/अखिल भारत|महाराष्ट्र|राज्य/.test(rg) && !rg.includes(dist)) return false;
         return true;
       }).sort((a, b) => a.s.rank - b.s.rank || (a.s.n ?? 999) - (b.s.n ?? 999));
-      $("mj-count").textContent = shown.length ? `तुमच्यासाठी ${num.format(shown.length)} भरती जाहिराती सापडल्या.` : "";
+      $("mj-count").textContent = shown.length === 1 ? "तुमच्यासाठी १ भरती जाहिरात सापडली." : shown.length ? `तुमच्यासाठी ${num.format(shown.length)} भरती जाहिराती सापडल्या.` : "सध्या पोर्टलवरील सुरू असलेल्या भरतींपैकी तुमच्या माहितीशी जुळणारी भरती सापडली नाही. ‘नवीन भरती’ विभाग नियमित पाहत राहा.";
       $("mj-out").innerHTML = shown.map(({ j, s }, i) => {
         const last = d(j.last), m = String(j.age || "").match(/(\d+)\s*ते\s*(\d+)\s*वर्षे/);
         return `<div class="hcard job2"><span class="k">${esc(j.org)} · ${esc(j.region || "")}</span><h4>${esc(j.post)}</h4><p>${j.posts ? "जागा: <b>" + num.format(j.posts) + "</b> · " : ""}पात्रता: ${esc(j.qual)}</p><p>शेवटची तारीख: <b>${last ? fmt.format(last) : esc(j.lastText || "जाहीर व्हायची")}</b> <span class="badge ${s.cls}">${s.text}</span></p><span class="why">${m ? "वयोमर्यादा: " + esc(j.age) : "वयोमर्यादा: अधिकृत जाहिरातीत तपासा"}${window.__mjElig && window.__mjElig(j).txt && m ? "<br>✅ " + esc(window.__mjElig(j).txt) : ""}</span><div class="share" style="margin-top:6px">${last ? `<button class="btn" type="button" data-mjics="${i}">📅 शेवटच्या तारखेची आठवण</button>` : ""}${j.official ? `<a class="dl" href="${esc(j.official)}" target="_blank" rel="noopener">अधिकृत संकेतस्थळ →</a>` : ""}</div></div>`;

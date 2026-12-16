@@ -1,6 +1,51 @@
 {
- "verified_on": "2026-11-27",
+ "verified_on": "2026-12-16",
  "jobs": [
+  {
+   "org": "बँक ऑफ महाराष्ट्र",
+   "post": "जनरलिस्ट ऑफिसर (स्केल II)",
+   "posts": 500,
+   "qual": "कोणत्याही शाखेची पदवी किंवा CA; शिवाय बँकेत अधिकारी पदावर किमान 3 वर्षांचा अनुभव",
+   "age": "22 ते 35 वर्षे (31 ऑक्टो 2026 रोजी); राखीव प्रवर्गांना नियमानुसार सवलत",
+   "open": "2026-12-16",
+   "last": "2026-12-31",
+   "lastText": "31 डिसेंबर 2026",
+   "region": "अखिल भारत",
+   "level": "graduate",
+   "official": "https://bankofmaharashtra.bank.in",
+   "src": "https://www.pw.live/banking/exams/bank-of-maharashtra-recruitment-2026-27",
+   "note": "अनुभवी बँक अधिकाऱ्यांसाठी भरती. निवड: ऑनलाइन लेखी परीक्षा व मुलाखत. शुल्क: खुला/OBC/EWS ₹1,180; SC/ST/दिव्यांग ₹118. अर्ज IBPS च्या पोर्टलवरून."
+  },
+  {
+   "org": "UPSC",
+   "post": "असिस्टंट लेजिस्लेटिव्ह कौन्सेल (भारतीय विधी सेवा, ग्रेड IV), जाहिरात क्र. 15/2026",
+   "posts": 8,
+   "qual": "कायद्याची पदवी व जाहिरातीत दिलेला अनुभव",
+   "age": "खुला/EWS 40, OBC 43, SC 45 वर्षांपर्यंत",
+   "open": "2026-12-12",
+   "last": "2027-01-01",
+   "lastText": "1 जानेवारी 2027 (सायं. 6 पर्यंत)",
+   "region": "अखिल भारत",
+   "level": "graduate",
+   "official": "https://upsc.gov.in",
+   "src": "https://www.pw.live/upsc/exams/upsc-direct-recruitment-2026",
+   "note": "विधी व न्याय मंत्रालयातील पदे; अर्ज upsconline.nic.in वर. मुलाखतीद्वारे निवड."
+  },
+  {
+   "org": "कर्मचारी राज्य विमा महामंडळ (ESIC)",
+   "post": "विमा वैद्यकीय अधिकारी (IMO) ग्रेड II",
+   "posts": 871,
+   "qual": "MBBS; UPSC CMSE-2025 च्या प्रतिभा सेतू यादीत नाव आवश्यक",
+   "age": "कमाल 35 वर्षे; नियमानुसार सवलत",
+   "open": "2026-12-03",
+   "last": "2027-02-01",
+   "lastText": "1 फेब्रुवारी 2027 (अर्ज पोहोचण्याची तारीख)",
+   "region": "अखिल भारत",
+   "level": "graduate",
+   "official": "https://www.esic.gov.in",
+   "src": "https://www.careerpower.in/blog/esic-insurance-medical-officer-recruitment-2027",
+   "note": "लेखी परीक्षा नाही: CMSE-2025 च्या गुणांवर गुणवत्ता यादी व कागदपत्र पडताळणी. अर्ज फक्त स्पीड पोस्टने (ऑफलाइन)."
+  },
   {
    "org": "UPSC",
    "post": "केंद्र सरकारच्या सेवेतील विविध पदांसाठी थेट भरती (जाहिरात क्र. 14/2026)",
@@ -142,17 +187,18 @@
   },
   {
    "org": "NABARD",
-   "post": "असिस्टंट मॅनेजर",
-   "posts": 200,
+   "post": "असिस्टंट मॅनेजर (ग्रेड A)",
+   "posts": null,
    "qual": "पदवी",
-   "age": "21 ते 30 वर्षे",
-   "pay": "सुमारे ₹1.5 लाख/महिना",
+   "age": "साधारण 21 ते 30 वर्षे (अधिसूचनेनुसार)",
+   "pay": "",
    "last": null,
-   "lastText": "डिसेंबर 2026 (तारीख जाहीर व्हायची)",
+   "lastText": "अधिसूचना 16 डिसें 2026 पर्यंत आलेली नाही; जाहीर होताच येथे दिली जाईल",
    "region": "अखिल भारत",
    "level": "graduate",
    "official": "https://www.nabard.org",
-   "src": "https://www.pw.live/railway/exams/top-10-upcoming-govt-job-vacancy-in-november-2026"
+   "src": "https://www.pw.live/railway/exams/top-10-upcoming-govt-job-vacancy-in-november-2026",
+   "note": "मागील वर्षीच्या पद्धतीनुसार पूर्व, मुख्य परीक्षा व मुलाखत. पदसंख्या व तारखा अधिकृत अधिसूचनेत जाहीर होतील; nabard.org च्या Careers विभागात पाहा."
   },
   {
    "org": "UPSC",
@@ -167,20 +213,6 @@
    "level": "12th",
    "official": "https://upsc.gov.in",
    "src": "https://news.careers360.com/upsc-exam-calendar-2027-out-upsc-gov-in-cse-ifs-prelims-on-may-23-recruitment-exam-nda-na-cds-ii"
-  },
-  {
-   "org": "SSC",
-   "post": "MTS आणि हवालदार (अपेक्षित)",
-   "posts": 6000,
-   "postsApprox": true,
-   "qual": "10 वी उत्तीर्ण",
-   "age": "18 ते 27 वर्षे",
-   "last": null,
-   "lastText": "नोव्हें अखेर ते डिसेंबर 2026 मध्ये अर्ज सुरू होण्याची शक्यता",
-   "region": "अखिल भारत",
-   "level": "10th",
-   "official": "https://ssc.gov.in",
-   "src": "https://www.pw.live/railway/exams/top-10-upcoming-govt-job-vacancy-in-november-2026"
   },
   {
    "org": "UPSC",
