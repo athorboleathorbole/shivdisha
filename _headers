@@ -6,7 +6,7 @@
 /
   Cache-Control: no-cache
 /data/*
-  Cache-Control: public, max-age=300
+  Cache-Control: no-cache
 /icons/*
   Cache-Control: public, max-age=604800
 /assets/*
