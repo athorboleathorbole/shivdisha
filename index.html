@@ -573,6 +573,22 @@ main section { scroll-margin-top: calc(var(--navh, 120px) + 8px); }
   .hcards { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
   .quiz { max-width: 1000px; }
 }
+
+/* v5tabs: ५ मुख्य टॅब्स + मोबाईल खालचा बार */
+nav.sections .groups, nav.sections .groups[class] { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; overflow: visible !important; }
+nav.sections .groups a { flex: initial !important; white-space: normal !important; border-radius: 10px !important; text-align: center; }
+#bbar { display: none; }
+@media (max-width: 600px) {
+  nav.sections .groups { gap: 4px !important; }
+  nav.sections .groups a { font-size: .74rem !important; padding: 6px 2px !important; line-height: 1.15; }
+  #bbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--card); border-top: 1px solid var(--line); box-shadow: 0 -2px 10px rgba(0,0,0,.08); padding: 4px 2px calc(4px + env(safe-area-inset-bottom)); }
+  #bbar a { display: flex; flex-direction: column; align-items: center; gap: 1px; font-size: .72rem; font-weight: 600; color: var(--muted); text-decoration: none; padding: 4px 0; border-radius: 8px; min-height: 44px; justify-content: center; }
+  #bbar a span { font-size: 1.15rem; line-height: 1; }
+  #bbar a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .mk-bar { bottom: calc(60px + env(safe-area-inset-bottom)); }
+}
+@media print { #bbar { display: none !important; } }
 </style>
 </head>
 <body>
@@ -595,9 +611,10 @@ main section { scroll-margin-top: calc(var(--navh, 120px) + 8px); }
 </header>
 
 <nav class="sections" aria-label="विभाग">
-  <div class="wrap groups" id="groups"><a href="#home" data-grp="home">🏠 मुख्यपृष्ठ</a><a href="#bharti" data-grp="job">💼 नोकरी</a><a href="#abhyaskram" data-grp="exam">📚 परीक्षा तयारी</a><a href="#policebharti" data-grp="pol">👮 पोलीस भरती</a><a href="#dainik" data-grp="ca">📰 चालू घडामोडी</a><a href="#gk" data-grp="gkg">🌏 सामान्य ज्ञान</a><a href="#career" data-grp="car">🎓 करिअर व कौशल्य</a><a href="#dakhle" data-grp="help">🛟 दाखले व मदत</a></div>
-  <div class="wrap" id="nav"><a href="#home" data-g="home">🏠 मुख्यपृष्ठ</a><a href="#lakshya" data-g="home">🎯 माझे लक्ष्य</a><a href="#bharti" data-g="job">📢 नवीन भरती</a><a href="#patrata" data-g="job">✅ पात्रतेनुसार नोकऱ्या</a><a href="#majhyanokrya" data-g="job">🧮 वय व पात्रता तपासणी</a><a href="#talathi" data-g="job">🏡 तलाठी व ग्रामसेवक</a><a href="#agniveer" data-g="job">🎖️ अग्निवीर व सैन्य भरती</a><a href="#abhyaskram" data-g="exam">📋 अभ्यासक्रम</a><a href="#abhyas" data-g="exam">📖 अभ्यास व लेक्चर्स</a><a href="#prashnapatrika" data-g="exam">📄 मागील प्रश्नपत्रिका</a><a href="#sarav" data-g="exam">✍️ सराव चाचणी व सूत्रे</a><a href="#pariksha" data-g="exam">📝 पूर्ण सराव परीक्षा</a><a href="#uttar" data-g="exam">🖊️ उत्तरलेखन सराव</a><a href="#vyakaran" data-g="exam">🔤 व्याकरण सराव (रोज 10)</a><a href="#timer" data-g="exam">⏲️ अभ्यास टायमर</a><a href="#chuk" data-g="exam">❌ चुकलेले प्रश्न</a><a href="#pragati" data-g="exam">📈 माझी प्रगती</a><a href="#calendar" data-g="exam">📅 परीक्षा कॅलेंडर</a><a href="#shanka" data-g="exam" class="need-ai">🤖 AI शंका-समाधान</a><a href="#policebharti" data-g="pol">👮 पोलीस भरती</a><a href="#dainik" data-g="ca">🗞️ दैनंदिन चालू घडामोडी</a><a href="#dose" data-g="ca">⏱️ रोजचा 10 मिनिटांचा डोस</a><a href="#catest" data-g="ca">🎯 चालू घडामोडी टेस्ट</a><a href="#chalu" data-g="ca">📆 चालू घडामोडी 2026</a><a href="#varshik" data-g="ca">📚 2026 वार्षिक संकलन</a><a href="#gk" data-g="gkg">💡 सामान्य ज्ञान</a><a href="#ghatna" data-g="gkg">📜 भारतीय राज्यघटना</a><a href="#mahagk" data-g="gkg">🚩 महाराष्ट्र विशेष</a><a href="#jilha" data-g="gkg">📍 माझा जिल्हा</a><a href="#ujalni" data-g="gkg">🔁 माझी उजळणी</a><a href="#tafavat" data-g="gkg">⚖️ माहितीतील तफावत</a><a href="#career" data-g="car">🧭 करिअर निवड</a><a href="#pravesh" data-g="car">🚪 प्रवेश परीक्षा</a><a href="#kaushalya" data-g="car">🛠️ कौशल्य व नोकरी</a><a href="#prashikshan" data-g="car">🏫 मोफत प्रशिक्षण</a><a href="#shishyavrutti" data-g="car">🎓 शिष्यवृत्ती व इंटर्नशिप</a><a href="#udyog" data-g="car">🚀 उद्योग व स्टार्टअप</a><a href="#dakhle" data-g="help">📑 दाखले व प्रमाणपत्रे</a><a href="#yojanakosh" data-g="help">🗂️ योजना कोश</a><a href="#madat" data-g="help">🆘 मदत व सुरक्षा</a><a href="#abhipray" data-g="help">💬 प्रश्न / अभिप्राय</a><a href="#dhorane" data-g="help">📜 वेबसाइट धोरणे</a></div>
+  <div class="wrap groups" id="groups"><a href="#home" data-grp="home">📖 आजचा अभ्यास</a><a href="#bharti" data-grp="job">📢 परीक्षा व भरती</a><a href="#sarav" data-grp="exam">✍️ सराव चाचणी</a><a href="#dainik" data-grp="ca">📰 चालू घडामोडी</a><a href="#dakhle" data-grp="help">🛟 दाखले व मदत</a></div>
+  <div class="wrap" id="nav"><a href="#home" data-g="home">🏠 मुख्यपृष्ठ</a><a href="#lakshya" data-g="home">🎯 माझे लक्ष्य</a><a href="#dose" data-g="home">⏱️ रोजचा 10 मिनिटांचा डोस</a><a href="#abhyas" data-g="home">📖 अभ्यास व लेक्चर्स</a><a href="#abhyaskram" data-g="home">📋 अभ्यासक्रम</a><a href="#timer" data-g="home">⏲️ अभ्यास टायमर</a><a href="#pragati" data-g="home">📈 माझी प्रगती</a><a href="#ujalni" data-g="home">🔁 माझी उजळणी</a><a href="#gk" data-g="home">💡 सामान्य ज्ञान</a><a href="#ghatna" data-g="home">📜 भारतीय राज्यघटना</a><a href="#mahagk" data-g="home">🚩 महाराष्ट्र विशेष</a><a href="#jilha" data-g="home">📍 माझा जिल्हा</a><a href="#tafavat" data-g="home">⚖️ माहितीतील तफावत</a><a href="#shanka" data-g="home" class="need-ai">🤖 AI शंका-समाधान</a><a href="#bharti" data-g="job">📢 नवीन भरती</a><a href="#patrata" data-g="job">✅ पात्रतेनुसार नोकऱ्या</a><a href="#majhyanokrya" data-g="job">🧮 वय व पात्रता तपासणी</a><a href="#calendar" data-g="job">📅 परीक्षा कॅलेंडर</a><a href="#policebharti" data-g="job">👮 पोलीस भरती</a><a href="#talathi" data-g="job">🏡 तलाठी व ग्रामसेवक</a><a href="#agniveer" data-g="job">🎖️ अग्निवीर व सैन्य भरती</a><a href="#prashnapatrika" data-g="job">📄 मागील प्रश्नपत्रिका</a><a href="#pravesh" data-g="job">🚪 प्रवेश परीक्षा</a><a href="#sarav" data-g="exam">✍️ सराव चाचणी व सूत्रे</a><a href="#pariksha" data-g="exam">📝 पूर्ण सराव परीक्षा</a><a href="#vyakaran" data-g="exam">🔤 व्याकरण सराव (रोज 10)</a><a href="#uttar" data-g="exam">🖊️ उत्तरलेखन सराव</a><a href="#chuk" data-g="exam">❌ चुकलेले प्रश्न</a><a href="#dainik" data-g="ca">🗞️ दैनंदिन चालू घडामोडी</a><a href="#catest" data-g="ca">🎯 चालू घडामोडी टेस्ट</a><a href="#chalu" data-g="ca">📆 चालू घडामोडी 2026</a><a href="#varshik" data-g="ca">📚 2026 वार्षिक संकलन</a><a href="#dakhle" data-g="help">📑 दाखले व प्रमाणपत्रे</a><a href="#yojanakosh" data-g="help">🗂️ योजना कोश</a><a href="#shishyavrutti" data-g="help">🎓 शिष्यवृत्ती व इंटर्नशिप</a><a href="#prashikshan" data-g="help">🏫 मोफत प्रशिक्षण</a><a href="#kaushalya" data-g="help">🛠️ कौशल्य व नोकरी</a><a href="#career" data-g="help">🧭 करिअर निवड</a><a href="#udyog" data-g="help">🚀 उद्योग व स्टार्टअप</a><a href="#madat" data-g="help">🆘 मदत व सुरक्षा</a><a href="#abhipray" data-g="help">💬 प्रश्न / अभिप्राय</a><a href="#dhorane" data-g="help">📜 वेबसाइट धोरणे</a></div>
 </nav>
+<nav id="bbar" aria-label="झटपट मेनू"><a href="#home" data-bb="home"><span>🏠</span>होम</a><a href="#bharti" data-bb="bharti"><span>📢</span>भरती</a><a href="#sarav" data-bb="sarav"><span>✍️</span>सराव</a><a href="#dainik" data-bb="dainik"><span>📰</span>घडामोडी</a><a href="#ujalni" data-bb="ujalni"><span>🔖</span>बुकमार्क</a></nav>
 
 <main class="wrap">
   <section id="bharti">
@@ -1330,6 +1347,7 @@ main section { scroll-margin-top: calc(var(--navh, 120px) + 8px); }
     document.body.dataset.g = g;
     document.querySelectorAll("#groups a").forEach((a) => { if (a.dataset.grp === g) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
     document.querySelectorAll("#nav a").forEach((a) => a.removeAttribute("aria-current"));
+    document.querySelectorAll("#bbar a").forEach((a) => { if (a.dataset.bb === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     document.querySelectorAll("#nav a").forEach((a) => { if (a.getAttribute("href") === "#" + v) { a.setAttribute("aria-current", "page"); a.scrollIntoView({ block: "nearest", inline: "nearest" }); } });
     if (want && VIEWS.includes(want)) { const jump = () => { const nv = document.querySelector("nav.sections"), y = $(v).getBoundingClientRect().top + window.scrollY - nv.offsetHeight; window.scrollTo({ top: Math.max(0, y), behavior: "instant" }); }; jump(); setTimeout(jump, 60); }
   }
