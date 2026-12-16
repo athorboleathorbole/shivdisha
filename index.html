@@ -926,6 +926,7 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
 
   <section id="sarav" hidden>
     <h2>आजची सराव चाचणी</h2>
+    <p><button class="chip" type="button" id="sarav-sutre">📐 गणित व बुद्धिमत्ता: सूत्रे व क्लृप्त्या ↓</button></p>
     <p class="sub" id="quiz-note"></p>
     <div class="filters" id="quiz-tabs"></div>
     <div class="filters" id="quiz-dwrap" hidden><select id="quiz-date" aria-label="चाचणीची तारीख निवडा"></select></div>
@@ -1675,6 +1676,7 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
       sec.querySelectorAll(".two, .extras").forEach((d) => { if (!d.children.length) d.remove(); });
     });
   }
+  document.addEventListener("click", (e) => { if (e.target.closest("#sarav-sutre")) { const h = document.querySelector("#sarav .extras h3.sec"); if (h) h.scrollIntoView({ behavior: "smooth", block: "start" }); } });
   function renderExtras(x) {
     let n = 0;
     Object.entries(x.tabs).forEach(([sec, blocks]) => {
@@ -2608,7 +2610,7 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
   /* ---------- पूर्ण सराव परीक्षा व विषयवार सराव ---------- */
   (function mock() {
     const box = $("mk-box"); let POOL = null, timer = null;
-    const SUBJ = [{ id: "mr", n: "मराठी व्याकरण", sets: ["marathi"], go: "sarav" }, { id: "ga", n: "अंकगणित", sets: ["ganit"], go: "sarav" }, { id: "bu", n: "बुद्धिमत्ता चाचणी", sets: ["buddhi"], go: "sarav" },
+    const SUBJ = [{ id: "mr", n: "मराठी व्याकरण", sets: ["marathi", "bb-mr"], go: "sarav" }, { id: "ga", n: "अंकगणित", sets: ["ganit"], go: "sarav" }, { id: "bu", n: "बुद्धिमत्ता चाचणी", sets: ["buddhi"], go: "sarav" },
       { id: "gk", n: "सामान्य ज्ञान", sets: ["mpsc", "police", "talathi", "vidnyan", "bb-ib"], go: "gk" }, { id: "ca", n: "चालू घडामोडी", dq: true, go: "dainik" }];
     const MODES = { full: { n: "पूर्ण परीक्षा", per: 20, min: 90 }, mini: { n: "लघु परीक्षा", per: 10, min: 45 }, prac: { n: "विषयवार सराव", per: 20, min: 0 } };
     const sn = (id) => SUBJ.find((s) => s.id === id).n;
