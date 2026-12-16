@@ -1048,6 +1048,8 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
     </div>
     <p class="sub" id="gk-count" style="margin:0 0 .5rem"></p>
     <ol class="gk" id="gk-list"></ol>
+    <div id="gk-mr" hidden></div>
+    <div id="gk-en" hidden></div>
     <div id="gk-ga" hidden></div>
     <div id="gk-bu" hidden></div>
   </section>
@@ -1747,7 +1749,7 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
             return head + `<div class="qcard" data-a="${q.a}"><h3><b>${num.format(i + 1)}.</b>${esc(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div><details class="reveal"><summary>उत्तर व स्पष्टीकरण पहा</summary><p class="exp"><b>उत्तर: ${esc(q.o[q.a])}</b><br>${esc(q.e)}</p></details></div>`;
           }).join("")}</div>`;
         }
-        if (b.type === "html") return h + `<div class="article${/बालभारती|सूत्रे|नियम|ट्रिक्स|वन-लायनर/.test(b.title || "") ? " kwbox" : ""}">${b.html}</div>`;
+        if (b.type === "html") return h + `<div class="article${/बालभारती|सूत्रे|नियम|ट्रिक्स|वन-लायनर|सखोल/.test(b.title || "") ? " kwbox" : ""}">${b.html}</div>`;
         if (b.type === "quote") return `<p class="callout" style="margin-top:1.25rem;font-weight:500">${esc(b.text)}</p>`;
         if (b.type === "bullets") return h + `<ul class="bullets kwl">${b.items.map((i) => `<li>${kw(i)}</li>`).join("")}</ul>`;
         if (b.type === "table") return h + `<div class="tablebox"><table class="dtable"><thead><tr>${b.head.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${b.note ? `<p class="sub" style="margin-top:6px">${esc(b.note)}</p>` : ""}`;
@@ -1943,8 +1945,8 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
       ["विज्ञान व तंत्रज्ञान", "🔬", ["science", "sci-phy", "sci-chem", "sci-bio", "sci-misc", "computer"]],
       ["मराठी साहित्य व संस्कृती", "📚", ["marathi"]],
       ["प्रकीर्ण व चालू", "🗞️", ["current", "firsts-awards", "world"]],
-      ["मराठी", "🔤", ["mr-niyam", "mr-q"], [["vyakaran", "🔤 व्याकरण सराव (रोज 10)"]]],
-      ["इंग्रजी", "🅰️", ["en-niyam", "en-q"], [["vyakaran", "🔤 व्याकरण सराव (रोज 10)"]]],
+      ["मराठी", "🔤", [], [["vyakaran", "🔤 व्याकरण सराव (रोज 10)"]], "gk-mr"],
+      ["इंग्रजी", "🅰️", [], [["vyakaran", "🔤 व्याकरण सराव (रोज 10)"]], "gk-en"],
       ["अंकगणित", "➗", [], [["sarav", "✍️ सराव चाचणी"]], "gk-ga"],
       ["बुद्धिमत्ता", "🧩", [], [["sarav", "✍️ सराव चाचणी"]], "gk-bu"]] : null;
     if (GKG) {
@@ -1955,7 +1957,7 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
       $(p + "-tabs").outerHTML = `<div class="filters gk-grp" id="${p}-grp"><button class="chip" data-gkg="" aria-pressed="true">सर्व (${num.format(all.length)})</button>${GKG.map((x, i) => `<button class="chip" data-gkg="${i}" aria-pressed="false">${x[1]} ${esc(x[0])}${x[4] ? "" : ` (${num.format(x.n)})`}</button>`).join("")}</div><div class="filters gk-sub" id="${p}-tabs" hidden></div>`;
       chipTabs(p + "-grp", "gkg", (gi) => {
         const box = $(p + "-tabs"), xb = GKG[+gi] && gi !== "" ? GKG[+gi][4] : null;
-        ["gk-ga", "gk-bu"].forEach((id) => { if ($(id)) $(id).hidden = id !== xb; });
+        ["gk-mr", "gk-en", "gk-ga", "gk-bu"].forEach((id) => { if ($(id)) $(id).hidden = id !== xb; });
         ["gk-q", "gk-count", "gk-list"].forEach((id) => { const e = $(id); if (e) (id === "gk-q" ? e.parentElement : e).style.display = xb ? "none" : ""; });
         if (xb) { grpSet = new Set(); cat = ""; box.innerHTML = (GKG[+gi][3] || []).map(([h, t]) => `<a class="chip gk-link" href="#${h}">${t} →</a>`).join(""); box.hidden = false; return; }
         if (gi === "") { grpSet = null; cat = ""; box.hidden = true; box.innerHTML = ""; draw(); return; }
