@@ -1039,8 +1039,6 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
   </section>
 
   <section id="gk" hidden>
-    <h2>सामान्य ज्ञान: 500+ वन-लायनर</h2>
-    <p class="sub" id="gk-note"></p>
     <div class="filters" id="gk-tabs"></div>
     <div class="filters">
       <input id="gk-q" type="search" placeholder="शोधा: उदा. राज्यघटना, कोयना, 1857" aria-label="सामान्य ज्ञान शोधा">
@@ -1741,6 +1739,9 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
       const el = $(sec); if (!el) return;
       const box = document.createElement("div"); box.className = "extras";
       box.innerHTML = blocks.map((b) => {
+        const body = xbody(b); return b.grp ? `<div class="xg" data-xg="${esc(b.grp)}"${b.cat ? ` data-xc="${esc(b.cat)}"` : ""} style="display:none">${body}</div>` : body;
+      }).join("");
+      function xbody(b) {
         const h = `<h3 class="sec">${esc(b.title)}</h3>`;
         if (b.type === "mcq") {
           let lastSec = "";
@@ -1755,8 +1756,8 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
         if (b.type === "table") return h + `<div class="tablebox"><table class="dtable"><thead><tr>${b.head.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${b.note ? `<p class="sub" style="margin-top:6px">${esc(b.note)}</p>` : ""}`;
         const id = "ex-" + sec + "-" + (n++);
         return h + `<div class="list" id="${id}"></div>`;
-      }).join("");
-      const yt = el.querySelector(".yt"); yt ? el.insertBefore(box, yt) : el.appendChild(box);
+      }
+      const yt = el.querySelector(".yt"), gl = sec === "gk" && $("gk-count"); gl ? gl.before(box) : yt ? el.insertBefore(box, yt) : el.appendChild(box);
       box.querySelectorAll(".kwbox").forEach(kwNodes);
       let k = 0; blocks.forEach((b) => { if (b.type === "links") { renderList(box.querySelectorAll(".list")[k++].id, b.items); } });
     });
@@ -1794,19 +1795,55 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
       .map(([id, name, src]) => ({ id, name, src: src.map((k) => qz.sets.find((x) => x.id === k)).filter(Boolean) })).filter((g) => g.src.length);
     const sets = (days ? [{ id: "dca", name: "चालू घडामोडी चाचणी" }] : []).concat(QG);
     $("quiz-tabs").innerHTML = sets.map((x, i) => `<button class="chip" data-qset="${x.id}" aria-pressed="${i === 0}">${esc(x.name)}</button>`).join("");
-    if (days) { $("quiz-date").innerHTML = days.map((d0, i) => `<option value="${i}">${esc(fmt.format(new Date(d0.date)))} (${num.format(d0.qs.length)} प्रश्न)</option>`).join(""); $("quiz-date").onchange = () => show("dca"); }
-    const show = (id) => {
-      $("quiz-dwrap").hidden = id !== "dca";
-      let set, qs;
-      if (id === "dca") { const day = days[+$("quiz-date").value || 0]; set = { name: "दैनंदिन चालू घडामोडी (" + fmt.format(new Date(day.date)) + ")" }; qs = day.qs; }
-      else {
-      set = QG.find((x) => x.id === id); qs = [];
-      const per = Math.max(qz.perDay, Math.ceil(10 / set.src.length));
-      set.src.forEach((ss) => { const n = Math.min(per, ss.qs.length), start = (dayNo * n) % ss.qs.length; for (let k = 0; k < n; k++) qs.push(ss.qs[(start + k) % ss.qs.length]); });
+    if (days) { $("quiz-date").innerHTML = days.map((d0, i) => `<option value="${i}">${esc(fmt.format(new Date(d0.date)))}</option>`).join(""); $("quiz-date").onchange = () => show("dca"); }
+    const rs = (seed) => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const SET = (k) => (qz.sets.find((x) => x.id === k) || { qs: [] }).qs;
+    const rot = (arr, n, salt = 0) => { if (!arr.length) return []; n = Math.min(n, arr.length); const st = ((dayNo + salt) * n) % arr.length; return Array.from({ length: n }, (_, k) => arr[(st + k) % arr.length]); };
+    const caN = (n, off) => { if (!days) return []; const out = []; for (let i = off; i < days.length && out.length < n; i++) out.push(...days[i].qs); return out.slice(0, n); };
+    const DIG = /[0-9०-९]/;
+    function gkMcq(c, salt) {
+      const items = c.items.filter((x) => x[1] && x[1].length < 60), ans = [...new Set(items.map((x) => x[1]))], r = rs(dayNo * 31 + salt);
+      for (const [q, a] of rot(items, 6, salt)) {
+        const d = DIG.test(a), N = (v) => v.replace(/\s+/g, " ").trim(), pool = [...new Set(ans.map(N))].filter((x) => x !== N(a) && DIG.test(x) === d && x.length <= a.length * 2.2 + 4 && x.length >= a.length * 0.4 && !q.includes(x)), ds = [];
+        while (ds.length < 3 && pool.length) { const v = pool.splice(Math.floor(r() * pool.length), 1)[0]; if (!a.includes(v) && !v.includes(N(a))) ds.push(v); }
+        if (ds.length < 3) continue;
+        const o = ds.concat([a]); for (let i = 3; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+        return { q: /[?？]$/.test(q) ? q : q + " ?", o, a: o.indexOf(a), e: q + ": " + a };
       }
+      return null;
+    }
+    const GKC = ["current", "india-history", "mh-history", "india-geo", "mh-geo", "polity", "economy", "science", "firsts-awards", "world", "marathi", "computer"];
+    function build(id) {
+      if (id === "dca") { const i = +$("quiz-date").value || 0; return [{ name: "चालू घडामोडी (" + fmt.format(new Date(days[i].date)) + ")" }, caN(20, i)]; }
+      const set = QG.find((x) => x.id === id);
+      if (id === "marathi") return [set, rot(SET("marathi"), 20)];
+      if (id === "en") return [set, rot(SET("bb-en"), 20)];
+      if (id === "gb") return [set, rot(SET("ganit"), 10).concat(rot(SET("buddhi"), 10))];
+      if (id === "gk") return get("data/gk.json").then((g) => {
+        const qs = []; GKC.forEach((cid, i) => { const c = g.categories.find((x) => x.id === cid); const m = c && gkMcq(c, i + 1); if (m) qs.push(m); });
+        ["mpsc", "vidnyan", "bb-ib", "talathi", "police"].forEach((k, i) => qs.push(...rot(SET(k), 1, i)));
+        let k = 0; const extra = ["mpsc", "vidnyan", "bb-ib", "talathi", "police"]; while (qs.length < 20 && k < 20) { const q = rot(SET(extra[k % 5]), 2, 7 + k)[1]; if (q && !qs.includes(q)) qs.push(q); k++; }
+        return [set, qs.slice(0, 20)];
+      });
+      if (id === "police") return get("data/pjt/index.json").then((ix) => {
+        const pick = LS.get("vd-pjt", {}).d, d = ix.d.find((x) => x.s === pick) || ix.d[dayNo % ix.d.length];
+        return Promise.all([get("data/pjt/" + d.s + ".json"), get("data/pjt/_police.json")]).then(([D, P]) => {
+          const qs = [].concat(rot(SET("marathi"), 3, 1), rot(SET("ganit"), 2, 2), rot(SET("buddhi"), 3, 3), rot(D.qs, 5, 4), days ? rot(days[0].qs, 2, 5) : [], rot(SET("police"), 3, 6), rot(P.qs, 2 + (days ? 0 : 2), 7));
+          return [{ name: set.name, sub: `जिल्हा माहितीचे प्रश्न: ${d.n} जिल्हा (जिल्हा बदलण्यासाठी पोलीस भरती → जिल्हानिहाय सराव परीक्षा)` }, qs.slice(0, 20)];
+        });
+      });
+      return [set, []];
+    }
+    let tok = 0;
+    const show = (id) => {
+      $("quiz-dwrap").hidden = id !== "dca"; const my = ++tok;
+      $("quiz").innerHTML = `<p class="sub">प्रश्न तयार होत आहेत…</p>`; $("quiz-score").textContent = ""; $("quiz-share").innerHTML = "";
+      Promise.resolve(build(id)).then(([set, qs]) => { if (my === tok) draw(set, qs); }).catch(() => { if (my === tok) $("quiz").innerHTML = `<p class="empty">प्रश्न लोड झाले नाहीत.</p>`; });
+    };
+    const draw = (set, qs) => {
       let done = 0, right = 0;
       $("quiz-score").textContent = ""; $("quiz-share").innerHTML = "";
-      $("quiz").innerHTML = qs.map((q, i) => `<div class="qcard" data-i="${i}"><h3><b>${num.format(i + 1)}.</b>${esc(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div></div>`).join("");
+      $("quiz").innerHTML = (set.sub ? `<p class="sub">${esc(set.sub)}</p>` : "") + qs.map((q, i) => `<div class="qcard" data-i="${i}"><h3><b>${num.format(i + 1)}.</b>${esc(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div></div>`).join("");
       $("quiz").onclick = (e) => {
         const b = e.target.closest(".opt"); if (!b || b.disabled) return;
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
@@ -1931,11 +1968,13 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
   }
 
   function renderGK(g, p = "gk") {
-    $(p + "-note").textContent = g.note + " (अद्ययावत: " + fmt.format(new Date(g.asOf)) + ")";
+    if ($(p + "-note")) $(p + "-note").textContent = g.note + " (अद्ययावत: " + fmt.format(new Date(g.asOf)) + ")";
     const all = []; g.categories.forEach((c) => c.items.forEach(([q, a, dt]) => all.push({ c: c.id, cn: c.name, q, a, dt })));
     byRecent(all, (x) => x.q + " " + x.a, (x) => x.dt);
     all.forEach((x, i) => { x.n = i + 1; x.id = bmReg(p, x.q, x.a); });
     let cat = "", grpSet = null;
+    let gCur = "";
+    const xg = () => { if (p === "gk") document.querySelectorAll("#gk [data-xg]").forEach((e) => { e.style.display = e.dataset.xg === gCur && (!cat || !e.dataset.xc || e.dataset.xc === cat) ? "" : "none"; }); };
     const GKG = p === "gk" ? [
       ["इतिहास", "🏛️", ["india-history", "mh-history"]],
       ["भूगोल व पर्यावरण", "🌍", ["india-geo", "mh-geo", "bb-env"]],
@@ -1945,10 +1984,10 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
       ["विज्ञान व तंत्रज्ञान", "🔬", ["science", "sci-phy", "sci-chem", "sci-bio", "sci-misc", "computer"]],
       ["मराठी साहित्य व संस्कृती", "📚", ["marathi"]],
       ["प्रकीर्ण व चालू", "🗞️", ["current", "firsts-awards", "world"]],
-      ["मराठी", "🔤", [], [["vyakaran", "🔤 व्याकरण सराव (रोज 10)"]], "gk-mr"],
-      ["इंग्रजी", "🅰️", [], [["vyakaran", "🔤 व्याकरण सराव (रोज 10)"]], "gk-en"],
-      ["अंकगणित", "➗", [], [["sarav", "✍️ सराव चाचणी"]], "gk-ga"],
-      ["बुद्धिमत्ता", "🧩", [], [["sarav", "✍️ सराव चाचणी"]], "gk-bu"]] : null;
+      ["मराठी", "🔤", [], [], "gk-mr"],
+      ["इंग्रजी", "🅰️", [], [], "gk-en"],
+      ["अंकगणित", "➗", [], [], "gk-ga"],
+      ["बुद्धिमत्ता", "🧩", [], [], "gk-bu"]] : null;
     if (GKG) {
       const known = new Set(GKG.flatMap((x) => x[2])), rest = g.categories.filter((c) => !known.has(c.id)).map((c) => c.id);
       if (rest.length) GKG[7][2].push(...rest);
@@ -1956,10 +1995,11 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
       GKG.forEach((x) => { x[2] = x[2].filter((id) => byId[id]); x.n = x[2].reduce((s, id) => s + byId[id].items.length, 0); });
       $(p + "-tabs").outerHTML = `<div class="filters gk-grp" id="${p}-grp"><button class="chip" data-gkg="" aria-pressed="true">सर्व (${num.format(all.length)})</button>${GKG.map((x, i) => `<button class="chip" data-gkg="${i}" aria-pressed="false">${x[1]} ${esc(x[0])}${x[4] ? "" : ` (${num.format(x.n)})`}</button>`).join("")}</div><div class="filters gk-sub" id="${p}-tabs" hidden></div>`;
       chipTabs(p + "-grp", "gkg", (gi) => {
+        gCur = gi === "" ? "" : GKG[+gi][0];
         const box = $(p + "-tabs"), xb = GKG[+gi] && gi !== "" ? GKG[+gi][4] : null;
         ["gk-mr", "gk-en", "gk-ga", "gk-bu"].forEach((id) => { if ($(id)) $(id).hidden = id !== xb; });
         ["gk-q", "gk-count", "gk-list"].forEach((id) => { const e = $(id); if (e) (id === "gk-q" ? e.parentElement : e).style.display = xb ? "none" : ""; });
-        if (xb) { grpSet = new Set(); cat = ""; box.innerHTML = (GKG[+gi][3] || []).map(([h, t]) => `<a class="chip gk-link" href="#${h}">${t} →</a>`).join(""); box.hidden = false; return; }
+        if (xb) { grpSet = new Set(); cat = ""; box.innerHTML = (GKG[+gi][3] || []).map(([h, t]) => `<a class="chip gk-link" href="#${h}">${t} →</a>`).join(""); box.hidden = !box.innerHTML; xg(); return; }
         if (gi === "") { grpSet = null; cat = ""; box.hidden = true; box.innerHTML = ""; draw(); return; }
         const x = GKG[+gi]; grpSet = new Set(x[2]); cat = "";
         box.innerHTML = `<button class="chip" data-${p}c="" aria-pressed="true">सर्व ${esc(x[0])} (${num.format(x.n)})</button>` +
@@ -1970,6 +2010,7 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
     } else $(p + "-tabs").innerHTML = `<button class="chip" data-${p}c="" aria-pressed="true">सर्व (${num.format(all.length)})</button>` +
       g.categories.map((c) => `<button class="chip" data-${p}c="${c.id}" aria-pressed="false">${esc(c.name)} (${num.format(c.items.length)})</button>`).join("");
     const draw = () => {
+      xg();
       const t = $(p + "-q").value.trim().toLowerCase(), tm = BIL.make(t);
       const list = all.filter((x) => (cat ? x.c === cat : !grpSet || grpSet.has(x.c)) && (!t || tm(x.q + " " + x.a + " " + x.cn)));
       $(p + "-count").textContent = `${num.format(list.length)} वन-लायनर दिसत आहेत.` + (t ? BIL.note(BIL.parse(t).used) : "");
@@ -2448,7 +2489,7 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
     get("data/uttar.json").then((g) => { VER.uttar = String(g.qs.length); badges(); }).catch(() => {});
     window.__ansLog = (sec, r, w) => { const t = T0(), d = (ANS.d[t] = ANS.d[t] || { r: 0, w: 0 }), s = (ANS.s[sec] = ANS.s[sec] || { r: 0, w: 0 }); d.r += r; d.w += w; s.r += r; s.w += w; LS.set("vd-ans", ANS); };
     /* 6. मोठ्या विभागांत विषय-यादी */
-    const NOTOC = new Set(["leaderboard", "lakshya", "ghatna", "adhikar", "mahagk", "talathi", "agniveer", "vyakaran", "timer", "yojanakosh", "varshik", "catest", "majhyanokrya", "home", "policebharti", "abhyas", "career", "udyog", "pragati", "chuk", "calendar", "uttar", "pariksha", "jilha", "dose", "ujalni", "sarav"]);
+    const NOTOC = new Set(["gk", "leaderboard", "lakshya", "ghatna", "adhikar", "mahagk", "talathi", "agniveer", "vyakaran", "timer", "yojanakosh", "varshik", "catest", "majhyanokrya", "home", "policebharti", "abhyas", "career", "udyog", "pragati", "chuk", "calendar", "uttar", "pariksha", "jilha", "dose", "ujalni", "sarav"]);
     function toc(id) {
       const sec = $(id); if (!sec || NOTOC.has(id)) return;
       const hs = [...sec.querySelectorAll("h3.sec, h3.htitle")].filter((h) => !h.closest(".qcard, .gpanel, .toc-g") && h.offsetParent !== null && h.textContent.trim());
