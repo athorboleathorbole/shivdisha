@@ -165,7 +165,8 @@ h2 { font-family: var(--f-display); font-weight: 400; font-size: 1.75rem; margin
 .gk { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .gk li { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; display: flex; gap: 10px; align-items: baseline; overflow-wrap: anywhere; }
 .gk li > b { color: var(--muted, inherit); font-weight: 600; min-width: 2.2em; font-variant-numeric: tabular-nums; }
-.gk .a { font-weight: 700; color: var(--accent); }
+.gk .a { font-weight: 700; color: var(--sub); }
+.kw, .article li > strong, .kwbox li strong, ul.bullets.kwl li strong { font-weight: 700; color: var(--sub); }
 .gk .c { display: block; font-size: .78rem; opacity: .7; }
 .gk.hide .a { filter: blur(6px); cursor: pointer; user-select: none; }
 .gk.hide .a.show { filter: none; }
@@ -1293,6 +1294,23 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
   const num = new Intl.NumberFormat("mr-IN");
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  /* वन-लायनरमधील महत्त्वाचे शब्द: शीर्षक, आकडे/वर्ष/एकके, अवतरणातील नावे, कंसातील इंग्रजी संज्ञा → ठळक निळे */
+  const KW_RE = /(\((?:इ\.|Std)[^)]*\))|(['‘“][^'’”\n]{1,40}['’”])|(\((?=[^)]*[A-Za-z])[A-Za-z0-9][A-Za-z0-9 .,&\-\/+²³₁₂]{0,38}\))|((?:इ\.स\.पू\.\s?|इ\.स\.\s?)?[0-9०-९]+(?:[,.:\/][0-9०-९]+)*(?:\s?(?:%|‰|°C|°F|°|'|′|km\/s|m\/s|km|kg|Hz|dB|mm|mb|J|W|V|A|N|cal|kcal|किमी|मीटर|मी\.|वर्षे|तास|मिनिटे|सेकंद|लाख|कोटी)(?![A-Za-z\u0900-\u097F]))?)/g;
+  function kw(t, head = true) {
+    t = String(t ?? ""); let out = "", rest = t;
+    const m = head && /^([^:：\n]{2,70}):\s/.exec(t);
+    if (m && !/^https?$/.test(m[1])) { out = `<span class="kw">${esc(m[1])}:</span> `; rest = t.slice(m[0].length); }
+    let last = 0; rest.replace(KW_RE, (all, cls, q, en, numv, off) => {
+      out += esc(rest.slice(last, off)); last = off + all.length;
+      out += cls ? esc(all) : `<span class="kw">${esc(all)}</span>`; return all;
+    });
+    return out + esc(rest.slice(last));
+  }
+  function kwNodes(root) {
+    root.querySelectorAll("li").forEach((li) => {
+      [...li.childNodes].forEach((n) => { if (n.nodeType === 3 && n.textContent.trim()) { const sp = document.createElement("span"); sp.innerHTML = kw(n.textContent, false); n.replaceWith(...sp.childNodes); } });
+    });
+  }
   const d = (s) => { if (!s) return null; const x = new Date(s + "T00:00:00"); return isNaN(x) ? null : x; };
   const daysTo = (x) => Math.round((x - today) / DAY);
   const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
@@ -1691,14 +1709,15 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
             return head + `<div class="qcard" data-a="${q.a}"><h3><b>${num.format(i + 1)}.</b>${esc(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div><details class="reveal"><summary>उत्तर व स्पष्टीकरण पहा</summary><p class="exp"><b>उत्तर: ${esc(q.o[q.a])}</b><br>${esc(q.e)}</p></details></div>`;
           }).join("")}</div>`;
         }
-        if (b.type === "html") return h + `<div class="article">${b.html}</div>`;
+        if (b.type === "html") return h + `<div class="article${/बालभारती|सूत्रे|नियम|ट्रिक्स|वन-लायनर/.test(b.title || "") ? " kwbox" : ""}">${b.html}</div>`;
         if (b.type === "quote") return `<p class="callout" style="margin-top:1.25rem;font-weight:500">${esc(b.text)}</p>`;
-        if (b.type === "bullets") return h + `<ul class="bullets">${b.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
+        if (b.type === "bullets") return h + `<ul class="bullets kwl">${b.items.map((i) => `<li>${kw(i)}</li>`).join("")}</ul>`;
         if (b.type === "table") return h + `<div class="tablebox"><table class="dtable"><thead><tr>${b.head.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${b.note ? `<p class="sub" style="margin-top:6px">${esc(b.note)}</p>` : ""}`;
         const id = "ex-" + sec + "-" + (n++);
         return h + `<div class="list" id="${id}"></div>`;
       }).join("");
       const yt = el.querySelector(".yt"); yt ? el.insertBefore(box, yt) : el.appendChild(box);
+      box.querySelectorAll(".kwbox").forEach(kwNodes);
       let k = 0; blocks.forEach((b) => { if (b.type === "links") { renderList(box.querySelectorAll(".list")[k++].id, b.items); } });
     });
   }
@@ -1881,7 +1900,7 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
       const t = $(p + "-q").value.trim().toLowerCase(), tm = BIL.make(t);
       const list = all.filter((x) => (!cat || x.c === cat) && (!t || tm(x.q + " " + x.a + " " + x.cn)));
       $(p + "-count").textContent = `${num.format(list.length)} वन-लायनर दिसत आहेत.` + (t ? BIL.note(BIL.parse(t).used) : "");
-      const li = (x) => `<li><b>${num.format(x.n)}.</b><span>${esc(x.q)}${x.a ? ` – <span class="a">${esc(x.a)}</span>` : ""}${cat || p === "dn" ? "" : `<span class="c">${esc(x.cn)}</span>`}</span>${star(x.id)}</li>`;
+      const li = (x) => `<li><b>${num.format(x.n)}.</b><span>${kw(x.q)}${x.a ? ` – <span class="a">${esc(x.a)}</span>` : ""}${cat || p === "dn" ? "" : `<span class="c">${esc(x.cn)}</span>`}</span>${star(x.id)}</li>`;
       if (p === "dn" && list.length) {
         const G = new Map(); list.forEach((x) => { const k = x.dt || ""; if (!G.has(k)) G.set(k, []); G.get(k).push(x); });
         const fD = new Intl.DateTimeFormat("mr-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
@@ -2067,7 +2086,7 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
       const t = $(`${p}-q`).value.trim().toLowerCase(), j = $(`${p}-dist`).value, tm = BIL.make(t);
       const list = g.items.filter((x) => (dv === "" || String(x.d) === dv) && (!j || x.j === j) && (!t || tm(x.t + " " + x.e + " " + x.j)));
       $(`${p}-count`).textContent = `${num.format(list.length)} वन-लायनर दिसत आहेत.`;
-      $(`${p}-list`).innerHTML = list.length ? list.map((x, i) => `<li><b>${num.format(i + 1)}.</b><span>${esc(x.t)}<span class="c">${esc(x.j)} · ${esc(x.e)}</span></span>${star(x.id)}</li>`).join("") : `<li>काहीही सापडले नाही.</li>`;
+      $(`${p}-list`).innerHTML = list.length ? list.map((x, i) => `<li><b>${num.format(i + 1)}.</b><span>${kw(x.t)}<span class="c">${esc(x.j)} · ${esc(x.e)}</span></span>${star(x.id)}</li>`).join("") : `<li>काहीही सापडले नाही.</li>`;
     };
     chipTabs(`${p}-tabs`, `${p}c`, (id) => { dv = id; fillDist(); draw(); });
     $(`${p}-dist`).addEventListener("change", draw); $(`${p}-q`).addEventListener("input", draw);
