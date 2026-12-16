@@ -217,28 +217,7 @@
    ],
    "notes": "मैदानी चाचणीत 50% गुण मिळवणारे 1:10 प्रमाणात लेखी परीक्षेसाठी पात्र होतात.",
    "official": "https://mahapolice.gov.in",
-   "papers": [
-    {
-     "name": "MahaBharti: पोलीस भरती प्रश्नपत्रिका",
-     "what": "2021-22, 2023 (चालक) आणि जिल्हानिहाय पेपर; काही उत्तरतालिका अधिकृत पोलीस संकेतस्थळांवरील",
-     "url": "https://mahabharti.in/exam/police-bharti-previous-year-papers",
-     "kind": "private",
-     "years": "2016–2026"
-    },
-    {
-     "name": "MahaBharti: पोलीस भरती 2024 पेपर",
-     "what": "2024 च्या भरतीचे पेपर",
-     "url": "https://mahabharti.in/exam/police-bharti-2024-pdf-papers-download/",
-     "kind": "private",
-     "years": "2024"
-    },
-    {
-     "name": "Testbook: पोलीस शिपाई मागील पेपर",
-     "what": "मागील 7 वर्षांचे पेपर (काहींसाठी नोंदणी लागू शकते)",
-     "url": "https://testbook.com/maharashtra-police-constable/previous-year-papers",
-     "kind": "private"
-    }
-   ]
+   "papers": []
   },
   {
    "id": "talathi",
