@@ -26,13 +26,17 @@ def key(q, s):
     for n in sorted(set([names[s]] + EXTRA.get(s, []) + list(names.values())), key=len, reverse=True): k = k.replace(n, '{D}')
     k = re.sub(r'^.*? तालुक्या', '{T} तालुक्या', k)
     return k
+# अजित (2026-12-17): तालुक्यांची आकडेवारी, जनगणनेतील टक्केवारी/लोकसंख्या प्रश्न नकोत; प्रश्न जिल्ह्याच्या माहितीवर असावेत.
+SKIPC = {'es26', 'tal', 'cen'}
+STAT = re.compile(r'साक्षर|अनुसूचित|लोकसंख्या|घनता|गुणोत्तर|क्षेत्रफळ|कुटुंब|वयोगट|जनगणना|टक्के|%|अक्षवृत्त|रेखावृत्त|पर्जन्य|तापमान|हेक्टर|चौ\.? ?कि|क्रमांक|तालुक्याच|आर्थिक पाहणी|सरासरी|प्रमाण')
 items = []
 stm = []  # statements
 for s, j in dist.items():
     for c in j['categories']:
-        if c['id'] == 'es26': continue
+        if c['id'] in SKIPC: continue
         for it in c['items']:
             q, a = norm(it[0]), norm(it[1] if len(it) > 1 else '')
+            if STAT.search(q) or (a and kind(a) == 'n' and c['id'] == 'gen'): continue
             if not a:
                 if 30 <= len(q) <= 230: stm.append((s, c['id'], q, c['name']))
                 continue
@@ -81,7 +85,7 @@ def cloze(s, c, q, rnd):
         if len(ds) == 3:
             o = ds + [m]; rnd.shuffle(o)
             return {'q': 'रिकामी जागा भरा: ' + q.replace(m, '______', 1), 'o': o, 'a': o.index(m), 'n': 0}
-    y = YR.search(q)
+    y = None
     if y:
         v = y.group(1); dev = v[0] in '०१२३४५६७८९'
         n = int(v.translate(str.maketrans('०१२३४५६७८९', '0123456789')))
@@ -90,6 +94,34 @@ def cloze(s, c, q, rnd):
         o = ds + [v]; rnd.shuffle(o)
         return {'q': 'रिकामी जागा भरा: ' + q[:y.start(1)] + '______' + q[y.end(1):], 'o': o, 'a': o.index(v), 'n': 1}
     return None
+DIV = {}
+for s, j in dist.items():
+    for c in j['categories']:
+        for it in c['items']:
+            m = re.search(r'(कोकण|पुणे|नाशिक|छत्रपती संभाजीनगर|अमरावती|नागपूर) (प्रशासकीय )?विभाग', it[0] + ' ' + (it[1] if len(it) > 1 else ''))
+            if m and s not in DIV: DIV[s] = m.group(1)
+for k in ('dharashiv', 'latur', 'jalna', 'beed', 'hingoli', 'parbhani', 'nanded'): DIV.setdefault(k, 'छत्रपती संभाजीनगर')
+def mask(s, q):
+    ns = set([names[s]] + EXTRA.get(s, []) + [n for n in names.values() if n in q])
+    ns |= {n[:-1] + '्या' for n in list(ns) if n[-1] in 'ाे'}
+    ns = sorted(ns, key=len, reverse=True)
+    hit = False
+    for n in ns:
+        if n in q: hit = True; q = re.sub(re.escape(n) + r'(?! (प्रशासकीय )?विभाग)(\S*)', '______', q)
+    return q, hit
+def which(s, q, rnd):
+    if len(q) > 200 or re.search(r'हवामान|विषम|उष्ण|थंड', q): return None
+    m, hit = mask(s, q)
+    if m.count('______') > 2 or (not hit and q.startswith('जिल्ह्या')): return None
+    oth = [x for x in dist if x != s and names[x] not in q]
+    same = [x for x in oth if DIV.get(x) and DIV.get(x) == DIV.get(s)]
+    rnd.shuffle(same); rnd.shuffle(oth)
+    ds = []
+    for x in same[:2] + oth:
+        if x not in ds: ds.append(x)
+        if len(ds) == 3: break
+    o = [names[x] for x in ds] + [names[s]]; rnd.shuffle(o)
+    return {'q': 'खालील माहिती कोणत्या जिल्ह्याची आहे? ' + m, 'o': o, 'a': o.index(names[s]), 'n': 0, 'w': 1}
 tot = {}
 for s in dist:
     rnd = random.Random(s); out = []
@@ -99,7 +131,8 @@ for s in dist:
         if m: m['c'] = it[5]; m['e'] = it[2] + ': ' + it[3]; out.append(m)
     for (d, c, q, cn) in stm:
         if d != s: continue
-        m = cloze(d, c, q, rnd)
+        m = cloze(d, c, q, rnd) if rnd.random() < 0.5 else None
+        if not m: m = which(d, q, rnd)
         if m: m['c'] = cn; m['e'] = q; out.append(m)
     json.dump({'district': names[s], 'qs': out}, open(OUT + s + '.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     cc = collections.Counter(x['c'] for x in out)
