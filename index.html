@@ -1777,7 +1777,7 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
         <h4 style="margin:6px 0 4px">अभ्यासक्रम</h4><ul class="bullets">${e.topics.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><p class="note">${esc(e.notes)}</p></article>`).join("");
     };
     show("all"); chipTabs("exam-tabs", "exam", show);
-    $("paper-list").innerHTML = ex.exams.map((e) => `<div class="ppr" id="pp-${e.id}"><h3>${esc(e.name)}</h3><div class="list">${e.papers.map((p) => `<a class="item" href="${esc(p.url)}" target="_blank" rel="noopener"><em class="k-${p.kind}">${PKIND[p.kind]}${p.years ? " · " + esc(p.years) : ""}</em><strong>${esc(p.name)}</strong><span>${esc(p.what)}</span></a>`).join("")}</div></div>`).join("");
+    $("paper-list").innerHTML = ex.exams.map((e) => `<div class="ppr" id="pp-${e.id}"><h3>${esc(e.name)}</h3>${e.papers.length ? "" : `<p class="sub">मागील प्रश्नांसाठी वरचा ‘पोलीस प्रशासन’ टॅब आणि <a href="#policebharti">पोलीस भरती → जिल्हानिहाय सराव परीक्षा</a> पाहा.</p>`}<div class="list">${e.papers.map((p) => `<a class="item" href="${esc(p.url)}" target="_blank" rel="noopener"><em class="k-${p.kind}">${PKIND[p.kind]}${p.years ? " · " + esc(p.years) : ""}</em><strong>${esc(p.name)}</strong><span>${esc(p.what)}</span></a>`).join("")}</div></div>`).join("");
     document.addEventListener("click", (ev) => { const a = ev.target.closest("[data-pp]"); if (!a) return; setTimeout(() => { const t = $("pp-" + a.dataset.pp); if (t) t.scrollIntoView({ block: "start" }); }, 50); });
   }
 
