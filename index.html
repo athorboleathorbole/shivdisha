@@ -3122,7 +3122,11 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
   window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; $("install").style.display = "inline-flex"; });
   $("install").addEventListener("click", async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice.catch(() => {}); installEvt = null; $("install").style.display = "none"; });
   if ("serviceWorker" in navigator && location.protocol.startsWith("http") && !/claude\.ai|claudeusercontent/.test(location.host)) {
-    try { navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {}
+    try {
+      const hadSW = !!navigator.serviceWorker.controller; let reloaded = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadSW && !reloaded) { reloaded = true; location.reload(); } });
+      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((r) => { try { r.update(); } catch (e) {} }).catch(() => {});
+    } catch (e) {}
   }
   get("data/dainik_recent.json").catch(() => get("data/dainik.json")).then((g) => { $("stamp").textContent = g.asOf ? "चालू घडामोडी शेवटच्या अपडेट: " + fmt.format(d(g.asOf)) : ""; }).catch(() => { $("stamp").textContent = ""; });
 })();
