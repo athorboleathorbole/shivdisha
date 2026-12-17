@@ -1838,7 +1838,7 @@ img { -webkit-user-drag: none; }
       }
       return null;
     }
-    const GKC = ["current", "india-history", "mh-history", "bg-b2", "bg-m1", "polity", "economy", "science", "firsts-awards", "world", "marathi", "computer"];
+    const GKC = ["current", "india-history", "mh-history", "bg-b2", "bg-m1", "polity", "as-k13", "science", "firsts-awards", "world", "marathi", "computer"];
     function build(id) {
       if (id === "dca") { const i = +$("quiz-date").value || 0; return [{ name: "चालू घडामोडी (" + fmt.format(new Date(days[i].date)) + ")" }, caN(20, i)]; }
       const set = QG.find((x) => x.id === id);
@@ -2007,8 +2007,8 @@ img { -webkit-user-drag: none; }
       ["इतिहास", "🏛️", []],
       ["भूगोल व पर्यावरण", "🌍", []],
       ["राज्यघटना व राज्यशास्त्र", "⚖️", ["polity", "polity-gc"], [["ghatna", "📜 भारतीय राज्यघटना"], ["adhikar", "⚖️ माहिती अधिकार व सेवा हक्क"]]],
-      ["अर्थव्यवस्था", "💰", ["economy", "es-fin", "es-def"]],
-      ["महाराष्ट्र विशेष", "🚩", ["es-mh", "es-pop", "es-eco", "es-agri", "es-ind", "es-infra", "es-soc", "es-dist", "es-hist"], [["mahagk", "🚩 महाराष्ट्र विशेष"], ["jilha", "📍 माझा जिल्हा"]]],
+      ["अर्थव्यवस्था", "💰", []],
+      ["महाराष्ट्र विशेष", "🚩", ["es-fin", "es-def", "es-mh", "es-pop", "es-eco", "es-agri", "es-ind", "es-infra", "es-soc", "es-dist", "es-hist"], [["mahagk", "🚩 महाराष्ट्र विशेष"], ["jilha", "📍 माझा जिल्हा"]]],
       ["विज्ञान व तंत्रज्ञान", "🔬", ["science", "sci-phy", "sci-chem", "sci-bio", "sci-misc", "computer"]],
       ["मराठी साहित्य व संस्कृती", "📚", ["marathi"]],
       ["प्रकीर्ण व चालू", "🗞️", ["current", "firsts-awards", "world"]],
@@ -2990,11 +2990,11 @@ img { -webkit-user-drag: none; }
       if (st.q) $("dz-score").textContent = "आजचे प्रश्न आधीच सोडवले आहेत. पुन्हा सराव करू शकता.";
     }).catch(() => { $("dz-quiz").innerHTML = `<p class="sub">प्रश्न लोड झाले नाहीत.</p>`; });
     get("data/gk.json").then((g) => {
-      const want = ["es-def", "polity", "economy", "science"];
+      const want = ["es-def", "polity", "as-k13", "science"];
       const pool = g.categories.filter((c) => want.includes(c.id)).flatMap((c) => c.items.map((it) => ({ it, cn: c.name })));
       const x = pick(pool, 1, seeded(today * 13 + 5))[0]; if (!x) return;
       const [q, a] = x.it; const id = bmReg("gk", q, a);
-      $("dz-concept").innerHTML = `<div class="fc"><span class="k">${esc(x.cn)}</span><p class="fq">${esc(q)}</p>${a ? `<p class="fa">${esc(a)}</p>` : ""}<div class="fbtn">${star(id)}<span class="c">☆ दाबून उजळणीत जोडा</span></div></div>`;
+      $("dz-concept").innerHTML = `<div class="fc"><span class="k">${esc(x.cn)}</span><p class="fq">${esc(q.replace(/\*\*/g, ""))}</p>${a ? `<p class="fa">${esc(a)}</p>` : ""}<div class="fbtn">${star(id)}<span class="c">☆ दाबून उजळणीत जोडा</span></div></div>`;
     }).catch(() => { $("dz-concept").innerHTML = `<p class="sub">संकल्पना लोड झाली नाही.</p>`; });
   })();
 
