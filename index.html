@@ -1838,7 +1838,7 @@ img { -webkit-user-drag: none; }
       }
       return null;
     }
-    const GKC = ["current", "india-history", "mh-history", "india-geo", "mh-geo", "polity", "economy", "science", "firsts-awards", "world", "marathi", "computer"];
+    const GKC = ["current", "india-history", "mh-history", "bg-b2", "bg-m1", "polity", "economy", "science", "firsts-awards", "world", "marathi", "computer"];
     function build(id) {
       if (id === "dca") { const i = +$("quiz-date").value || 0; return [{ name: "चालू घडामोडी (" + fmt.format(new Date(days[i].date)) + ")" }, caN(20, i)]; }
       const set = QG.find((x) => x.id === id);
