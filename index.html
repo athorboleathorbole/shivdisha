@@ -291,6 +291,7 @@ h3.sec { font-family: var(--f-display); font-weight: 400; font-size: 1.3rem; mar
 .article { max-width: 85ch; }
 .art-sec { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; }
 .art-sec summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+.nn { font-weight: 700; white-space: nowrap; }
 .dday ol.gk { margin-top: 8px; }
 .art-sec p, .art-sec li { font-size: .97rem; }
 .eg-sec h4 { color: var(--accent); margin: 14px 0 6px; font-size: 1.05rem; }
@@ -1388,6 +1389,38 @@ img { -webkit-user-drag: none; }
     });
     return out + esc(rest.slice(last));
   }
+  /* ---------- notes: hierarchical numbering (भाग १ → १.१ → १.१.१) ---------- */
+  const DV = (n) => String(n).replace(/\d/g, (d) => "०१२३४५६७८९"[d]);
+  function nnSet(el, pre) {
+    if (!el || el.querySelector(":scope > .nn")) return;
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let t;
+    while ((t = w.nextNode()) && !t.nodeValue.trim()) {}
+    if (t) t.nodeValue = t.nodeValue.replace(/^\s*[0-9०-९]{1,3}\s*[.)]\s*/, "");
+    const s = document.createElement("span"); s.className = "nn"; s.textContent = pre + " "; el.prepend(s);
+  }
+  function nnHeads(top, pre) {
+    const st = [], c = [];
+    [...top.querySelectorAll("h3,h4,h5,h6")].filter((h) => h.closest("details") === top).forEach((h) => {
+      const r = +h.tagName[1]; while (st.length && st[st.length - 1] >= r) st.pop(); st.push(r);
+      c.length = st.length; c[st.length - 1] = (c[st.length - 1] || 0) + 1;
+      nnSet(h, pre + "." + c.map((x) => DV(x || 1)).join("."));
+    });
+  }
+  function numNotes(root) {
+    if (!root || root.dataset.nnd) return; root.dataset.nnd = "1";
+    const up = (e) => { const d = e.parentElement && e.parentElement.closest("details"); return d && root.contains(d) ? d : null; };
+    let p = 0, g = 0, k = 0, c = 0;
+    [...root.querySelectorAll("details, h3")].filter((e) => !up(e)).forEach((e) => {
+      if (e.tagName === "H3") { g++; k = 0; nnSet(e, DV(g) + "."); return; }
+      const sm = e.querySelector(":scope > summary"); if (!sm) return;
+      if (/^\s*(भाग|विभाग)\s*[0-9०-९]+/.test(sm.textContent)) {
+        p++; let t = 0;
+        [...e.querySelectorAll("details")].filter((d) => up(d) === e).forEach((d) => { const pre = DV(p) + "." + DV(++t); nnSet(d.querySelector(":scope > summary"), pre); nnHeads(d, pre); });
+        nnHeads(e, DV(p));
+      } else if (g) { const pre = DV(g) + "." + DV(++k); nnSet(sm, pre); nnHeads(e, pre); }
+      else { const pre = DV(++c); nnSet(sm, pre + "."); nnHeads(e, pre); }
+    });
+  }
   function kwNodes(root) {
     root.querySelectorAll("li").forEach((li) => {
       [...li.childNodes].forEach((n) => { if (n.nodeType === 3 && n.textContent.trim()) { const sp = document.createElement("span"); sp.innerHTML = kw(n.textContent, false); n.replaceWith(...sp.childNodes); } });
@@ -1800,7 +1833,7 @@ img { -webkit-user-drag: none; }
             return head + `<div class="qcard" data-a="${q.a}"><h3><b>${num.format(i + 1)}.</b>${esc(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div><details class="reveal"><summary>उत्तर व स्पष्टीकरण पहा</summary><p class="exp"><b>उत्तर: ${esc(q.o[q.a])}</b><br>${esc(q.e)}</p></details></div>`;
           }).join("")}</div>`;
         }
-        if (b.type === "html") return h + `<div class="article${/बालभारती|सूत्रे|नियम|ट्रिक्स|वन-लायनर|सखोल/.test(b.title || "") ? " kwbox" : ""}">${b.html}</div>`;
+        if (b.type === "html") return h + `<div class="article${/बालभारती|सूत्रे|नियम|ट्रिक्स|वन-लायनर|सखोल/.test(b.title || "") ? " kwbox" : ""}${/नोट्स/.test(b.title || "") ? " nn-notes" : ""}">${b.html}</div>`;
         if (b.type === "quote") return `<p class="callout" style="margin-top:1.25rem;font-weight:500">${esc(b.text)}</p>`;
         if (b.type === "bullets") return h + `<ul class="bullets kwl">${b.items.map((i) => `<li>${kw(i)}</li>`).join("")}</ul>`;
         if (b.type === "table") return h + `<div class="tablebox"><table class="dtable"><thead><tr>${b.head.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>${b.note ? `<p class="sub" style="margin-top:6px">${esc(b.note)}</p>` : ""}`;
@@ -1808,7 +1841,7 @@ img { -webkit-user-drag: none; }
         return h + `<div class="list" id="${id}"></div>`;
       }
       const yt = el.querySelector(".yt"), gl = sec === "gk" && $("gk-count"); gl ? gl.before(box) : yt ? el.insertBefore(box, yt) : el.appendChild(box);
-      box.querySelectorAll(".kwbox").forEach(kwNodes);
+      box.querySelectorAll(".nn-notes").forEach(numNotes); box.querySelectorAll(".kwbox").forEach(kwNodes);
       let k = 0; blocks.forEach((b) => { if (b.type === "links") { renderList(box.querySelectorAll(".list")[k++].id, b.items); } });
     });
   }
@@ -2153,7 +2186,7 @@ img { -webkit-user-drag: none; }
       $("dl-box").innerHTML = `<p class="sub">माहिती लोड होत आहे…</p>`;
       get("data/jilha_notes/" + slug + ".json").then((g) => {
         if ($("dist").value !== String(i)) return;
-        $("dl-box").innerHTML = `<p class="sub">स्थान, इतिहास, भूगोल व नद्या, हवामान, कृषी, उद्योग, पर्यटन व किल्ले, व्यक्तिमत्त्वे, प्रशासन, तालुके… उपविषयावर क्लिक करून नोट्स उघडा. शेवटी 📌 परीक्षेसाठी मुद्दे व झटपट उजळणी आहे.</p><div class="dnotes">${g.html}</div>`;
+        $("dl-box").innerHTML = `<p class="sub">स्थान, इतिहास, भूगोल व नद्या, हवामान, कृषी, उद्योग, पर्यटन व किल्ले, व्यक्तिमत्त्वे, प्रशासन, तालुके… उपविषयावर क्लिक करून नोट्स उघडा. शेवटी 📌 परीक्षेसाठी मुद्दे व झटपट उजळणी आहे.</p><div class="dnotes">${g.html}</div>`; numNotes($("dl-box").querySelector(".dnotes"));
       }).catch(() => { $("dl-box").innerHTML = `<p class="empty">या जिल्ह्याच्या नोट्स लवकरच जोडल्या जातील.</p>`; });
       const st = JOBS.map((j) => ({ j, s: status(j) })).filter(({ j, s }) => j.region === "महाराष्ट्र" && s.cls !== "closed");
       $("d-state").innerHTML = st.map(({ j, s }) => `<article class="job"><div style="min-width:0"><div class="org">${esc(j.org)}</div><h3>${esc(j.post)}</h3></div><span class="badge ${s.cls}">${s.text}</span><div class="links"><a href="${esc(j.official)}" target="_blank" rel="noopener">अधिकृत संकेतस्थळ</a></div></article>`).join("") || `<p class="empty">सध्या राज्यस्तरीय भरती सुरू नाही.</p>`;
