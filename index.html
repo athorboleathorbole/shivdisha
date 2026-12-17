@@ -1994,7 +1994,7 @@ img { -webkit-user-drag: none; }
     const byIdAll = Object.fromEntries(g.categories.map((c) => [c.id, c]));
     const xg = () => { if (p === "gk") document.querySelectorAll("#gk [data-xg]").forEach((e) => { e.style.display = e.dataset.xg === gCur && (!cat || !e.dataset.xc || e.dataset.xc === cat) ? "" : "none"; }); };
     const GKG = p === "gk" ? [
-      ["इतिहास", "🏛️", ["india-history", "mh-history"]],
+      ["इतिहास", "🏛️", []],
       ["भूगोल व पर्यावरण", "🌍", []],
       ["राज्यघटना व राज्यशास्त्र", "⚖️", ["polity", "polity-gc"], [["ghatna", "📜 भारतीय राज्यघटना"], ["adhikar", "⚖️ माहिती अधिकार व सेवा हक्क"]]],
       ["अर्थव्यवस्था", "💰", ["economy", "es-fin", "es-def"]],
