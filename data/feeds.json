@@ -1,32 +1,762 @@
 {
- "updated": "2026-11-21T07:45:00+00:00",
- "_note": "ही पहिली प्रत हाताने तयार केली आहे. GitHub वर ठेवल्यानंतर scripts/update_feeds.py ती रोज आपोआप बदलेल.",
+ "updated": "2026-12-17T02:16:12+00:00",
  "categories": {
-  "jobs": {"label": "नवीन भरती", "items": [
-   {"title": "MPSC Group-C Vacancies Increased to 16,717; Preliminary Exam Rescheduled to January 24", "link": "https://www.careerindia.com/news/mpsc-group-c-vacancy-2026-increased-to-16-717-prelims-on-january-24-068291.html", "source": "CareerIndia", "date": "2026-11-07T00:00:00+00:00"},
-   {"title": "MPSC Talathi Bharti 2026 Notification Out, 1,840 Vacancies, Apply Online From 13 November", "link": "https://www.karmasandhan.com/mpsc-talathi-recruitment-2026/", "source": "Karmasandhan", "date": "2026-11-07T00:00:00+00:00"},
-   {"title": "Top 10 Upcoming Govt Job Vacancy in November 2026", "link": "https://www.pw.live/railway/exams/top-10-upcoming-govt-job-vacancy-in-november-2026", "source": "Physics Wallah", "date": "2026-11-17T00:00:00+00:00"},
-   {"title": "MPSC Group C Notification 2026 Out For 2,619 Posts", "link": "https://www.freepressjournal.in/amp/education/mpsc-group-c-notification-2026-out-for-2619-posts-applications-open-from-tomorrow", "source": "Free Press Journal", "date": null},
-   {"title": "MPSC Recruitment 2026 for 552 State Tax Inspector, Police Sub-Inspector Posts", "link": "https://www.mysarkarinaukri.com/find/maharashtra-public-service-commission-jobs/157471", "source": "MySarkariNaukri", "date": null},
-   {"title": "Latest Government Jobs 2026", "link": "https://competition.careers360.com/articles/latest-government-jobs", "source": "Careers360", "date": null}
-  ]},
-  "exams": {"label": "स्पर्धा परीक्षा बातम्या", "items": [
-   {"title": "UPSC Releases 2027 Examination Calendar: Civil Services Prelims On May 23, Mains From August 20", "link": "https://www.freepressjournal.in/education/upsc-releases-2027-examination-calendar-civil-services-prelims-on-may-23-mains-from-august-20-download-pdf-now", "source": "Free Press Journal", "date": "2026-05-21T00:00:00+00:00"},
-   {"title": "UPSC exam calendar 2027 out; Engineering Services prelims on January 31", "link": "https://news.careers360.com/upsc-exam-calendar-2027-out-upsc-gov-in-cse-ifs-prelims-on-may-23-recruitment-exam-nda-na-cds-ii", "source": "Careers360", "date": "2026-05-20T00:00:00+00:00"},
-   {"title": "MPSC Combined Group B 2026 Notification", "link": "https://www.pw.live/state-psc/exams/mpsc-combined-group-b-2026-notification", "source": "Physics Wallah", "date": null},
-   {"title": "MPSC Rajyaseva 2026", "link": "https://www.pw.live/state-psc/exams/mpsc-rajyaseva-2026", "source": "Physics Wallah", "date": null}
-  ]},
-  "lectures": {"label": "नवीन लेक्चर्स आणि कोर्सेस", "items": [
-   {"title": "NPTEL चे सर्व कोर्सेस आणि व्हिडिओ लेक्चर्स", "link": "https://nptel.ac.in/courses", "source": "NPTEL", "date": null},
-   {"title": "SWAYAM वरील चालू कोर्सेस", "link": "https://swayam.gov.in/explorer", "source": "SWAYAM", "date": null}
-  ]},
-  "career": {"label": "करिअर आणि शिष्यवृत्ती", "items": [
-   {"title": "Upcoming Government Exams 2026-27", "link": "https://competition.careers360.com/articles/upcoming-government-exams", "source": "Careers360", "date": null}
-  ]},
-  "industry": {"label": "उद्योग आणि स्टार्टअप", "items": [
-   {"title": "Startup Grants and Funding Programs in Maharashtra — November 2026", "link": "https://www.startupgrantsindia.com/blog/maharashtra-startup-grants-2026-w45", "source": "Startup Grants India", "date": "2026-11-13T00:00:00+00:00"},
-   {"title": "Maharashtra Launches Taluka-level Startup Push, VCs Back Grassroots Innovation", "link": "https://www.newkerala.com/news/a/maharashtra-launches-taluka-level-startup-push-vcs-back-grassroots-788.htm", "source": "NewKerala", "date": "2026-07-10T00:00:00+00:00"},
-   {"title": "Maharashtra Launches CM's Mega Fund To Boost Youth Entrepreneurship & Innovation", "link": "https://www.freepressjournal.in/mumbai/maharashtra-launches-cms-mega-fund-to-boost-youth-entrepreneurship-innovation", "source": "Free Press Journal", "date": null}
-  ]}
+  "jobs": {
+   "label": "नवीन भरती",
+   "items": [
+    {
+     "title": "RRB NTPC Graduate City Intimation Slip 2026 Out, Check Your Exam City and Centre Name",
+     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPMUNrTWN5UkprRWtBb2VsTlE3UWlNeEJKMEkteVI3WjZpTEtVQ0VQcng4V1VQMGI3U29hVlpCWHZHb3VrMDI5bnE3VFNObjZzS25rMkI2V1hDSVprQml5SWN3NW5qSVBnOUdkWk04ZW9FZEZRQi1WajJwODhUdmUycG1iemQ0YnppWTNvZg?oc=5",
+     "source": "Adda247",
+     "date": "2026-12-17T00:43:37+00:00"
+    },
+    {
+     "title": "Professor Recruitment : राज्‍यात प्राध्यापकांची ११ हजार पदे रिक्‍तच",
+     "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNMmcycF9udWczVWh3MVhCczkzaDQyRDViMzVpejR2OW9wZFJ5TjBpZ3E5Q2xXRlZKMjFNNXlJeU9ua2dsMlhzVEJmREVtenJYUldfbTZLektyTVRwUUxld29LZEdWdFkyam1vR2dEUURZdFhtMUdTMGNlendQNHk1bWtldlFlOUNVbkRZeWJMdTdxSEV3WjRSSFJJbHlaUkV1eGNOc0dZLVQ5TGF1ZTBRUlFTb2VLTW8yQzVJZzR6WUdCWkotMTQ3eF85TQ?oc=5",
+     "source": "Pudhari",
+     "date": "2026-12-17T00:14:01+00:00"
+    },
+    {
+     "title": "MPSC Recruitment 2026 | एमपीएससीमार्फत लवकरच २१,५९९ पदांची भरती",
+     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQV3YxME1PYm93TVlpZ0xjeFdxd2VsXzVteGhhZFdiUXN6eG5BOGNhbUN3cWtuUGhQUS1SZkVvUDVEVThqajFCaENOMWsyeVRMcFBSQWNsemxEWllIV3dHSkJiRnVWNGZiRTRzck5aYmVUMXpxQmd3UWVLR2ZKZzFmYVhOMHZkdFg0OTRIWHpHak54cjRpSlRGSDZnRWJpQldpSzRKa0gyVzhUVF9DbFh3ZVJITUk?oc=5",
+     "source": "Pudhari",
+     "date": "2026-12-16T22:42:05+00:00"
+    },
+    {
+     "title": "Bank of Maharashtra Generalist Officer Recruitment 2027, Apply Online for 500 Scale II Posts",
+     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNS0pGMFpuSVdvQTNPajQzcENHQmk1cUNYY2gxZUxQRUpCUndDb1laQXV5eThMMElNSzMyMm9jNzdrYTh2MkNHMmp5Zk5saEN0ZUlTdlpBWWdNMm9fdUU5ZXFEb2ZsS0Jmeld0Nkw3ZDF1WTdRam5zV1VKUWR4aUctVl8wSHVCYWJublpYNWtjYXhLY3pRRnc?oc=5",
+     "source": "Adda247",
+     "date": "2026-12-16T21:05:05+00:00"
+    },
+    {
+     "title": "RRB Station Master Exam Date 2026 Out For 1265 Posts, Exam in Feb 2027",
+     "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9felplaXp4UFZqWmRzQUUyekw4SkUyM3RoOEdBZlpkTnM0ZnQ2d3BiS3RHdE9OQ04tMThhVktOMEFudHU4ZTc0amgwdzBRNWlwak5GRk00Q1ZNYnVfT1F3?oc=5",
+     "source": "Career Power",
+     "date": "2026-12-16T20:59:07+00:00"
+    },
+    {
+     "title": "RRB Station Master Exam Date 2027 Out, CBT in First Week of February for 1265 Posts",
+     "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOT2lXaFFWb1oxdHRwZGRZQUhhXzg2YTc1aUdwSGhHSENVd0w3VWd3eFJUSks2ejVDMkFXYmNFc0hkTTZfR0JlOUVmNUZjS1NiTFlxT0Zva3loR2kzckZBOEJ0M1pkRDREbTFuUUhhSm9xSEUxYnBqYmJHQTluc19SOFkxUQ?oc=5",
+     "source": "Adda247",
+     "date": "2026-12-16T20:52:57+00:00"
+    },
+    {
+     "title": "DSHM Pharmacist Recruitment 2026 Out for 800 Posts, Apply Online Last Day Today",
+     "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1uc0lwMEZfM3BtSFVKSTJNRk1qajZYVkZNMldsdDYxbVpMTmdfdnNvNjRRekpLZVotWVRfT18tVjdXb0xvbHhFc1prYVUxTXlNNUNRdWNSMl9fTk5STlVvdmVCQm9XWWN3U0ZndjRJY0MzWmJXTTlDU3BYTDZLZw?oc=5",
+     "source": "Adda247",
+     "date": "2026-12-16T20:21:00+00:00"
+    },
+    {
+     "title": "AP Police SI Notification 2026 Out For 378 Civil, AR and SPF Posts, Apply Online Last Day Today",
+     "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPYkZSc0h3OXMwZkxXZkdtekswWHFZUFY1WWNqeDExa082MlRLTUNPV0toSUtyZWtPdkNwdGRFMUpON2ZtNU95cDJzTE4tVndabkJaRzdRajhMc2loWE4wb1BjT05IV1p5TW9PNG0yamNhYmI0UFl4NzZYRWRyODNmME1n?oc=5",
+     "source": "Adda247",
+     "date": "2026-12-16T19:40:19+00:00"
+    },
+    {
+     "title": "RRB Railway Station Master Exam Date 2026 Out, Check CBT Exam Schedule",
+     "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOaDBhYy1kM1RTWjhTTFhnM1czVDNiRWhTRDVqSFplcTNWR0FqaklCZW1MYjJEM1F0elI4ZkdsZXU3VlJsYVJ1MHo5QW9rdW8tRjZkWkw3NVhxSEN0UGtPZHhfa1QxaWJIOFVWYW5FUlZ5aGszRDRONE9HaHhoTU1KZlVSQ2hzdw?oc=5",
+     "source": "PW",
+     "date": "2026-12-16T18:09:39+00:00"
+    },
+    {
+     "title": "RRB Chief Law Assistant Exam Date 2026 Out, CBT Scheduled for January 2027",
+     "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQa0IxdFNTQ0ZYczZLTF9kUWNZTXpXaW5HQll2clMtY2g2eWQ2SUtLV2xTZWMzaEFCR2t0dzdDOFgxVFI4MkVzazRBc1pQNVlTTTJEaUl1aTROZ29MSXJCWGY0dWZlODN0bjZGbTZfel9LeHctOTVEb1ZCVGNybEZzbHFmV1U?oc=5",
+     "source": "PW",
+     "date": "2026-12-16T17:34:47+00:00"
+    },
+    {
+     "title": "Thane News : मीनाक्षी शिंदे, सुलेखा चव्हाण यांच्यानंतर एकनाथ शिंदेंच्या बालेकिल्ल्यातील शिवसेनेचा तिसरा नगरसेवक वादात",
+     "link": "https://news.google.com/rss/articles/CBMilAJBVV95cUxQbTVxTG9VRE9qaXBrVWJ3bXdDTkwwa3pwMHBtTFhxWE5KUFUyVzhVZ0hnRkRTWkFuaVdCZ3YzczFCdkkwaVlLalRaYmZSNFgtYjhmSE93S2FOMUQ1S3RrWWRURm5oa0NkRmhvX09zMWFGV2laSjY5MkZMYUo2SFVjMGJhUll6RlVtX0dZSmE4NnJ2UnpKbWhuWGRDbG1SMkRzRkxmeGl6dmZkcWoycmpNY2dhcEtYaWp5OGdQQW1ObV9DNWlFLURPYkF3SjV2ajZfcDF0eWxDc2JsRVZoeWhqVXVhM1duRnBoc3gwM3ktUlhvSVZ2SDVyejJ6YWNpa212V2JVYnUzOWlHQUppR3lWVmducXPSAZoCQVVfeXFMUDZBRlQxNi1yNlZKOWdMd1NweXBSb2g4cG1BUzNqZFpCdnIyem1fQlVjTDMzVURXMWU3dS0xRlFkRWlfcHNqeEdvM0ZrU0ZMUlU1dEsyZTYyUHIyM2UxdWFlV2R6RElLZ2dDa0Z0Z0ZGc1FLTlFadjRnYVFERkNsVlJLLXlIa0owT1ljSVdsNXBVNTFYbklPQ2F2dUJmbTd5c2gwQ3l5ejJzUTRsdGo1OWgxRGtDVy1SaUM5dVQ5NnZnRzYtWFM1a1QxcXdyTVp6VDdCN005WnNUYW55RlF2YTFabUM1b3kxZEctRk9BbEN6ZjM0REFIa09lem0tbE4tZ1Q4bzdvVklONTF2cUdpNG5uOE9tZU5pRlZ3?oc=5",
+     "source": "Maharashtra Times",
+     "date": "2026-12-16T17:19:47+00:00"
+    },
+    {
+     "title": "MPSC Mega Recruitment : स्पर्धा परीक्षार्थींसाठी मोठी बातमी MPSC कडून मेगाभरतीची तयारी, २१ हजार ५९९ पदांसाठी शासनाचे मागणीपत्र",
+     "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOR28tcE55aHlhMmxKb3BSRDdhMGhjTTZWQXpwZXFRRmRHQzNOUlYwUVJsV1FVdUFLRFdsRDBhVWoyWVNjRExuMmVYVGlWNVlGZWZQUFBuNUVqalNlZm92U3ZqVTAtQXd5OHhZNk9jckFWeEx1QjRXZjU0RndOZGY4YTB4U3ZWcmJZRGlpR1JrUlFJVzVnTVVYYmVXalBLTW5RM1Jsb1I5dzlBY0UyM1g0U2p3RVRNcUstTUE?oc=5",
+     "source": "Pudhari",
+     "date": "2026-12-16T17:14:48+00:00"
+    },
+    {
+     "title": "BMC AI Camera : मुंबईकरांनो सावधान! उघड्यावर कचरा फेकल्यास थेट गुन्हा दाखल; AI कॅमेऱ्याची नजर, दादरमध्ये पहिली कारवाई",
+     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPX2VGN3J0cWIwS1REaFkzb2pYOUtXeFJ4aklvX2tBN1Y5NmlxMVlQbmlHSmw0ck4zaDMwMl96NW4tSkozLV9GNXFDSzZvNjU1MVYtYUFrOVZYT0RFUmNzaXpUZ1VuSUpGTFYwWnJ5WGtxalh6czU1RW1UWVVuZ2J6enEzVkN2UTZySUVsYzI1UnVuekFmaWozRWFfV2dEdWVT?oc=5",
+     "source": "Hindusthan Post",
+     "date": "2026-12-16T14:44:27+00:00"
+    },
+    {
+     "title": "आयपीएल २०२७ लिलावात उमेश यादव अनसोल्ड; एकाही संघाने लावली नाही बोली",
+     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1WM2JpbGpuZE1DZG5tRF9HdFFDLUlzbmxvSzdyMzJIbmRkcmJWSmVSeDQwTWhKR3hwczZZZEN4QVczMko3RzlybVZfV3dsTTBIcGxlQmtoSWxER25FZDRiZ0hyUWkyUmFz?oc=5",
+     "source": "Maharashtra Desha महाराष्ट्र देशा",
+     "date": "2026-12-16T14:35:47+00:00"
+    },
+    {
+     "title": "RRB ALP Final Result 2026 (OUT): Download Zone-Wise CBAT Merit List PDF Here",
+     "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQYURpMHU5c0lrcnktLUNJX294TjJXV0JSQktvTnZxRHdCWGhtY283cTRTZHBwTzNnbGxvbjVlY20ySUlrQ0N2SDdPbVlMOEhpMUhSYjlaZkZnUEZnbXhDLXg5N1JrUUxfQnlZZnNuNmlaTVZvRnpIdDM5S0k4R2k2a01tMjZ6MkRGZVo1dnVzRXNsbWlQUjBYUXR3YXFMUThhTFBCc1I2ZFAzMTJZcFFaVXhFYk5BMlQ5Vi1oNkw5SVpmbFJxZGUxalJObGNMelYwQnRv0gHaAUFVX3lxTFBkV0dTNnQ2V0x5aWhxQTJjS2szaVkzd2JZMXpRTll6S01pbTBKTTJKX05ITjl0VGlYbkJFcWVIc1JYa214XzVreGFoMjJZTHlNcDJWQnhlbjlnZ3lGa2JpRUlEMlNza0JqOGdBei03OXgyN0J2b3FSYTRjSS1QUVN2VXZTUVBjZmVVcThFVDJhS3VaYkc3U2w0SzQtMDBFWVFYX0Fvb2FTYmI0ZGc1OWktTEpWN0NHMXB2UmdPTkFXMTdOM25UdldBeDhwMDBNYkdfOTlnSm9mOENn?oc=5",
+     "source": "Jagran Josh",
+     "date": "2026-12-16T14:18:10+00:00"
+    },
+    {
+     "title": "एमपीएससीमार्फत २१ हजार ५९९ पदांच्या भरतीसाठी मागणी पत्रे पाठविली – आशिष शेलार",
+     "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPVzljRUwzZGlwbktCeVFqT1RZWUZRMWJKNzJaaXBDc2NRc1NGanNtbC13bzE1dGxZamVFcTRGc2V1NXhXOVJSSlhqUXZ4eEhadVVqQXprWmFYbUdHdVFTeWxnU0I3X09xUmlIWEZUWkhSWDMtWVJKU3VOSVlLVXFFMnE2MmUzM203Z19qVXVB?oc=5",
+     "source": "Hindusthan Samachar Marathi",
+     "date": "2026-12-16T14:18:02+00:00"
+    },
+    {
+     "title": "एमपीएससीमार्फत २१ हजार ५९९ पदांच्या भरतीची तयारी पूर्णत्वाकडे",
+     "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9udWE4NkJqWmk2ZnZ3TW54N0hwUE56aEFTN045ZVV5WTg3NzMyNTVSaTZRQ243S3BBSFgtWWFpTXZYNjJIYzhrYUNnUDVGMnFFNXdhMzZTem1jZHRzTG10c05pU0pVWmxzZGtIQXlxMFZrUS1reHhvdnJB?oc=5",
+     "source": "tarunbharat.net",
+     "date": "2026-12-16T14:10:11+00:00"
+    },
+    {
+     "title": "Police Bharti : पोलीस भरतीची तयारी करणाऱ्यांसाठी मोठी बातमी! राज्यात ११ हजार ७६२ पोलीस शिपायांची भरती",
+     "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPZDlGVXp3QnpUd1FDcnBPeEloTjdXQTJwRGxndmtXeFdxLXBJRlZ1WGxVd25YVXktYkp4YmVpZ3Rwek1XRTJycmtrX1h6dWFtWnBCVVpEc0hDVE16Sk9pWkhJa3l0Z0VxSWxGSFZFRVZUeXp5b1ZMX1JFMUxicllmNF8zRktLVUpVTWttLXQ1MlF2SUxXNFhqQXFEZUhXR3FVYmVTTDlKOEd1WHoyUmdFVkZtWVNfMmNYOHdaaGZkUXRmeWprRWdqMg?oc=5",
+     "source": "Hindusthan Post",
+     "date": "2026-12-16T13:55:34+00:00"
+    },
+    {
+     "title": "Accident : रस्ते अपघातांत दुचाकीस्वारांचाच सर्वाधिक बळी; मृत्यूप्रमाण घटले, तरीही आकडेवारी धक्कादायक",
+     "link": "https://news.google.com/rss/articles/CBMimgJBVV95cUxNNENGOU9oTFY4a3hEVnk1TkZ4Sy04YTVDQVl6MGJCT21GNHFQc2V5NnpuYThzaG13NlRJSEhNOVZZSDYtS3g3SlltdllZbEkyeHdYNWkyRWI1eEJpeXA0Z0RrbW16RzRDZDBJcXBDb3d0bXdyUVNRazJ1WEpITFh4Z0t4WVlSNGl6SUM5MTMtMDNBWlpyTDV1UGlmdGZoenZrRXlDMm5jRDA0cWxPQzVNMFRBWlMzQmxuN1lPX0NWYU1HLUt6TWxVeHlJbi1OMXFnXzhqaWNHWkNPMlo3WmxQTkdCbHhvam5MUFBjRm5wNzJ0TS0wX1VBZU9NR0FOXzFlSjkycFh4bnRFZ2tSS2VEV1ZLbTZRYkNUNUE?oc=5",
+     "source": "Hindusthan Post",
+     "date": "2026-12-16T13:45:14+00:00"
+    },
+    {
+     "title": "नवीन पोलीस ठाण्यांसाठी परिपूर्ण प्रस्ताव सादर करावेत; महसूल मंत्री चंद्रशेखर बावनकुळे",
+     "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNOFZTVG9UbzlIZ2x0SmNPUm91THIwYXYzcW44eGJuME5IVFNSdTJGZ2c1NVh6QVdwblRrcm5LUzEzNDFINXZpWnRrNHpKTFViby0zUi1ENTFpd3ZpOExZWmtlN1c0XzV3RGlNWWVQWkx1cVRldjN1QUNJTWotSXhGNmJ5M0pPaWhxZjljQTJUTFlhR2pQMk5xSE1aeWsyeVRqdjhUUnBzdXlDQWZUSm5RdFJrQUw5UXNfZTFQTElyaVVSTDNlT2pPMW1ueXlMeWtfUTZuZG50QjA?oc=5",
+     "source": "MahaMTB",
+     "date": "2026-12-16T13:37:09+00:00"
+    },
+    {
+     "title": "RRB ALP Final Result 2026 Out for CEN 01/2025, Download Zone-wise Merit List PDF",
+     "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBpN1BtRXBpU2NmcDllUWJJd3ZKQTRJOF9mRGtHRjI1U29UZjhJcEJtVEtrdzBZX3pMcHAya2hCZWM4NkpHSzZXbWlPYjBSTS1FRWxDV2c1M25hT2FJeWt0Z0Jrc1JPSEcwZnJITnA1alo2WXRGSGdn?oc=5",
+     "source": "Adda247",
+     "date": "2026-12-16T13:16:59+00:00"
+    },
+    {
+     "title": "RRB ALP 2025 Result Out, CBAT DV Shortlist PDF",
+     "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOM25peUlnczZLc3lRS09UVTVRaW9CZDdzS3FEOEZEbVNERHM2TzRXQjh1aFplSEpWTW5Ra3N4aVdsVENDN21OZWRxSzIxVV9QcmJkNTBscV9Lb1BSSGZtQUR4Y1c2bTU2dE1YdFBQQ0kzeDViUHBzVUZUeU5JNUZoVnBFR2pVcVdOcjduRm1R?oc=5",
+     "source": "KollegeApply News",
+     "date": "2026-12-16T13:05:39+00:00"
+    },
+    {
+     "title": "IBPS Clerk Prelims Result 2026 Soon: Check Expected Date, Direct Link",
+     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE43YTQ1OFZfMndCY29mYnN5Ym5vY0xGLV9zTW9NaTUxQmtBMkJvV3Z2c3RhdkxSTjIzblpscXdVUnhHNTV4RVRFN2wzZ3JwYW50UjhjTmowWkdCVDZrUkdmOElXTEJEVEIwd2JCTXVpaGtrQQ?oc=5",
+     "source": "PW",
+     "date": "2026-12-16T12:19:52+00:00"
+    },
+    {
+     "title": "राज्यात ६६ हजारांची पदे रिक्त, एमपीएससीमार्फत इतकी हजार पदे भरणार.. मंत्री शेलार म्हणाले….",
+     "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNcUtOU3BZcml4bnJQNFNTMi1jM0g0eDB5dXN0aWVHMHRPVHNkWjl0T0RFcVpFQThmamh0cHpoTS1KazRQX2lZRzFsZEhJeTJ3TFpLSktUdmhJSEtDS3BtSW1xY1p5bDNKZGhzMHdZLXA3VHZ3VmlvWkUzWEw3aENFdE4tQjZyaE1KT0hGS3ZyUTd5VmFWZTI1UW81d1pDNTdKV0plM3ZQcGRuQndqWmJZ0gG2AUFVX3lxTE85NDNuamZ3NFpUaERjSmFBMV9ONFBtdEM0MktZOTFrVlN5N1lGdEtFa0djTGlJOS1XbHFieG9xS2RHVmtJX3ZmMURfMDJEcm5uYXFoWlc4NEtvdG9RVWswWTVmSE56akF4T0tuOHlXWEVOdDlfUHV0WlJfSzZaUGFRQWhZS3YyT1VmQ2lVb2FYTU9HNVBuS3VvdGtaU1hNaEp3MkdBM2dDXzRvVkpSSmlzTUYwM2V3?oc=5",
+     "source": "Loksatta",
+     "date": "2026-12-16T09:33:55+00:00"
+    },
+    {
+     "title": "ZP Bharti 2027 Preparation Tips in Marathi – जिल्हा परिषद भरतीची तयारी कशी करावी?",
+     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1SR1o5LWNVeEJUeDYwd3k1bnBXU1FIN3dNc3BpeWdPOXVfSFMwUlRLR295MjZnN1FQd2hqMnRCNUdkZHhQRjc4THc3N2JycTNVcUtjZkwxNjFNNHdrbGhGNEpTdXhXMWpSOUdn?oc=5",
+     "source": "MahaBharti.in",
+     "date": "2026-12-16T07:27:39+00:00"
+    }
+   ]
+  },
+  "exams": {
+   "label": "स्पर्धा परीक्षा बातम्या",
+   "items": [
+    {
+     "title": "RRB NTPC Graduate City Intimation Slip 2026 Out, Check Your Exam City and Centre Name",
+     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPMUNrTWN5UkprRWtBb2VsTlE3UWlNeEJKMEkteVI3WjZpTEtVQ0VQcng4V1VQMGI3U29hVlpCWHZHb3VrMDI5bnE3VFNObjZzS25rMkI2V1hDSVprQml5SWN3NW5qSVBnOUdkWk04ZW9FZEZRQi1WajJwODhUdmUycG1iemQ0YnppWTNvZg?oc=5",
+     "source": "Adda247",
+     "date": "2026-12-17T00:43:37+00:00"
+    },
+    {
+     "title": "SSC CHSL Admit Card 2026 Out, Tier 1 Hall Ticket Download Link",
+     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBJR0ZZTXQtNzctX0c5ODRXU1hTN1RlMzRLMDJ3aXppZ1lBRG5PcDlTSlU5M09HeDdKSkFFdzJKd1FmXzVUR0tsdUJreWVnT3VkZExCWUxFbVJ5OGl0a0QtcTF2SmVZdnV2Y185ZEh5U1kwQ1pC?oc=5",
+     "source": "Adda247",
+     "date": "2026-12-16T23:38:21+00:00"
+    },
+    {
+     "title": "CRPF Tradesman PET PST Admit Card 2026 Out, Physical Test Ongoing till 13 January, Download Link",
+     "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9welJydXlQaF92S1dRR29IWmR2OU4wLUFmVzZkRU1jOWZCMDdVRnJmWUlLNHB3ZEo5aWI4S1d6SUxGSkVzSm8ySnpuajhCMDBSeXk3U2R4U0taZUs0dUItRTdyU2ZFNXRINkFxck9FNlBVSkNVd0FCWV9R?oc=5",
+     "source": "Career Power",
+     "date": "2026-12-16T22:08:48+00:00"
+    },
+    {
+     "title": "RRB Station Master Exam Date 2027 Out, CBT in First Week of February for 1265 Posts",
+     "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOT2lXaFFWb1oxdHRwZGRZQUhhXzg2YTc1aUdwSGhHSENVd0w3VWd3eFJUSks2ejVDMkFXYmNFc0hkTTZfR0JlOUVmNUZjS1NiTFlxT0Zva3loR2kzckZBOEJ0M1pkRDREbTFuUUhhSm9xSEUxYnBqYmJHQTluc19SOFkxUQ?oc=5",
+     "source": "Adda247",
+     "date": "2026-12-16T20:52:57+00:00"
+    },
+    {
+     "title": "AP DSC Hall Ticket Download 2026 Link Out, APTRT Admit Card for SA, SGT, TGT, PGT, Principal Posts",
+     "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9hazBwc3doc1dwTll6OEJwRV8weFgxOVN3b1U2cDZNanVWRWJ0b0p6bFNkTmpmMkNnOUVmTUp2MHpncGNLYVp4Y3ZNYlBRUzY2eUNsQkRPTHdaVlUzQ2tj?oc=5",
+     "source": "Career Power",
+     "date": "2026-12-16T19:34:22+00:00"
+    },
+    {
+     "title": "IBPS RRB Officer Scale 2 and 3 Admit Card 2026 Out, Download Call Letter at ibps.in",
+     "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE0tY3p6dEhEUXRLSnZKNnNDN1dGeXdaRjVUb2daODBXWkZVYk56SmVrTzFJTnIzdzlCTGR1eEd2ZVotMUFaVWtzTWNqal9pMFBsWW5PeWZibmY3S2psQVNHbkdIeE96ai1NT3FvZkVWdUpObkNnX0sya3BrelZ4dw?oc=5",
+     "source": "Career Power",
+     "date": "2026-12-16T19:20:21+00:00"
+    },
+    {
+     "title": "MPSC Recruitment 2026 – Apply Online for 57 High School Teacher Posts",
+     "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQTmQyVHlUZjBJWjlOc3A3bjVMZlhXRGJlMEY2V2R1ODVod3Rfc2JyRkVnSEUtMFBOU2VrZFZHLVJ5UFFSSWNfQ0JTM0I3UjQ2ZG1id2JIdmhTQ0JQVl83YjlXSll5UUFGUWZsdWxZVU0xRFlsb0hzY0x6dkM2cE1Bbm1nYUlRSWVBNjhvT1ItakY?oc=5",
+     "source": "FreeJobAlert.Com",
+     "date": "2026-12-16T13:50:50+00:00"
+    },
+    {
+     "title": "WBPSC Stenographer Exam Date 2026, Check Exam Schedule and Important Dates",
+     "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPTTUwQjZ5YUo0V1V0SHl6OHF6QVlqT3dXY1M1TmlfXzQteDlLRWZCY3B0TmNFOVpCT2ZkTnN6OGQwU2FWOElsSThBQWpIQ1VCamhnWVBDOVFVRWstTnV0RW9LZS05ZjRkRzZyN2FQY1JSd0c2QTlFUkZpLXNHYlQ5bl93?oc=5",
+     "source": "Adda247",
+     "date": "2026-12-16T11:47:52+00:00"
+    },
+    {
+     "title": "OAVS Admit Card 2026 for TGT, PGT & Other Posts, Call Letter Download Link",
+     "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBCalo5aVdTSkJNcVJRdjFueko4cHRtV1d6M25uZWx5cXhOMjVmQXE5YXBzOHc0WlVfd3A3VDhvMzFURDZTTnV0Zy0wQ0pOQ2RPWHptYmMyZFRpZUQxQXRTZENB?oc=5",
+     "source": "Career Power",
+     "date": "2026-12-16T10:55:23+00:00"
+    },
+    {
+     "title": "UPSSSC Auditor and Assistant Accountant Admit Card 2026 Out",
+     "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPdUZNb2NWazd5WW9jb3lmVFRwVEZBd2ZzZzdYUXhyQ0RpT0NaRDRLSUpfWjlsQ2ZSaXFnV1oteEoxdzFpYmJQRXN6Y3Vpemw3NjhzOU9iUmRTU2pPUU9zcmlxcnk1anhzY2pONG9CUGE5aWI4U0RNQlNBRllaV2x0anN3?oc=5",
+     "source": "PW",
+     "date": "2026-12-16T10:30:44+00:00"
+    },
+    {
+     "title": "UPSSSC Auditor & Assistant Accountant Admit Card 2026 (OUT): Download Mains Hall Ticket PDF at upsssc.gov.in",
+     "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQYm00c0docmRPS3BYMWY4RWtzMEo3SDJWV0xBTU9MUFhQdTktTHpnQ3FVUVVHV04yam5Ja1lRbENCVWJNeG14MlQ0R2QzUmlIcjhwS3VucjRDaVZOU3BzLWVkSHRVemRac2h3UjJsUVRzbGFOZHBFa0psczJRbVF6NkdaM2F0dnNhY0tTRkZUVF8xM1VpRDNuT2lpT1BVSkNqa3dVdzcxeUhzUVlxanN1bVVEbEpvOUZxbzMxeEFyZTBnVjRLQ3NYbHpUTjM1Mm5zMHlKYnJRLVVfRTlyY3R5ZVBKX29Gc0txRkZmVUU2Y3A3OTdoWHdMLUF3czZvNm1J0gGHAkFVX3lxTE9NbWlYX003YUJ4TGEwbVRadXdLUnFleFNQY1BXZTRabFNQb2xiWUFMRE5aZGhsSEROa0xUWEdCekFlS1BjdWgyZm9lOTFlN1owbWw4T0ROWWh1aDNoRDdxaWF0UV9tSnBDYXE1QlNFV1l0N1JsbWFpcXR2a3RpM3JYOUlEZ014aUY2TThXVjZSSHZCckI1VWZhZkl4elhkMTJacktlNFp5TXhEWUNJNEo0emhUeUpjeGdfWnBlZzlnbUFkNXZXNHprejJBS0hzc3pReVhoSm9GNVl5MjlTUmdTTS1teXVkQnVwcUJ1M2g5UEFZQVVsWEVMUUJZZlljOUpPNndzYmpN?oc=5",
+     "source": "Jagran Josh",
+     "date": "2026-12-16T09:55:17+00:00"
+    },
+    {
+     "title": "UPSSSC Fireman Admit Card 2026 Out, Download Vidhan Bhawan Rakshak & Agnirakshak Mains Hall Ticket",
+     "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5tN19pVjJPN0JxM2tJLXIwa1R2RU9taE9LcEQtYkNxZy1hZ2JNZC1kQXF2UHZKdUNGdk1hMm16aHd3TWpWUVhWbzVGeXZaQ29GWC1zeWdhQk1aa3cxMXQ0WlF5WDZfRTlnbEdjOTd4dWRuZw?oc=5",
+     "source": "Adda247",
+     "date": "2026-12-16T09:44:29+00:00"
+    },
+    {
+     "title": "UPSC EPFO APFC Preparation Tips 2026, Check Study Plan and Strategy",
+     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE92WjFjMF80MHVWR2VqdkdNRGJiaXctcWdHbVdPdTBvMmxINFluZXdnVlVvcVhPV0NEZWJpdHJBQ2pWbjJPalExTGt2NlBOQTlYbGJObVFXc2ZSc3lYNnAyQXE0MkYyNGhROVJfV1JaNVhFZW5hc2c?oc=5",
+     "source": "Adda247",
+     "date": "2026-12-16T09:27:33+00:00"
+    },
+    {
+     "title": "UPSSSC Auditor and Assistant Accountant Admit Card 2026 Out, Download Hall Ticket",
+     "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPZzlYU2RMVzljSTRrZGNFc1BZUDd4bXNKMzhhSkM2REwwSEVMbEh5X255SHpGSnc1T2xFZXNJcFdDN292MmdFY1JWSlhxeDdLbXFST0F6eTMwTlpBRmItMWtJZmpleUh6TWxIVFdFUktZNVQyWXVNSlY1VlI4R1Jwcjk0UUx0eFpPM2NQZmRkMTc?oc=5",
+     "source": "Career Power",
+     "date": "2026-12-16T08:35:12+00:00"
+    },
+    {
+     "title": "NMMS Maharashtra 2026-27 - Admit Card Out, Exam Date, Answer Key, Result",
+     "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA3MGxhVngxTjEwbWpLaG1NM0hDOHVQQ2ozT0trZXA2Z1hET1RvWDZ1Zld6VnNVdnp0VWh6MFJFSDByQk5wbmRBbGl6T0huYXBVbmJqVnFXRldQaUgwRHZZR1Y4c1hyUQ?oc=5",
+     "source": "Careers360",
+     "date": "2026-12-15T22:42:00+00:00"
+    },
+    {
+     "title": "UPSC Opens CDS (I) 2027: 451 Officer Vacancies Across Army, Navy and Air Force",
+     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNR2ZLZzU1NTFEUW43WFZVVjRwcUk2OHRWVUVUaXpVaHh5SzNGRHd6Mm1rUzEzdmRycERJM3FQdjMxX040ZDQ2Y0xyZ2c4bEZqc1pyYVJ1U2pUNklkUmZDcEdUUUJtb01DUjNhZUVJLVZIS1pIWlRlZ2dmME9fdnhidjJ1N2xkY29CaVYzTEE0amFKYVBQa0xYQ05hZ25rLWptbC10aHZrVHZSOHZpZFBvZFplUdIBuAFBVV95cUxQcHdpSVJUYTRseHdfN0FVLTNZZ2NQUlZJM1pxUUxMRWpvSldnaDM5czJWZjBQb2s3SkVpM21raG5UQWg0MW9JQ3IyUmlBT0ZLSDFiLXExU2lleFBaU1d4bVZPVzEyZHNHeWI2cXUxT08yc2ZPQkpjZlRsaXFVZTVPdFdwUlBvbzhDY04yYkowSGZPRUhtQU42OXZjQ0wya1l0dmpVS1RMeVcyX3hfVW9fZjhyaVV1WnR3?oc=5",
+     "source": "Mathrubhumi English",
+     "date": "2026-12-15T13:57:18+00:00"
+    },
+    {
+     "title": "SSC Departmental Typing and Stenographer Skill Test 2026, Exam Date and Application Form",
+     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPS19tbHRQZjBtUkVnYmdZcXdOak50RWNCS09hX3VmWF9Benk5OFROX3hDcnpsZVhwZ3dGTGlGMEVweHFPR1Z1bklNNlVmZDJlX3AzVWhZVXBVRGxkSmFFakdzUEkzODktUTNTY3U2RDRLRThoUHBQOWJDYjUxbUtLUGljVldvM1VKNkhheDRFMmJEM1I0bGc?oc=5",
+     "source": "Adda247",
+     "date": "2026-12-15T13:42:43+00:00"
+    },
+    {
+     "title": "UPSC Recruitment 2026, Apply for 8 Posts Online",
+     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5welNFTS1PUnMzWVJDVlVQY2xSeC00dU5zY3RLTURnVEJJTjJpc1hFemlESnY1VlpxVFA3cHhmTXhobHIzOE95NUh1Tlg0U0xzdVNEN29DWW4zUUdHeUYxSk0wX2Vqc2s5VlYw?oc=5",
+     "source": "PW",
+     "date": "2026-12-15T13:10:11+00:00"
+    },
+    {
+     "title": "UPSC NDA 2027 Notification Released: Exam date, vacancies, salary and eligibility",
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNZjVpNE5zMTFXRWpVTEFDTUVNa2VUOXNhcFNTNlVBSWNjRVZqa0NwZnd0NVdyb2dWLWsxTlhlVm1SUWZ0MnMyN21kdndsMjNTM3F4MmVPM1hmSWpUM0dYUlp0VHhITVRKeV9wNGt6MjhlSXRfbFFOSWRha3VlNzJVckwxekdJVUhNMzQtWGVLMTY5WW0yVGZpSmRNRzV2d09BZVAwWDlrajBiUFg0LVo0TdIBtgFBVV95cUxOZzdTTElsNm1ma0FkVmRFOHVYUmVNNVpRTjlzZGJHRVJneGxlQTgydVFlR3ZvcTU2andncDFYQjRIRmt2YTEyZmtDSl9YUmNVTVNNb2NGNFY5N1NvN2lieWUzQ0tRQ3lpdWlGcjc1NnJaZ1NyMXpDRlV5VHVYMnBJLWhIdVJhSHZpYzRDSExxZ0Y3UkJtMnd6cTJ0SXg2Ym9VRi1VbVA5VG1OT2ZwMEM4SlRvWUotZw?oc=5",
+     "source": "Mathrubhumi English",
+     "date": "2026-12-15T13:09:49+00:00"
+    },
+    {
+     "title": "IBPS RRB PO Admit Card 2026 Out @ibps.in For Mains Exam, Download Hall Ticket and Exam Schedule",
+     "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9pYmFyYjZDTDhTaFhSclVySUdYblFGRjJPQW1lSWRKUlNSQkhMTjZ0aXVvbFF6THp6SlRaSktXZFp6LThMY01BZ2JSZFVWMV81UG5kdFNQczcyaDlYQVhhaVJQUFBhOWJsc1ZQbEU5UFdMdUV0Y3ZRQg?oc=5",
+     "source": "Adda247",
+     "date": "2026-12-15T13:04:00+00:00"
+    },
+    {
+     "title": "Current Affairs for 15 December 2026",
+     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9HZFhDWk9EYVd2cFJudm1jTHNNcjhXVW5NeHY4TFlrZ1pnUDQ2RTBKWVk0WWVvenNrRk0xelhFRGgxYkkzY1NCenpYQk1XaWlGSkFmSnQwS2xHdVRJSHlvYWJpVkowcGg1UjRvZTVPVlY3amll?oc=5",
+     "source": "Sanskriti IAS",
+     "date": "2026-12-15T10:05:20+00:00"
+    },
+    {
+     "title": "UPSC Direct Recruitment 2026 Out: Apply Online by 1 January 2027",
+     "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE50UzduaE9nZ3JCY3YtTlp3aVp4ZFFNTTdnR0ZqZkVWYVNIMWVqNHY2ZHhvRS0wb0gxSG9adzZvUzBiLTdkUklmWGRIZ1pmRmlQSmV3eGFZTUlMYWstUmZrRXV3Njk3UnpraWZv?oc=5",
+     "source": "PW",
+     "date": "2026-12-15T09:14:54+00:00"
+    },
+    {
+     "title": "APPSC Assistant Professor Hall Ticket 2026 Out, Download Admit Card PDF",
+     "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5fQ2Y3SWtzc1VRbklyMHAxY2g2S3paSU4wTzlYY1RMMjlINXZsZVhGQlg2NU9tZXhtbkk0QkkwUjFPTklRdC1nbDEzVV9wU2lHdTZqdUgyZjN2YlB5WmszdjBmcjNabkdyMjhOaUJfNzZxbGVYYkFJRjFXd21FWk0?oc=5",
+     "source": "Career Power",
+     "date": "2026-12-15T08:00:00+00:00"
+    },
+    {
+     "title": "TSLPRB TG Constable Hall Ticket 2026 Out, Direct Download Link, Exam on 20 Dec",
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNTWY3Umc5cG5RS2xXTDMwWHc4bmJBc3dkOW5vbjZuTzhfTmJvR05Xb0c1SmpEYzBhZ3FmTk1vb1hZYnQ3TzNzVmx6b01uN2I1YUJTMmx6Y1lCTWYyODZwZUJnR3VzYkhPTnVYRWxxbjVRVENQNFJ4SGkyUWhJZXNFSg?oc=5",
+     "source": "Career Power",
+     "date": "2026-12-15T08:00:00+00:00"
+    },
+    {
+     "title": "RVUNL Admit Card 2026 Out for Junior Assistant Posts, Hall Ticket Download Link Here",
+     "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1vSzM5Y1ZxWXF1dmRsTm1QODF2UHViM0tNTTN4UVJHWXlrU3FMQUJNbUF5UF9XdDJGTXZsa1FLM1lzR01lVWtuRTRhS3dYdnpRaEtLMnlhV3JUSTl6ZnlvN1Y3Zw?oc=5",
+     "source": "Career Power",
+     "date": "2026-12-15T08:00:00+00:00"
+    }
+   ]
+  },
+  "lectures": {
+   "label": "नवीन लेक्चर्स आणि कोर्सेस",
+   "items": [
+    {
+     "title": "DSHM Pharmacist Recruitment 2026 Out for 800 Posts, Apply Online Last Day Today",
+     "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1uc0lwMEZfM3BtSFVKSTJNRk1qajZYVkZNMldsdDYxbVpMTmdfdnNvNjRRekpLZVotWVRfT18tVjdXb0xvbHhFc1prYVUxTXlNNUNRdWNSMl9fTk5STlVvdmVCQm9XWWN3U0ZndjRJY0MzWmJXTTlDU3BYTDZLZw?oc=5",
+     "source": "Adda247",
+     "date": "2026-12-16T20:21:00+00:00"
+    },
+    {
+     "title": "Canada launches a free course to learn artificial intelligence in English and French with no prior experience required",
+     "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPVzBReU1QdDJJd0J3cmZvYmZsdlcyd0ZvaDdyRGwyVm1tbTN0bWh5XzBDa29Oc19yWlVRaDZPaDM4LXQzWk1XRlhBOVJTLUJTdGFMZEgyMXZid2lRbDRBcTdXd3BMQU9jZHlZdHAxVVEwYkV5bzNrUDkzNDBTWUM5MzY5R1BSaEZqNy0zbEZ2OGk3UE1La1pWcmtOOTRGaEN5MXN0YjJPV2RraFZObXBJR2xLSXlTV3lKd0NVeTJmcDRFaGUyQXZ2T0gwcXpOUWtGUkFwMzZDbUR4bnZWVGk0eHhmcUJ4ejVvLVU4?oc=5",
+     "source": "arabcanadanews.ca",
+     "date": "2026-12-16T13:26:12+00:00"
+    },
+    {
+     "title": "Free spoken Arabic course in UAE to help one million Gulf expats improve job prospects",
+     "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPdGRQMkxiWEpENDRMR3dCSmJJeVJRVlRObHJ6UjFsZEFJMjhMSklkMWx6Y3dTNnBDQ0JRUUo5a1RpQXFncWpoanR0WnVEbEZnN0g3Vk1vcVVZaXhlT0QyUkd4Vjh4azhXUWFmVGFQV1FlalJma1JseXBQclVUcU02alNrRFo1VmNkMUtabXZzS0RlQkZCUVFrZGFTMVZwTHVBTjhrRnRiVENkSUpTcVdWbEFUaW9YMmRRbUVOSktwZ23SAdABQVVfeXFMTS1hMUpFeTNrWktMT2JCRXd2SGhoaHN1SmVVUlVVYzY4UHJRY1BGYnNwb3VyOTBRc0d3SFRDeVRDX2lqOFk0U0NDTGpCM2dFVko5Y0VOamEySE9ZNkdfb2hDUTNsQk14NzN2dUoya1ZzMjUtUzNIODR1QmhZbmw0cWRRR3hGWUM2RGsxdlI2b0RJMm5sSGs4b1kzQ1k0eVpTRG1jWkdCanBzNHNNWGZDckxKbGtzVEZmZDlPZkRJNFRBa2FTN3ljVWkzLU9kc3Y3aw?oc=5",
+     "source": "Gulf News",
+     "date": "2026-12-16T09:02:22+00:00"
+    },
+    {
+     "title": "UP Free Tablet Yojana 2026: CM Yogi to Distribute 50,000+ Tablets in 4 Districts Today, Check Details",
+     "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNektsLVZ3a3M0NzBmenBRa19SbkhPdUZtRmtEMVhEUm9xMXVfMFBicFR4Z0tiZFgxMmhLWGduTm9rbm9iSS10QnQzRE9Za3djQ3RmNlVtc0pxZWh3RThqVENJZzZzQlgtZ2RHMjAwSjhySkFDWXdjWmg5cGZYclZtRWktZ3BKVGpnRE1feGZmVmFhc3NndU5mYmtoeGxSWS1vd2VKcEtzYlJPSnNQVWZsYTVtak1PZmxHWVZwREdJNkEzNE9pczFzNGRqWFp2bzV2TXJaakdfMjVnZkpObkpZa1Fib3hYb2drenBr0gHyAUFVX3lxTFB6TGs5dEZ3TW1lalB6WTZVa1Y1ZDMtWVlFVzVpNmUtVjdmQTh5NmxwRzlhcHBJc0U0QUtqMUtRZHFKa2thdUcxcWIxek83SW50RmUweUxyU3hNekVlVV9pNE52cF9jbUdPdTlLemhxTDNZU0VUTDNiakF6Qy1WVmc1dzQ3eDVJOEo2cHoxN3g2R090b1pWZkFXeWVYVmxBdVd3elA4R1ZMYWdHLTVhLWFjakFjMm5vWUF1UHhpZVl6MzJiMUJKNVJmMzRBNVM0ckUzYUUzT09HR2EtVkRWMTFtV1FobFBtZnNxVy1JdDkxb3ln?oc=5",
+     "source": "Jagran Josh",
+     "date": "2026-12-16T07:08:49+00:00"
+    },
+    {
+     "title": "Punjab Launches Career Sawer Portal For Free Career Counselling To 7.5 Lakh Students Across 3,669 Government",
+     "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPX2pLekdDMWl3X1pPTEQ3bFkyZUoxMGhLSDdtT2xpZDVvdzBYWEN5RVdaVDNWQndlLTg0cnNMc0sza1ZZdzVmRGZZNmZVWVNoSDJiWjBYMzE1aktuR0VzcWFMZFl4a3l1Ym43ODFkVFdwU1hJRHBLODMzTFFWaEh0NnpPVkp3cmM0aXJfWFhnTkhaX0w4ZW5BdUI0MVlxZnV5QXRfMHFZcGlhOFNmcThnMFU4bDNSamJGc2Z0dHU4UjZnQVZzb3QxUDlZVXdGY0NWTFdTbERBUEpyMzJOMUNjaHNjRjZLZklWVkNHdNIB8gFBVV95cUxQTnZfYWdwMVdwY0JENWkwMnN3dWpfT3Vob1Jfek1YQzNGTi04blN4Z25MX0JFc19DZ3Nmd2RVRmpBY3RKTGFqVGtORDY1d09DWldpY3k0ZWprX2lSZURDQUhnVW9sRVJZRmRGV2o2M0hScG9EXy0yRE51SnlkQmFoQlBXZGVHSDJfVnIwbWladm40ZEJnZTlwLXRsLW4weVBPYTdLVzhQZWYzWjV4bXBhMEJhYzlPN0RQTTUydjRsOGVLUXdmS0JfOUxlZlJ6Nml2UFRmZnNTWlJQVzhGQUNab3JzamxWX05qMGRWeU1HR1FqZw?oc=5",
+     "source": "Free Press Journal",
+     "date": "2026-12-16T03:05:59+00:00"
+    },
+    {
+     "title": "Canadian govt announces free AI skills course for Canadians",
+     "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNSHVlMGFlMFdNOVZnMk1FNTh6dW1ESTBFeTBLeWRjZG5MTVBpZGpqNmRPNkpQcWdkVFg5OGZEWUJTSnN2R2NDaGxwcVI4M2xsTHZGQkJqa1VVeDJLVVZXQWpTSmEydnlxamRRT1F0dEdCZmRnQnZkR2hzVXV2QTF5ZEI5YTNwbHIzTXgwWmF5NVBNdi1VdFRwNE5ITVV0VV91enZNeA?oc=5",
+     "source": "Telecompaper",
+     "date": "2026-12-15T23:23:15+00:00"
+    },
+    {
+     "title": "$3M going toward free textbook projects for post-secondary students: province",
+     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQVUJucjZPM1c5M1lDVDNadmU0b0NGTHZ6TWh6dU1zQUlkNWdrQlc1UHRXLUJPb1hPT3NHNUEtRGFXVWNnM0phb2J0SFNVdXprbVZpU3dGWVR3X3Jld3VsbnhyeWNtdTZJQk0ycW53d2RhbEJ6aHhBSWRWMTA3blNEWHNQaWVObW5lcjFKbU5UWEJQTVhoakdqVUtXMXV3ZVNQZnBaWkNscVJmVTYxaEJLTTRwVXo5UWM?oc=5",
+     "source": "CTV News",
+     "date": "2026-12-15T22:51:03+00:00"
+    },
+    {
+     "title": "Canada launches free course on how to use AI but not everyone is pleased",
+     "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBabFd6azNJY00tSzZLbVJ4aDZsT1R0Q1F6UVhxTkJ4UnlseE9pSVlVemJFS3JHaWZxcnZHUFJpSEtkSEdsUHdtVS1pYWZMSDIwa2JOVEw5dnVrN1J1aGIydWQtaTQ2dXNWeG1Sa2FlYw?oc=5",
+     "source": "Daily Hive",
+     "date": "2026-12-15T16:17:00+00:00"
+    },
+    {
+     "title": "UP CM KAMAL Yojana 2026, Benefits, Eligibility, Challenges, Features",
+     "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1nY2RKZjloMDRSLWxiei03cjNPSlE4RlBTUmxtT0dHSmtqeWgxZlI3RmtfQ19kYmF6N2w0TUhkeGE2c05DRXF5Vlh1RG0ycjI1MFhjQjRqNWZ5X3RJMnFOam1mMjAyd09RT2lBVGh6Zw?oc=5",
+     "source": "Vajiram & Ravi",
+     "date": "2026-12-15T08:00:00+00:00"
+    },
+    {
+     "title": "Canada launches free nationwide AI literacy course",
+     "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA3aWxVSnVObUZPVjhYMjJrTVlsOUdlbkUzd2lES1Zva2lLSmpfbmZiWTJUWnlfdVZ1b19NQUtJOVNTMlJrY0hkaVFNYWQtMi00dHBmLVpMdDllRUFlZ2wxcHFWelNlNEJKMmVLMA?oc=5",
+     "source": "Digital Watch Observatory",
+     "date": "2026-12-15T07:59:37+00:00"
+    },
+    {
+     "title": "OS-CIT Certificate Valid for Odisha Govt Jobs Join Adda247 Course",
+     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQanBhdjBCX1R5bXpCcEJIRzJ2RVMyX3FycGxqVDBkdlpablZmVTRGWFo1MXIyd2ZvWjRSQ0Zmd2EwTDRVSmJ6UlZnbFE1YUp6UHlQbG9NVmF3M2FtcmllRUdBSGdHOERFYWpTalU4cDZxekxxMXltRGVnUWQtaVVBcm0xMlRLZ3JTUnpn?oc=5",
+     "source": "Adda247",
+     "date": "2026-12-15T07:37:57+00:00"
+    },
+    {
+     "title": "Free course about Artificial Intelligence available to all Canadians",
+     "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPSmhsUlNSSFg3NEhlOHFKc29mQV96RDQ1Q0tjSGg5dVM1TWRBOUlqRlZYcjdFT0dSS1pWQ2Y1WFpsc2hFNG9Uemcta2xoSmZYQTN2ZDgwUVcxMG9iTzdpYUhZRjZsOF9lRGVLdmpOMW4yaUxVUlNCZ2pLVFEwU3NVMmwwRHgzbzVRd1lZUWR1dC1neVNiWmk3Z0lRM1dNaFpv?oc=5",
+     "source": "islandsocialtrends.ca",
+     "date": "2026-12-15T04:41:54+00:00"
+    },
+    {
+     "title": "$14.8 MILLION IN SUPPORT ANNOUNCED FOR YOUTH MENTAL HEALTH IN CANADA",
+     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOSjlCV0ExVlpEREZzamJacjlzYjYtUW5fckRDMWhISFA1S3hGQVlmU08ybUQySVllbEQ1Z3Y0TjgwNEMta1FfODZZUkRDYzJYUHR5NXBvMFc3bGdFZy1WY05Tai1jemhtQ0ZiOWJiY3pmWkRuSXdjZXY0T1NLeVBYNlZ3ZnJmVGRuZ2x6S0E4ZEplbzg0SkVISEpIb0p3dXhzbnJuTXRn?oc=5",
+     "source": "Turkville",
+     "date": "2026-12-15T03:55:59+00:00"
+    },
+    {
+     "title": "Ottawa launches free online course on AI fundamentals, job hunting & AI-generated misinformation",
+     "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOb2hURzlweEhqX09KWGptU2xMTmxtMnJsOVZiV05hQk83MjVaZ2lLdDUtNTQzVTlSaURDbkMyRDZhamFNYW00U1IyRnF3YTBZb2lOZFFvYmZ0a2llTVRDelZVSTQzUFE4a2hJeER4WDBRNTdscldnRHdZMW9xUEVWcXRjWWpYX1Nka1hNTVNkQVhhNklDaGp0UzdqNU1xd1dvZWluS09sUGF1RUNFdGF4NEhzSTNwak5UdklqQzk0SE9WXzJYeEZmUHlTVThqNTF0QzB0aE5OVVZSMGx50gFYQVVfeXFMTzIzY3lyUDcyZ0hTTjBqcjBYTERidk02b3MwdDdYQ2lnQ1E4MGNMZS1fY001eW9LZnBEVHc3SEhzTjlVdVlKYi1kV1NfaEpLSlRtcmNFc2V2Tg?oc=5",
+     "source": "Law360 Canada",
+     "date": "2026-12-14T21:29:54+00:00"
+    },
+    {
+     "title": "Federal Govt Launches Free Online AI Literacy Course",
+     "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNZkF3dGtQY01xQlp5RE5hVFBHNW0wcDB0cVZLSnpXcUNSSFZqWmhfRVBjbG85UkhuN1lQSk40QTJMbnNUTVRPb0FIeldYeHBlZUxzUFhFQTR3QnJVeWFLV2hIbWp2RkZzcVBvcXZBMFlIa0RDMzhNLVBOY0FhZEV4cWluUER6cTBqdm9rMElWMEhrUWNoTHowNWw5a2hWUmxyU1ZmekNfSk1OYzA4b2VodXh4eGFpM0hYSWtFS0ZWLUVhSDBvMzdoaGdTbW42OXhzajd5VA?oc=5",
+     "source": "CPAC",
+     "date": "2026-12-14T19:56:40+00:00"
+    },
+    {
+     "title": "Canada rolls out free online AI literacy training",
+     "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9yWVJNdXQxODVmamJRZ0gtUFhoQzV3Q1ZwcjNqY1VwLWpwcU9uR2owNDdhSzVHbDZLVkNrUjZQYVdMMFU2ZG00bUVmYm1FbE9tOUV1QXhSXzlnd19nR045Njg4NjVVeWc5MkNtelZTaFpsbHg2Mk0yY01tbkM?oc=5",
+     "source": "BetaKit",
+     "date": "2026-12-14T15:30:00+00:00"
+    },
+    {
+     "title": "Free Risk-Informed Urban Development Course 2026: GIZ and African Union Offering Free Online Training With Certificate (free participation & self-paced)",
+     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE94SHFQSHp4OW5GcF8tQ29RVmczVUExQnFmdHU2WHhNTjVwdWl3VG1leVg3azN2OEZ1d21RejE2Qi15SHRxa3FEUUpnY3g3UE5nbFVQN09BSnlNaFJYNWZWQmttQld2UEdyZW84RlZzTGdJa3hKZWc?oc=5",
+     "source": "Global South Opportunities",
+     "date": "2026-12-14T09:40:59+00:00"
+    },
+    {
+     "title": "AIAPGET 2026: Revised Counselling Dates OUT, Result, Cutoff & Question Paper",
+     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBBX2dHcTZKQ3pXbVM3dWdqZTR3UWRCVFcweHBXOS1xUXBFMkQ5cHVzenF6aDh0c2hqTnpwWl9vWVN1TFhjdlY5cVRFdG5KV0dVT2JDd3pkajQ2Sk1QR1I3ODlKWTlVR05zeTdLb3NR?oc=5",
+     "source": "Shiksha.com",
+     "date": "2026-12-14T08:00:00+00:00"
+    },
+    {
+     "title": "Canada launches free online AI course for residents",
+     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5jV1JGV1NiTVFzRVhmdWZnOWRVbERjd2hZb1Y4TVV2WE9sdDNGQWFiSi1YZkl6NGluWldpOUo0dEFNOWZqbVQ0dUM0VnpsUHNHSWVIbmZMS0NhSTllaWZIRmxEM0s5T0FzUjJTaUNGNTlncE5a?oc=5",
+     "source": "NOW Toronto",
+     "date": "2026-12-14T08:00:00+00:00"
+    },
+    {
+     "title": "Indian Army helicopter crashes in Jammu after losing contact with ATC, explosion heard? Government respond",
+     "link": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNYWNDcUU4a1ZSQlhoX1c5X2hSSmpqbWtYZzBTRUI0TEVPRFN2WTBBZFFOb3d4ak5RSnE3c2E2aTFtaHJHUUF2enZUSnNya2ZSOGVJSTNQUHN4UUFJT1ZhUHdPcW1KSTRDRXVjd3FuSkZhc3hXb1FWQ1dJRHktVXdOVjA1dEhzcnNnMzhDZVVDY3V2eEJKQlZkd0JCdzJoY3N0VHdZY0FkSjNXeW45MW12dkhteFk2R3VvclM1bVA3YUo1RVJYbFVLOU00WXl2Nlg1QlZ2eUNlN1ZDVmV2SW12SWtlWlpjbDRYQzJPTllGSERKRGFBM3pBZHlrZG9xN2p3TEw3ZEpEeXFrSS1zV3VRWklXY9IBjAJBVV95cUxNX3EzYXU2dWtjbWZVUTFLNEhubUxSWmViN2FRdmZmbVNGM0ZwZ2ZPSkFDZnYtLTJqUXE4bmtUM2x0R1NtdjJGV1hqa0dkVHdPQ3g5NUxGMnFVQk5CNy1qb24zcU9MNE56OW1tM2hDcWh3VDNGdzRvVE1RZmpoSzZsVEhKODVudWdsX0szUGdldDhxRXZUY3NjamlOelRQZHZ1anhGS2txYTRiUmxFc1U4TUtoUDJ0NHV2c0NiT1J1SWtoakVlYVZoYndzaWsyU1REN1lINVFDT00yUXFsdVpMSjJzdGR1ZW4tdkJxNEZSMFhpTzBNbHdHbUhPeEFOQy1vMDJ1LVNSWFItUzMx?oc=5",
+     "source": "The Economic Times",
+     "date": "2026-12-13T12:44:38+00:00"
+    },
+    {
+     "title": "UNDP Free Online Courses 2027:Learn Digital Transformation, AI and Data Governance at No Cost",
+     "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5HU3ppcE1GSDExQ0lYc1dNTGJBa2xUZTFQUGFzbUVHNFJMa3RnS3ltVlNpNm9ZRUxsNDZHMDY0cmtkcmpwdmNGVkxDQ2N1Z21rdFE0Q2RpYnNHYjdXVXRKWVhSekpFc3M2Tm1uOFNn?oc=5",
+     "source": "Global South Opportunities",
+     "date": "2026-12-13T08:00:48+00:00"
+    },
+    {
+     "title": "ISRO START 2027 free online course: Students can explore Moon missions, space science; check direct link,",
+     "link": "https://news.google.com/rss/articles/CBMimgJBVV95cUxPNEhNbXRURVl6cTNVMkdRZVlWd3Rsb3NmUmVhQjM5RFFkXzFJdVdVYTVFLUx5SFA4cmZpTVBzV2ptYU9wNmJIaXFTblBRZEVKbi1qQTBBX1ExMmpYcjJMd3g3SDZSM0ZVdEMwYVpuV0d0LWdKZ29UTWdZYi1WbGs2VThDVzlkcGI2V3pJLVBtMUR4WHZTZkU1Zi1nRmp6R0ZxMGVlQmlsN0k5SFZLbVZORTU4a1RGTnl5bHd5My02Y015UG51bFJaVVRydjk5NDl1dnBsZGZfS21zYzJ0b09wcUFZVlFuWjhacUNmekhlYUFGME9KTF96aTJVbFFybjBNS3dhVUZuaGs5SXpSNkNzQTl0OHdwTk5JWXfSAZ8CQVVfeXFMTUZmNU0zZlVRdDRLZFVxRjVNYjdYaVB1TEw0T1JEbEY3R2EwWUNRQnFFM1dOSy1Gc1NHY0JtZlV5dFZLZ2FOdEVBRnZRSV80LWdIMFBMWll1Nk1YUS1UXzAyOFRTNFMzSi1RRmhWNlB4YWs3ODdINHhETTZuTVZyN1ZJem5CV25PV0ljSGFacjcwSHVGSzhqRzdTbHRlalpiakJvUlJQSFFYbEZxVDlwdDkxSjJlM3hQUFI4SHlfWUpFenVsUzZEenQwSnFDbEo5SjVzdjR5QUNNd3lrLXpyOGRQZUtia1d4ekFGR1JoN2tmNUZQV3Q5T0lyNzlpTzF1WmhSeHE3WGo0eGhaRHZZR2xyNFl0eVlZc2lXWGR1aVE?oc=5",
+     "source": "The Economic Times",
+     "date": "2026-12-13T07:31:28+00:00"
+    },
+    {
+     "title": "TNRD Recruitment 2026, Out for 1999 Village Panchayat Secretary Posts District-Wise PDF",
+     "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE4tRDZFNHZFdzhCLWY1YzV6TjRsUWpVNWU4eTJxeU1tUDFQRW9GTHdBazNMcnF5eURnV0ExeGJSNG5vT2hyUVBaa2tKMmVMNDU1dF9NS1ZkTkpJX0R6UWNSd2RhRkxMdw?oc=5",
+     "source": "Adda247",
+     "date": "2026-12-12T08:00:00+00:00"
+    },
+    {
+     "title": "MP High Court Grants MBBS Seat To Student Denied Admission By Private Medical College, State Government To",
+     "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxNVGllWnFKVzZXX1RLZTd0cVZFcDJ2MGhuaEJEcF9sVGViNXdOZkZyYU8yOFVDZ3hzejEtMko5a3h5NXhpbXh6UGI4VTBJTUhfRHhOXzZDSHJPc2VXdlJHS1FpSFBBNHFqM1BzMlV2cTlRXzRnMmRoNWJrNzdHRk5HdFJ2S19maGw3TTEwc25HZjBZZlF6NGlOWTI3U3l0d29LaXhhVEdabjJ3cE9WWWFyejkzTk9rcUI3b0JkcjhmRWZxNTMyaXZkNXJNdUQzZk1SYl9McFJmR21WOXNXVGt5Y0xuUW55UlMzRU1fMGRhX0otNjd6Z0JzUzIxTdIBgAJBVV95cUxNTUo2WDhXOG5aaGxHUkc5RUVoWTZ3MkpReE4wbllMNHczTHhkdThRaXBkTFctU0xGZHdqNlYyYktBbjFFdThXaHBvVTNtX1NtbjZsX3FvSVJDWWROUHRWTllBajdtZlZOZVJCNWdKYmI4S3Z5RnpWR1NmNVRGd0loMnhqTHNQMkdhVjhQYVlaQzUtbTNYWmlQTGoxd0tBYnA3RDB4bmxxd0M0OF9hNTBwT3ZnN0NySXV6Z3FPX3haS3lmd3lUTHM0YnZpT0hOanI5U0Q3a2NaSUVqelk3RkpvaVJYajdCVHFySTFDclVxcTQ4c093XzdPa2hOSGVvN3Iy?oc=5",
+     "source": "Free Press Journal",
+     "date": "2026-12-11T22:30:00+00:00"
+    },
+    {
+     "title": "9 Free Medical Billing and Coding Courses | 2027",
+     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9PYlhkWU9JZ1VES1B4SXBFeDEyUlFRMk5MdmJPc1B4UzNSTk01OUpMNmpwZ01pTlFGMngxdkFlOG1nWnRhaFZPcVg0cHVUZkNIZHo4R0hacUZubkJ3SzVzdkxXQWMzZFliVEpyTC1TT3NnOHlW?oc=5",
+     "source": "Nurse.org",
+     "date": "2026-12-11T08:00:00+00:00"
+    }
+   ]
+  },
+  "career": {
+   "label": "करिअर आणि शिष्यवृत्ती",
+   "items": [
+    {
+     "title": "Telangana Releases Draft Policy on Intermediate Education Merger, Invites Public Suggestions Till December 31",
+     "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNaGRfTFM0SmpEdkwxOVdQY1BKd2tRNU51Yk14T0QyZWdmVzhlVzhyS2cwT3RTUDVXdFM5WkJBMTc4Y0p2Uy1oc3JCanhWdk9GNmdKb1pVa2JiVzJrQmFoUnZkTFM1c3c0TzE2M0pnM3FfbW5ndGd2bllGeDdOU0d2VXhOanZxVzhXQk9xbktpNjQ4aXVJWEFCQ1ZGcEttYmpKVlBGSEk5M0RmRHpDUFlQMldtQ2tsVno2X0VkS2dlQk1pdU9DOWF5NEJxNkwySGhxOTRDelFEd3RYdEM0ME12YjZtdVowSXVGanV0YXdnRkNOeDVtcV9relo5UFk?oc=5",
+     "source": "Sakshi Education",
+     "date": "2026-12-17T01:06:25+00:00"
+    },
+    {
+     "title": "Penn’s South Asia Center closes after over 60 years",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxONWQ3OE5lRklnQ1V1SlBZVGxhbHJZRzNpRGJScHJhNUJ5YkkzM28xREVSNHRGalpOQmgtX3hYY2tiNk5oRGwzczVBRFl5RmEtRy1LRDFhMUNPYzVCalBkRnBiWnpHd2dUTUpCNU5TYXVzVTdZMXZxZ25aUm9iZUhtYUozRUF6NFZudVFXNG05Qi1TWmt3Ym5sM3Vwdw?oc=5",
+     "source": "The Daily Pennsylvanian",
+     "date": "2026-12-16T18:47:30+00:00"
+    },
+    {
+     "title": "Scholarship Exam 2027 : शिष्यवृत्ती परीक्षेच्या अर्जासाठी विद्यार्थ्यांना आणखी संधी, ३१ डिसेंबरपर्यंत अर्ज करता येणार; परीक्षा २१ फेब्रुवारी २०२७ रोजी",
+     "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxORXRfd2d2MFhFZlpMMFBhX0R1eFZPa0dmTVBNY0tJbHdTRGVhTGxCNzBpdUJtaWVIMklpcldueWV1MVkyMmhuZHRuSW0zYmFtcVdvc0N1TVphdTNBbXlULXNNV3RHbDBHQ3llbjR2Rm9yUXJ1c0QwOWhSNUxJeTh3TklkV3pqT0dzcHhRbU5CLVAydXBXdEdtTnNKNEM4cHBvcGJPQ3FOQlBJdEFKMTBHY2NlZ2p2V2J4UHlSeGRia3FPdw?oc=5",
+     "source": "Esakal",
+     "date": "2026-12-16T17:54:35+00:00"
+    },
+    {
+     "title": "Scholarship Exam : शिष्यवृत्ती परीक्षेसाठी अर्ज भरण्यास अखेरची मुदतवाढ",
+     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNWFF6WHhYcU10ZzVYRFd4ZllHZXJHODRxaW03cFhmQ3pHcHRpRklQWk5yUWNRSzhxTkZyRnRMMkthdWxVMW14OVM5MlN0V3NFOEpxanhJd2czTGRyWXU5eklxZXd6X3hTMXFWSnV6VkNqUVpGRmtoS0F1MmJFeGcwQU5NVjhNdHhxZ05QblhLTnVhcjRtYzVpMlFGTzJpQQ?oc=5",
+     "source": "Deshdoot",
+     "date": "2026-12-16T15:58:32+00:00"
+    },
+    {
+     "title": "इयत्ता ४ थी व ७ वी शिष्यवृत्ती परीक्षेसाठी २३ डिसेंबरपर्यंत मुदतवाढ",
+     "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQYzdkN3RjVl9XLXd6OGVNOUxOdEd5eUJfNTRvWldOYk0zaW8yMmxCZXNvWGY4eV9QLVZ5NGx3eXJ3MWpYUHpfZWtLTkpxQXJrWlp0OHJFa2RlRTBLUGNZRjJHc3RLRkRJTzFxWENmeGxwckEtNV9qSTFpUkNvaUdpM0w2ZUxDMWh2bnRUV0wwNVRyb3EwT0xQSEYwbkFwRnh6bGlOc0hEQXBPcHFjelVHQkgyX1Y2RV9qN1RRSUI1clozMWx2YXVjbmJn?oc=5",
+     "source": "कोकणसाद LIVE",
+     "date": "2026-12-16T15:37:00+00:00"
+    },
+    {
+     "title": "BITS Pilani WILP, HCLTech Expand Partnership; Launch New B.Tech Programme in Computer Science & Intelligent Systems",
+     "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNdVFGamltbjlsdVBQU0U1RmZzeEFhSHdyNEItc2VSUy1VTExDdWFfU0lRd3hwX3hyOFlOOURKYmZQcEhkWkhicEJqRmZtZTY5REJ4ZWQtUTdsLVBnaVEyU3BWX3cwVUphQ2hMbjY4RnFQd1NoLVVrWTRyM0k4OURnSzBUNUNQMzBleHJWbGJUdmtFLUVWVHk3T2FaR2sxRktJNnoyY1RDTnhwQ3hycUxoS1RVWWRMTkljUGk4U25KcXdCS0otUlNSdlZPNXlCLW5udjNtajRiX2ZDQUxlWEVXTUtFd3Nra18wRXdFbkJMVnFtZHR0NUE?oc=5",
+     "source": "Entrepreneur India",
+     "date": "2026-12-16T13:14:00+00:00"
+    },
+    {
+     "title": "Rajmata Jijau Scholarship : मराठा समाजातील विद्यार्थिनींसाठी ‘राजमाता जिजाऊ शिष्यवृत्ती योजना’ लागू; शासन निर्णय जारी...",
+     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNTEJHZmIzSC15X3VEdWpFN0RTUWw2NDlhV2dQaF9pMnJNZWp5cklTX29nd1BoS081MmRxTGdyVmtyZFBGbUNWVzl2b1RTT3ZMQm5nWFMyRFZnaFdnNjQxZ21FWnBYemdORk96Z3pvMzBqbkV0b0FyUlY5M2J6QjE4dVZlOVBUUWNRTk43ZVNvMHJSZURKOXdmNVdORHhtMVNzakhXekVFTjhOV01YVkIwSmE5V25mRUduNThyMW1B0gHLAUFVX3lxTE9YbXFTalpSNHJYcTJ6UmQxaEtMYVRHOWhkcG9fSU9fXy1na0dybWkxX0NaVzhYdlB6RVJMR1BEYlhmMnFmYWZXaHlGeHlGTXBhc1ZWVzhNLTBFNkVZM3pCdWxVUmZ3LXUyTTM3YmFWSzdsVmZzX3UycXlOVHI1WjJ6RE0yRkZmTmxIQjJYSDZXbTdVTXROTXcxNFdGaFBzS1BmYnNKdjlKM0N2MFJEQTRXLXZoV1RaR091VzhjMDFzWWpmQ2NPQ1g4cnJn?oc=5",
+     "source": "Sarkarnama",
+     "date": "2026-12-16T13:06:21+00:00"
+    },
+    {
+     "title": "University admissions: Focus on job prospects rather than just attracting applicants.",
+     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPQWZiZzhtNGQxUWFmMTlUTmZJQi1FNm5ZUjRESk9sRWlGMTFXTmNjT3VwNGd6bDU3TXhaQm45Q0VzNW5MZk4yUXdkYWJPYWhFSEF3UFZmWFBiUzBqekRmenJ6c2pVVEQzdHlRSkUtcjMzQkFjYXNDazgzbzNMQlF0ZUlsRlNldGhXdHZsejVYQXB4ekltVXY4aldxX0dSSjIzSGV5UFk0VQ?oc=5",
+     "source": "Vietnam.vn",
+     "date": "2026-12-16T12:03:39+00:00"
+    },
+    {
+     "title": "Sectoral task forces shape new academic programmes at IITs and IIMs",
+     "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOUTF5OVM2a3M4dUo5WV8tOGxya1lTMlBTSk43QTVCa0d6RzlyLWFlXzE2amp5VEh3cmRSeUs4cFJ0R25FSExFUHpSUFp1MWR4R0h3NDFhRDdHS294cWg3X2d5X1djbjU3NWRiM0dXQ0s3b1pZRzVHbzg4WmtleklOYklKWHV5bDFPd1k3WXZob0g4bjhWZ1lFVmd3?oc=5",
+     "source": "FlipItMoney",
+     "date": "2026-12-16T10:47:59+00:00"
+    },
+    {
+     "title": "CHSE Odisha Plus Two Admit Card 2027 Out: Schools asked to verify candidate details before distribution",
+     "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOMEZqbU1ITFJMRU94NDVGOHVHOG5QYWhmYW5BZWs2QmdHTHV6bjBqd0ZtVUxSSmNyMVJuVWZsckZkamdvTi1XY0JNWG8yTjc3VlRjOTdMb2pnMjNfdUFFa2ZfdERVUlRWQ1kxQzB2VGhqelEzUmNOcWx4Tm1rTTRlVkRDeHgtM3RzZkdJVFBtN3d6WlNpX2NadW5EelE5V0t5a0NFWHBtSG00RGs4UmFTMGtoN3BPWExsd1JMQ09pT2dVYXI2dW4yVW5Zbjc1c0I4aDRaRVBmbmVjTFU2MjR2WGJUZHJtNHgtM0Nwc9IB8gFBVV95cUxQWmE0Yng3c2FkMjhCMWd4OVBtV0pPSEhiZE0wSVNZTmJEV0l4NC1Vd2hxUklLYmJFYXJrUFFoZVdqQTBqSFhKNEtCZzdlb2ZnSHNucDROQzh0bDVrOU9idDRwMzNUUW44a2lSQTJFX0RJdnZuQmsxYTQtTVkzN3NjbXpvby1XMnZ4M0p4ZmwxOUt4dXZVZUp3T254a3ZYbTI4OFBzZXFOTE9fWnV4OEhqbnFUZVYwMWIybUxGeDR1aHlyMkdscktPaE9lWHVldm1rV1Y3X1ZkRTBZbVZjSVFfUktmQTV2eWdjMnVzTHNwTlVxdw?oc=5",
+     "source": "Careers360",
+     "date": "2026-12-16T10:40:13+00:00"
+    },
+    {
+     "title": "Centre's sectoral task forces guide new academic programmes at IITs, IIMs",
+     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNVTViQzNxVjM5NEZCaGhBajd0QzRLYzVYclktWUR0Uk1lbEJuaVcxcGdjMmVlRWlJMEdXbmlQSEZSaEV6Q1NUbzZ4ZDc0YjlwYWxnX2NlWndSdUg5SDN6T1A2ejA3ckt3SFVvWE9LaC1TWUNRM0l4N2tnMzhxMF9mbGNvSEJla3ZRdWIzM19VVVlOdk9TRE5HaUdwVWEzZkZmMGE3bDVSOHB3QTlhTURHaGVYc3VPcFJJSmxaeHB30gHDAUFVX3lxTE1MWjFFMmp4d2xIWlZkbS1TV21QOUtRcnRKdUhpU3ZBRGwwdjBQU0FzVDhMMDI1aW9jVFJkcFFXVDhOQzkwbDFRWFVob0doV25rMUJfNXotSXg5cTlfRFA0REFwOHFTNjlDZDBBZG8zUTJ3em1RNHJraktpN1RkdEh1dEpGXzVGcmtYUXVKSWJNRHN2b0lYQnl5U09KZGNKc2Utbk56aE5EZUotX21GLXZCMnFWSHRDTU00Rnl4OE12ZkEyaw?oc=5",
+     "source": "Business Standard",
+     "date": "2026-12-16T10:03:08+00:00"
+    },
+    {
+     "title": "BITS Pilani WILP collaborates with HCLTech to launch B.Tech programs in CS and Intelligent Systems | Hindustan Times",
+     "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNTlVuaHNsYUlnZ0ZWQlhCTXVCa1E1R056eTB1eE1icXVDa1RtNXVXa0dfRnhYN1RCZElWZV93WmZuSDR2RkhSbW1OSW44VXBwRGlQaE1obHJLekl1d2xySzQtdmYwckVQM2d1dXc2OXpHa2ZXUGxOak9BM2g2ang1VmROcW83aWdVWWNYMVN6MDRZal9Nb3lqTmRTNUxPRVVSWkl2Ync5cnl6Mm5mdmJkYVpEdG4xUmJWanlZdHNMbXZYalJnWUphSUFscS0wNEVmTndBcFBoUlNZS3o0U2kyZTBsMk0tczdhT3hjenVnOHZsRkxtQW44UGhsRENMaG9o0gGGAkFVX3lxTE5sYTBqY003T0h4ZjBCNk9PaHhuMWgyNTVhendINnBUWWpwOERuTVB5Q3Y5NndBUXRaa0dUdElvX1pQakMyZlo1cGZ3OF9LY0dQaGxPVm5DS1U1RWRpcElLRnB5MlJjZUdTX2lETXNUNDVUVkJHc0I1ZEpmNjJ0UnUxa0N3MlQ0SHhOREFkdlhrTkthU2VMOHo5MmhXcTRVMGZVY2o4YjBySzByY3dVaC1QeTdoOXdKWWdIYmhlc0c5YVFzZlpwWUtMVWJTOEJoYkZhMmlOUVB3VUprblppVjFvSjV1X2xteHZReWF2THZLZzA0UmlrMHFLODg5X2ZXcHllMXh4aGc?oc=5",
+     "source": "Hindustan Times",
+     "date": "2026-12-16T08:36:49+00:00"
+    },
+    {
+     "title": "Eastern Railway Apprentice Recruitment 2026: Apply for 3304 posts at rrcer.org, details here | Hindustan Times",
+     "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNSkN4WmYza2RNUFZuVmxKV1ViNy0xN050TFhNcHd4RHNua2RKWmszeE1odWc1M05LTF93a3hvQnFkekQ2bHM2VlJxTkd5ZU5MTllQZVJpWGc5M3I2Y25rMjJnZ2FqLTNMamViNTJOYkM1TXNELTcyWGhjdXVPX1JvWVhqOGRfM1JNSHZWYWNjSHlRa0hhMVlZcEhJUXRoX0JYcllENzBZYm5RUEp3ZnJVSUljendUWWplLUdrS180cXdOb3pwOVhCaHRrTVBqRGYxS0hVQnB2LXFLS182eDdlMnlxZjZHTHJJdHBtNWdIQTRJYzVlbGx2RWFPYU3SAYICQVVfeXFMTW1CR1YwQWl2V0loWVVwbjZzY0dCSElCZlpfQzg3TU9uVXFFYjJlaUFTS3N0ckZkODBIUVoyc1pxSk56UGFicHdKQ0JjOEh4RHZ5c2w3STVReFNmRnNhc3ltRTJrYTVuVUt4eThrbllQQVcwOXJ4WmR4U0JFRmI2cEJ3cTExbHJXSHYyY0d0Sm9DQzVJbGJiMXZGTWxZb21aRjMzWXBVLXJGZzRnRzgwUzZKaG9XOUMtOUNWcTZHRkFwb3RvbC1QMk1ZbmlFcjcyM285cEdLSEl2bThFOEVNS1loVFBETU03cVFRZWhweld5UG90RXUzUld6M3AtT0xwR25n?oc=5",
+     "source": "Hindustan Times",
+     "date": "2026-12-16T07:59:38+00:00"
+    },
+    {
+     "title": "JKBOSE 12th Result 2026 Winter Zone expected to be released in January; Here's how to check JK Board 12 Result Roll Number-Wise",
+     "link": "https://news.google.com/rss/articles/CBMinAJBVV95cUxNSFFXUDNseER1YU5pYXJMcTc1WWFwaVdTWkxZNy1qQkcxNlhiUEZTS2prV0h2UTVWak5XN2F4OXhMbnBmckVNMU4xTWQ1ZGdvWFBTekt1NS12U0c3ZUVpVnNuNmNHN3ZFU0VTVHhIaE16Qk95Y0RhdzdSV2lRVnFMZ2RnemtYbUdRcVhFaDRFbTlUc0x5OWM0bmRrQTk0RnRseUVldHN0UHVLVVBackNzQ0NaZmxtT0NCTWtQUmx3Sm5tZ0Zibkg1eDZFanVDNWhIeDdSaFozWE1zMUgySGUteGl3bG0yR0ItSlVTT0NDVHNSc2FpRVNCN1VUYjE0MkNRbkhzZzNYcTY0SjM4ZHIyYXhKYW4ycDMwV2hWX9IBnAJBVV95cUxNSFFXUDNseER1YU5pYXJMcTc1WWFwaVdTWkxZNy1qQkcxNlhiUEZTS2prV0h2UTVWak5XN2F4OXhMbnBmckVNMU4xTWQ1ZGdvWFBTekt1NS12U0c3ZUVpVnNuNmNHN3ZFU0VTVHhIaE16Qk95Y0RhdzdSV2lRVnFMZ2RnemtYbUdRcVhFaDRFbTlUc0x5OWM0bmRrQTk0RnRseUVldHN0UHVLVVBackNzQ0NaZmxtT0NCTWtQUmx3Sm5tZ0Zibkg1eDZFanVDNWhIeDdSaFozWE1zMUgySGUteGl3bG0yR0ItSlVTT0NDVHNSc2FpRVNCN1VUYjE0MkNRbkhzZzNYcTY0SjM4ZHIyYXhKYW4ycDMwV2hWXw?oc=5",
+     "source": "Education Times",
+     "date": "2026-12-16T07:15:00+00:00"
+    },
+    {
+     "title": "Assam govt partners with PhysicsWallah to provide NEET, JEE and board exam coaching to classes 9–12 students | Education",
+     "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPT2l0T2RPaS1ZVk1jSUJxUmY0c3dRLUxBYzFJemwtWTcwX2l4QWRvMkw5b21YNnkzLVJaWFgzbVVzY2VfSWdMeWdrM3M2VndtTjhqLXpaMHlVanpyVmdCcEZzMzVsT2pDaGJxZ29rMjhmb2JxMDc2NElNdzBDMTVXTjYzR3JxamY4WnhiWFhMUFUtZ2E5UnAwb2ZGOUFlRHRLdWtpSkRRVkZCZ0hZa0RNbXZSNVQ0bDR4N3RjSWl1QnA4bk1wMXg3TXdyakE4ZWJUZE5YMHBiNWY3d3ZaZWhMU2xVV1Y3VnVGNlViRmJld2JEakJEWHRLd1Z2MFh5QjlPaFVGTtIBigJBVV95cUxPUzV3bE9ndWFXbXc0YXl2Q1F3ckhSYjJYa0hDek5CZVN6T0MtLVZzUV9penZMdGhVSG95ekIyVHhsUEE4SG5vcmFNRzFsNm40VHA0RWpUZDJlTXBDLXEwS0s2WWN0WmhHeDA1R2NxWHNDaVJiVEQ3OVJsemp4dVhiQVFpM3dvSjl5enlFU2lxQkZpTFlXdGJYWHBJSDlOWjdQb19TYmJTWG1TMUo5N0h4cmMxOW1pbGViQ1p2ZTdfcUxPdmlqcVdXRDNVcHVJcjM2eS15Y2k5MFpLWWg0MHA5bFNCWHk2WlBoOUl5VUlielBIZFVIVXY5UTkyYng0Q25yVGNpelhQV1Vwdw?oc=5",
+     "source": "Hindustan Times",
+     "date": "2026-12-16T07:04:48+00:00"
+    },
+    {
+     "title": "UBSE Datesheet 2027: Uttarakhand Board Class 10, 12 timetable released at ubse.uk.gov.in, check dates here | Hindustan Times",
+     "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQN1plcnQ0N3NkX1lKb3ZQOVloNGY4QjBzZVZ0NTFfSHgyRjUzdHFQYWxNQ3RVTTg3MGxYR3QxRDd0SVNDem5Sc2dFU1h1Q0RickNLQmtQWWRRaU9SZjVwZTNFWjZqTDhZekxtMkhOZEVZWlQyekhSS0dCaUJGQ1czTVFkak9DaWFRNURNaWtCZ0ROT3c1NTFvZkN2TE1PcEpjZnYzVkw4Wm52UUt1VkhWRERCMmRVOEhNTDZDTUt4RS12c3JOQXNqRFpnOXZjR2IyMFdybVU4QkwxenNyVXlGQ1pIQkVFZmlXUDAwSTdUeG1ua01WUm1uXzlQY2VQd1JLZ1lMWWhJc0TSAY4CQVVfeXFMT2dTdWUxQ09mUmdEQmVoX0tvTFh0WHFIc3M4TnNkWk9Nd0lPaXVDMmxJejVuTF82ckNxbE1Qb0hjSjM5aExTbmM5aHRBMnlpSzZjbXVBdk1UQTkyX1VlMVItd0ZFOWJIRDhsY2Z0VHBJWk1XdjRXd0lJRHBZWmJVcnUycnJEVTBlSktDbHJ4QjZjU2VPeVVjckNnMHliLXgxQ01FaDdxQ2FPM3BLYXV6NXVIMzFIcXFaOGRBTmdOME5JNXV1RC1sTlNTb19YZjREYmM1bmpac2dhc3VrTHVtdEpfUTVlN2pMeUdGMUJOT1dVaWZySFJmOV9JbjdDU1JpaGZranUtdjc3R1FUTEF3?oc=5",
+     "source": "Hindustan Times",
+     "date": "2026-12-16T05:56:30+00:00"
+    },
+    {
+     "title": "UP Board proposes 11 new-age technology courses for Classes 9-12, including robotics, drones and 3D printing | Education",
+     "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxOaHd2OWd4T251MHF5eHF2blJsSE9GM2RVOTM3SlpJRGxwTTNJUTZnRUlRc2MzN0FYVlBHREpVZHRYLU5IMnVybFZ0MGVMTGwtdmJ1VHNMV3VYNHVFUHBCbjFMUmREbEsxb0JWaDJhb3g0SkNlSzUwRjhybk5TQzFlWXBHeDF3bi1TcXhaZzJGQXFwdzFDdVhyTjVDeV9wc2J5VVNyU1FDam5IQmRoYjNMbzc4aks0RGhfSk96YVpabDU3YU1GSXNTYjNnZnoyNUpVOE5tMEFkTHpnejJnRExPakhvWjRNelNmYmt1dHU1cVNuc01qdF9TRTlwcll6aG9RUW9J0gGIAkFVX3lxTE1uQ2s3TEFNZVM5VXFWZ0ZYVVdpVnpVblprS2NaTUNhTnd1emVickhYNVloaU0zSUVkekw0OW44ZERCN2NQcXlRaTRzbTh1Mk9VZW92QUdrcG91SnlKaFNrVUdEUENrOFhUYlAwcElEMmdqYS1JUDl2dXhpM1Y5TGxVc2tmeGIwMG5iS2pSTTRSUlVLcHB5dlBOejFiZFpJdE4wdXIzS3FYYmhITF83Q1JUV05oTDVYT0hiVjBOVnk0SE1UaVVjNkt6eUxQdno0MnltbjA2Z1ZOd2VqeF9hNHA2M1FjaFU5REpXVnFRclA5NklTY0VCS0FlV2oyZnFnWm1rVWhvRWNlSA?oc=5",
+     "source": "Hindustan Times",
+     "date": "2026-12-16T04:50:29+00:00"
+    },
+    {
+     "title": "HNBGU Student Intern Recruitment 2026 – Apply Online",
+     "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPQ2RKUE5BVjk3bkxPd1BTeWlxWkFjbkQ0X0ZBSGM0RTF1QU95REZJZG82WHlETU9BeVB0S2t0bU5jZWJPajRwdS1WSzJ6M25XY2NOOG84MnlPbS05RmNXTERWWlMzeE4tQXVRY0lZQjdiZ1cxTXZaUEVONFkxRDIxX0ZmSzh4NTQ1SWVn?oc=5",
+     "source": "FreeJobAlert.Com",
+     "date": "2026-12-16T04:10:20+00:00"
+    },
+    {
+     "title": "Keralam's AI-based entrance coaching now at Lakshadweep | Competitive Exams",
+     "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOV0hZY2E3UXRpYmlNaEMxSFdMalBmUXZYa0ZmX01QRWhLZnJEZlAtcFNTaUtMRk1ucDd6dWdRZS1FcjlGazhKT2pHdlgwcWhCYzZ4V1F4WmFjLV83bERkTEpTX3Q3aV9yZDB2UEJrUFg2ZlhfYk5taXV6UVA3WHotLTBnRnBpdU92Y0NrcGp6QmdVM05yU0c3QjA0elgwZXVKQl9KbGxHWFNSb05xbWR1WHZHZkdLLWdSdVJrVHl3Y2ttdkQ1Q1MyMXNnNUxkSk3SAdQBQVVfeXFMTWpYUmdnSVM5ZkpSX3RyZ2lOdnBEeWR0MUV1V0ROZnFaWlk0b1ZuRjAxN0xtX2tmSHRNZnBBSkNReE11SjVOVzVDSUplbEVCcVJ4cVV6elZxb19OdXJqbmdMUEFnSVFKSnZxN1F3NmEwbjVOYlkxNkxkVWd2ZVF3ZDk4a0NtMTZia240akFFaDg1RzlLcXZuZGRNcE1RRHJiblBzTVFDbE5rYVBvMHJ6RDY1ODRBaUdZQWlPa3FrV2xHWDhjWGVCM1pENnVHYm1VVkwzcjI?oc=5",
+     "source": "Hindustan Times",
+     "date": "2026-12-16T04:09:15+00:00"
+    },
+    {
+     "title": "J-K Class 10 results: Girls outshine boys with over 87 pass percentage | Hindustan Times",
+     "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNNzhlN3ZDQUUyUlFuanVsZ2l5c08yMl9ZR0U1ZV9CYXZqM3l2bUtVdUkxSmtLUVJHYWNLSVFjdlJyY0E4UjNJRGViakV5SUI5c3d3X1dQNjA4ZmI0MlhTeklJejFtVGZ1cHJMM0hVajJwcEF5ZUN4Wm01LXotUXNwWVRRU0NTdFBkRS1CUkM5dE51WUxQN1k2M3A5SFloR3RvMTFvTkRPSkI4MzFyN1AzNUdnUWNYTFEwclAtQ1RacXVFZkxyeGdPeGVWc2tFN0F0QjdQLVU0THgyUdIB3wFBVV95cUxPQzdzcVNHWjBFaWR6cFhsOFBIOWlZLTlBeDVRenpPeHhMUTRfcUNGbnpfcV9PUXlsLUVZdXM5dVJTd2JRU2YxNVVKWkU3NUx2bHlJdk9QbVFyUk9BTUlIcVF6eERPZWttYnFOQVpQSjZNcTBhamVPQ081VnJXc0MwLXVEblJ4aWQ2bmxQY29DVFRSSFU1SXRKQkJyVGdzbl9DOHRPZnEzUWZMckt0amluSXAzRjhCd2lJYzk0akRuRkpMem4yV09NdDY3NU1sR09aYkdtcjl4aGdEX1RMWHFz?oc=5",
+     "source": "Hindustan Times",
+     "date": "2026-12-16T04:06:51+00:00"
+    },
+    {
+     "title": "Keralam to take call on PG resident doctors' demands in two months: Minister | Education",
+     "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNb055TEJFaTd1ekViaU9wbDc4ZGF0NEV0LWFaQ0JxUUtKU0owc24wdGkwQ0ZvYWhGQ0FCRXhTd1BlTUN4MzhDR1NNS2dXSzN3ZVZGUGFjdnQ5NG9fdUJYRTZEQWNhN3A5TjZVV185OGlxT1kxSkxnS2hxcF90REo0WF9nWEtiWGRCVVZWNWdwZ3VrZkVJWUpDTkFtZ3pJY2VGQnVjRUVPbC1odVBRbUh6dGkzdmZsT0xETTRKZHo2QjMxNG1oT3pwaEx0VHhqUVB4NlNZTUFWNTjSAd4BQVVfeXFMTVhhR0ZaaXNQejhxZ3QtZkQ2VENvLUpWeTJXNUFKYjU3eVpfRGd1c1lHLWNuaDRpak1sX055cWJOeEdBekN0LWlvRmlqM0xMb1NGbHFfNUEwRmdNM1RmYlN1QWNpb21ZdGtWMkVXNkZVN1J1MGJtLUJLd1lpMFpDUV9qTHRtU2FpajhOYXF0TjV5TDRLTmt4aEE3YzVzY0VMRVZMcU83WVVGNmRzTGJvZkFkQ3Roekx3X2dtWnN3eVNLR3h2bGlGRmtwcGh6ZTBhU1dQS2hWWVFJX1RhV2dB?oc=5",
+     "source": "Hindustan Times",
+     "date": "2026-12-16T03:50:36+00:00"
+    },
+    {
+     "title": "Punjab launches career guidance portal for 7.5 lakh government school students | Education",
+     "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPcjd3ODlXRWF1a1U0SWVkMGdLWEdaMURubVlDN29CSEtHQTVnZEFPbG52ZzNMaVk4S0wzek9QYURLamdVQ3RsVW55Vi1Udi14d0tLTk9aeTB2enFmTGR5aTgxclduWHpoQ2VtX0xZNDRDWG9CSU9OOWRrdVgzWHhtQ1oxX0dvUm9Wd2NaN0Q4MWNQMzR1OFRRSFlYdzZWMEM5ak9Tbi0xdGZjb243N0NROVBHSDZjY093dDhRU0VFOVgwSUVySkxDcmN1dnM1NVFLTkZSUW1fUERDc2FpV0HSAeMBQVVfeXFMUFpCMGg1SG8wYXd3RUJ1b01FcktqQWVnRUVTeDBnZm43UWpyaFJBYlhzcGtZVEZOMHZmWG50TnZTTEMyNkZEaW00cWdRaklKTXRWLUZGTGdKTVVNU0R0cldNZXIwbU1qUm1GRTRTRGpXOXYxbGxFWThIeWZQMDdnQTR5RHpiOFdibDhCcndsSkR6YV9oamNFbE9CVk9qZEtfMDRiU3NDR05jYU5GNk9RSng5d1NBZm1OWXFTMGlGNGQyUjAxTGlyVEVEa3RkRnYzNDlXQWd5TUpSaVMweDZ1YTZ5UkE?oc=5",
+     "source": "Hindustan Times",
+     "date": "2026-12-16T03:44:00+00:00"
+    },
+    {
+     "title": "Gov. Pillen announces launch of new government internship program",
+     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOTGtSVUhmSUI0TDdRZmprWHpxWGptMzRxT1BBX08tLU9uQ3FQV3BRN2NpNEJjVU5OcnpLS0lQb01iZmFteVg2bUJ5eDhDLVpKaEJKRUNTQXJCM29CMldfNHBrN1VZaWw1dXlzOTFkeG1zR0c1TDlfdG1rdXQ4WjdPYTlLNGVTQ1JwMUlNVUpwQzZYREg4bjE5VW5uTlFJTXpnM1Vrb2V0YU55NWlHcjZiQ2hB?oc=5",
+     "source": "Kearney Hub",
+     "date": "2026-12-15T16:16:43+00:00"
+    },
+    {
+     "title": "BCA vs B.Tech After 12th: Which Is Better?",
+     "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNT2RQSUpYQjRScWNnYzlvdC1xRWptTnN4Vk9lSzlRQ0JGZlJiZzhwemQtV1pCWkZ6WEtPby11QjNKV2pIdFZhNkQ4OUpCM0tfMzhrWWVPRGVtWllERU5pUEtvdmxsd0s0cUxhc19sN09wU2NxazREdkhYaFZBX2dzZDZ6bXVEZw?oc=5",
+     "source": "PW",
+     "date": "2026-12-15T14:54:31+00:00"
+    },
+    {
+     "title": "DT Next Campus | Abhijit Sen Rural Internship Programme 2027; here is how to apply",
+     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPOFVBM1VlQ1k5ZnVUeVc2d1A3MHZ6NTJKR05RTzNOcDh0aGJnYkZTTkw4Yi12MW9VbmE0VGlqZXZsY2UwRVZFLW9WenZ5Z05kYmFqZzFCSnQwaHFEX0Z0UlRTVnJCOHB4QjhTbzJjN3JRS29GN2t2V25ITlVUb2hTTDB4QWhpNTdtdWVJSk1LcjUzTmpZcHVOTTZvdmtaMVk4cHJmeGpJV3d2Wjh3T3VTRDhrV2gzTHPSAcQBQVVfeXFMUERkRVFoWURzb1p3QjZpY1VCd0FiRE12SEY1aXVxdzMtSnkybnQ1cHBxTzAwRVpOTUhZeGQ3MGJTaFFnYllOemFaSVAzNDFMcEVwMXM0bUNVX3lOVi1Gdi1qRU1iWllyekd6UmJvZEphRXFqc2FNeVhfRUNHTzh6dFBmS1NWZ2dEcHhhNEcycEtnSEFGeno1NGtLSkROMHFpdFYxOXNlWE9XTW5pbE9VaDNjWVRlS1F0QWVRM2J4UGstcFUxaQ?oc=5",
+     "source": "DT Next",
+     "date": "2026-12-15T14:42:39+00:00"
+    }
+   ]
+  },
+  "industry": {
+   "label": "उद्योग आणि स्टार्टअप",
+   "items": [
+    {
+     "title": "Maharashtra Nirbhaya Fund: ₹250 crore disbursed, says CM",
+     "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE45VHR1b3dFaDFXTHVYVGYteVJXQzBZWnFpenUtcl9jTmFMNENzeVA3WG4zYk9ETzJKaUFn?oc=5",
+     "source": "Howl.Link",
+     "date": "2026-12-16T16:29:08+00:00"
+    },
+    {
+     "title": "Nirbhaya Scheme Expansion to More Maharashtra Cities",
+     "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9IUEp4U3dXSjMzNnRQdzU2QnFybHg5Ym5xT2pDdEY3V1pYNjZ5Qk5CNnVzaGw1WkxodW1RajhSV0h5Zi0tWDZocTZYWlF1QWpaWXh0SmF1Z3NSUjVWdzdTVzVwQTZTMXQzSGEtajZnTk1PVlNBNDl6ZTR3?oc=5",
+     "source": "urbanacres.in",
+     "date": "2026-12-16T11:07:58+00:00"
+    },
+    {
+     "title": "GOBARdhan Scheme: Investment in Green Energy Growth",
+     "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNZXI1R09NZm14eGNPS0lZTG95VkJOWFo1bDBkYi1EVDJlT0R4bmpUQmZhbTZHdFgxR0Yxc1ZsYWZVWGhJVUU2M3NjamdqMmNuc1lydVRPR0JnRGRHNEhncjEzNUlJQUZzSzJkTktWWlkyU0MzNzh0TExRcXpWektLcklxMEZIVlNKR1pMUVNRR0xIX3VCZFdvQ3MzX0tXdVh2TkJGZg?oc=5",
+     "source": "Business News This Week",
+     "date": "2026-12-16T09:01:48+00:00"
+    },
+    {
+     "title": "Bank Nifty falls 1.4% to trade below 63,200; PSU bank index crashes 4% amid drought situation in...",
+     "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxOOE40QmZlVEJ0czRPVGpHRUVxdHYyd2ZrMnJtTUg2dk05cDFwRW1MOTRiZ3dRdUJXQUZydTAzTmxveG1PVFA5YnZIX3pHZWFodUtBTUplaDVtUkNscVNiSTA0TTJlRUstR2tPaUYweGZNdE43TGVwRTRuWnk2MXdoYjBfbGZUeXhLU1F3YTVRM1AzbzJNVHN1Q042TWkyajFWbHRYQUVaaTNueVZfX1JweWwwZTZrYk90c3phQjZSLUV5MnM0czhrZDVXZl9aTjRVVXRjSURaVUgzaWNSVjAwVDhWYktTMmsyRURPcmwxNkFkZHlPRTB5Vzc1NmRDemJlSWNn0gGIAkFVX3lxTE93UWtjY2phUDYzRmpNVjBRbjM0NnpmblVtdzk4Ym1mSVVLMWRpRHNsMFlGSjEyWFJCRzU0eDF0bVBvb1pTRTZKbXNXYXF1dmdqdTJiWEljaHpIX2Z4eE0xdTJnWHRjT1dWeTJXT3hpQWdGY2ktS2JwRldXSUlDN2dxa1JsTHZ4YVVpbHgwWmFWY2lQb3U0YmV2bkdPbm1qRENTU2Q5ZUhLbmU4eDlmTHNPYTZROXVadldIS2RNd0d3UzBnbWplTnNtX2xFX3NDQkUxa0p2YmgwVTYwc0Z2MEJaaFFXa2ZESUZNRFpYWVlDcktnWlUyVWhEQjBQMFZKb3Bzb3MyV2tKag?oc=5",
+     "source": "Moneycontrol.com",
+     "date": "2026-12-16T06:47:32+00:00"
+    },
+    {
+     "title": "Banks' Maharashtra Exposure: Citi Pegs It at ₹53.7 Lakh Cr",
+     "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPTmRZRTBwc3BKQnJSaWJkNzA2clJuUHhqNVdaV0ppVHl5eFppVDBxVjh1SndQUFpVc2M3YjZaQkdIelpwd3VoLTdVZXZDbXJpWERjb2JYTUNSakNkV2pRdV9ZWkdrRUVMQmQ1UUlkQTY0a2pwWE9QLTZuTldrY1hGZTM5blBZQnVHWGJMOXVac0VMdjg1aXh2aHR1ZEtnbUhmVlZ5aUEyZkVWQTdBQWNlQjZTUE81UDUyb2c0UXpHWFdfdw?oc=5",
+     "source": "Business Upturn",
+     "date": "2026-12-16T06:30:29+00:00"
+    },
+    {
+     "title": "CM KAMAL Yojana Registration 2026: How to apply online at cmkamal.up.gov.in, eligibility, last date, offli",
+     "link": "https://news.google.com/rss/articles/CBMivwJBVV95cUxOdFBUZXRxanMyc0thWGVHUVZRVGc2TXkzTTZ1aU95bVRTZndpSmJaang2UHhmNDlYSk1DQ01Bd1hzZFgwZ2hZUlBOMFNtQ1N3anlqQU5WelZiOTFoVzVHYlgwWEd5QXh6enJjS1Awdm5GUGlneWtFbDlOd29hVm1BQnR3bk1hc20yNW5lTVFwWVlQRGFDSHdzMUlIOGR4SThwNmE2NGJRYXZ2aGh3a2U4Mlp6ek5GT1p3SGZCZDlFejNrclBUWVd0b21TSWNVbHFpQXptakluRDM0MWxQVkktWEVMdHNLQTNNV19vWHVmNEt6Wk1mN2l0RnVYQy1mdENNVzB4S0Z6UGU4ZnV1TVREbzlBZnZibF9MRmg3Q1FUdGlaUkktRWJ2ZHhwUmRjOGliLThwNWxNcmNuOVozS05r0gHEAkFVX3lxTFB4MFhxVE9QYnVaR1prR2ZrSWVqUTNPOEFPV2gxdU5hTzRQZFMtMmlFVkIwTGpZRTZwSGczQy1uUlEwemxMT3lxSlllcF9WRTJwMnNDMUoyamRkN3dKMUlTRkVEU01DOFlaZnVlRkVZbHIxdThvSkFZNkpSeEs5YlNHWXh0TkNFd1JLUFdfVjllQ1BBR1hzVjMxLVh0SmhrcVFTUE9aa2cyaWxZWk1kcmhaaUgxbXJrSHhSSXFmdVMyWWs4YTRzYWV0aFFMNnljR2szYjNyYnhWZlNMeWZDcXdDU0xfVVFBTmpIRWp4Z29XNWVjemZpY1dzZjhCeFlzSzluVkNST3dDc2xTeU4yOVU4bTU1dnNLNm5WeUhOT1dqYldhZXdfYWx5SVgxYkhlNHpSRUlqQWwtamxSMkRRRWpaMHNVNA?oc=5",
+     "source": "The Economic Times",
+     "date": "2026-12-16T03:12:55+00:00"
+    },
+    {
+     "title": "Power Grid Corporation acquires Pune West Power Transmission for Rs. 4.18 Crore",
+     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOTlJhRWE5WHBRSk5Fa1JDQ1BLY21rdktqYmpnQVdYTFFBNTZteXU4dWxMczV2WFpuX1hlOGQ0OHVTbHdtS3czRUVhZXhmd1lDMm54dkZQdDR3YW54SVBrSzk4RUxmQm1RZ2VWV200dkFYRC1FWHhhYlF5Y3V4aUl0QTRjTEVoNWpCQWt1R0VnVVJGMFlFYTJxVTdzVHExSEJYdFJmZERaUHNKckNpaUNYdGFtY2ZhQQ?oc=5",
+     "source": "Business Upturn",
+     "date": "2026-12-15T16:13:50+00:00"
+    },
+    {
+     "title": "Avaada commissions 1,000 MW in Maharashtra farm solar scheme",
+     "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1sVklYWVBod3dRQnlrNWNiRU5hbmpMQy0zQm5CV2pRaVYySW9tNENhc0w2VUM3QS1pYjQ3SU1IU0lmUmJPVTJ4ZTFYVXRJc2RsNnFBTzV3M2N3MDk4ZVZoV0g5UG5nQ0RabmZjbUFBbzBfdDNfYU1tbjBn?oc=5",
+     "source": "urbanacres.in",
+     "date": "2026-12-15T11:39:31+00:00"
+    },
+    {
+     "title": "Ceigall India Advances Maharashtra Solar Capacity Execution Under MSKVY Scheme",
+     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOSDMtVVBaT0ZyTkdBWGNSelVXVzhCdGV6dXRmZHhFa0VJSGY5SW5HMk8xS1Q5MFZqWkRBUmpIeDlfcVBrbGpXWl8xVnU0Z0F2c3VLY1l6Sk1CNHV4cExHUHpBdmM3cmNoYU15dnZtRUtrY2JWeW5YelhVVFo1aXRJMDVSOS1aNlZOZVp1OVc4NE10aTA4XzhZcHZNdnc5SGQ4YS1KcVFGTQ?oc=5",
+     "source": "Sahi",
+     "date": "2026-12-15T05:44:37+00:00"
+    },
+    {
+     "title": "Raigad Infrastructure Grants Open for Buddhist Groups",
+     "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9Ibm9HRGs5SFZtb2NXNkhiMi14UDBjVUpIYVJSWE5ZV1FudGFhX3RJQTNJQk5idlVlRmhNWXUyb1lZUWRmV0dOSDdZbHhuLXFySEItSnptT3pJUDg2UklYX1lPbUc2bjJ2bjd0ZzhKaVYtaU80YVhhVEdB?oc=5",
+     "source": "Urban Acres",
+     "date": "2026-12-13T14:38:38+00:00"
+    },
+    {
+     "title": "Sitharaman reviews financial inclusion, priority sector lending in Sikkim; urges banks to boost credit flow",
+     "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQeUg3R1JjSzJiMGo0dkVLZndGVV91RG9TaEYwTUh4MUp6OVZDdmxDTzNub2tTalNlRGtkWjVyVTZid3NsektKTndqcDZ5bG54WWxTOFNIZ3NsVWJoNmZSOGJzVVVEUlkzbTZRWERhandPNjQxMDVGSXplNHdvZ3F5SFFUMzBzLXJCZWJqNmVNLWEyelY4SDlaU2lpbDFNblVjc0oybUdvZm4wS2V6NkRNY2lyRC1KenVLVmtPdDRRZmc4dzZXMXN5SnRDRmszREtDeFM0YUppTERpR2Rzd1VfY1RB?oc=5",
+     "source": "Sikkimexpress",
+     "date": "2026-12-13T06:09:30+00:00"
+    },
+    {
+     "title": "Pune-based Ecozen raises over $10 million in debt to manufacture solar inverters in Maharashtra",
+     "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQa29XbjEwU3JSVmk3RmVXUVBGSkJ0QlVuLVBDZHRnZ0JaSVdHTHlSbDdSejBBUFZqeW8ydlB6X193RlRSRWtWTHhqY0ozS3RLaWJWeFNrNTRiSlF6VzZhVnA2aE9zUnJJWk0yOTdEbmZZclhiaUZaSUFHV1ZrYVVpVTBYRnZCdGFvNnotRlMyOFZYZWZER2pmN1JvbGd6NmVQc0ZFLVQwSGNMcnJaZXMzMzNqNnJPQ0JXUHgxd1pWdDBIMm1KZkFlZ1BNWk0xR3hKRWR5Wk9NSkLSAdgBQVVfeXFMUGtvV24xMFNyUlZpN0ZlV1FQRkpCdEJVbi1QQ2R0Z2dCWklXR0x5Umw3UnowQVBWanlvMnZQel9fd0ZUUkVrVkx4amNKM0t0S2liVnhTazU0YkpRelc2YVZwNmhPc1JySVpNMjk3RG5mWXJYYmlGWklBR1dWa2FVaVUwWEZ2QnRhbzZ6LUZTMjhWWGVmREdqZjdSb2xnejZlUHNGRS1UMEhjTHJyWmVzMzMzajZyT0NCV1B4MXdaVnQwSDJtSmZBZWdQTVpNMUd4SkVkeVpPTUpC?oc=5",
+     "source": "Indian Startup News",
+     "date": "2026-12-12T12:40:33+00:00"
+    },
+    {
+     "title": "Nirmala Sitharaman Urges PSBs to Boost Sikkim CD Ratio and Lending",
+     "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUjNob0NUeVhtRkFHT1plX3JHbGw1U0lQdXQ0d3dmUzVJXzV5R3Iwc1gxdUMyRGkweXJvbDlJb0ZiS084WGg4c200bmFWQlBoaHVqMmktQU5HbzhRWEdab2s3QkVKbTFtUUNpMlZfcHV5MkZJMi1aS003WXNPeVFiNGZUV25tV0RPQXRDNHo2VExZWU9LaEhKRVVxc3hZcTI3UzFnTm5IWFpaWEtjVlZfOEg0bnl3NFZfMlHSAboBQVVfeXFMT1IzaG9DVHlYbUZBR09aZV9yR2xsNVNJUHV0NHd3ZlM1SV81eUdyMHNYMXVDMkRpMHlyb2w5SW9GYktPOFhoOHNtNG5hVkJQaGh1ajJpLUFOR284UVhHWm9rN0JFSm0xbVFDaTJWX3B1eTJGSTItWktNN1lzT3lRYjRmVFdubVdET0F0QzR6NlRMWVlPS2hISkVVcXN4WXEyN1MxZ05uSFhaWlhLY1ZWXzhING55dzRWXzJR?oc=5",
+     "source": "Mathrubhumi English",
+     "date": "2026-12-12T12:15:22+00:00"
+    },
+    {
+     "title": "Union Minister for Finance & Corporate Affairs Smt. Nirmala Sitharaman chairs meeting to review performance of Public Sector Banks (PSBs) in Gangtok, Sikkim",
+     "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE42YVVXaW9mTng5TngyZHhDa21PbHVJdUk1Sk5CLUZGX3dwemtLNi1BNnE0Y0VzZXFuS2QzSlhFX0J1RVBLNDZRaTN5ZDlHdExCN3dtcnpsM2ZrV0NPSEV1N1ZlUGFTbW9LaHRINVdfWUdmVllnU09sSkh3?oc=5",
+     "source": "Press Information Bureau",
+     "date": "2026-12-12T11:03:00+00:00"
+    },
+    {
+     "title": "Northeast-led Red Vanda Partners’ Senhri Investment Fund’s Rs 100 Cr maiden scheme hits first close to back tech startups and non-metro founders",
+     "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOeVpnWkk5eWlNNHlDSnZIVTdONG9PNlNYQ0lLMXJvUnNDUFlrWFFxRDZFZHpzcjIzcWI4N1ktQkw3emxhbXY4eTFnZ25oeGNSbXpYa1dmRnBsTk9aWm9fbUJBN18xcklsVTBEWmJuQkN0dzMzVmNQdXJBb01mRjFqeVdvaVVvdw?oc=5",
+     "source": "YourStory.com",
+     "date": "2026-12-10T07:14:44+00:00"
+    },
+    {
+     "title": "SPPU कडून विद्यार्थ्यांना स्टार्टअपची संधी; बूटकॅम्पसाठी नोंदणी सुरू",
+     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNSENUSksxYVA5aDdFUVZNa1gwbkJVOENFYlkyYzU4X3hnQ0FIVVBhUC1Rbl9uS2xRTm9KdHZxTEhCdkJRcmFfY1pqZURGeTlvdE9wU3pRc2V1bUdrc2pjV2g1ZVdqaXNXOThaLXlGUXNRZDBPekp2bWp0VjFRT2EyM2JzQlVMdU9wM3RFaHhVZWVNbmxKc2I5NWRuY2MtMV9CVlNyczIwRk4xeTdacVp4TEJ4SG1pa00?oc=5",
+     "source": "Eduvarta News",
+     "date": "2026-12-09T09:05:00+00:00"
+    },
+    {
+     "title": "MSDE approves Rs 1769.18 crore investment plans for upgradation of ITIs in six states",
+     "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPM2tBS24xZnh3SGlzQUluY2dWeXVqM1NVWHE1SWI3bUxNcUgzZ2s0emlDLWFrTzNxNm9KSjJhU3FtTXZONnFOSjNLQ215T2hHbzV3MS04WFJxOWFrNFFmaWVoaVBDNWVUMXlaT1NwWDZqSThZMTZPQzdsd3RhVWpzZk9WaTgtM0lxN2dObzVMSlhzUXJoaVUtamVaWjRieFZKY1FYMUdpeHpGVTEyRF8xSHpHTnc4b2VOajEtTjR1b280TS1JbmptcS1VUmQ2cFJMZFg3Skt6YXFkZHloVTgtYk4tM3czeTRTWlpyQ213cXJST1B1cjZEaHNFVdIBgAJBVV95cUxQSWl6QXZPenpncHF1LTE2WXBtTVhhaGNqbVVnM0NqZjlBTTZ4ZER4MWowN09fSldCbTgzdjM1WFU5R3JZZTRvNFVYSE1RYzVoVnVoUjVncVNsMzl6c05fTHFuWHN4NXdoSUFlaXN1SWJPMy1rX2ZTdmVfaHNONk5BQWU1TVZZOW1idzJJTFEwS1NWNkZNbU9zLWtFRkZVMEhnd20tT3lrSEk1N0Q2VHEwTFJfV3gwb0tLNnZZOEJKYVlfMVkyMm5GYWJQRXEzeGQyWlFOR05PMjlwb3RNZHYxZEljeUc1NUVmUThpQ0xPNnNHWXl3bUktMVAyVDVKb1F1?oc=5",
+     "source": "The Economic Times",
+     "date": "2026-12-08T10:13:04+00:00"
+    },
+    {
+     "title": "List of Government Schemes in India 2027, Benefits, Criteria",
+     "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBDdkt4MUhtX1pQbEgxa3RkXzVrYmdpMUJjcExZVFdiU2RfYXlKWlBsQmpBRFpxNHR1QVN4MlNrMVQtRVFBUUxtY29HX0RxU2tXWG1ZSkpPSUZWTlZKSmlKdmxxRFVpeHR4azhydEk3eEp1NG9kQlA3bTZLUzY?oc=5",
+     "source": "Vajiram & Ravi",
+     "date": "2026-12-08T08:00:00+00:00"
+    },
+    {
+     "title": "Politics is a marathon, shun shortcuts, Nitin Nabin tells youth",
+     "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQcXhfQVg5SGJpVFE1WjdCYWVoNGx5V0tXWGNKaFh4bDhLdWNicDhkSEU4U0ktZkFoUDhLdExwT3ZaaW9VcFphNkRwdXZzVDhPb1F2anhGcEZrcGhMWWVXRlppYngzMFhHT1BZdHhQVHA1MFlZU2Z2a0NsRWdaUVI2RG5ZN2ZCU1FDRjlXRzdEMmxxc3F5MHY1SktkVTZjTC02X0JLNVdhRHp2MTdhUW1KcmZOVW5ZekJUdzZhRXVyMlJVUTFaQU9iNHRJMFNlU3FubUHSAdcBQVVfeXFMTnFyN0J0NmFEOTVPaWI0YXJ4VlhkeDlJcXBTeTdLaFdCVWRUSU9zV2ltMkVhS0hsRnVESDZpVFJGbG1fcjVReGkyZjBITGotN3RZQU40NzZiaGRhbXptVElDM1RuekhsckNaallxOFBJQllXYkhzalRFSGd5NVV3M1N0bVZXNk1jR3dOTDh5QURCeU4wRllydkU3WWVpNHhxSmJVLWNobmRFNVFIZGl5S1RTMmJaMHQwVURnUDhnVklpTkRXQ1RLZzdSdnA0RWNXZm5OZEFsSXM?oc=5",
+     "source": "The Times of India",
+     "date": "2026-12-06T08:00:00+00:00"
+    },
+    {
+     "title": "Union Minister Ramdas Athawale highlights improved peace and security in J&K; reviews implementation of Centre’s welfare schemes in the Union Territory",
+     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE52cmRaNU5aM3ppaFF2UU1na1NTNEVxQWl6a2g3QjdVQ3NhaGY1SVpjUWNQY3pRaFZHQzVaa3VqYWQ2cWpzRFUzOWF4enJNOTh5TC0taHZ1R2lBRGxNVHhDUW5BeFVtd2RX?oc=5",
+     "source": "Press Information Bureau",
+     "date": "2026-12-05T10:39:00+00:00"
+    },
+    {
+     "title": "One-Day Regional Media Workshop ‘Vartalap’ Concludes in Haldwani, Organized by PIB Dehradun",
+     "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5MRnMyeEhtN2hBbGlYYkptS2VGTzlOZnBsR1lNbkNwUjFCZzZoS19nQVk4Sm1YbUgybDJYZU9FclZnOG9zR1R0Zms3ZEd6bFEzelFoUVdyY09wcXZpYng1dkJycw?oc=5",
+     "source": "pib.gov.in",
+     "date": "2026-12-03T13:38:00+00:00"
+    },
+    {
+     "title": "CBIC Strengthens Project Import Scheme: Deemed Registration within 15 Days and Finalisation of Contracts within 60 Days to Facilitate Ease of Doing Business",
+     "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxQZ1h2SUlBQ1Qyd1lHWUtHVE8zS3FXdU4ybjZxNnNMeDlpTkhiWDh1Y3c0U0MwWm9fdTZJTHVXYndMUEJTWlZIMW1lTm9Rd0hpN1pvSjRZSDlaeE5HWlEtT3RuNE1EcG9fUUVEMnIyTVlFb3J6aEk5dUhNaUR0bV9tci1JMl92eFl6N3lEOW9adnFXV0RvMVhURDZyaG1vMGhuS3FZY3dSb2dLcXd2TXFBdHBNN0Q0b3RUMFZSZzNXd3NGQUNDdzUxbEpSYUJfM3FpejJ5TUhvUWVDWXk0eThQNG1SaVJSTEFTSmszWFNfVXIzUEtMaFh6UmwtcmhCMzZ1TXFaWXhwOUdrU00?oc=5",
+     "source": "A2Z Taxcorp LLP",
+     "date": "2026-12-03T13:37:00+00:00"
+    }
+   ]
+  }
  }
 }
