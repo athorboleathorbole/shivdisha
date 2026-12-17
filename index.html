@@ -306,6 +306,13 @@ h3.sec { font-family: var(--f-display); font-weight: 400; font-size: 1.3rem; mar
 .reveal { margin-top: 10px; }
 .reveal summary { cursor: pointer; font-weight: 500; color: var(--accent); font-size: .9rem; }
 .qcard .exp { margin: 10px 0 0; font-size: .9rem; color: var(--muted); }
+.rs-q h3, .rs-q .opt { white-space: pre-line; }
+.rs-pass { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin: 0 0 10px; font-size: .92rem; }
+.rs-pass summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.rs-pass div { white-space: pre-line; line-height: 1.7; max-height: 50vh; overflow: auto; margin-top: 6px; }
+.rs-yr { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.rs-yr .item { text-align: left; cursor: pointer; font: inherit; }
+.rs-yr .item small { display: block; color: var(--muted); }
 .mk-set { display: grid; gap: 12px; max-width: 820px; }
 .mk-set label { font-weight: 600; }
 .trk-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
@@ -924,7 +931,7 @@ img { -webkit-user-drag: none; }
 
   <section id="prashnapatrika" hidden>
     <h2>मागील प्रश्नपत्रिका</h2>
-    <div class="filters" id="pp-tabs"><button class="chip" type="button" data-ppt="papers" aria-pressed="true">प्रश्नपत्रिका</button><button class="chip" type="button" data-ppt="bol" aria-pressed="false">जिल्हास्तरीय भरती वन-लायनर</button><button class="chip" type="button" data-ppt="rol" aria-pressed="false">राज्यस्तरीय परीक्षा वन-लायनर</button><button class="chip" type="button" data-ppt="pol" aria-pressed="false">पोलीस प्रशासन</button><button class="chip" type="button" data-ppt="vg" aria-pressed="false">विषयनिहाय 1–2 लायनर (6 घटक)</button></div>
+    <div class="filters" id="pp-tabs"><button class="chip" type="button" data-ppt="rs" aria-pressed="true">🏛️ राज्यसेवा पूर्वपरीक्षा 2009–2026 (सोडवा)</button><button class="chip" type="button" data-ppt="papers" aria-pressed="false">प्रश्नपत्रिका</button><button class="chip" type="button" data-ppt="bol" aria-pressed="false">जिल्हास्तरीय भरती वन-लायनर</button><button class="chip" type="button" data-ppt="rol" aria-pressed="false">राज्यस्तरीय परीक्षा वन-लायनर</button><button class="chip" type="button" data-ppt="pol" aria-pressed="false">पोलीस प्रशासन</button><button class="chip" type="button" data-ppt="vg" aria-pressed="false">विषयनिहाय 1–2 लायनर (6 घटक)</button></div>
     <div id="pp-pol" class="lvl4" hidden>
       <p class="sub" id="po-note"></p>
       <div class="filters" id="po-tabs"></div>
@@ -965,7 +972,12 @@ img { -webkit-user-drag: none; }
       <p class="sub" id="ro-count" style="margin:0 0 .5rem"></p>
       <ol class="gk" id="ro-list"></ol>
     </div>
-    <div id="pp-papers">
+    <div id="pp-rs">
+      <p class="sub">MPSC राज्यसेवा पूर्वपरीक्षेच्या मागील प्रश्नपत्रिका वर्षनिहाय: प्रत्येक प्रश्नाचे उत्तर आणि (उपलब्ध असल्यास) मराठी स्पष्टीकरण. ‘सराव’ मध्ये उत्तर निवडताच बरोबर/चूक दिसते; ‘परीक्षा’ मध्ये खऱ्या परीक्षेसारखी 2 तासांची वेळ व निगेटिव्ह मार्किंग.</p>
+      <div id="rs-box"><p class="sub">प्रश्नपत्रिका लोड होत आहेत…</p></div>
+      <p class="sub" id="rs-src" style="margin-top:12px"></p>
+    </div>
+    <div id="pp-papers" hidden>
     <p class="sub">गेल्या 5 वर्षांच्या उपलब्ध प्रश्नपत्रिका. ‘अधिकृत’ दुवे आयोगाच्या संकेतस्थळावरचे आहेत; ‘खाजगी’ दुवे कोचिंग / शैक्षणिक संकेतस्थळांवरचे आहेत, त्यातील काही पेपर विद्यार्थ्यांच्या आठवणीवर आधारित (memory-based) असू शकतात.</p>
     <div id="paper-list"></div>
     </div>
@@ -2227,7 +2239,7 @@ img { -webkit-user-drag: none; }
     });
     organize();
   }).catch(() => {});
-  chipTabs("pp-tabs", "ppt", (id) => { $("pp-bol").hidden = id !== "bol"; $("pp-rol").hidden = id !== "rol"; $("pp-pol").hidden = id !== "pol"; $("pp-vg").hidden = id !== "vg"; $("pp-papers").hidden = id === "bol" || id === "rol" || id === "pol" || id === "vg"; });
+  chipTabs("pp-tabs", "ppt", (id) => { $("pp-bol").hidden = id !== "bol"; $("pp-rol").hidden = id !== "rol"; $("pp-pol").hidden = id !== "pol"; $("pp-vg").hidden = id !== "vg"; $("pp-rs").hidden = id !== "rs"; $("pp-papers").hidden = id !== "papers"; });
   const distOL = (file, p) => get(file).then((g) => {
     $(`${p}-note`).textContent = g.note;
     const dists = [...new Set(g.items.map((x) => x.j))];
@@ -2940,6 +2952,87 @@ img { -webkit-user-drag: none; }
     }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नसंच लोड झाला नाही.</p>`; });
   })();
 
+
+  /* ---------- राज्यसेवा पूर्वपरीक्षा मागील प्रश्नपत्रिका (सराव व परीक्षा) ---------- */
+  (function rspyq() {
+    const box = $("rs-box"); if (!box) return; let IDX = null, timer = null; const ny = new Intl.NumberFormat("mr-IN", { useGrouping: false });
+    const L = ["A", "B", "C", "D", "E"];
+    const mmss = (s) => num.format(Math.floor(s / 3600)) + ":" + num.format(Math.floor(s % 3600 / 60)).padStart(2, "०") + ":" + num.format(s % 60).padStart(2, "०");
+    const hist = () => LS.get("vd-rs-hist", {});
+    const pass = (P, q) => q.p !== undefined && P[q.p] ? `<details class="rs-pass"><summary>📖 उतारा / सूचना वाचा</summary><div>${esc(P[q.p])}</div></details>` : "";
+    const optTxt = (q, k) => `${L[k]}. ${q.o[k]}`;
+    function list() {
+      clearInterval(timer);
+      const H = hist(); const yrs = [...new Set(IDX.papers.map((p) => p.y))];
+      box.innerHTML = yrs.map((y) => `<h3 class="sec">${ny.format(y)}</h3><div class="rs-yr">${IDX.papers.filter((p) => p.y === y).map((p) => {
+        const h = H[p.id]; return `<button class="item" type="button" data-rsp="${p.id}"><strong>${esc(p.n.replace(/^राज्यसेवा पूर्वपरीक्षा \d+ · /, ""))}</strong><span>${num.format(p.c)} प्रश्न${p.e ? ` · ${num.format(p.e)} स्पष्टीकरणे` : ""}</span>${h ? `<small>मागील गुण: ${num.format(h.r)} / ${num.format(h.t)} (${esc(h.d)})</small>` : ""}</button>`; }).join("")}</div>`).join("");
+      box.onclick = (e) => { const b = e.target.closest("[data-rsp]"); if (b) open(b.dataset.rsp); };
+    }
+    function open(id) {
+      const meta = IDX.papers.find((p) => p.id === id);
+      box.onclick = null; box.innerHTML = `<p class="sub">लोड होत आहे…</p>`;
+      get(`data/rspyq/${id}.json`).then((P) => {
+        const mins = 120;
+        box.innerHTML = `<p><button class="chip" type="button" id="rs-back">← सर्व प्रश्नपत्रिका</button></p>
+          <h3 class="sec">${esc(P.n)}</h3>
+          <p class="sub">${num.format(P.qs.length)} प्रश्न${P.total > P.qs.length ? ` (मूळ ${num.format(P.total)} पैकी; रद्द झालेले व आकृती असलेले प्रश्न वगळले)` : ""}.</p>
+          <div class="mk-row"><button class="btn" type="button" id="rs-prac">📘 सराव करा (उत्तर लगेच)</button> <button class="btn" type="button" id="rs-exam">⏱ परीक्षा द्या (${num.format(mins)} मिनिटे)</button></div>
+          <label class="mk-row" style="font-weight:400"><input type="checkbox" id="rs-neg" checked> परीक्षेत चुकीच्या उत्तरासाठी ¼ गुण वजा करा (MPSC पद्धत)</label>`;
+        $("rs-back").onclick = list;
+        $("rs-prac").onclick = () => practice(P);
+        $("rs-exam").onclick = () => exam(P, mins, $("rs-neg").checked);
+        box.scrollIntoView({ block: "start" });
+      }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="rs-back">← परत</button></p>`; $("rs-back").onclick = list; });
+    }
+    function practice(P) {
+      const qs = P.qs; let done = 0, right = 0; const per = 25; let shown = 0;
+      box.innerHTML = `<p><button class="chip" type="button" id="rs-back">← परत</button> <b>${esc(P.n)}</b>: उत्तर निवडताच बरोबर/चूक दिसेल.</p><div class="quiz rs-q" id="rs-pq"></div><p><button class="chip" type="button" id="rs-more">आणखी प्रश्न दाखवा ↓</button></p><p class="score" id="rs-ps"></p>`;
+      $("rs-back").onclick = () => open(P.id);
+      const more = () => { const part = qs.slice(shown, shown + per); $("rs-pq").insertAdjacentHTML("beforeend", part.map((q, j) => { const i = shown + j; return `<div class="qcard" data-i="${i}">${pass(P.P, q)}<h3><b>${num.format(q.n)}.</b>${esc(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(optTxt(q, k))}</button>`).join("")}</div></div>`; }).join("")); shown += part.length; $("rs-more").hidden = shown >= qs.length; };
+      $("rs-more").onclick = more; more();
+      $("rs-pq").onclick = (e) => {
+        const b = e.target.closest(".opt"); if (!b || b.disabled) return;
+        const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
+        card.querySelectorAll(".opt").forEach((x) => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add("right"); });
+        if (k === q.a) right++; else { b.classList.add("wrong"); if (q.p === undefined) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e || "" }); }
+        card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर." : `✘ चूक. बरोबर उत्तर: ${esc(optTxt(q, q.a))}.`}${q.e ? " " + esc(q.e) : ""}</p>`);
+        done++; $("rs-ps").textContent = `आतापर्यंत: ${num.format(right)} / ${num.format(done)} बरोबर (${num.format(Math.round(right * 100 / done))}%)`;
+      };
+    }
+    function exam(P, mins, neg) {
+      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const t0 = Date.now();
+      box.innerHTML = `<div id="rs-q" class="rs-q"></div><div class="mk-row"><button class="chip" type="button" id="rs-prev">← मागील</button><button class="chip" type="button" id="rs-mark">नंतर पाहा</button><button class="chip" type="button" id="rs-clr">उत्तर पुसा</button><button class="chip" type="button" id="rs-next">पुढील →</button></div>
+        <div class="mk-pal" id="rs-pal"></div><p class="sub" style="margin:0">हिरवा = उत्तर दिले · केशरी = नंतर पाहा</p>
+        <div class="mk-bar"><span class="mk-time" id="rs-t"></span><span id="rs-cnt" class="sub" style="margin:0"></span><button class="btn" type="button" id="rs-done">उत्तरपत्रिका जमा करा</button></div>`;
+      const pal = () => { $("rs-pal").innerHTML = qs.map((_, i) => `<button type="button" data-qi="${i}" class="${ans[i] >= 0 ? "ans" : ""}${mark[i] ? " mark" : ""}${i === cur ? " cur" : ""}">${num.format(i + 1)}</button>`).join(""); $("rs-cnt").textContent = `${num.format(ans.filter((a) => a >= 0).length)} / ${num.format(qs.length)} सोडवले`; };
+      const show = () => { const q = qs[cur]; $("rs-q").innerHTML = `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(cur + 1)}.</b>${esc(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt${ans[cur] === k ? " sel" : ""}" type="button" data-k="${k}">${esc(optTxt(q, k))}</button>`).join("")}</div></div>`; $("rs-mark").setAttribute("aria-pressed", mark[cur]); pal(); };
+      const go = (i) => { cur = Math.max(0, Math.min(qs.length - 1, i)); show(); };
+      $("rs-q").onclick = (e) => { const b = e.target.closest(".opt"); if (!b) return; ans[cur] = +b.dataset.k; show(); };
+      $("rs-pal").onclick = (e) => { const b = e.target.closest("[data-qi]"); if (b) go(+b.dataset.qi); };
+      $("rs-prev").onclick = () => go(cur - 1); $("rs-next").onclick = () => go(cur + 1);
+      $("rs-mark").onclick = () => { mark[cur] = !mark[cur]; show(); }; $("rs-clr").onclick = () => { ans[cur] = -1; show(); };
+      $("rs-done").onclick = (e) => { if (!armed) { armed = true; const un = ans.filter((a) => a < 0).length; e.currentTarget.textContent = un ? `${num.format(un)} प्रश्न बाकी. खात्री असल्यास पुन्हा दाबा` : "खात्री असल्यास पुन्हा दाबा"; setTimeout(() => { armed = false; const b = $("rs-done"); if (b) b.textContent = "उत्तरपत्रिका जमा करा"; }, 5000); return; } finish(); };
+      const tick = () => { $("rs-t").textContent = "⏱ " + mmss(left); $("rs-t").classList.toggle("low", left <= 600); if (left-- <= 0) finish(); };
+      const finish = () => {
+        clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
+        const R = qs.filter((q, i) => ans[i] === q.a).length, W = qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a).length, U = qs.length - R - W;
+        const sc = Math.round((R - (neg ? W / 4 : 0)) * 100) / 100;
+        const H = hist(); H[P.id] = { r: sc, t: qs.length, d: fmt.format(new Date()) }; LS.set("vd-rs-hist", H);
+        qs.forEach((q, i) => { if (ans[i] >= 0 && ans[i] !== q.a && q.p === undefined) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e || "" }); });
+        const wrong = qs.map((q, i) => ({ q, i })).filter(({ q, i }) => ans[i] >= 0 && ans[i] !== q.a);
+        box.innerHTML = `<h3 class="sec">निकाल: ${esc(P.n)}</h3>
+          <div class="mk-big"><div><b>${num.format(sc)} / ${num.format(qs.length)}</b><span>गुण (प्रश्नसंख्येनुसार)${neg ? ", ¼ निगेटिव्हसह" : ""}</span></div><div><b>${num.format(R)}</b><span>बरोबर</span></div><div><b>${num.format(W)}</b><span>चूक</span></div><div><b>${num.format(U)}</b><span>सोडवले नाहीत</span></div><div><b>${mmss(Math.min(used, mins * 60))}</b><span>लागलेला वेळ</span></div></div>
+          <p class="sub">चुकलेले प्रश्न (उतारा नसलेले) आपोआप ‘माझी उजळणी’मध्ये जोडले आहेत.</p>
+          <p class="mk-row"><button class="btn" type="button" id="rs-again">🔁 पुन्हा द्या</button> <button class="chip" type="button" id="rs-back">← सर्व प्रश्नपत्रिका</button></p>
+          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz rs-q">${wrong.map(({ q, i }) => `<div class="qcard"><h3><b>${num.format(i + 1)}.</b>${esc(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${esc(optTxt(q, ans[i]))}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${esc(optTxt(q, q.a))}</b></p>${q.e ? `<p class="exp">${esc(q.e)}</p>` : ""}</div>`).join("")}</div>` : ""}`;
+        $("rs-again").onclick = () => open(P.id); $("rs-back").onclick = list; box.scrollIntoView({ block: "start" });
+      };
+      show(); tick(); timer = setInterval(tick, 1000);
+    }
+    get("data/rspyq/index.json").then((ix) => { IDX = ix; $("rs-src").textContent = ix.src; list(); })
+      .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
+    ALIAS.rspyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="rs"]'); if (b) b.click(); };
+  })();
 
   /* ---------- क्रांतिकारी सुविधा: सामायिक ---------- */
   const cap = async (n) => { try { return window.claude && typeof window.claude.use === "function" ? await window.claude.use(n) : null; } catch (e) { return null; } };
