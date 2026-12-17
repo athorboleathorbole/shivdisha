@@ -937,7 +937,7 @@ img { -webkit-user-drag: none; }
 
   <section id="prashnapatrika" hidden>
     <h2>मागील प्रश्नपत्रिका</h2>
-    <div class="filters" id="pp-tabs"><button class="chip" type="button" data-ppt="rs" aria-pressed="true">🏛️ राज्यसेवा पूर्वपरीक्षा 2009–2026 (सोडवा)</button><button class="chip" type="button" data-ppt="pb" aria-pressed="false">👮 पोलीस भरती प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="gc" aria-pressed="false">📝 MPSC गट-क प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="gb" aria-pressed="false">🏢 MPSC गट-ब (PSI/STI/ASO) प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="papers" aria-pressed="false">प्रश्नपत्रिका</button><button class="chip" type="button" data-ppt="bol" aria-pressed="false">जिल्हास्तरीय भरती वन-लायनर</button><button class="chip" type="button" data-ppt="rol" aria-pressed="false">राज्यस्तरीय परीक्षा वन-लायनर</button><button class="chip" type="button" data-ppt="pol" aria-pressed="false">पोलीस प्रशासन</button><button class="chip" type="button" data-ppt="vg" aria-pressed="false">विषयनिहाय 1–2 लायनर (6 घटक)</button></div>
+    <div class="filters" id="pp-tabs"><button class="chip" type="button" data-ppt="rs" aria-pressed="true">🏛️ राज्यसेवा पूर्वपरीक्षा 2009–2026 (सोडवा)</button><button class="chip" type="button" data-ppt="pb" aria-pressed="false">👮 पोलीस भरती प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="gc" aria-pressed="false">📝 MPSC गट-क प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="gb" aria-pressed="false">🏢 MPSC गट-ब (PSI/STI/ASO) प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="papers" aria-pressed="false">प्रश्नपत्रिका</button></div>
     <div id="pp-pol" class="lvl4" hidden>
       <p class="sub" id="po-note"></p>
       <div class="filters" id="po-tabs"></div>
@@ -1452,7 +1452,7 @@ img { -webkit-user-drag: none; }
 
   /* ---------- merged tabs (guest section shown as a chip inside host) ---------- */
   const MERGE = [
-    { h: "prashnapatrika", g: "pyqan", gl: "PYQ विश्लेषण", bar: "pp-tabs", attr: "ppt" },
+    { h: "prashnapatrika", g: "pyqan", gl: "PYQ विश्लेषण", bar: "pp-tabs", attr: "ppt", hide: 1 },
     { h: "abhyas", g: "yojana", hl: "अभ्यास मार्गदर्शन व लेक्चर्स", gl: "माझा अभ्यास आराखडा" }
   ];
   const ALIAS = {};
@@ -1462,7 +1462,7 @@ img { -webkit-user-drag: none; }
     [...guest.childNodes].forEach((n) => { if (!(n.tagName === "H2")) gp.appendChild(n); });
     guest.remove();
     let bar, attr;
-    if (m.bar) { bar = $(m.bar); attr = m.attr; bar.insertAdjacentHTML("beforeend", `<button class="chip" type="button" data-${attr}="${m.g}" aria-pressed="false">${m.gl}</button>`); }
+    if (m.bar) { bar = $(m.bar); attr = m.attr; bar.insertAdjacentHTML("beforeend", `<button class="chip" type="button" data-${attr}="${m.g}" aria-pressed="false"${m.hide ? ' style="display:none"' : ""}>${m.gl}</button>`); }
     else { attr = "mt"; bar = document.createElement("div"); bar.className = "filters"; bar.innerHTML = `<button class="chip" type="button" data-mt="" aria-pressed="true">${m.hl}</button><button class="chip" type="button" data-mt="${m.g}" aria-pressed="false">${m.gl}</button>`; host.querySelector("h2").after(bar); }
     bar.classList.add("mtabs"); host.appendChild(gp);
     bar.addEventListener("click", (e) => { const b = e.target.closest("[data-" + attr + "]"); if (!b) return; if (!m.bar) bar.querySelectorAll("[data-mt]").forEach((x) => x.setAttribute("aria-pressed", x === b)); host.classList.toggle("gon", b.dataset[attr] === m.g); });
@@ -2347,11 +2347,7 @@ img { -webkit-user-drag: none; }
       { f: "data/dainik.json", n: "दैनंदिन चालू घडामोडी", h: "dainik", p: "dn", t: "gk" },
       { f: "data/chalu2026.json", n: "चालू घडामोडी 2026", h: "chalu", p: "ca", t: "gk" },
       { f: "data/gk.json", n: "सामान्य ज्ञान", h: "gk", p: "gk", t: "gk" },
-      { f: "data/police_ol.json", n: "पोलीस भरती → पोलीस प्रशासन नोट्स", h: "policebharti", p: "pl", t: "gk", chip: '[data-pbt="admin"]' },
-      { f: "data/police_pyq.json", n: "मागील प्रश्नपत्रिका → पोलीस प्रशासन", h: "prashnapatrika", p: "po", t: "gk", chip: '[data-ppt="pol"]' },
-      { f: "data/vishay_pyq.json", n: "मागील प्रश्नपत्रिका → विषयनिहाय 1–2 लायनर", h: "prashnapatrika", p: "vg", t: "gk", chip: '[data-ppt="vg"]' },
-      { f: "data/bharti_ol.json", n: "मागील प्रश्नपत्रिका → पोलीस भरती (जिल्हानिहाय)", h: "prashnapatrika", p: "bo", t: "ol", chip: '[data-ppt="bol"]' },
-      { f: "data/rajya_ol.json", n: "मागील प्रश्नपत्रिका → राज्यसेवा/सरळसेवा (जिल्हानिहाय)", h: "prashnapatrika", p: "ro", t: "ol", chip: '[data-ppt="rol"]' }
+      { f: "data/police_ol.json", n: "पोलीस भरती → पोलीस प्रशासन नोट्स", h: "policebharti", p: "pl", t: "gk", chip: '[data-pbt="admin"]' }
     ];
     const SKIP = new Set(["lakshya", "timer", "catest", "home", "dainik", "chalu", "gk", "tafavat", "ujalni", "dose", "yojana", "pyqan", "shanka", "majhyanokrya", "pariksha"]);
     const SYNG = [["repo", "रेपो"], ["rbi", "आरबीआय", "रिझर्व्ह बँक", "रिझर्व्ह"], ["gdp", "जीडीपी"], ["gst", "जीएसटी"], ["cpi", "महागाई"], ["inflation", "महागाई", "चलनवाढ"], ["bank", "बँक"], ["police", "पोलीस"], ["srpf", "एसआरपीएफ", "राज्य राखीव"], ["cid", "सीआयडी"], ["ats", "एटीएस"], ["army", "लष्कर", "सैन्य"], ["navy", "नौदल"], ["airforce", "हवाईदल", "वायुदल"], ["isro", "इस्रो"], ["nasa", "नासा"], ["drdo", "डीआरडीओ"], ["sebi", "सेबी"], ["nabard", "नाबार्ड"], ["upsc", "यूपीएससी"], ["mpsc", "एमपीएससी"], ["neet", "नीट"], ["jee", "जेईई"], ["ssc", "एसएससी"], ["award", "पुरस्कार"], ["scheme", "योजना"], ["yojana", "योजना"], ["river", "नदी"], ["dam", "धरण"], ["fort", "किल्ला", "किल्ले", "दुर्ग"], ["district", "जिल्हा", "जिल्ह्या"], ["taluka", "तालुका", "तालुके"], ["census", "जनगणना"], ["budget", "अर्थसंकल्प"], ["election", "निवडणूक"], ["cricket", "क्रिकेट"], ["hockey", "हॉकी"], ["chess", "बुद्धिबळ"], ["kabaddi", "कबड्डी"], ["wrestling", "कुस्ती"], ["olympic", "ऑलिम्पिक", "ऑलिंपिक"], ["scholarship", "शिष्यवृत्ती"], ["exam", "परीक्षा"], ["syllabus", "अभ्यासक्रम"], ["job", "नोकरी", "भरती"], ["bharti", "भरती"], ["constitution", "राज्यघटना", "संविधान"], ["article", "कलम", "अनुच्छेद"], ["section", "कलम"], ["governor", "राज्यपाल"], ["cm", "मुख्यमंत्री"], ["pm", "प्रधानमंत्री", "पंतप्रधान"], ["president", "राष्ट्रपती"], ["satellite", "उपग्रह"], ["missile", "क्षेपणास्त्र"], ["un", "संयुक्त राष्ट्र"], ["who", "जागतिक आरोग्य संघटना"], ["population", "लोकसंख्या"], ["density", "घनता"], ["rate", "दर"], ["festival", "महोत्सव"], ["temple", "मंदिर"], ["sanctuary", "अभयारण्य"], ["metro", "मेट्रो"], ["railway", "रेल्वे"], ["airport", "विमानतळ"], ["covid", "कोविड"], ["ipl", "आयपीएल"], ["fifa", "फिफा"], ["commissioner", "आयुक्त", "आयुक्तालय"], ["range", "परिक्षेत्र"], ["zone", "परिमंडळ"], ["mumbai", "मुंबई"], ["pune", "पुणे"], ["nagpur", "नागपूर"], ["nashik", "नाशिक"], ["maharashtra", "महाराष्ट्र"], ["india", "भारत"]];
