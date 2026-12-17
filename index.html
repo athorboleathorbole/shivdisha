@@ -180,6 +180,9 @@ h2 { font-family: var(--f-display); font-weight: 400; font-size: 1.75rem; margin
 .gk-grp .chip { font-weight: 700; font-size: .95rem; padding: 10px 12px; border-radius: 12px; text-align: left; }
 .gk-sub { background: var(--card); border: 1px dashed var(--line); border-radius: 12px; padding: 10px; }
 .gk-sub .chip { font-size: .85rem; }
+.gk-sub .gk-t { font-weight: 700; }
+.gk-sub2 { margin-top: 6px; border-style: solid; }
+.bbsrc { color: var(--muted); font-size: .75em; white-space: nowrap; }
 a.chip.gk-link { text-decoration: none; background: var(--card); border-color: var(--third); font-weight: 600; }
 .lvl4 .chip { background: var(--fourth-soft); border-color: var(--fourth-soft); color: var(--fourth); }
 .lvl4 .chip[aria-pressed="true"] { background: var(--fourth); color: var(--on-fourth); border-color: var(--fourth); }
@@ -1334,6 +1337,7 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
   const KW_RE = /(\((?:इ\.|Std)[^)]*\))|(['‘“][^'’”\n]{1,40}['’”])|(\((?=[^)]*[A-Za-z])[A-Za-z0-9][A-Za-z0-9 .,&\-\/+²³₁₂]{0,38}\))|((?:इ\.स\.पू\.\s?|इ\.स\.\s?)?[0-9०-९]+(?:[,.:\/][0-9०-९]+)*(?:\s?(?:%|‰|°C|°F|°|'|′|km\/s|m\/s|km|kg|Hz|dB|mm|mb|J|W|V|A|N|cal|kcal|किमी|मीटर|मी\.|वर्षे|तास|मिनिटे|सेकंद|लाख|कोटी)(?![A-Za-z\u0900-\u097F]))?)/g;
   function kw(t, head = true) {
     t = String(t ?? ""); let out = "", rest = t;
+    if (t.includes("**")) { const m2 = /\s*\((इ\. [^)]+)\)$/.exec(t), body = m2 ? t.slice(0, m2.index) : t; return body.split("**").map((x, i) => i % 2 ? `<span class="kw">${esc(x)}</span>` : esc(x)).join("") + (m2 ? ` <small class="bbsrc">(${esc(m2[1])})</small>` : ""); }
     const m = head && /^([^:：\n]{2,70}):\s/.exec(t);
     if (m && !/^https?$/.test(m[1])) { out = `<span class="kw">${esc(m[1])}:</span> `; rest = t.slice(m[0].length); }
     let last = 0; rest.replace(KW_RE, (all, cls, q, en, numv, off) => {
@@ -1981,8 +1985,9 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
     const all = []; g.categories.forEach((c) => c.items.forEach(([q, a, dt]) => all.push({ c: c.id, cn: c.name, q, a, dt })));
     byRecent(all, (x) => x.q + " " + x.a, (x) => x.dt);
     all.forEach((x, i) => { x.n = i + 1; x.id = bmReg(p, x.q, x.a); });
-    let cat = "", grpSet = null;
+    let cat = "", grpSet = null, tSet = null;
     let gCur = "";
+    const byIdAll = Object.fromEntries(g.categories.map((c) => [c.id, c]));
     const xg = () => { if (p === "gk") document.querySelectorAll("#gk [data-xg]").forEach((e) => { e.style.display = e.dataset.xg === gCur && (!cat || !e.dataset.xc || e.dataset.xc === cat) ? "" : "none"; }); };
     const GKG = p === "gk" ? [
       ["इतिहास", "🏛️", ["india-history", "mh-history"]],
@@ -1998,21 +2003,24 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
       ["अंकगणित", "➗", [], [], "gk-ga"],
       ["बुद्धिमत्ता", "🧩", [], [], "gk-bu"]] : null;
     if (GKG) {
+      g.categories.filter((c) => c.grp2).forEach((c) => { const x = GKG.find((y) => y[0] === (c.grp || "भूगोल व पर्यावरण")) || GKG[1]; x[2].push(c.id); });
       const known = new Set(GKG.flatMap((x) => x[2])), rest = g.categories.filter((c) => !known.has(c.id)).map((c) => c.id);
       if (rest.length) GKG[7][2].push(...rest);
       const byId = Object.fromEntries(g.categories.map((c) => [c.id, c]));
       GKG.forEach((x) => { x[2] = x[2].filter((id) => byId[id]); x.n = x[2].reduce((s, id) => s + byId[id].items.length, 0); });
-      $(p + "-tabs").outerHTML = `<div class="filters gk-grp" id="${p}-grp"><button class="chip" data-gkg="" aria-pressed="true">सर्व (${num.format(all.length)})</button>${GKG.map((x, i) => `<button class="chip" data-gkg="${i}" aria-pressed="false">${x[1]} ${esc(x[0])}${x[4] ? "" : ` (${num.format(x.n)})`}</button>`).join("")}</div><div class="filters gk-sub" id="${p}-tabs" hidden></div>`;
+      $(p + "-tabs").outerHTML = `<div class="filters gk-grp" id="${p}-grp"><button class="chip" data-gkg="" aria-pressed="true">सर्व (${num.format(all.length)})</button>${GKG.map((x, i) => `<button class="chip" data-gkg="${i}" aria-pressed="false">${x[1]} ${esc(x[0])}${x[4] ? "" : ` (${num.format(x.n)})`}</button>`).join("")}</div><div class="filters gk-sub" id="${p}-tabs" hidden></div><div class="filters gk-sub gk-sub2" id="${p}-tabs2" hidden></div>`;
       chipTabs(p + "-grp", "gkg", (gi) => {
         gCur = gi === "" ? "" : GKG[+gi][0];
         const box = $(p + "-tabs"), xb = GKG[+gi] && gi !== "" ? GKG[+gi][4] : null;
+        tSet = null; if ($(p + "-tabs2")) { $(p + "-tabs2").hidden = true; $(p + "-tabs2").innerHTML = ""; }
         ["gk-mr", "gk-en", "gk-ga", "gk-bu"].forEach((id) => { if ($(id)) $(id).hidden = id !== xb; });
         ["gk-q", "gk-count", "gk-list"].forEach((id) => { const e = $(id); if (e) (id === "gk-q" ? e.parentElement : e).style.display = xb ? "none" : ""; });
         if (xb) { grpSet = new Set(); cat = ""; box.innerHTML = (GKG[+gi][3] || []).map(([h, t]) => `<a class="chip gk-link" href="#${h}">${t} →</a>`).join(""); box.hidden = !box.innerHTML; xg(); return; }
         if (gi === "") { grpSet = null; cat = ""; box.hidden = true; box.innerHTML = ""; draw(); return; }
         const x = GKG[+gi]; grpSet = new Set(x[2]); cat = "";
         box.innerHTML = `<button class="chip" data-${p}c="" aria-pressed="true">सर्व ${esc(x[0])} (${num.format(x.n)})</button>` +
-          x[2].map((id) => `<button class="chip" data-${p}c="${id}" aria-pressed="false">${esc(byId[id].name)} (${num.format(byId[id].items.length)})</button>`).join("") +
+          x[2].filter((id) => !byId[id].grp2).map((id) => `<button class="chip" data-${p}c="${id}" aria-pressed="false">${esc(byId[id].name)} (${num.format(byId[id].items.length)})</button>`).join("") +
+          [...new Set(x[2].filter((id) => byId[id].grp2).map((id) => byId[id].grp2))].map((t) => `<button class="chip gk-t" data-${p}c="t:${esc(t)}" aria-pressed="false">📂 ${esc(t)} (${num.format(x[2].filter((id) => byId[id].grp2 === t).reduce((s, id) => s + byId[id].items.length, 0))})</button>`).join("") +
           (x[3] || []).map(([h, t]) => `<a class="chip gk-link" href="#${h}">${t} →</a>`).join("");
         box.hidden = false; draw();
       });
@@ -2021,7 +2029,7 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
     const draw = () => {
       xg();
       const t = $(p + "-q").value.trim().toLowerCase(), tm = BIL.make(t);
-      const list = all.filter((x) => (cat ? x.c === cat : !grpSet || grpSet.has(x.c)) && (!t || tm(x.q + " " + x.a + " " + x.cn)));
+      const list = all.filter((x) => (cat ? x.c === cat : tSet ? tSet.has(x.c) : !grpSet || grpSet.has(x.c)) && (!t || tm(x.q + " " + x.a + " " + x.cn)));
       $(p + "-count").textContent = `${num.format(list.length)} वन-लायनर दिसत आहेत.` + (t ? BIL.note(BIL.parse(t).used) : "");
       const li = (x) => `<li><b>${num.format(x.n)}.</b><span>${kw(x.q)}${x.a ? ` – <span class="a">${esc(x.a)}</span>` : ""}${cat || p === "dn" ? "" : `<span class="c">${esc(x.cn)}</span>`}</span>${star(x.id)}</li>`;
       if (p === "dn" && list.length) {
@@ -2030,7 +2038,15 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
         $(p + "-list").innerHTML = [...G.keys()].sort().reverse().map((k, i) => `<details class="art-sec dday"${i === 0 || t ? " open" : ""}><summary>${k ? esc(fD.format(new Date(k + "T00:00:00"))) : "इतर"} (${num.format(G.get(k).length)})</summary><ol class="gk">${G.get(k).map(li).join("")}</ol></details>`).join("");
       } else $(p + "-list").innerHTML = list.length ? list.map(li).join("") : (p === "dn" ? `<p class="sub">काहीही सापडले नाही.</p>` : `<li>काहीही सापडले नाही.</li>`);
     };
-    chipTabs(p + "-tabs", p + "c", (id) => { cat = id; draw(); });
+    chipTabs(p + "-tabs", p + "c", (id) => {
+      const b2 = $(p + "-tabs2");
+      if (id.startsWith("t:")) {
+        const t = id.slice(2); tSet = new Set(g.categories.filter((c) => c.grp2 === t).map((c) => c.id)); cat = "";
+        if (b2) { b2.innerHTML = `<button class="chip" data-${p}c2="" aria-pressed="true">सर्व ${esc(t)}</button>` + [...tSet].map((cid) => `<button class="chip" data-${p}c2="${cid}" aria-pressed="false">${esc(byIdAll[cid].name)} (${num.format(byIdAll[cid].items.length)})</button>`).join(""); b2.hidden = false; }
+      } else { tSet = null; cat = id; if (b2) { b2.hidden = true; b2.innerHTML = ""; } }
+      draw();
+    });
+    if ($(p + "-tabs2")) chipTabs(p + "-tabs2", p + "c2", (id) => { cat = id; draw(); });
     $(p + "-q").addEventListener("input", draw);
     $(p + "-hide").onclick = (e) => { const on = e.currentTarget.getAttribute("aria-pressed") !== "true"; e.currentTarget.setAttribute("aria-pressed", on); $(p + "-list").classList.toggle("hide", on); };
     $(p + "-list").onclick = (e) => { const a = e.target.closest(".a"); if (a) a.classList.toggle("show"); };
@@ -2273,7 +2289,7 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
     const alts = (w) => SYN.get(w) || [w];
     let idx = null;
     const load = () => idx || (idx = Promise.all(SRC.map((s) => get(s.f).then((g) => {
-      const rows = s.t === "gk" ? byRecent(g.categories.flatMap((c) => c.items.map(([q, a, dt]) => ({ t: a ? q + " – " + a : q, dt }))), (x) => x.t, (x) => x.dt).map((x) => x.t)
+      const rows = s.t === "gk" ? byRecent(g.categories.flatMap((c) => c.items.map(([q, a, dt]) => ({ t: (a ? q + " – " + a : q).replace(/\*\*/g, ""), dt }))), (x) => x.t, (x) => x.dt).map((x) => x.t)
         : s.t === "ol" ? byRecent(g.items.map((x) => ({ t: x.t + (x.e ? " [" + x.e + "]" : "") })), (x) => x.t).map((x) => x.t)
         : g.items.map((x) => x.topic + " – योग्य माहिती: " + (x.correct || "तपासणे बाकी"));
       return { ...s, rows: rows.map((r) => [r, N(r)]) };
