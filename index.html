@@ -1078,7 +1078,6 @@ img { -webkit-user-drag: none; }
     <h2>दैनंदिन चालू घडामोडी</h2>
     <p class="sub" id="dn-note"></p>
     <details class="art-sec" id="sd-box" hidden><summary>📲 आजचा WhatsApp / Telegram संदेश (घडामोडी + ५ प्रश्न): कॉपी करून ग्रुप किंवा चॅनेलवर पाठवा</summary><div class="mk-row" style="padding:8px 0"><button class="chip" type="button" id="sd-copy">📋 संदेश कॉपी करा</button><a class="chip" id="sd-wa" target="_blank" rel="noopener">WhatsApp वर पाठवा</a><a class="chip" id="sd-tg" target="_blank" rel="noopener" hidden>📣 Telegram चॅनेल जॉइन करा</a></div><pre id="sd-text" style="white-space:pre-wrap;font:inherit;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;max-height:360px;overflow:auto"></pre></details>
-    <details class="art-sec" id="dn-pdfw" hidden><summary>📄 मासिक PDF डाउनलोड करा (छापण्यासाठी / ऑफलाइन वाचनासाठी)</summary><div class="mk-row" id="dn-pdf" style="padding:8px 0"></div></details>
     <div class="filters" id="dn-tabs"></div>
     <div class="filters">
       <input id="dn-q" type="search" placeholder="शोधा: उदा. पुरस्कार, नियुक्ती, 20 नोव्हें." aria-label="दैनंदिन चालू घडामोडी शोधा">
@@ -1226,7 +1225,7 @@ img { -webkit-user-drag: none; }
 
   <section id="varshik" hidden>
     <h2>चालू घडामोडी 2026: वार्षिक संकलन</h2>
-    <p class="sub">जानेवारी 2026 पासूनच्या चालू घडामोडी एका ठिकाणी: विषयवार वार्षिक PDF, महिनानिहाय PDF आणि 200 प्रश्नांची वार्षिक टेस्ट. संकलन रोज नवीन घडामोडींसह अद्ययावत होते.</p>
+    <p class="sub">जानेवारी 2026 पासूनच्या चालू घडामोडी एका ठिकाणी: विषयवार नोंदी आणि 200 प्रश्नांची वार्षिक/मासिक/साप्ताहिक टेस्ट. संकलन रोज नवीन घडामोडींसह अद्ययावत होते.</p>
     <div id="vs-box"><p class="sub">लोड होत आहे…</p></div>
   </section>
 
@@ -2249,18 +2248,6 @@ img { -webkit-user-drag: none; }
   distOL("data/rajya_ol.json", "ro");
   get("data/exams.json").then(renderExams).catch(() => { $("exam-list").innerHTML = `<p class="empty">अभ्यासक्रम लोड झाला नाही.</p>`; });
   get("data/gk.json").then((g) => renderGK(g)).catch(() => { $("gk-list").innerHTML = `<li>सामान्य ज्ञान लोड झाले नाही.</li>`; });
-  get("data/pdf/index.json").then((ix) => {
-    if (!ix.files || !ix.files.length) return;
-    $("dn-pdf").innerHTML = ix.files.map((x) => `<button class="chip" type="button" data-pdf="${esc(x.f)}">${esc(x.t)} (${num.format(x.n)} नोंदी${x.q ? ", " + num.format(x.q) + " प्रश्न" : ""}, ${num.format(Math.round(x.kb / 102.4) / 10)} MB)</button>`).join("");
-    $("dn-pdfw").hidden = false;
-    $("dn-pdf").onclick = async (e) => {
-      const b = e.target.closest("[data-pdf]"); if (!b || b.disabled) return; const f = b.dataset.pdf, t0 = b.textContent;
-      b.disabled = true; b.textContent = "डाउनलोड होत आहे…";
-      try { const r = await fetch("data/pdf/" + f + "?v=" + ix.asOf); if (!r.ok) throw 0; await saveFile(f, await r.blob(), "application/pdf"); }
-      catch (err) { window.open("data/pdf/" + f, "_blank", "noopener"); }
-      b.disabled = false; b.textContent = t0;
-    };
-  }).catch(() => {});
   (function dnLoad() {
     let full = false;
     const more = document.createElement("p"); more.id = "dn-more"; more.style.textAlign = "center";
@@ -3366,15 +3353,11 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
   /* 2026 वार्षिक संकलन */
   (function varshik() {
     const box = $("vs-box"); if (!box) return;
-    Promise.all([get("data/chalu2026.json"), get("data/pdf/index.json").catch(() => ({ files: [] })), get("data/pdf/varshik.json").catch(() => null)]).then(([ch, pi, vy]) => {
+    get("data/chalu2026.json").then((ch) => {
       const cats = ch.categories.filter((c) => !["who", "es26"].includes(c.id)), tot = cats.reduce((a, c) => a + c.items.length, 0);
-      box.innerHTML = `<div class="pg-grid"><div class="pg-c"><b>${num.format(tot)}</b><span>वन-लायनर / प्रश्नोत्तरे</span></div><div class="pg-c"><b>${num.format(cats.length)}</b><span>विषय</span></div><div class="pg-c"><b>${num.format(pi.files.length)}</b><span>मासिक PDF</span></div></div>
-        <h3 class="sec">विषयवार वार्षिक PDF</h3>${vy && vy.f ? `<p><button class="btn primary" type="button" data-vpdf="${esc(vy.f)}">⬇ चालू घडामोडी 2026: विषयवार संकलन (PDF, ${num.format(vy.n)} नोंदी, ${num.format(Math.round(vy.kb / 102.4) / 10)} MB)</button></p><p class="sub">शेवटचे अद्ययावत: ${esc(fmt.format(d(vy.asOf)))}</p>` : `<p class="sub">वार्षिक PDF लवकरच उपलब्ध होईल.</p>`}
+      box.innerHTML = `<div class="pg-grid"><div class="pg-c"><b>${num.format(tot)}</b><span>वन-लायनर / प्रश्नोत्तरे</span></div><div class="pg-c"><b>${num.format(cats.length)}</b><span>विषय</span></div></div>
         <h3 class="sec">200 प्रश्नांची वार्षिक टेस्ट</h3><p><a class="btn primary" href="#catest/y">🎯 वार्षिक टेस्ट सोडवा (200 प्रश्न, 150 मिनिटे)</a> <a class="btn" href="#catest/m">मासिक टेस्ट (100 प्रश्न)</a> <a class="btn" href="#catest/w">साप्ताहिक टेस्ट (50 प्रश्न)</a></p>
-        <h3 class="sec">विषयानुसार नोंदी</h3><div class="tablebox"><table class="dtable"><thead><tr><th>विषय</th><th>नोंदी</th></tr></thead><tbody>${cats.map((c) => `<tr><td><a href="#chalu" data-vsc="${esc(c.id)}">${esc(c.name)}</a></td><td>${num.format(c.items.length)}</td></tr>`).join("")}</tbody></table></div>
-        <h3 class="sec">महिनानिहाय PDF</h3><div class="filters">${pi.files.map((f) => `<button class="chip" type="button" data-vpdf="${esc(f.f)}">${esc(f.t)} (${num.format(f.n)} नोंदी${f.q ? ", " + num.format(f.q) + " प्रश्न" : ""})</button>`).join("")}</div>`;
-      box.addEventListener("click", async (e) => { const b = e.target.closest("[data-vpdf]"); if (!b || b.disabled) return; const f = b.dataset.vpdf, t0 = b.textContent; b.disabled = true; b.textContent = "डाउनलोड होत आहे…";
-        try { const r = await fetch("data/pdf/" + f + "?v=" + ((vy && vy.asOf) || pi.asOf || "")); if (!r.ok) throw 0; await saveFile(f, await r.blob(), "application/pdf"); } catch (err) { window.open("data/pdf/" + f, "_blank", "noopener"); } finally { b.disabled = false; b.textContent = t0; } });
+        <h3 class="sec">विषयानुसार नोंदी</h3><div class="tablebox"><table class="dtable"><thead><tr><th>विषय</th><th>नोंदी</th></tr></thead><tbody>${cats.map((c) => `<tr><td><a href="#chalu" data-vsc="${esc(c.id)}">${esc(c.name)}</a></td><td>${num.format(c.items.length)}</td></tr>`).join("")}</tbody></table></div>`;
       box.addEventListener("click", (e) => { const a = e.target.closest("[data-vsc]"); if (!a) return; setTimeout(() => { const b = document.querySelector(`#ca-tabs [data-cac="${a.dataset.vsc}"]`); if (b) b.click(); }, 80); });
     }).catch(() => { box.innerHTML = `<p class="sub">माहिती लोड झाली नाही.</p>`; });
   })();
