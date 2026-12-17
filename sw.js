@@ -1,6 +1,6 @@
 // शिवदिशा पोर्टल: ऑफलाइन वापरासाठी service worker.
 // पेज व चित्रे: आधी cache मधून; data/*.json: आधी इंटरनेटवरून, नसल्यास शेवटची सेव्ह केलेली प्रत.
-const CACHE = "vidyarthi-disha-v114";
+const CACHE = "vidyarthi-disha-v115";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png",
   "data/portal.json", "data/guide.json", "data/feeds.json", "data/youtube.json", "data/quiz.json", "data/districts.json", "data/exams.json", "data/extras.json", "data/gk.json", "data/chalu2026.json", "data/bharti_ol.json", "data/rajya_ol.json", "data/dainik.json", "data/dainik_recent.json", "data/police_ol.json", "data/police_pyq.json", "data/vishay_pyq.json", "data/dainik_quiz.json", "data/uttar.json"];
 
