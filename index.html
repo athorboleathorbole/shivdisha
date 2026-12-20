@@ -965,7 +965,7 @@ img { -webkit-user-drag: none; }
 
   <section id="prashnapatrika" hidden>
     <h2>मागील प्रश्नपत्रिका</h2>
-    <div class="filters" id="pp-tabs"><button class="chip" type="button" data-ppt="rs" aria-pressed="true">🏛️ राज्यसेवा पूर्वपरीक्षा 2009–2026 (सोडवा)</button><button class="chip" type="button" data-ppt="pb" aria-pressed="false">👮 पोलीस भरती प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="gc" aria-pressed="false">📝 MPSC गट-क प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="gb" aria-pressed="false">🏢 MPSC गट-ब (PSI/STI/ASO) प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="papers" aria-pressed="false">प्रश्नपत्रिका</button></div>
+    <div class="filters" id="pp-tabs"><button class="chip" type="button" data-ppt="rs" aria-pressed="true">🏛️ राज्यसेवा पूर्वपरीक्षा 2009–2026 (सोडवा)</button><button class="chip" type="button" data-ppt="pb" aria-pressed="false">👮 पोलीस भरती प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="gc" aria-pressed="false">📝 MPSC गट-क प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="gb" aria-pressed="false">🏢 MPSC गट-ब (PSI/STI/ASO) प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="mx" aria-pressed="false">🎯 MPSC राज्यसेवा मुख्य, वनसेवा, तांत्रिक, कृषी व इतर (सोडवा)</button><button class="chip" type="button" data-ppt="papers" aria-pressed="false">प्रश्नपत्रिका</button></div>
     <div id="pp-pol" class="lvl4" hidden>
       <p class="sub" id="po-note"></p>
       <div class="filters" id="po-tabs"></div>
@@ -1025,6 +1025,11 @@ img { -webkit-user-drag: none; }
       <p class="sub">MPSC महाराष्ट्र गट-ब (अराजपत्रित) सेवा: पोलीस उपनिरीक्षक (PSI), राज्य कर निरीक्षक (STI), सहायक कक्ष अधिकारी (ASO) इ. पदांच्या संयुक्त पूर्व परीक्षा व मुख्य परीक्षेच्या मागील प्रश्नपत्रिका वर्ष व पदनिहाय. उत्तरे आयोगाच्या अंतिम उत्तरतालिकेनुसार. ‘सराव’ मध्ये उत्तर निवडताच बरोबर/चूक दिसते; ‘परीक्षा’ मध्ये खऱ्या परीक्षेसारखी 1 तासाची वेळ व ¼ निगेटिव्ह मार्किंग.</p>
       <div id="gb-box"><p class="sub">प्रश्नपत्रिका लोड होत आहेत…</p></div>
       <p class="sub" id="gb-src" style="margin-top:12px"></p>
+    </div>
+    <div id="pp-mx" hidden>
+      <p class="sub">MPSC च्या इतर परीक्षा: राज्यसेवा मुख्य परीक्षा (जुना पॅटर्न: सामान्य अध्ययन 1–4, मराठी व इंग्रजी), राजपत्रित तांत्रिक सेवा पूर्व, वनसेवा पूर्व व मुख्य, कृषी सेवा पूर्व, अभियांत्रिकी सेवा (MES) पूर्व, उद्योग निरीक्षक व तांत्रिक सहायक मुख्य परीक्षा: मागील प्रश्नपत्रिका वर्ष व परीक्षानिहाय. ‘सराव’ मध्ये उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण आणि संबंधित चालू घडामोडी दिसतात; ‘परीक्षा’ मध्ये खऱ्या परीक्षेसारखी वेळ व ¼ निगेटिव्ह मार्किंग.</p>
+      <div id="mx-box"><p class="sub">प्रश्नपत्रिका लोड होत आहेत…</p></div>
+      <p class="sub" id="mx-src" style="margin-top:12px"></p>
     </div>
     <div id="pp-papers" hidden>
     <p class="sub">गेल्या 5 वर्षांच्या उपलब्ध प्रश्नपत्रिका. ‘अधिकृत’ दुवे आयोगाच्या संकेतस्थळावरचे आहेत; ‘खाजगी’ दुवे कोचिंग / शैक्षणिक संकेतस्थळांवरचे आहेत, त्यातील काही पेपर विद्यार्थ्यांच्या आठवणीवर आधारित (memory-based) असू शकतात.</p>
@@ -2322,7 +2327,7 @@ img { -webkit-user-drag: none; }
     });
     organize();
   }).catch(() => {});
-  chipTabs("pp-tabs", "ppt", (id) => { $("pp-bol").hidden = id !== "bol"; $("pp-rol").hidden = id !== "rol"; $("pp-pol").hidden = id !== "pol"; $("pp-vg").hidden = id !== "vg"; $("pp-rs").hidden = id !== "rs"; $("pp-pb").hidden = id !== "pb"; $("pp-gc").hidden = id !== "gc"; $("pp-gb").hidden = id !== "gb"; $("pp-papers").hidden = id !== "papers"; });
+  chipTabs("pp-tabs", "ppt", (id) => { $("pp-bol").hidden = id !== "bol"; $("pp-rol").hidden = id !== "rol"; $("pp-pol").hidden = id !== "pol"; $("pp-vg").hidden = id !== "vg"; $("pp-rs").hidden = id !== "rs"; $("pp-pb").hidden = id !== "pb"; $("pp-gc").hidden = id !== "gc"; $("pp-gb").hidden = id !== "gb"; $("pp-mx").hidden = id !== "mx"; $("pp-papers").hidden = id !== "papers"; });
   const distOL = (file, p) => get(file).then((g) => {
     $(`${p}-note`).textContent = g.note;
     const dists = [...new Set(g.items.map((x) => x.j))];
@@ -3697,6 +3702,102 @@ img { -webkit-user-drag: none; }
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.gbpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="gb"]'); if (b) b.click(); };
     if (/\/gbpyq$/.test(location.hash)) ALIAS.gbpyq();
+  })();
+  (function mxpyq() {
+    const box = $("mx-box"); if (!box) return; let IDX = null, timer = null; const ny = new Intl.NumberFormat("mr-IN", { useGrouping: false });
+    const L = ["A", "B", "C", "D", "E"]; const F = { y: "", k: "", d: "", s: "" };
+    const mmss = (s) => num.format(Math.floor(s / 3600)) + ":" + num.format(Math.floor(s % 3600 / 60)).padStart(2, "०") + ":" + num.format(s % 60).padStart(2, "०");
+    const hist = () => LS.get("vd-mx-hist", {});
+    let IMG = "mxpyq"; const rich = (t) => esc(t).replace(/\n/g, "<br>").replace(/\u27e6i:([\w.]+)\u27e7/g, (m, f) => `<img class="rs-img" src="data/${IMG}/img/${f}" alt="आकृती" loading="lazy">`);
+    const hasImg = (P, q) => /\u27e6i:/.test(q.q + q.o.join("") + (q.p !== undefined ? P[q.p] || "" : ""));
+    const pass = (P, q) => q.p !== undefined && P[q.p] ? `<details class="rs-pass"${/\u27e6i:/.test(P[q.p]) ? " open" : ""}><summary>📖 उतारा / सूचना वाचा</summary><div>${rich(P[q.p])}</div></details>` : "";
+    const optHtml = (q, k) => rich(`${L[k]}. ${q.o[k]}`);
+    function list() {
+      clearInterval(timer);
+      const ys = [...new Set(IDX.papers.map((p) => p.y))], ds = Object.keys(IDX.D).filter((d) => IDX.papers.some((p) => p.s === d));
+      const ks = Object.keys(IDX.K).filter((k) => IDX.papers.some((p) => p.k === k));
+      box.innerHTML = `<div class="filters"><select id="mx-d" aria-label="परीक्षा टप्पा निवडा"><option value="">पूर्व व मुख्य (सर्व)</option>${ds.map((d) => `<option value="${d}"${F.d === d ? " selected" : ""}>${esc(IDX.D[d])}</option>`).join("")}</select>
+        <select id="mx-k" aria-label="परीक्षा निवडा"><option value="">सर्व परीक्षा</option>${ks.map((k) => `<option value="${k}"${F.k === k ? " selected" : ""}>${esc(IDX.K[k])}</option>`).join("")}</select>
+        <select id="mx-y" aria-label="वर्ष निवडा"><option value="">सर्व वर्षे</option>${ys.map((y) => `<option value="${y}"${String(F.y) === String(y) ? " selected" : ""}>${ny.format(y)}</option>`).join("")}</select>
+        <input id="mx-s" type="search" placeholder="शोधा: उदा. वनसेवा, 2018" aria-label="प्रश्नपत्रिका शोधा" value="${esc(F.s)}"></div>
+        <p class="sub" id="mx-count" style="margin:0 0 .5rem"></p><div id="mx-list"></div>`;
+      const draw = () => {
+        const H = hist(), s = F.s.trim();
+        const ps = IDX.papers.filter((p) => (!F.d || p.s === F.d) && (!F.k || p.k === F.k) && (!F.y || String(p.y) === String(F.y)) && (!s || (p.n + " " + IDX.D[p.s] + " " + IDX.K[p.k] + " " + p.y).includes(s)));
+        $("mx-count").textContent = `${num.format(ps.length)} प्रश्नपत्रिका · ${num.format(ps.reduce((a, p) => a + p.c, 0))} प्रश्न`;
+        const yrs = [...new Set(ps.map((p) => p.y))];
+        $("mx-list").innerHTML = ps.length ? yrs.map((y) => `<h3 class="sec">${ny.format(y)}</h3><div class="rs-yr">${ps.filter((p) => p.y === y).map((p) => {
+          const h = H[p.id]; return `<button class="item" type="button" data-mxp="${p.id}"><strong>${esc(p.n)}</strong><span>${esc(IDX.D[p.s])} · ${esc(IDX.K[p.k])}</span><span>${num.format(p.c)} प्रश्न${p.e ? ` · ${num.format(p.e)} स्पष्टीकरणे` : ""}</span>${h ? `<small>मागील गुण: ${num.format(h.r)} / ${num.format(h.t)} (${esc(h.d)})</small>` : ""}</button>`; }).join("")}</div>`).join("") : `<p class="empty">या निवडीसाठी प्रश्नपत्रिका नाही.</p>`;
+      };
+      const on = (id, k) => { $(id).oninput = (e) => { F[k] = e.target.value; draw(); }; };
+      on("mx-d", "d"); on("mx-k", "k"); on("mx-y", "y"); on("mx-s", "s"); draw();
+      $("mx-list").onclick = (e) => { const b = e.target.closest("[data-mxp]"); if (b) open(b.dataset.mxp); };
+    }
+    function open(id) {
+      box.innerHTML = `<p class="sub">लोड होत आहे…</p>`;
+      const meta = IDX.papers.find((x) => x.id === id) || {}; IMG = meta.f || "mxpyq";
+      get(`data/${IMG}/${id}.json`).then((P) => {
+        const mins = P.min || 60;
+        box.innerHTML = `<p><button class="chip" type="button" id="mx-back">← सर्व प्रश्नपत्रिका</button></p>
+          <h3 class="sec">${esc(P.n)}</h3>
+          <p class="sub">${esc(P.d)} · ${esc(IDX.K[P.k] || "")} · ${num.format(P.qs.length)} प्रश्न${P.total > P.qs.length ? ` (मूळ ${num.format(P.total)} पैकी; आयोगाने रद्द केलेले प्रश्न वगळले)` : ""}.</p>
+          <div class="mk-row"><button class="btn" type="button" id="mx-prac">📘 सराव करा (उत्तर लगेच)</button> <button class="btn" type="button" id="mx-exam">⏱ परीक्षा द्या (${num.format(mins)} मिनिटे)</button></div>
+          <label class="mk-row" style="font-weight:400"><input type="checkbox" id="mx-neg" checked> चुकीच्या उत्तरासाठी ¼ गुण वजा करा (MPSC पद्धत)</label>`;
+        $("mx-back").onclick = list;
+        $("mx-prac").onclick = () => practice(P);
+        $("mx-exam").onclick = () => exam(P, mins, $("mx-neg").checked);
+        box.scrollIntoView({ block: "start" });
+      }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="mx-back">← परत</button></p>`; $("mx-back").onclick = list; });
+    }
+    function practice(P) {
+      const qs = P.qs; let done = 0, right = 0; const per = 25; let shown = 0;
+      box.innerHTML = `<p><button class="chip" type="button" id="mx-back">← परत</button> <b>${esc(P.n)}</b>: उत्तर निवडताच बरोबर/चूक दिसेल.</p><div class="quiz rs-q" id="mx-pq"></div><p><button class="chip" type="button" id="mx-more">आणखी प्रश्न दाखवा ↓</button></p><p class="score" id="mx-ps"></p>`;
+      $("mx-back").onclick = () => open(P.id);
+      const more = () => { const part = qs.slice(shown, shown + per); $("mx-pq").insertAdjacentHTML("beforeend", part.map((q, j) => { const i = shown + j; return `<div class="qcard" data-i="${i}">${pass(P.P, q)}<h3><b>${num.format(q.n)}.</b>${rich(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`; }).join("")); shown += part.length; $("mx-more").hidden = shown >= qs.length; };
+      $("mx-more").onclick = more; more();
+      $("mx-pq").onclick = (e) => {
+        const b = e.target.closest(".opt"); if (!b || b.disabled) return;
+        const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
+        card.querySelectorAll(".opt").forEach((x) => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add("right"); });
+        if (k === q.a) right++; else { b.classList.add("wrong"); if (q.p === undefined && !hasImg(P.P, q)) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e || "" }); }
+        card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर." : `✘ चूक. बरोबर उत्तर: ${optHtml(q, q.a)}.`}${q.e ? " " + esc(q.e) : ""}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>`);
+        done++; $("mx-ps").textContent = `आतापर्यंत: ${num.format(right)} / ${num.format(done)} बरोबर (${num.format(Math.round(right * 100 / done))}%)`;
+      };
+    }
+    function exam(P, mins, neg) {
+      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const t0 = Date.now();
+      box.innerHTML = `<div id="mx-q" class="rs-q"></div><div class="mk-row"><button class="chip" type="button" id="mx-prev">← मागील</button><button class="chip" type="button" id="mx-mark">नंतर पाहा</button><button class="chip" type="button" id="mx-clr">उत्तर पुसा</button><button class="chip" type="button" id="mx-next">पुढील →</button></div>
+        <div class="mk-pal" id="mx-pal"></div><p class="sub" style="margin:0">हिरवा = उत्तर दिले · केशरी = नंतर पाहा</p>
+        <div class="mk-bar"><span class="mk-time" id="mx-t"></span><span id="mx-cnt" class="sub" style="margin:0"></span><button class="btn" type="button" id="mx-done">उत्तरपत्रिका जमा करा</button></div>`;
+      const pal = () => { $("mx-pal").innerHTML = qs.map((_, i) => `<button type="button" data-qi="${i}" class="${ans[i] >= 0 ? "ans" : ""}${mark[i] ? " mark" : ""}${i === cur ? " cur" : ""}">${num.format(i + 1)}</button>`).join(""); $("mx-cnt").textContent = `${num.format(ans.filter((a) => a >= 0).length)} / ${num.format(qs.length)} सोडवले`; };
+      const show = () => { const q = qs[cur]; $("mx-q").innerHTML = `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(cur + 1)}.</b>${rich(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt${ans[cur] === k ? " sel" : ""}" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`; $("mx-mark").setAttribute("aria-pressed", mark[cur]); pal(); };
+      const go = (i) => { cur = Math.max(0, Math.min(qs.length - 1, i)); show(); };
+      $("mx-q").onclick = (e) => { const b = e.target.closest(".opt"); if (!b) return; ans[cur] = +b.dataset.k; show(); };
+      $("mx-pal").onclick = (e) => { const b = e.target.closest("[data-qi]"); if (b) go(+b.dataset.qi); };
+      $("mx-prev").onclick = () => go(cur - 1); $("mx-next").onclick = () => go(cur + 1);
+      $("mx-mark").onclick = () => { mark[cur] = !mark[cur]; show(); }; $("mx-clr").onclick = () => { ans[cur] = -1; show(); };
+      $("mx-done").onclick = (e) => { if (!armed) { armed = true; const un = ans.filter((a) => a < 0).length; e.currentTarget.textContent = un ? `${num.format(un)} प्रश्न बाकी. खात्री असल्यास पुन्हा दाबा` : "खात्री असल्यास पुन्हा दाबा"; setTimeout(() => { armed = false; const b = $("mx-done"); if (b) b.textContent = "उत्तरपत्रिका जमा करा"; }, 5000); return; } finish(); };
+      const tick = () => { const t = $("mx-t"); if (!t) { clearInterval(timer); return; } t.textContent = "⏱ " + mmss(left); t.classList.toggle("low", left <= 600); if (left-- <= 0) finish(); };
+      const finish = () => {
+        clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
+        const R = qs.filter((q, i) => ans[i] === q.a).length, W = qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a).length, U = qs.length - R - W;
+        const sc = Math.round((R - (neg ? W / 4 : 0)) * 100) / 100;
+        const H = hist(); H[P.id] = { r: sc, t: qs.length, d: fmt.format(new Date()) }; LS.set("vd-mx-hist", H);
+        qs.forEach((q, i) => { if (ans[i] >= 0 && ans[i] !== q.a && q.p === undefined && !hasImg(P.P, q)) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e || "" }); });
+        const wrong = qs.map((q, i) => ({ q, i })).filter(({ q, i }) => ans[i] >= 0 && ans[i] !== q.a);
+        box.innerHTML = `<h3 class="sec">निकाल: ${esc(P.n)}</h3>
+          <div class="mk-big"><div><b>${num.format(sc)} / ${num.format(qs.length)}</b><span>गुण${neg ? " (¼ निगेटिव्हसह)" : ""}</span></div><div><b>${num.format(R)}</b><span>बरोबर</span></div><div><b>${num.format(W)}</b><span>चूक</span></div><div><b>${num.format(U)}</b><span>सोडवले नाहीत</span></div><div><b>${mmss(Math.min(used, mins * 60))}</b><span>लागलेला वेळ</span></div></div>
+          <p class="sub">चुकलेले प्रश्न (आकृती/उतारा नसलेले) आपोआप ‘माझी उजळणी’मध्ये जोडले आहेत.</p>
+          <p class="mk-row"><button class="btn" type="button" id="mx-again">🔁 पुन्हा द्या</button> <button class="chip" type="button" id="mx-back">← सर्व प्रश्नपत्रिका</button></p>
+          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz rs-q">${wrong.map(({ q, i }) => `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(i + 1)}.</b>${rich(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${optHtml(q, ans[i])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${optHtml(q, q.a)}</b></p>${q.e ? `<p class="exp">${esc(q.e)}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>` : ""}</div>`).join("")}</div>` : ""}`;
+        $("mx-again").onclick = () => open(P.id); $("mx-back").onclick = list; box.scrollIntoView({ block: "start" });
+      };
+      show(); tick(); timer = setInterval(tick, 1000);
+    }
+    get("data/mxpyq/index.json").then((ix) => { IDX = ix; $("mx-src").textContent = ix.src; list(); })
+      .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
+    ALIAS.mxpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="mx"]'); if (b) b.click(); };
+    if (/\/mxpyq$/.test(location.hash)) ALIAS.mxpyq();
   })();
 
   /* ---------- क्रांतिकारी सुविधा: सामायिक ---------- */
