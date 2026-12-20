@@ -3841,7 +3841,7 @@ img { -webkit-user-drag: none; }
         const mins = P.min || 60;
         box.innerHTML = `<p><button class="chip" type="button" id="up-back">← सर्व प्रश्नपत्रिका</button></p>
           <h3 class="sec">${esc(P.n)}</h3>
-          <p class="sub">${esc(P.d)} · ${esc(IDX.K[P.k] || "")} · ${num.format(P.qs.length)} प्रश्न${P.total > P.qs.length ? ` (मूळ ${num.format(P.total)} पैकी; आयोगाने रद्द केलेले प्रश्न वगळले)` : ""}.</p>
+          <p class="sub">${esc(P.d)} · ${esc(IDX.K[P.k] || "")} · ${num.format(P.qs.length)} प्रश्न${P.total > P.qs.length ? ` (मूळ ${num.format(P.total)} पैकी)` : ""}.</p>
           <div class="mk-row"><button class="btn" type="button" id="up-prac">📘 सराव करा (उत्तर लगेच)</button> <button class="btn" type="button" id="up-exam">⏱ परीक्षा द्या (${num.format(mins)} मिनिटे)</button></div>
           <label class="mk-row" style="font-weight:400"><input type="checkbox" id="up-neg" checked> चुकीच्या उत्तरासाठी ⅓ गुण वजा करा (UPSC पद्धत)</label>`;
         $("up-back").onclick = list;
