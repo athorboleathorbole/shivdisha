@@ -789,6 +789,34 @@
    "o": "UPSC",
    "ti": "NDA व नौदल अकादमी (I) 2027 आणि CDS (I) 2027: परीक्षा अधिसूचना",
    "u": "https://upsc.gov.in/latest-updates/examinations/22909/"
+  },
+  {
+   "t": "admit",
+   "d": "",
+   "o": "IBPS",
+   "ti": "लिपिक भरती (CRP-CSA-XVI): मुख्य ऑनलाइन परीक्षेचे प्रवेशपत्र",
+   "u": "https://www.ibps.in/index.php/clerical-cadre-xvi/"
+  },
+  {
+   "t": "result",
+   "d": "",
+   "o": "IBPS",
+   "ti": "लिपिक भरती (CRP-CSA-XVI): पूर्व परीक्षेचा निकाल",
+   "u": "https://www.ibps.in/index.php/clerical-cadre-xvi/"
+  },
+  {
+   "t": "result",
+   "d": "",
+   "o": "IBPS",
+   "ti": "ग्रामीण बँक भरती (CRP-RRBs-XV) अधिकारी स्केल I: पूर्व परीक्षेचे गुण",
+   "u": "https://www.ibps.in/index.php/rural-bank-xv/"
+  },
+  {
+   "t": "notice",
+   "d": "",
+   "o": "महाराष्ट्र पोलीस",
+   "ti": "पोलीस शिपाई भरती 2024-25: अधिकृत माहिती व घटकनिहाय सूचना",
+   "u": "https://www.mahapolice.gov.in/police-recru.php/"
   }
  ],
  "where": [
@@ -822,9 +850,9 @@
   ],
   [
    "IBPS (बँक PO, लिपिक, RRB)",
+   "https://www.ibps.in/index.php/clerical-cadre-xvi/",
    "https://www.ibps.in",
-   "https://www.ibps.in",
-   "https://www.ibps.in",
+   "https://www.ibps.in/index.php/clerical-cadre-xvi/",
    "https://www.ibps.in"
   ],
   [
@@ -836,10 +864,10 @@
   ],
   [
    "महाराष्ट्र पोलीस भरती",
+   "https://www.mahapolice.gov.in/police-recru.php/",
    "https://www.mahapolice.gov.in",
-   "https://www.mahapolice.gov.in",
-   "https://www.mahapolice.gov.in",
-   "https://www.mahapolice.gov.in"
+   "https://www.mahapolice.gov.in/police-recruitment.php",
+   "https://www.mahapolice.gov.in/police-recru.php/"
   ],
   [
    "अग्निवीर (सैन्य)",
