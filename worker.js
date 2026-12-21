@@ -17,7 +17,8 @@ export class Hub extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
     this.sql = ctx.storage.sql;
-    this.sql.exec(`CREATE TABLE IF NOT EXISTS student_sessions(id TEXT PRIMARY KEY, uid TEXT,email TEXT, expires INTEGER);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS study_copies(uid TEXT PRIMARY KEY,version TEXT,updated INTEGER,body TEXT);
+      CREATE TABLE IF NOT EXISTS student_sessions(id TEXT PRIMARY KEY, uid TEXT,email TEXT, expires INTEGER);
       CREATE TABLE IF NOT EXISTS study_activity(day TEXT,uid TEXT,exam TEXT,district TEXT,total INTEGER,PRIMARY KEY(day,uid,exam));
       CREATE TABLE IF NOT EXISTS study_reports(id INTEGER PRIMARY KEY,note TEXT,done INTEGER DEFAULT 0);
       CREATE TABLE IF NOT EXISTS study_rooms(code TEXT PRIMARY KEY,state TEXT,expires INTEGER);

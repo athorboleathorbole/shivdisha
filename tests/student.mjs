@@ -38,3 +38,37 @@ try{
  assert.ok(r.headers.get('set-cookie').includes('__Host-session='));
 }finally{globalThis.fetch=realFetch}
 console.log('Mock OAuth and AI passed');
+const saveCopy=(data,version=null)=>api('copy',{action:'put',version,data},'b');
+const readCopy=async user=>(await api('copy',{action:'read'},user)).json();
+assert.equal((await saveCopy({'sd-note':'अभ्यास'})).status,200);
+const first=await readCopy('b');
+assert.equal(first.data['sd-note'],'अभ्यास');
+assert.equal((await saveCopy({'sd-note':'old'})).status,409);
+assert.equal((await saveCopy({'unknown':'bad'},first.version)).status,400);
+assert.equal((await saveCopy({'sd-goal':30},first.version)).status,200);
+assert.equal((await readCopy('b')).data['sd-goal'],30);
+assert.equal((await api('copy',{action:'delete',version:(await readCopy('b')).version},'b')).status,200);
+assert.equal((await readCopy('b')).data,null);
+const years=JSON.parse(readFileSync('data/upsc-papers.json','utf8'));
+assert.equal(new Set(years.map(x=>x[0])).size,10);
+assert(years.every(x=>x[2].every(([,url])=>/^https:\/\/(www\.)?upsc\.gov\.in\//.test(url))));
+console.log('Transfer, conflict handling and paper index passed');
+const clock=Date.now;
+try{
+ const start=clock();
+ Date.now=()=>start;
+ for(const uid of ['a','b'])sql.exec('INSERT OR REPLACE INTO student_sessions VALUES(?,?,?,?)',uid,uid,uid+'@example.org',start+600000).toArray();
+ await saveCopy({'sd-goal':25});
+ assert.equal((await readCopy('a')).data,null);
+ const game=await(await api('room',{create:true})).json();
+ await api('room',{code:game.code},'b');
+ const ongoing=await(await api('room',{code:game.code,start:true})).json();
+ const sample=JSON.parse(readFileSync('data/quiz.json')).sets.flatMap(s=>s.qs).find(q=>q.q===ongoing.question.q&&JSON.stringify(q.o)===JSON.stringify(ongoing.question.o));
+ await api('room',{code:game.code,index:0,choice:sample.a},'b');
+ Date.now=()=>start+201000;
+ const ended=await(await api('room',{code:game.code})).json();
+ assert(ended.done);assert.equal(ended.players[0].score,1);
+ assert.equal((await api('admin',{close:1})).status,200);
+ assert.equal((await(await api('admin',{})).json()).issues.length,0);
+ console.log('Account separation, two-player scoring and admin review passed');
+}finally{Date.now=clock}

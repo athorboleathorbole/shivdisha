@@ -118,6 +118,112 @@ const labels=new Map(Object.entries({
  "अर्ज": "Apply",
  "नमुना": "Example"
 }));
+for(const [k,v] of Object.entries({
+ "अखिल भारत": "All India",
+ "माझी अभ्यासिका": "My workspace",
+ "गणिताचा सराव": "Maths practice",
+ "अर्जापूर्वी अधिकृत पात्रता आणि मुदत तपासा.": "Check eligibility and deadlines before applying.",
+ "सामान्य निकष. सवलती, पद व वैद्यकीय अटींसाठी चालू अधिकृत जाहिरात तपासा.": "General criteria. Check the current notice for relaxations and medical requirements.",
+ "शिक्षण कर्ज": "Education loans",
+ "वसतिगृह व परदेशी शिक्षण": "Hostels and overseas study",
+ "निकाली": "Resolve",
+ "चाचण्या": "Tests",
+ "जिल्हे": "Districts",
+ "पडताळणी बाकी": "Pending review",
+ "जाहिरात तपासणी": "Notice review",
+ "संमती दिलेल्या विद्यार्थ्यांचा सराव": "Opted-in practice activity",
+ "मुदत संपली": "Expired",
+ "तारीख तपासा": "Check date",
+ "स्रोत": "Source",
+ "नोंद झाली": "Submitted",
+ "पुन्हा प्रयत्न करा": "Retry",
+ "अंतर (m)": "Distance (m)",
+ "वेळ (s)": "Time (s)",
+ "गोळाफेक · 15": "Shot put · 15",
+ "उंची / Height (cm)": "Height (cm)",
+ "शिवदिशा पोर्टल": "Shivdisha portal",
+ "उदा. टक्केवारी कशी काढतात?": "How do I calculate percentages?",
+ "आज काय शिकलात?": "What did you learn today?",
+ "प्रश्न, विभाग व दुरुस्तीचा स्रोत लिहा. वैयक्तिक माहिती टाळा.": "Include the question, section and source. Do not include personal information.",
+ "जळगाव": "Jalgaon",
+ "दहा वर्षांचे पेपर": "Ten years of papers",
+ "पोलीस निकाल व कटऑफ": "Police results and cutoffs",
+ "UPSC · २०१७–२०२६ प्रश्नपत्रिका": "UPSC · 2017–2026 papers",
+ "शिवदिशा": "Shivdisha",
+ "नोकऱ्या": "Jobs",
+ "करिअर": "Careers",
+ "शिष्यवृत्ती": "Scholarships",
+ "मुंबई शहर": "Mumbai City",
+ "मुंबई उपनगर": "Mumbai Suburban",
+ "ठाणे": "Thane",
+ "पालघर": "Palghar",
+ "रायगड": "Raigad",
+ "रत्नागिरी": "Ratnagiri",
+ "सिंधुदुर्ग": "Sindhudurg",
+ "पुणे": "Pune",
+ "सातारा": "Satara",
+ "सांगली": "Sangli",
+ "सोलापूर": "Solapur",
+ "कोल्हापूर": "Kolhapur",
+ "नाशिक": "Nashik",
+ "धुळे": "Dhule",
+ "नंदुरबार": "Nandurbar",
+ "अहिल्यानगर": "Ahilyanagar",
+ "छत्रपती संभाजीनगर": "Chhatrapati Sambhajinagar",
+ "जालना": "Jalna",
+ "बीड": "Beed",
+ "धाराशिव": "Dharashiv",
+ "लातूर": "Latur",
+ "नांदेड": "Nanded",
+ "परभणी": "Parbhani",
+ "हिंगोली": "Hingoli",
+ "अमरावती": "Amravati",
+ "अकोला": "Akola",
+ "वाशिम": "Washim",
+ "यवतमाळ": "Yavatmal",
+ "बुलढाणा": "Buldhana",
+ "नागपूर": "Nagpur",
+ "वर्धा": "Wardha",
+ "भंडारा": "Bhandara",
+ "गोंदिया": "Gondia",
+ "चंद्रपूर": "Chandrapur",
+ "गडचिरोली": "Gadchiroli",
+ "बँक ऑफ महाराष्ट्र": "Bank of Maharashtra",
+ "जनरलिस्ट ऑफिसर (स्केल II)": "Generalist Officer (Scale II)",
+ "कोणत्याही शाखेची पदवी किंवा CA; शिवाय बँकेत अधिकारी पदावर किमान 3 वर्षांचा अनुभव": "Degree in any discipline or CA, plus at least three years as a bank officer.",
+ "मूळ वेतन ₹६४,८२०–९३,९६० दरमहा, भत्ते वेगळे": "Monthly basic pay ₹64,820–93,960 plus allowances",
+ "UPSC": "UPSC",
+ "असिस्टंट लेजिस्लेटिव्ह कौन्सेल (भारतीय विधी सेवा, ग्रेड IV), जाहिरात क्र. 15/2026": "Assistant Legislative Counsel (Grade IV, Indian Legal Service) · 15/2026",
+ "कायद्याची पदवी व जाहिरातीत दिलेला अनुभव": "Law degree and experience specified in the notice.",
+ "सातवा वेतन आयोग · स्तर ११": "7th CPC · Pay Level 11",
+ "कर्मचारी राज्य विमा महामंडळ (ESIC)": "ESIC",
+ "विमा वैद्यकीय अधिकारी (IMO) ग्रेड II": "Insurance Medical Officer Grade II",
+ "MBBS; UPSC CMSE-2025 च्या प्रतिभा सेतू यादीत नाव आवश्यक": "MBBS and inclusion in the UPSC CMSE 2025 Pratibha Setu list.",
+ "स्तर १० · ₹५६,१००–१,७७,५०० दरमहा व लागू NPA": "Level 10 · ₹56,100–1,77,500 per month plus applicable NPA",
+ "NABARD": "NABARD",
+ "असिस्टंट मॅनेजर (ग्रेड A): RDBS, राजभाषा, प्रोटोकॉल व सुरक्षा": "Assistant Manager Grade A · RDBS, Rajbhasha, Protocol and Security",
+ "RDBS: किमान 60% गुणांसह पदवी (SC/ST/दिव्यांग 55%) किंवा 55% सह पदव्युत्तर/MBA/PGDM, किंवा CA/CS/ICWA; इतर शाखांसाठी अधिसूचनेनुसार": "RDBS • Degree with 60% (55% for SC, ST or PwD), postgraduate degree, MBA or PGDM with 55%, or CA, CS or ICWA. Check the notice for other streams.",
+ "चालू भरतीचे वेतन अधिकृत सूचनेत तपासा.": "Check the Grade A notice for the current pay scale.",
+ "NDA & NA (I) आणि CDS (I) 2027": "NDA & NA (I) and CDS (I) 2027",
+ "NDA: 12 वी; CDS: पदवी": "NDA • Class 12. CDS • Degree. Check service-specific requirements.",
+ "NDA/NA · अधिकारी प्रशिक्षणातील निश्चित विद्यावेतन ₹५६,१०० दरमहा. CDS साठी स्वतंत्र जाहिरात तपासा.": "NDA/NA officer training stipend ₹56,100 per month. Check the separate CDS notice.",
+ "नागरी सेवा (CSE) व IFS पूर्व परीक्षा 2027": "Civil Services and Indian Forest Service prelims 2027",
+ "पदवी": "Degree. Check service-specific requirements.",
+ "सेवा व पदानुसार वेतन बदलते.": "Pay depends on service and post."
+}))labels.set(k,v);
+const attrs=new WeakMap();
+function updateAttributes(){
+ for(const el of document.querySelectorAll('[placeholder],[aria-label],[title]')){
+  const old=attrs.get(el)||{};
+  for(const attr of ['placeholder','aria-label','title']){
+   const v=el.getAttribute(attr);
+   if(!v)continue;
+   if(!active&&old[attr]&&labels.get(old[attr])===v)el.setAttribute(attr,old[attr]);
+   else if(active&&labels.has(v)){old[attr]=v;el.setAttribute(attr,labels.get(v))}
+  }
+  attrs.set(el,old);
+ }
+}
 // Translate visible text in place on the device. Never post student data to a translation service.
 const originals=new WeakMap(),translated=new Map();
 let active=false,engine,run=0,timer;
@@ -129,7 +235,7 @@ function replace(node,from,to){
  originals.set(node,{from,to});node.data=to;
 }
 async function refresh(){
- const current=++run;
+ const current=++run;updateAttributes();
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  const pending=[];
  for(let n=walker.nextNode();n;n=walker.nextNode()){
