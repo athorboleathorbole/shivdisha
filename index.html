@@ -711,6 +711,58 @@ img { -webkit-user-drag: none; }
 #sb-pane .dtable td, #sb-pane .dtable th { vertical-align: top; }
 @media (max-width: 600px) { .sb-tabs { flex-wrap: nowrap; overflow-x: auto; } }
 </style>
+<style id="pr-css">
+/* अभ्यास प्रोत्साहन (2026-12-21) */
+.pr-hero { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; background: linear-gradient(135deg, var(--accent-soft), var(--card)); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; }
+.pr-fire { font-size: 2.6rem; line-height: 1; } .pr-fire.off { filter: grayscale(1); opacity: .55; }
+.pr-hero b.n { font-size: 2rem; color: var(--accent); display: block; line-height: 1.1; }
+.pr-hero .t { flex: 1 1 200px; } .pr-hero small { color: var(--muted); display: block; }
+.pr-goal { display: grid; gap: 10px; margin: 8px 0 12px; }
+.pr-row { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.pr-row .h { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-weight: 500; }
+.pr-row .h a { font-weight: 400; font-size: .88rem; }
+.pr-bar { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+.pr-bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .4s; }
+.pr-bar.ok > i { background: var(--ok); }
+.pr-msg { padding: 10px 12px; border-radius: 10px; background: var(--sub-soft); color: var(--ink); margin: 0 0 12px; }
+.pr-msg.ok { background: var(--ok-soft); }
+.pr-set { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
+.pr-set input { width: 5.5em; font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+.pr-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); width: 100%; gap: 4px; max-width: 420px; margin: 6px 0; }
+.pr-cal span { aspect-ratio: 1; min-width: 0; border-radius: 6px; background: var(--line); font-size: .72rem; display: grid; place-items: center; color: var(--muted); }
+.pr-cal span.d { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.pr-cal span.s { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.pr-cal span.f { background: var(--sub-soft); color: var(--sub); }
+.pr-cal span.x { background: transparent; }
+.pr-cal span.tdy { outline: 2px solid var(--ink); }
+.pr-cal b { font-size: .72rem; color: var(--muted); text-align: center; font-weight: 500; }
+.pr-leg { display: flex; flex-wrap: wrap; gap: 12px; font-size: .8rem; color: var(--muted); margin-bottom: 10px; }
+.pr-leg i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; }
+.pr-badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.pr-bd { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 10px; text-align: center; display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.pr-bd .ic { font-size: 2.2rem; line-height: 1.1; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); border: 3px solid var(--accent); }
+.pr-bd.lock .ic { filter: grayscale(1); opacity: .45; background: var(--line); border-color: var(--line); }
+.pr-bd b { font-size: .95rem; } .pr-bd small { color: var(--muted); font-size: .78rem; line-height: 1.35; }
+.pr-bd .pr-bar { width: 100%; height: 6px; }
+.pr-bd button { margin-top: 4px; }
+.pr-ch { display: grid; gap: 10px; margin: 8px 0 14px; }
+.pr-ch .pr-row.done { border-color: var(--ok); background: var(--ok-soft); }
+.pr-wk { display: flex; flex-wrap: wrap; gap: 6px; }
+.pr-wk span { padding: 4px 10px; border-radius: 99px; font-size: .82rem; background: var(--line); color: var(--muted); }
+.pr-wk span.ok { background: var(--ok-soft); color: var(--ok); font-weight: 500; }
+.pr-certs { display: grid; gap: 8px; }
+.pr-cert { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.pr-cert.lock { opacity: .6; }
+.pr-prev { margin: 12px 0; text-align: center; }
+.pr-prev img { max-width: 100%; border-radius: 8px; box-shadow: 0 4px 18px rgba(0,0,0,.18); }
+.pr-delta { font-size: .78rem; display: block; } .pr-delta.up { color: var(--ok); } .pr-delta.dn { color: var(--warn); }
+#home-pr a.pr-home { display: flex; gap: 10px; align-items: center; text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--accent); border-radius: 12px; padding: 10px 12px; margin: 0 0 10px; }
+#home-pr .pr-fire { font-size: 1.8rem; } #home-pr .t { flex: 1; min-width: 0; } #home-pr small { color: var(--muted); }
+#pr-toast { position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%) translateY(20px); background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 12px; z-index: 9999; opacity: 0; pointer-events: none; transition: .35s; max-width: 92vw; text-align: center; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+#pr-toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+@media (max-width: 600px) { .pr-badges { grid-template-columns: repeat(2, 1fr); } .pr-hero b.n { font-size: 1.7rem; } }
+</style>
+
 <style id="xp-css">
 .xp-strip{margin:0 0 10px}
 .ab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:8px 0 6px}
@@ -968,7 +1020,7 @@ img { -webkit-user-drag: none; }
 
 <nav class="sections" aria-label="विभाग">
   <div class="wrap groups" id="groups"><a href="#home" data-grp="home">📖 आजचा अभ्यास</a><a href="#gk" data-grp="gkg">💡 सामान्य ज्ञान</a><a href="#abhyaskram" data-grp="prep">🎯 परीक्षा तयारी</a><a href="#pravesh" data-grp="ent">🚪 प्रवेश परीक्षा</a><a href="#bharti" data-grp="job">📢 भरती</a><a href="#career" data-grp="car">🧭 करिअर</a><a href="#sarav" data-grp="exam">✍️ सराव चाचणी</a><a href="#dainik" data-grp="ca">📰 चालू घडामोडी</a><a href="#dakhle" data-grp="help">🛟 दाखले व मदत</a></div>
-  <div class="wrap" id="nav"><a href="#home" data-g="home">🏠 मुख्यपृष्ठ</a><a href="#dashboard" data-g="home">👤 माझा डॅशबोर्ड</a><a href="#lakshya" data-g="home">🎯 माझे लक्ष्य</a><a href="#dose" data-g="home">⏱️ रोजचा 10 मिनिटांचा डोस</a><a href="#abhyas" data-g="home">📖 अभ्यास व लेक्चर्स</a><a href="#abhyasika" data-g="home">🏛️ डिजिटल अभ्यासिका</a><a href="#timer" data-g="home">⏲️ अभ्यास टायमर</a><a href="#pragati" data-g="home">📈 माझी प्रगती</a><a href="#ujalni" data-g="home">🔁 माझी उजळणी</a><a href="#gk" data-g="gkg">💡 सामान्य ज्ञान</a><a href="#ghatna" data-g="gkg" class="nav-off">📜 भारतीय राज्यघटना</a><a href="#adhikar" data-g="gkg" class="nav-off">⚖️ माहिती अधिकार व सेवा हक्क</a><a href="#mahagk" data-g="gkg" class="nav-off">🚩 महाराष्ट्र विशेष</a><a href="#jilha" data-g="gkg" class="nav-off">📍 माझा जिल्हा</a><a href="#shivmitra" data-g="home">🤖 शिवमित्र</a><a href="#bharti" data-g="job">📢 नवीन भरती</a><a href="#smartbharti" data-g="job">🧠 स्मार्ट भरती विभाग</a><a href="#patrata" data-g="job">✅ पात्रतेनुसार नोकऱ्या</a><a href="#majhyanokrya" data-g="job">🧮 वय व पात्रता तपासणी</a><a href="#calendar" data-g="job">📅 परीक्षा कॅलेंडर</a><a href="#abhyaskram" data-g="prep">📋 अभ्यासक्रम</a><a href="#policebharti" data-g="prep">👮 पोलीस भरती</a><a href="#talathi" data-g="prep">🏡 तलाठी व ग्रामसेवक</a><a href="#agniveer" data-g="prep">🎖️ अग्निवीर व सैन्य भरती</a><a href="#prashnapatrika" data-g="prep">📄 मागील प्रश्नपत्रिका</a><a href="#pravesh" data-g="ent">🚪 प्रवेश परीक्षा</a><a href="#sarav" data-g="exam">✍️ सराव चाचणी</a><a href="#pariksha" data-g="exam">📝 पूर्ण सराव परीक्षा</a><a href="#livequiz" data-g="exam">👥 मित्रांसोबत Live Quiz</a><a href="#vishleshan" data-g="exam">📊 कमकुवत विषय विश्लेषण</a><a href="#vyakaran" data-g="exam">🔤 व्याकरण सराव (रोज 10)</a><a href="#uttar" data-g="exam">🖊️ उत्तरलेखन सराव</a><a href="#chuk" data-g="exam">❌ चुकलेले प्रश्न</a><a href="#dainik" data-g="ca">🗞️ दैनंदिन चालू घडामोडी</a><a href="#catest" data-g="ca">🎯 चालू घडामोडी टेस्ट</a><a href="#leaderboard" data-g="ca">🏆 साप्ताहिक लीडरबोर्ड</a><a href="#chalu" data-g="ca">📆 चालू घडामोडी 2026</a><a href="#varshik" data-g="ca">📚 2026 वार्षिक संकलन</a><a href="#career" data-g="car">🧭 करिअर निवड</a><a href="#kaushalya" data-g="car">🛠️ कौशल्य व नोकरी</a><a href="#udyog" data-g="car">🚀 उद्योग व स्टार्टअप</a><a href="#shishyavrutti" data-g="car">🎓 शिष्यवृत्ती व इंटर्नशिप</a><a href="#prashikshan" data-g="car">🏫 मोफत प्रशिक्षण</a><a href="#dakhle" data-g="help">📑 दाखले व प्रमाणपत्रे</a><a href="#yojanakosh" data-g="help">🎓 शिष्यवृत्ती व सरकारी योजना</a><a href="#madat" data-g="help">🆘 मदत व सुरक्षा</a><a href="#abhipray" data-g="help">💬 प्रश्न / अभिप्राय</a><a href="#dhorane" data-g="help">📜 वेबसाइट धोरणे</a></div>
+  <div class="wrap" id="nav"><a href="#home" data-g="home">🏠 मुख्यपृष्ठ</a><a href="#dashboard" data-g="home">👤 माझा डॅशबोर्ड</a><a href="#lakshya" data-g="home">🎯 माझे लक्ष्य</a><a href="#dose" data-g="home">⏱️ रोजचा 10 मिनिटांचा डोस</a><a href="#abhyas" data-g="home">📖 अभ्यास व लेक्चर्स</a><a href="#abhyasika" data-g="home">🏛️ डिजिटल अभ्यासिका</a><a href="#timer" data-g="home">⏲️ अभ्यास टायमर</a><a href="#pragati" data-g="home">📈 माझी प्रगती</a><a href="#protsahan" data-g="home">🔥 अभ्यास प्रोत्साहन</a><a href="#ujalni" data-g="home">🔁 माझी उजळणी</a><a href="#gk" data-g="gkg">💡 सामान्य ज्ञान</a><a href="#ghatna" data-g="gkg" class="nav-off">📜 भारतीय राज्यघटना</a><a href="#adhikar" data-g="gkg" class="nav-off">⚖️ माहिती अधिकार व सेवा हक्क</a><a href="#mahagk" data-g="gkg" class="nav-off">🚩 महाराष्ट्र विशेष</a><a href="#jilha" data-g="gkg" class="nav-off">📍 माझा जिल्हा</a><a href="#shivmitra" data-g="home">🤖 शिवमित्र</a><a href="#bharti" data-g="job">📢 नवीन भरती</a><a href="#smartbharti" data-g="job">🧠 स्मार्ट भरती विभाग</a><a href="#patrata" data-g="job">✅ पात्रतेनुसार नोकऱ्या</a><a href="#majhyanokrya" data-g="job">🧮 वय व पात्रता तपासणी</a><a href="#calendar" data-g="job">📅 परीक्षा कॅलेंडर</a><a href="#abhyaskram" data-g="prep">📋 अभ्यासक्रम</a><a href="#policebharti" data-g="prep">👮 पोलीस भरती</a><a href="#talathi" data-g="prep">🏡 तलाठी व ग्रामसेवक</a><a href="#agniveer" data-g="prep">🎖️ अग्निवीर व सैन्य भरती</a><a href="#prashnapatrika" data-g="prep">📄 मागील प्रश्नपत्रिका</a><a href="#pravesh" data-g="ent">🚪 प्रवेश परीक्षा</a><a href="#sarav" data-g="exam">✍️ सराव चाचणी</a><a href="#pariksha" data-g="exam">📝 पूर्ण सराव परीक्षा</a><a href="#livequiz" data-g="exam">👥 मित्रांसोबत Live Quiz</a><a href="#vishleshan" data-g="exam">📊 कमकुवत विषय विश्लेषण</a><a href="#vyakaran" data-g="exam">🔤 व्याकरण सराव (रोज 10)</a><a href="#uttar" data-g="exam">🖊️ उत्तरलेखन सराव</a><a href="#chuk" data-g="exam">❌ चुकलेले प्रश्न</a><a href="#dainik" data-g="ca">🗞️ दैनंदिन चालू घडामोडी</a><a href="#catest" data-g="ca">🎯 चालू घडामोडी टेस्ट</a><a href="#leaderboard" data-g="ca">🏆 साप्ताहिक लीडरबोर्ड</a><a href="#chalu" data-g="ca">📆 चालू घडामोडी 2026</a><a href="#varshik" data-g="ca">📚 2026 वार्षिक संकलन</a><a href="#career" data-g="car">🧭 करिअर निवड</a><a href="#kaushalya" data-g="car">🛠️ कौशल्य व नोकरी</a><a href="#udyog" data-g="car">🚀 उद्योग व स्टार्टअप</a><a href="#shishyavrutti" data-g="car">🎓 शिष्यवृत्ती व इंटर्नशिप</a><a href="#prashikshan" data-g="car">🏫 मोफत प्रशिक्षण</a><a href="#dakhle" data-g="help">📑 दाखले व प्रमाणपत्रे</a><a href="#yojanakosh" data-g="help">🎓 शिष्यवृत्ती व सरकारी योजना</a><a href="#madat" data-g="help">🆘 मदत व सुरक्षा</a><a href="#abhipray" data-g="help">💬 प्रश्न / अभिप्राय</a><a href="#dhorane" data-g="help">📜 वेबसाइट धोरणे</a></div>
 </nav>
 <nav id="bbar" aria-label="झटपट मेनू"><a href="#home" data-bb="home"><span>🏠</span>होम</a><a href="#bharti" data-bb="bharti"><span>📢</span>भरती</a><a href="#sarav" data-bb="sarav"><span>✍️</span>सराव</a><a href="#prashnapatrika" data-bb="prashnapatrika"><span>📄</span>प्रश्नपत्रिका</a><a href="#gk" data-bb="gk"><span>💡</span>सा. ज्ञान</a><a href="#dainik" data-bb="dainik"><span>📰</span>घडामोडी</a><a href="#ujalni" data-bb="ujalni"><span>🔖</span>बुकमार्क</a></nav>
 
@@ -1395,9 +1447,16 @@ img { -webkit-user-drag: none; }
     <p class="sub">तुमचे प्रोफाइल, तुमच्यासाठी पात्र सरकारी नोकऱ्या, तुमचे अर्ज व त्यांची स्थिती, अभ्यासाची प्रगती आणि जतन केलेले प्रश्न व नोट्स एकाच ठिकाणी.</p>
     <div id="dsh-box"><p class="sub">लोड होत आहे…</p></div>
   </section>
+  <section id="protsahan" hidden>
+    <h2>🔥 अभ्यास प्रोत्साहन</h2>
+    <p class="sub">रोज थोडा पण नियमित अभ्यास हाच यशाचा मार्ग. रोजचे लक्ष्य ठरवा, सलग अभ्यासाची साखळी (स्ट्रीक) वाढवा, बॅज मिळवा, साप्ताहिक आव्हान पूर्ण करा, प्रमाणपत्र मिळवा आणि दर महिन्याचा प्रगती अहवाल पाहा. ही नोंद तुमच्या फोनमध्ये राहते; Google ने लॉगिन केल्यास सर्व उपकरणांवर दिसते.</p>
+    <div class="filters" id="pr-tabs"><button class="chip" type="button" data-prt="aaj" aria-pressed="true">🔥 स्ट्रीक व रोजचे लक्ष्य</button><button class="chip" type="button" data-prt="badge" aria-pressed="false">🏅 डिजिटल बॅज</button><button class="chip" type="button" data-prt="spardha" aria-pressed="false">🏆 साप्ताहिक स्पर्धा</button><button class="chip" type="button" data-prt="cert" aria-pressed="false">📜 प्रमाणपत्र</button><button class="chip" type="button" data-prt="ahval" aria-pressed="false">📊 मासिक प्रगती अहवाल</button></div>
+    <div id="pr-box"><p class="sub">लोड होत आहे…</p></div>
+  </section>
   <section id="pragati" hidden>
     <h2>माझी प्रगती</h2>
     <p class="sub">तुम्ही पोर्टलवर सोडवलेले प्रश्न, सराव परीक्षांचे गुण, उजळणी आणि पोलीस भरती ट्रॅकर यांचा एकत्रित आढावा. ही माहिती फक्त तुमच्या या मोबाईल / संगणकावरच साठवली जाते.</p>
+    <p class="sub" style="margin:-.2rem 0 .6rem"><a href="#protsahan">🔥 सलग अभ्यास, रोजचे लक्ष्य, बॅज, साप्ताहिक आव्हान, प्रमाणपत्र व मासिक अहवाल →</a></p>
     <div id="pg-box"><p class="sub">लोड होत आहे…</p></div>
   </section>
   <section id="calendar" hidden>
@@ -1446,6 +1505,7 @@ img { -webkit-user-drag: none; }
     <div id="hs-out"></div>
     <div id="home-tiles">
       <div id="home-cd"></div>
+      <div id="home-pr"></div>
       <div id="home-ct"></div>
       <a class="dosebar" href="#dose"><b>⏱ आजचा 10 मिनिटांचा डोस</b><span id="dose-home">10 घडामोडी · 5 प्रश्न · 1 संकल्पना</span></a>
       <h3 class="htitle">महत्त्वाचे विभाग</h3>
@@ -5560,6 +5620,376 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
     DISTS.then((d) => { DD = d; drawJoin(); go(); }); window.addEventListener("hashchange", go);
   })();
 
+
+  /* ================= अभ्यास प्रोत्साहन: स्ट्रीक, रोजचे लक्ष्य, बॅज, साप्ताहिक आव्हान, प्रमाणपत्र, मासिक अहवाल (2026-12-21) ================= */
+  (function protsahan() {
+    const box = $("pr-box"); if (!box) return;
+    const K = "vd-pr";
+    const P = () => { const p = LS.get(K, null), o = p && typeof p === "object" && !Array.isArray(p) ? p : {}; o.g = o.g && o.g.q ? o.g : { q: 20, m: 30 }; o.log = o.log && typeof o.log === "object" ? o.log : {}; o.b = o.b && typeof o.b === "object" ? o.b : {}; o.wc = o.wc && typeof o.wc === "object" ? o.wc : {}; o.best = o.best || 0; return o; };
+    const wkOf = (d) => Math.floor((d + 3) / 7);
+    const MON = new Intl.DateTimeFormat("mr-IN", { month: "long", year: "numeric" });
+    const DM = new Intl.DateTimeFormat("mr-IN", { day: "numeric", month: "short" });
+    const DMY = new Intl.DateTimeFormat("mr-IN", { day: "numeric", month: "long", year: "numeric" });
+    const WD = ["सोम", "मंगळ", "बुध", "गुरु", "शुक्र", "शनि", "रवि"];
+    const hm = (m) => m >= 60 ? `${num.format(Math.floor(m / 60))} तास${m % 60 ? " " + num.format(m % 60) + " मि." : ""}` : `${num.format(m)} मि.`;
+    const ymOf = (n) => { const d = fromDayN(n); return d.getFullYear() * 100 + d.getMonth() + 1; };
+    const ymName = (k) => MON.format(new Date(Math.floor(k / 100), (k % 100) - 1, 15));
+    const isoDay = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ""); return m ? dayN(new Date(+m[1], +m[2] - 1, +m[3])) : null; };
+    const arr = (k) => { const v = LS.get(k, []); return Array.isArray(v) ? v : []; };
+    const obj = (k) => { const v = LS.get(k, {}); return v && typeof v === "object" ? v : {}; };
+    const pct = (a, b) => (b > 0 ? Math.min(100, Math.round((a * 100) / b)) : 0);
+    const userName = () => { try { const u = JSON.parse(localStorage.getItem("vd-g-user") || "null"); return (u && u.name) || ""; } catch (e) { return ""; } };
+
+    /* ---- रोजची नोंद: log[dayN] = [प्रश्न, बरोबर, अभ्यास मिनिटे, खुणा] ; खुणा: 1 = प्रश्न-लक्ष्य, 2 = वेळ-लक्ष्य, 4 = रोजचा डोस ---- */
+    const ok = (L, d) => !!(L[d] && L[d][3]);
+    function streakOf(L, t) {
+      let d = ok(L, t) ? t : t - 1, n = 0; const fz = new Set(), used = [];
+      for (let guard = 0; guard < 2000; guard++) {
+        if (ok(L, d)) { n++; d--; continue; }
+        const w = wkOf(d);
+        if ((n > 0 || d === t - 1) && !fz.has(w) && ok(L, d - 1)) { fz.add(w); used.push(d); d--; continue; }
+        break;
+      }
+      return { n, used, live: ok(L, t), fzWeek: fz.has(wkOf(t)) };
+    }
+    function bestOf(L) {
+      const ks = Object.keys(L).map(Number).filter((d) => ok(L, d)).sort((a, b) => a - b); let best = 0, run = 0, prev = null;
+      ks.forEach((d) => { run = prev != null && d === prev + 1 ? run + 1 : 1; best = Math.max(best, run); prev = d; });
+      return best;
+    }
+    function stats(p, t) {
+      const L = p.log, ks = Object.keys(L).map(Number), A = obj("vd-ans"), sTot = Object.values(A.s || {}).reduce((a, x) => a + (x.r || 0) + (x.w || 0), 0);
+      const mk = arr("vd-mk-hist"), ct = ["vd-ct-hist", "vd-ct-hist-w", "vd-ct-hist-m", "vd-ct-hist-y"].reduce((a, k) => a + arr(k).length, 0);
+      const pyq = ["vd-pq-hist", "vd-rs-hist", "vd-gq-hist", "vd-gb-hist", "vd-mx-hist", "vd-up-hist"].reduce((a, k) => a + Object.keys(obj(k)).length, 0) + arr("vd-pjt-hist").length;
+      const mon = {}; ks.forEach((d) => { if (ok(L, d)) { const k = ymOf(d); mon[k] = (mon[k] || 0) + 1; } });
+      const sk = streakOf(L, t);
+      return { st: sk.n, best: Math.max(p.best || 0, sk.n), days: ks.filter((d) => ok(L, d)).length, full: ks.filter((d) => (L[d][3] & 3) === 3).length,
+        q: Math.max(ks.reduce((a, d) => a + (L[d][0] || 0), 0), sTot), m: ks.reduce((a, d) => a + (L[d][2] || 0), 0),
+        mk: mk.length, mkBest: mk.reduce((a, h) => Math.max(a, pct(h.sc, h.t)), 0), ct, pyq, lb: !!LS.get("vd-lb", null), lq: arr("vd-lq-hist").length,
+        wc: Object.keys(p.wc).length, mon: Math.max(0, ...Object.values(mon)), monMap: mon };
+    }
+
+    /* ---- बॅज ---- */
+    const BADGES = [
+      ["first", "🌱", "पहिले पाऊल", "पहिला अभ्यास-दिवस पूर्ण", (s) => [s.days, 1]],
+      ["s3", "🔥", "तीन दिवसांची ठिणगी", "सलग 3 दिवस अभ्यास", (s) => [s.best, 3]],
+      ["s7", "🗓️", "सप्ताहवीर", "सलग 7 दिवस अभ्यास", (s) => [s.best, 7]],
+      ["s15", "🏅", "पंधरवडा योद्धा", "सलग 15 दिवस अभ्यास", (s) => [s.best, 15]],
+      ["s30", "🏆", "महिनाभर अखंड", "सलग 30 दिवस अभ्यास", (s) => [s.best, 30]],
+      ["s100", "👑", "शतकवीर", "सलग 100 दिवस अभ्यास", (s) => [s.best, 100]],
+      ["q100", "✍️", "शतक प्रश्नांचे", "100 प्रश्न सोडवले", (s) => [s.q, 100]],
+      ["q1000", "📚", "हजारी सराव", "1,000 प्रश्न सोडवले", (s) => [s.q, 1000]],
+      ["q5000", "🧠", "प्रश्नसम्राट", "5,000 प्रश्न सोडवले", (s) => [s.q, 5000]],
+      ["q10000", "💎", "दहा हजारी", "10,000 प्रश्न सोडवले", (s) => [s.q, 10000]],
+      ["h10", "⏱️", "10 तास साधना", "टायमरने 10 तास अभ्यास", (s) => [s.m, 600]],
+      ["h50", "⌛", "50 तास तपश्चर्या", "टायमरने 50 तास अभ्यास", (s) => [s.m, 3000]],
+      ["h100", "🕰️", "100 तास अभ्यासयोगी", "टायमरने 100 तास अभ्यास", (s) => [s.m, 6000]],
+      ["f7", "⭐", "लक्ष्यवेधी", "7 दिवस पूर्ण लक्ष्य (प्रश्न + वेळ दोन्ही)", (s) => [s.full, 7]],
+      ["f30", "🌟", "अचूक नियोजक", "30 दिवस पूर्ण लक्ष्य", (s) => [s.full, 30]],
+      ["mon20", "📅", "नियमित महिना", "एका महिन्यात 20 अभ्यास-दिवस", (s) => [s.mon, 20]],
+      ["mk1", "📝", "पहिली परीक्षा", "पहिली पूर्ण सराव परीक्षा दिली", (s) => [s.mk, 1]],
+      ["mk80", "🎯", "80% क्लब", "पूर्ण सराव परीक्षेत 80% किंवा जास्त", (s) => [s.mkBest, 80]],
+      ["ct10", "📰", "चालू घडामोडी जाणकार", "चालू घडामोडी टेस्ट 10 वेळा दिली", (s) => [s.ct, 10]],
+      ["pyq5", "📜", "प्रश्नपत्रिका अभ्यासक", "मागील 5 प्रश्नपत्रिका सोडवल्या", (s) => [s.pyq, 5]],
+      ["wc1", "🥉", "आव्हानवीर", "एक साप्ताहिक आव्हान पूर्ण", (s) => [s.wc, 1]],
+      ["wc4", "🥇", "आव्हान विजेता", "4 साप्ताहिक आव्हाने पूर्ण", (s) => [s.wc, 4]],
+      ["lb", "🤝", "स्पर्धक", "साप्ताहिक लीडरबोर्डमध्ये सहभागी", (s) => [s.lb ? 1 : 0, 1]],
+      ["lq", "👥", "गट अभ्यासक", "मित्रांसोबत Live Quiz खेळली", (s) => [s.lq, 1]],
+    ];
+
+    /* ---- साप्ताहिक आव्हाने ---- */
+    const CH = [
+      ["d5", "या आठवड्यात 5 अभ्यास-दिवस पूर्ण करा", (w) => [w.days, 5], "#protsahan"],
+      ["q300", "या आठवड्यात 300 प्रश्न सोडवा", (w) => [w.q, 300], "#sarav"],
+      ["m300", "अभ्यास टायमरने 5 तास अभ्यास करा", (w) => [w.m, 300], "#timer"],
+      ["s3", "3 दिवस ⭐ पूर्ण लक्ष्य (प्रश्न + वेळ दोन्ही)", (w) => [w.full, 3], "#protsahan"],
+      ["ct4", "4 दिवस दैनिक चालू घडामोडी टेस्ट द्या", (w) => [w.ct, 4], "#catest"],
+      ["mk2", "2 पूर्ण सराव परीक्षा द्या", (w) => [w.mk, 2], "#pariksha"],
+      ["r150", "150 बरोबर उत्तरे मिळवा", (w) => [w.r, 150], "#sarav"],
+    ];
+    const chOf = (wk) => { const o = ((wk % 7) + 7) % 7; return [CH[o], CH[(o + 2) % 7], CH[(o + 4) % 7]]; };
+    function weekStats(p, wk) {
+      const L = p.log, a = wk * 7 - 3, b = a + 6, w = { days: 0, full: 0, q: 0, r: 0, m: 0, ct: 0, mk: 0 };
+      for (let d = a; d <= b; d++) { const e = L[d]; if (!e) continue; if (e[3]) w.days++; if ((e[3] & 3) === 3) w.full++; w.q += e[0] || 0; w.r += e[1] || 0; w.m += e[2] || 0; }
+      w.ct = new Set(arr("vd-ct-hist").map((h) => h.day).filter((d) => d >= a && d <= b)).size;
+      w.mk = arr("vd-mk-hist").map((h) => isoDay(h.d)).filter((d) => d != null && d >= a && d <= b).length;
+      return w;
+    }
+    const weekDone = (p, wk) => chOf(wk).every((c) => { const [v, g] = c[2](weekStats(p, wk)); return v >= g; });
+
+    /* ---- सिंक: इतर विभागांतील नोंदींवरून आजची स्थिती ---- */
+    let toastQ = [], toastOn = false;
+    function toast(msg) {
+      toastQ.push(msg); if (toastOn) return;
+      let el = $("pr-toast"); if (!el) { document.body.insertAdjacentHTML("beforeend", `<div id="pr-toast" role="status" aria-live="polite"></div>`); el = $("pr-toast"); }
+      const next = () => { const m = toastQ.shift(); if (!m) { toastOn = false; return; } toastOn = true; el.innerHTML = m; el.classList.add("on"); setTimeout(() => { el.classList.remove("on"); setTimeout(next, 400); }, 3800); };
+      next();
+    }
+    function sync() {
+      const p = P(), before = JSON.stringify(p), t = dayN(), A = obj("vd-ans"), AD = A.d || {}, S = obj("vd-study"), dz = obj("vd-dose"), L = p.log;
+      if (!p.init) { const st = LS.get("vd-streak", null); if (st && st.last && st.n > 0) for (let i = 0; i < Math.min(st.n, 400); i++) { const d = st.last - i, e = L[d] || [0, 0, 0, 0]; e[3] |= 4; L[d] = e; } p.init = 1; }
+      if (!p.uid) p.uid = [...crypto.getRandomValues(new Uint8Array(6))].map((b) => b.toString(16).padStart(2, "0")).join("");
+      const wasToday = L[t] ? L[t][3] : 0;
+      new Set([t, ...Object.keys(AD).map(Number), ...Object.keys(S).map(Number)]).forEach((d) => {
+        if (!(d <= t && d > t - 120)) return;
+        const a = AD[d] || {}, q = (a.r || 0) + (a.w || 0), m = +S[d] || 0, e = (L[d] || [0, 0, 0, 0]).slice();
+        e[0] = Math.max(e[0] || 0, q); e[1] = Math.max(e[1] || 0, a.r || 0); e[2] = Math.max(e[2] || 0, m);
+        if (e[0] >= p.g.q) e[3] |= 1; if (e[2] >= p.g.m) e[3] |= 2;
+        if (d === t && dz.day === t && dz.n && dz.q && dz.c) e[3] |= 4;
+        if (e[0] || e[2] || e[3]) L[d] = e;
+      });
+      const sk = streakOf(L, t); p.best = Math.max(p.best || 0, sk.n, bestOf(L));
+      if (!wasToday && L[t] && L[t][3] && p.bInit) toast(`🔥 आजचा अभ्यास-दिवस पूर्ण! सलग ${num.format(sk.n)} दिवस`);
+      if (L[t] && (L[t][3] & 3) === 3 && !(p.fullT === t)) { if (p.bInit) toast("⭐ आजचे पूर्ण लक्ष्य (प्रश्न + वेळ) साध्य! शाबास!"); p.fullT = t; }
+      /* साप्ताहिक आव्हान (मागील 8 आठवडे पुन्हा तपासले जातात) */
+      const wn = wkOf(t);
+      for (let w = wn - 8; w <= wn; w++) if (!p.wc[w] && weekDone(p, w)) { p.wc[w] = t; if (p.bInit && w === wn) toast("🏆 या आठवड्याचे सर्व आव्हान पूर्ण! बॅज मिळाला."); }
+      /* बॅज */
+      const s = stats(p, t);
+      BADGES.forEach(([id, ic, nm, , f]) => { const [v, g] = f(s); if (v >= g && !p.b[id]) { p.b[id] = t; if (p.bInit) toast(`${ic} नवीन बॅज मिळाला: <b>${esc(nm)}</b>`); } });
+      p.bInit = 1;
+      Object.keys(L).forEach((d) => { if (+d < t - 800) delete L[d]; });
+      if (JSON.stringify(p) !== before) LS.set(K, p);
+      /* जुन्या "सलग दिवस" (रोजचा डोस, माझी प्रगती) साठी तीच संख्या */
+      const old = LS.get("vd-streak", { last: 0, n: 0, best: 0 }) || {}, ns = { last: sk.live ? t : sk.n ? t - 1 : old.last || 0, n: sk.n, best: Math.max(old.best || 0, p.best) };
+      if (ns.last !== old.last || ns.n !== old.n || ns.best !== old.best) LS.set("vd-streak", ns);
+      return { p, t, sk, s };
+    }
+
+    /* ---- प्रतिमा (प्रमाणपत्र / बॅज / अहवाल) ---- */
+    const FONT = '"Noto Serif Devanagari", "Mukta", serif', FB = '"Mukta", "Noto Sans Devanagari", sans-serif';
+    const fontsReady = () => (document.fonts ? Promise.all([document.fonts.load(`700 40px "Noto Serif Devanagari"`), document.fonts.load(`600 40px "Noto Serif Devanagari"`), document.fonts.load(`700 30px "Mukta"`), document.fonts.load(`400 30px "Mukta"`)]).catch(() => {}) : Promise.resolve());
+    let LOGO = null; const logo = () => LOGO || (LOGO = new Promise((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = "assets/shivdisha-logo.svg"; }));
+    function wrap(ctx, text, x, y, maxW, lh) {
+      const words = String(text).split(/\s+/); let line = "", yy = y;
+      words.forEach((w) => { const tst = line ? line + " " + w : w; if (ctx.measureText(tst).width > maxW && line) { ctx.fillText(line, x, yy); line = w; yy += lh; } else line = tst; });
+      if (line) ctx.fillText(line, x, yy); return yy;
+    }
+    const certNo = (id, uid) => { let h = 5381; for (const c of id + "|" + uid) h = ((h << 5) + h + c.codePointAt(0)) | 0; return "SD-" + (h >>> 0).toString(36).toUpperCase().padStart(7, "0"); };
+    async function drawCert(c) {
+      await fontsReady(); const lg = await logo();
+      const W = 1600, H = 1130, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const x = cv.getContext("2d");
+      x.fillStyle = "#fffaf2"; x.fillRect(0, 0, W, H);
+      const g = x.createRadialGradient(W / 2, H / 2, 100, W / 2, H / 2, 900); g.addColorStop(0, "rgba(255,225,184,0)"); g.addColorStop(1, "rgba(255,200,140,.35)"); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      x.strokeStyle = "#c2500a"; x.lineWidth = 22; x.strokeRect(24, 24, W - 48, H - 48);
+      x.strokeStyle = "#e9a13b"; x.lineWidth = 4; x.strokeRect(54, 54, W - 108, H - 108);
+      x.lineWidth = 1.5; x.strokeRect(66, 66, W - 132, H - 132);
+      [[66, 66], [W - 66, 66], [66, H - 66], [W - 66, H - 66]].forEach(([cx, cy]) => { x.fillStyle = "#c2500a"; x.beginPath(); x.arc(cx, cy, 14, 0, 7); x.fill(); x.fillStyle = "#ffe1b8"; x.beginPath(); x.arc(cx, cy, 6, 0, 7); x.fill(); });
+      x.textAlign = "center"; x.textBaseline = "alphabetic";
+      if (lg) try { x.drawImage(lg, W / 2 - 60, 92, 120, 120); } catch (e) {}
+      x.fillStyle = "#c8460a"; x.font = `700 66px ${FONT}`; x.fillText("शिवदिशा", W / 2, lg ? 282 : 200);
+      x.fillStyle = "#6e5643"; x.font = `italic 400 26px ${FB}`; x.fillText("विद्यार्थ्याच्या आयुष्याला योग्य दिशादर्शक पोर्टल", W / 2, lg ? 322 : 240);
+      x.fillStyle = "#2a1709"; x.font = `700 58px ${FONT}`; x.fillText(c.title || "अभ्यास पूर्णता प्रमाणपत्र", W / 2, 420);
+      x.fillStyle = "#e9a13b"; x.fillRect(W / 2 - 160, 440, 320, 4);
+      x.fillStyle = "#4a3322"; x.font = `400 32px ${FB}`; x.fillText("हे प्रमाणपत्र अभिमानाने प्रदान करण्यात येत आहे", W / 2, 510);
+      x.fillStyle = "#c2500a"; x.font = `700 74px ${FONT}`; x.fillText(c.name, W / 2, 610);
+      const nw = Math.min(900, Math.max(360, x.measureText(c.name).width + 80)); x.strokeStyle = "#c2500a"; x.lineWidth = 2; x.beginPath(); x.moveTo(W / 2 - nw / 2, 636); x.lineTo(W / 2 + nw / 2, 636); x.stroke();
+      x.fillStyle = "#2a1709"; x.font = `400 34px ${FB}`; const ly = wrap(x, c.text, W / 2, 700, 1200, 50);
+      x.fillStyle = "#4a3322"; x.font = `400 28px ${FB}`; wrap(x, "सातत्य, शिस्त आणि परिश्रम यांबद्दल हार्दिक अभिनंदन व पुढील यशासाठी शुभेच्छा!", W / 2, ly + 60, 1200, 40);
+      /* शिक्का */
+      const sx = W / 2, sy = 940; x.fillStyle = "#c2500a"; x.beginPath(); x.arc(sx, sy, 78, 0, 7); x.fill(); x.strokeStyle = "#ffe1b8"; x.lineWidth = 3; x.beginPath(); x.arc(sx, sy, 66, 0, 7); x.stroke();
+      x.fillStyle = "#fff"; x.font = `700 30px ${FONT}`; x.fillText("शिवदिशा", sx, sy - 4); x.font = `500 20px ${FB}`; x.fillText(c.seal || "अभ्यास सन्मान", sx, sy + 28);
+      x.textAlign = "left"; x.fillStyle = "#2a1709"; x.font = `500 26px ${FB}`; x.fillText("दिनांक: " + c.date, 130, 960); x.fillStyle = "#6e5643"; x.font = `400 22px ${FB}`; x.fillText("shivdisha.in", 130, 996);
+      x.textAlign = "right"; x.fillStyle = "#2a1709"; x.font = `500 26px ${FB}`; x.fillText("प्रमाणपत्र क्र.: " + c.no, W - 130, 960); x.fillStyle = "#6e5643"; x.font = `400 22px ${FB}`; x.fillText("पोर्टलवरील स्वतःच्या अभ्यास नोंदीवर आधारित", W - 130, 996);
+      x.textAlign = "center"; x.fillStyle = "#8f7a68"; x.font = `400 19px ${FB}`; x.fillText("हे प्रेरणा-प्रमाणपत्र आहे; शासकीय किंवा शैक्षणिक पात्रतेचे प्रमाणपत्र नाही.", W / 2, H - 84);
+      return cv;
+    }
+    async function drawBadgeImg(b, date, name) {
+      await fontsReady(); const S = 1080, cv = document.createElement("canvas"); cv.width = S; cv.height = S; const x = cv.getContext("2d");
+      const g = x.createLinearGradient(0, 0, S, S); g.addColorStop(0, "#fff3e3"); g.addColorStop(1, "#ffd9ad"); x.fillStyle = g; x.fillRect(0, 0, S, S);
+      x.strokeStyle = "#c2500a"; x.lineWidth = 18; x.strokeRect(30, 30, S - 60, S - 60);
+      x.textAlign = "center"; x.fillStyle = "#c8460a"; x.font = `700 64px ${FONT}`; x.fillText("शिवदिशा", S / 2, 150);
+      x.fillStyle = "#6e5643"; x.font = `400 30px ${FB}`; x.fillText("डिजिटल बॅज", S / 2, 200);
+      x.fillStyle = "#fff"; x.beginPath(); x.arc(S / 2, 440, 190, 0, 7); x.fill(); x.strokeStyle = "#c2500a"; x.lineWidth = 16; x.stroke(); x.strokeStyle = "#e9a13b"; x.lineWidth = 5; x.beginPath(); x.arc(S / 2, 440, 166, 0, 7); x.stroke();
+      x.font = `190px "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif`; x.textBaseline = "middle"; x.fillStyle = "#000"; x.fillText(b[1], S / 2, 450); x.textBaseline = "alphabetic";
+      x.fillStyle = "#2a1709"; x.font = `700 70px ${FONT}`; x.fillText(b[2], S / 2, 735);
+      x.fillStyle = "#4a3322"; x.font = `400 38px ${FB}`; wrap(x, b[3], S / 2, 800, 860, 50);
+      if (name) { x.fillStyle = "#c2500a"; x.font = `600 42px ${FONT}`; x.fillText(name, S / 2, 905); }
+      x.fillStyle = "#6e5643"; x.font = `400 30px ${FB}`; x.fillText("मिळाला: " + date + " · shivdisha.in", S / 2, 975);
+      return cv;
+    }
+    async function shareCanvas(cv, fname, text) {
+      const blob = await new Promise((r) => cv.toBlob(r, "image/png"));
+      const file = new File([blob], fname, { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+    }
+    function preview(cv, fname, text, holder) {
+      holder.innerHTML = `<div class="pr-prev"><img alt="प्रतिमा" src="${cv.toDataURL("image/png")}"><p class="mk-row" style="justify-content:center;margin-top:10px"><button class="btn primary" type="button" data-prsh>📤 शेअर करा / फोटो जतन करा</button><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text + " https://shivdisha.in/#protsahan")}">WhatsApp वर सांगा</a></p></div>`;
+      holder.querySelector("[data-prsh]").onclick = () => shareCanvas(cv, fname, text);
+      holder.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+
+    /* ---- टॅब ---- */
+    let tab = "aaj";
+    const TABS = ["aaj", "badge", "spardha", "cert", "ahval"];
+    function draw() {
+      if ($("protsahan").hidden) return;
+      const R = sync();
+      document.querySelectorAll("#pr-tabs [data-prt]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.prt === tab)));
+      ({ aaj: drawAaj, badge: drawBadge, spardha: drawSpardha, cert: drawCert0, ahval: drawAhval })[tab](R);
+    }
+    function calCells(L, from, to, t, fz) {
+      const cells = []; const lead = (((from + 3) % 7) + 7) % 7; for (let i = 0; i < lead; i++) cells.push(`<span class="x"></span>`);
+      for (let d = from; d <= to; d++) { const e = L[d], f = e ? e[3] : 0, cls = d > t ? "x" : (f & 3) === 3 ? "s" : f ? "d" : fz.includes(d) ? "f" : ""; cells.push(`<span class="${cls}${d === t ? " tdy" : ""}" title="${esc(DM.format(fromDayN(d)))}${e ? ` · ${num.format(e[0])} प्रश्न · ${num.format(e[2])} मि.` : ""}">${d > t ? "" : num.format(fromDayN(d).getDate())}</span>`); }
+      return `<div class="pr-cal">${WD.map((w) => `<b>${w}</b>`).join("")}${cells.join("")}</div>`;
+    }
+    const legend = `<div class="pr-leg"><span><i style="background:var(--accent)"></i>⭐ पूर्ण लक्ष्य</span><span><i style="background:var(--accent-soft);border:1px solid var(--accent)"></i>अभ्यास-दिवस</span><span><i style="background:var(--sub-soft);border:1px solid var(--sub)"></i>🧊 सुट्टी-कार्ड</span><span><i style="background:var(--line)"></i>अभ्यास नाही</span></div>`;
+    function drawAaj({ p, t, sk }) {
+      const e = p.log[t] || [0, 0, 0, 0], dz = obj("vd-dose"), dzDone = dz.day === t && dz.n && dz.q && dz.c, g = p.g;
+      const qOk = e[0] >= g.q, mOk = e[2] >= g.m, day = !!e[3];
+      const msg = (e[3] & 3) === 3 ? `⭐ आजचे पूर्ण लक्ष्य साध्य! उद्या पुन्हा भेटू.` : day ? `✔ आजचा अभ्यास-दिवस मोजला गेला. ${qOk ? `आता ${num.format(g.m - e[2])} मि. अभ्यास केल्यास ⭐ पूर्ण लक्ष्य.` : mOk ? `आता आणखी ${num.format(g.q - e[0])} प्रश्न सोडवल्यास ⭐ पूर्ण लक्ष्य.` : `प्रश्न व वेळ दोन्ही लक्ष्ये गाठल्यास ⭐ पूर्ण लक्ष्य.`}`
+        : `आजचा दिवस मोजण्यासाठी: आणखी ${num.format(Math.max(0, g.q - e[0]))} प्रश्न सोडवा, किंवा ${num.format(Math.max(0, g.m - e[2]))} मि. टायमरने अभ्यास करा, किंवा रोजचा 10 मिनिटांचा डोस पूर्ण करा.`;
+      const goalName = (() => { const gid = LS.get("vd-goal", ""); const a = document.querySelector(`#lk-tabs [data-lk="${gid}"]`); return a ? a.textContent.trim() : ""; })();
+      const PRE = [[10, 15, "हलके"], [20, 30, "नियमित"], [50, 60, "गंभीर"], [100, 180, "पूर्णवेळ"]];
+      box.innerHTML = `<div class="pr-hero"><span class="pr-fire${sk.n ? "" : " off"}">🔥</span><div class="t"><b class="n">${num.format(sk.n)} दिवस सलग</b><small>सर्वोत्तम: ${num.format(p.best)} दिवस · ${sk.live ? "आजचा दिवस पूर्ण ✔" : sk.n ? "आज अभ्यास करून साखळी कायम ठेवा!" : "आजपासून नवी सुरुवात करा!"}</small><small>🧊 सुट्टी-कार्ड: ${sk.fzWeek ? "या आठवड्याचे वापरले" : "या आठवड्यासाठी 1 शिल्लक"} (आठवड्यात एक दिवस चुकला तरी साखळी तुटत नाही)</small></div></div>
+        <p class="pr-msg${day ? " ok" : ""}">${msg}</p>
+        <h3 class="sec">आजचे लक्ष्य</h3>
+        <div class="pr-goal">
+          <div class="pr-row"><div class="h"><span>✍️ प्रश्न सोडवले: ${num.format(e[0])} / ${num.format(g.q)} ${qOk ? "✔" : ""}</span><a href="#sarav">सराव चाचणी →</a></div><div class="pr-bar${qOk ? " ok" : ""}"><i style="width:${pct(e[0], g.q)}%"></i></div></div>
+          <div class="pr-row"><div class="h"><span>⏲️ अभ्यास वेळ: ${hm(e[2])} / ${hm(g.m)} ${mOk ? "✔" : ""}</span><a href="#timer">अभ्यास टायमर →</a></div><div class="pr-bar${mOk ? " ok" : ""}"><i style="width:${pct(e[2], g.m)}%"></i></div></div>
+          <div class="pr-row"><div class="h"><span>⏱ रोजचा 10 मिनिटांचा डोस: ${dzDone ? "पूर्ण ✔" : "बाकी"}</span><a href="#dose">डोस उघडा →</a></div></div>
+        </div>
+        <details class="art-sec"><summary>⚙️ रोजचे लक्ष्य बदला (सध्या: ${num.format(g.q)} प्रश्न व ${hm(g.m)})</summary>
+          <div class="pr-set">${PRE.map(([q, m, n]) => `<button class="chip" type="button" data-prg="${q},${m}" aria-pressed="${g.q === q && g.m === m}">${n}: ${num.format(q)} प्रश्न + ${hm(m)}</button>`).join("")}</div>
+          <div class="pr-set"><label>प्रश्न <input id="pr-gq" type="number" min="5" max="500" value="${g.q}"></label><label>मिनिटे <input id="pr-gm" type="number" min="10" max="720" step="5" value="${g.m}"></label><button class="btn primary" type="button" id="pr-gs">जतन करा</button></div>
+          <p class="sub">${goalName ? `तुमचे परीक्षा-लक्ष्य: <b>${esc(goalName)}</b>. ` : ""}<a href="#lakshya">🎯 माझे लक्ष्य (परीक्षा) निवडा →</a></p>
+        </details>
+        <h3 class="sec">मागील 5 आठवड्यांचा अभ्यास</h3>${legend}${calCells(p.log, wkOf(t) * 7 - 3 - 28, wkOf(t) * 7 + 3, t, sk.used)}
+        <details class="art-sec"><summary>ℹ️ अभ्यास-दिवस कसा मोजला जातो?</summary><ul style="margin:8px 0 0;padding-left:22px">
+          <li>पोर्टलवरील कोणत्याही चाचणीत (सराव, चालू घडामोडी टेस्ट, सराव परीक्षा, मागील प्रश्नपत्रिका…) ठरवलेले प्रश्न सोडवले, <b>किंवा</b> अभ्यास टायमरने ठरवलेला वेळ अभ्यास केला, <b>किंवा</b> रोजचा 10 मिनिटांचा डोस पूर्ण केला, तर तो दिवस “अभ्यास-दिवस” म्हणून मोजला जातो.</li>
+          <li>प्रश्न आणि वेळ ही दोन्ही लक्ष्ये पूर्ण झाली तर ⭐ “पूर्ण लक्ष्य”.</li>
+          <li>आठवड्यात (सोमवार ते रविवार) एक दिवस चुकला तर 🧊 सुट्टी-कार्ड आपोआप वापरले जाते आणि साखळी तुटत नाही.</li>
+          <li>ही नोंद तुमच्या फोन/ब्राउझरमध्ये राहते. Google ने लॉगिन केल्यास दुसऱ्या फोनवरही दिसते.</li></ul></details>`;
+      box.querySelectorAll("[data-prg]").forEach((b) => (b.onclick = () => { const [q, m] = b.dataset.prg.split(",").map(Number); setGoal(q, m); }));
+      $("pr-gs").onclick = () => setGoal(+$("pr-gq").value, +$("pr-gm").value);
+    }
+    function setGoal(q, m) { q = Math.round(Math.min(500, Math.max(5, q || 20))); m = Math.round(Math.min(720, Math.max(10, m || 30))); const p = P(); p.g = { q, m }; LS.set(K, p); toast(`🎯 नवे रोजचे लक्ष्य: ${num.format(q)} प्रश्न व ${hm(m)}`); draw(); homeBar(); }
+    function drawBadge({ p, s }) {
+      const got = BADGES.filter((b) => p.b[b[0]]).length;
+      box.innerHTML = `<div class="pg-grid"><div class="pg-c"><b>${num.format(got)} / ${num.format(BADGES.length)}</b><span>मिळालेले बॅज</span></div><div class="pg-c"><b>${num.format(s.q)}</b><span>एकूण सोडवलेले प्रश्न</span></div><div class="pg-c"><b>${hm(s.m)}</b><span>टायमरने एकूण अभ्यास</span></div><div class="pg-c"><b>${num.format(s.days)}</b><span>एकूण अभ्यास-दिवस</span></div></div>
+        <div class="pr-badges">${BADGES.map((b) => { const [v, g] = b[4](s), on = !!p.b[b[0]]; return `<div class="pr-bd${on ? "" : " lock"}"><span class="ic" aria-hidden="true">${b[1]}</span><b>${esc(b[2])}</b><small>${esc(b[3])}</small>${on ? `<small>✔ ${esc(DM.format(fromDayN(p.b[b[0]])))}</small><button class="chip" type="button" data-prb="${b[0]}">📤 शेअर</button>` : `<div class="pr-bar"><i style="width:${pct(v, g)}%"></i></div><small>${num.format(Math.min(v, g))} / ${num.format(g)}</small>`}</div>`; }).join("")}</div><div id="pr-bimg"></div>`;
+      box.querySelectorAll("[data-prb]").forEach((el) => (el.onclick = async () => { const b = BADGES.find((x) => x[0] === el.dataset.prb); const cv = await drawBadgeImg(b, DMY.format(fromDayN(p.b[b[0]])), (p.nm || userName()).slice(0, 40)); preview(cv, `shivdisha-badge-${b[0]}.png`, `मला शिवदिशा पोर्टलवर “${b[2]}” बॅज मिळाला! ${b[3]}.`, $("pr-bimg")); }));
+    }
+    async function drawSpardha({ p, t }) {
+      const wn = wkOf(t), ws = weekStats(p, wn), left = wn * 7 + 3 - t, chs = chOf(wn), doneN = chs.filter((c) => { const [v, g] = c[2](ws); return v >= g; }).length;
+      const past = [...Array(8)].map((_, i) => wn - 8 + i).map((w) => `<span class="${p.wc[w] ? "ok" : ""}">${esc(DM.format(fromDayN(w * 7 - 3)))}: ${p.wc[w] ? "✔ पूर्ण" : "—"}</span>`).join("");
+      box.innerHTML = `<div class="pr-hero"><span class="pr-fire">🏆</span><div class="t"><b class="n">${num.format(doneN)} / 3</b><small>या आठवड्याची आव्हाने पूर्ण (${esc(DM.format(fromDayN(wn * 7 - 3)))} ते ${esc(DM.format(fromDayN(wn * 7 + 3)))}) · ${left > 0 ? `आणखी ${num.format(left)} दिवस` : "आज शेवटचा दिवस"}</small><small>तिन्ही पूर्ण केल्यास “आव्हानवीर” बॅज व प्रमाणपत्राच्या दिशेने एक पाऊल.</small></div></div>
+        <h3 class="sec">या आठवड्याचे आव्हान</h3>
+        <div class="pr-ch">${chs.map((c) => { const [v, g] = c[2](ws), d = v >= g; return `<div class="pr-row${d ? " done" : ""}"><div class="h"><span>${d ? "✅" : "⬜"} ${esc(c[1])}</span><a href="${c[3]}">सुरू करा →</a></div><div class="pr-bar${d ? " ok" : ""}"><i style="width:${pct(v, g)}%"></i></div><small class="sub">${c[0] === "m300" ? `${hm(v)} / ${hm(g)}` : `${num.format(Math.min(v, g))} / ${num.format(g)}`}</small></div>`; }).join("")}</div>
+        <h3 class="sec">🏅 राज्यस्तरीय साप्ताहिक लीडरबोर्ड</h3>
+        <div class="pr-row" id="pr-lb"><p class="sub" style="margin:0">चालू घडामोडी टेस्ट व पूर्ण सराव परीक्षेतील बरोबर उत्तरांवर राज्यभरातील विद्यार्थ्यांशी स्पर्धा. <a href="#leaderboard">लीडरबोर्ड पाहा →</a></p></div>
+        <p class="mk-row" style="margin-top:10px"><a class="btn" href="#catest">📰 आजची टेस्ट द्या</a><a class="btn" href="#pariksha">📝 सराव परीक्षा</a><a class="btn" href="#livequiz">👥 मित्रांसोबत Live Quiz</a></p>
+        <h3 class="sec">मागील 8 आठवडे</h3><div class="pr-wk">${past}</div>`;
+      const me = LS.get("vd-lb", null);
+      if (!HASAPI || !me) { if (!me) $("pr-lb").insertAdjacentHTML("beforeend", `<p class="sub" style="margin:6px 0 0">तुम्ही अजून सहभागी झाला नाहीत: <a href="#leaderboard">टोपणनाव व जिल्हा देऊन सहभागी व्हा →</a></p>`); return; }
+      try {
+        const d = await api(`/api/lb?wk=${wn}&me=${me.id}`), mine = (d.top || []).find((x) => x.me);
+        if (!$("pr-lb") || tab !== "spardha") return;
+        const di = (d.top || []).filter((x) => x.dist === me.dist), dr = di.findIndex((x) => x.me) + 1;
+        $("pr-lb").insertAdjacentHTML("beforeend", mine ? `<div class="pg-grid" style="margin:8px 0 0"><div class="pg-c"><b>${num.format(mine.rank)}</b><span>राज्यातील तुमचा क्रमांक (${num.format(d.top.length)} पैकी)</span></div><div class="pg-c"><b>${dr ? num.format(dr) : "—"}</b><span>जिल्ह्यातील क्रमांक</span></div><div class="pg-c"><b>${num.format(mine.r)}</b><span>या आठवड्यातील बरोबर उत्तरे</span></div></div>` : `<p class="sub" style="margin:6px 0 0">या आठवड्यात अजून गुण नाहीत. <a href="#catest">आजची टेस्ट देऊन क्रमवारीत या →</a></p>`);
+      } catch (e) {}
+    }
+    function certList(p, s) {
+      const L = [
+        ["s7", "सलग 7 दिवस नियमित अभ्यास", (x) => x.best >= 7, "सलग 7 दिवस अभ्यास करा", "सप्ताहवीर"],
+        ["s30", "सलग 30 दिवस नियमित अभ्यास", (x) => x.best >= 30, "सलग 30 दिवस अभ्यास करा", "महिनाभर अखंड"],
+        ["s100", "सलग 100 दिवस नियमित अभ्यास", (x) => x.best >= 100, "सलग 100 दिवस अभ्यास करा", "शतकवीर"],
+        ["q1000", "1,000 प्रश्नांचा सराव", (x) => x.q >= 1000, "1,000 प्रश्न सोडवा", "हजारी सराव"],
+        ["q5000", "5,000 प्रश्नांचा सराव", (x) => x.q >= 5000, "5,000 प्रश्न सोडवा", "प्रश्नसम्राट"],
+        ["h50", "50 तास केंद्रित अभ्यास", (x) => x.m >= 3000, "अभ्यास टायमरने 50 तास अभ्यास करा", "तपश्चर्या"],
+        ["wc4", "4 साप्ताहिक अभ्यास आव्हाने पूर्ण", (x) => x.wc >= 4, "4 आठवड्यांची आव्हाने पूर्ण करा", "आव्हान विजेता"],
+      ].map(([id, t, f, need, seal]) => ({ id, t, ok: f(s), need, seal, d: p.b[id] || null }));
+      Object.entries(s.monMap).filter(([, n]) => n >= 20).sort((a, b) => b[0] - a[0]).forEach(([k, n]) => {
+        const y = Math.floor(k / 100), mo = k % 100, end = dayN(new Date(y, mo, 0));
+        L.push({ id: "m" + k, t: `${ymName(+k)} महिन्यात ${num.format(n)} दिवस नियमित अभ्यास`, ok: true, need: "", seal: "मासिक सन्मान", d: Math.min(end, dayN()) });
+      });
+      return L;
+    }
+    function drawCert0({ p, s }) {
+      const L = certList(p, s), nm = p.nm || userName();
+      box.innerHTML = `<p class="sub">ठरावीक अभ्यास-टप्पा गाठल्यावर तुमच्या नावाचे प्रमाणपत्र इथे तयार होते. ते फोटो (PNG) म्हणून जतन करा किंवा WhatsApp/Instagram वर शेअर करा.</p>
+        <div class="pr-set"><label for="pr-nm">प्रमाणपत्रावरील नाव:</label><input id="pr-nm" type="text" maxlength="40" style="width:16em" value="${esc(nm)}" placeholder="तुमचे नाव"><button class="btn" type="button" id="pr-nms">जतन</button></div>
+        <div class="pr-certs">${L.map((c) => `<div class="pr-cert${c.ok ? "" : " lock"}"><span>${c.ok ? "📜" : "🔒"} <b>${esc(c.t)}</b>${c.ok ? "" : `<br><small class="sub">${esc(c.need)}</small>`}</span>${c.ok ? `<button class="btn primary" type="button" data-prc="${c.id}">प्रमाणपत्र पाहा</button>` : ""}</div>`).join("")}</div>
+        ${L.some((c) => c.ok) ? "" : `<p class="pr-msg">अजून एकही प्रमाणपत्र मिळालेले नाही. सलग 7 दिवस अभ्यास करून पहिले प्रमाणपत्र मिळवा! <a href="#protsahan/aaj">आजचे लक्ष्य →</a></p>`}
+        <div id="pr-cimg"></div>`;
+      $("pr-nms").onclick = () => { const p2 = P(); p2.nm = $("pr-nm").value.replace(/[<>]/g, "").trim().slice(0, 40); LS.set(K, p2); toast("✔ नाव जतन केले"); };
+      box.querySelectorAll("[data-prc]").forEach((el) => (el.onclick = async () => {
+        const name = $("pr-nm").value.replace(/[<>]/g, "").trim().slice(0, 40); if (name.length < 2) { $("pr-nm").focus(); toast("आधी प्रमाणपत्रावरील नाव लिहा"); return; }
+        const p2 = P(); if (p2.nm !== name) { p2.nm = name; LS.set(K, p2); }
+        const c = L.find((x) => x.id === el.dataset.prc), dt = c.d ? fromDayN(c.d) : new Date();
+        el.disabled = true; const cv = await drawCert({ name, title: "अभ्यास पूर्णता प्रमाणपत्र", text: `यांनी शिवदिशा पोर्टलवर “${c.t}” हा अभ्यास-टप्पा यशस्वीपणे पूर्ण केला आहे.`, date: DMY.format(dt), no: certNo(c.id, p2.uid || ""), seal: c.seal }); el.disabled = false;
+        preview(cv, `shivdisha-praman-${c.id}.png`, `मी शिवदिशा पोर्टलवर “${c.t}” पूर्ण केले! 🎉`, $("pr-cimg"));
+      }));
+    }
+    let ahM = null;
+    function monthData(p, k) {
+      const y = Math.floor(k / 100), mo = k % 100, a = dayN(new Date(y, mo - 1, 1)), b = dayN(new Date(y, mo, 0)), t = dayN(), L = p.log;
+      const o = { a, b, days: 0, full: 0, q: 0, r: 0, m: 0, run: 0, mk: [], ct: 0, ctR: 0, ctN: 0, pj: 0, bd: [] };
+      let run = 0;
+      for (let d = a; d <= Math.min(b, t); d++) { const e = L[d]; if (e && e[3]) { o.days++; run++; o.run = Math.max(o.run, run); } else run = 0; if (e) { if ((e[3] & 3) === 3) o.full++; o.q += e[0] || 0; o.r += e[1] || 0; o.m += e[2] || 0; } }
+      arr("vd-mk-hist").forEach((h) => { const d = isoDay(h.d); if (d != null && d >= a && d <= b) o.mk.push(pct(h.sc, h.t)); });
+      ["vd-ct-hist", "vd-ct-hist-w", "vd-ct-hist-m", "vd-ct-hist-y"].forEach((kk) => arr(kk).forEach((h) => { if (h.day >= a && h.day <= b) { o.ct++; o.ctR += h.r || 0; o.ctN += h.n || 0; } }));
+      arr("vd-pjt-hist").forEach((h) => { const d = h.t ? dayN(new Date(h.t)) : null; if (d != null && d >= a && d <= b) o.pj++; });
+      BADGES.forEach((bb) => { const d = p.b[bb[0]]; if (d >= a && d <= b) o.bd.push(bb); });
+      o.span = Math.min(b, t) - a + 1; o.acc = o.q ? Math.round((o.r * 100) / o.q) : null; return o;
+    }
+    function drawAhval({ p, t, s }) {
+      const cur = ymOf(t), ks = new Set([cur]); Object.keys(p.log).forEach((d) => ks.add(ymOf(+d))); const months = [...ks].sort((a, b) => b - a).slice(0, 12);
+      if (!ahM || !months.includes(ahM)) ahM = cur;
+      const prevK = (ahM % 100) === 1 ? ahM - 100 + 11 : ahM - 1, o = monthData(p, ahM), q = monthData(p, prevK);
+      const dl = (a, b, unit = "") => (b == null || a == null || (!a && !b)) ? "" : a > b ? `<span class="pr-delta up">▲ ${num.format(a - b)}${unit} मागील महिन्यापेक्षा</span>` : a < b ? `<span class="pr-delta dn">▼ ${num.format(b - a)}${unit} मागील महिन्यापेक्षा</span>` : `<span class="pr-delta">मागील महिन्याइतकेच</span>`;
+      const c = (v, l, d = "") => `<div class="pg-c"><b>${v}</b><span>${l}</span>${d}</div>`;
+      const mkAvg = o.mk.length ? Math.round(o.mk.reduce((a, b) => a + b, 0) / o.mk.length) : null;
+      const tips = [];
+      if (o.days < o.span * 0.6) tips.push(`या महिन्यात ${num.format(o.span)} पैकी ${num.format(o.days)} दिवस अभ्यास झाला. रोजचे लक्ष्य थोडे कमी ठेवून सातत्य वाढवा.`);
+      if (o.acc != null && o.acc < 60 && o.q >= 30) tips.push(`अचूकता ${num.format(o.acc)}% आहे. <a href="#vishleshan">कमकुवत विषयांचे विश्लेषण</a> पाहा आणि <a href="#chuk">चुकलेले प्रश्न</a> पुन्हा सोडवा.`);
+      if (!o.mk.length) tips.push(`या महिन्यात एकही पूर्ण सराव परीक्षा दिली नाही. महिन्यातून किमान 2 द्या: <a href="#pariksha">सराव परीक्षा →</a>`);
+      if (o.m < 600) tips.push(`अभ्यास टायमर वापरा; केंद्रित अभ्यासाचा वेळ आपोआप मोजला जातो: <a href="#timer">टायमर →</a>`);
+      if (!tips.length) tips.push("उत्तम! हाच वेग कायम ठेवा आणि पुढच्या महिन्यात एक नवे लक्ष्य ठरवा.");
+      box.innerHTML = `<div class="pr-set"><label for="pr-mon">महिना:</label><select id="pr-mon" style="font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)">${months.map((k) => `<option value="${k}"${k === ahM ? " selected" : ""}>${esc(ymName(k))}</option>`).join("")}</select><button class="btn primary" type="button" id="pr-msh">📤 अहवाल फोटो म्हणून शेअर करा</button></div>
+        <h3 class="sec">${esc(ymName(ahM))}: एका नजरेत</h3>
+        <div class="pg-grid">${c(`${num.format(o.days)} / ${num.format(o.span)}`, "अभ्यास-दिवस", dl(o.days, q.days, " दिवस"))}${c(num.format(o.full), "⭐ पूर्ण लक्ष्य दिवस", dl(o.full, q.full))}${c(num.format(o.run), "महिन्यातील सर्वात मोठी साखळी")}${c(num.format(o.q), "सोडवलेले प्रश्न", dl(o.q, q.q))}${c(o.acc == null ? "—" : num.format(o.acc) + "%", "अचूकता", dl(o.acc, q.acc, "%"))}${c(hm(o.m), "टायमरने अभ्यास", dl(Math.round(o.m / 60), Math.round(q.m / 60), " तास"))}${c(num.format(o.mk.length), "पूर्ण सराव परीक्षा" + (mkAvg != null ? ` (सरासरी ${num.format(mkAvg)}%)` : ""))}${c(num.format(o.ct), "चालू घडामोडी टेस्ट" + (o.ctN ? ` (${num.format(Math.round((o.ctR * 100) / o.ctN))}%)` : ""))}${c(num.format(o.pj), "पोलीस भरती दैनिक चाचणी")}</div>
+        <h3 class="sec">दिवसनिहाय अभ्यास</h3>${legend}${calCells(p.log, o.a, o.b, t, streakOf(p.log, t).used)}
+        ${o.bd.length ? `<h3 class="sec">या महिन्यात मिळालेले बॅज</h3><div class="pr-wk">${o.bd.map((b) => `<span class="ok">${b[1]} ${esc(b[2])}</span>`).join("")}</div>` : ""}
+        <h3 class="sec">पुढील महिन्यासाठी सूचना</h3><ul class="pg-todo">${tips.map((x) => `<li>${x}</li>`).join("")}</ul>
+        <p class="sub">विषयवार अचूकतेसाठी <a href="#vishleshan">कमकुवत विषयांचे विश्लेषण</a> व एकूण आढाव्यासाठी <a href="#pragati">माझी प्रगती</a> पाहा.</p><div id="pr-mimg"></div>`;
+      $("pr-mon").onchange = (e) => { ahM = +e.target.value; draw(); };
+      $("pr-msh").onclick = async () => { const cv = await drawReport(ahM, o, p.nm || userName(), mkAvg); preview(cv, `shivdisha-ahval-${ahM}.png`, `माझा ${ymName(ahM)} महिन्याचा अभ्यास अहवाल: ${o.days} दिवस अभ्यास, ${o.q} प्रश्न.`, $("pr-mimg")); };
+    }
+    async function drawReport(k, o, name, mkAvg) {
+      await fontsReady(); const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const x = cv.getContext("2d");
+      x.fillStyle = "#fffaf2"; x.fillRect(0, 0, W, H); x.fillStyle = "#c2500a"; x.fillRect(0, 0, W, 200);
+      x.textAlign = "center"; x.fillStyle = "#fff"; x.font = `700 60px ${FONT}`; x.fillText("शिवदिशा", W / 2, 90); x.font = `500 36px ${FB}`; x.fillText(`मासिक प्रगती अहवाल · ${ymName(k)}`, W / 2, 150);
+      if (name) { x.fillStyle = "#2a1709"; x.font = `600 44px ${FONT}`; x.fillText(name, W / 2, 270); }
+      const items = [[`${o.days} / ${o.span}`, "अभ्यास-दिवस"], [String(o.full), "⭐ पूर्ण लक्ष्य दिवस"], [String(o.run), "सर्वात मोठी साखळी"], [String(o.q), "सोडवलेले प्रश्न"], [o.acc == null ? "—" : o.acc + "%", "अचूकता"], [hm(o.m), "टायमरने अभ्यास"], [String(o.mk.length) + (mkAvg != null ? ` (${mkAvg}%)` : ""), "सराव परीक्षा"], [String(o.ct), "चालू घडामोडी टेस्ट"], [String(o.bd.length), "नवे बॅज"]];
+      items.forEach(([v, l], i) => { const cx = 60 + (i % 3) * 330, cy = 320 + Math.floor(i / 3) * 175; x.fillStyle = "#fff"; x.strokeStyle = "#f1dcc6"; x.lineWidth = 2; x.beginPath(); x.roundRect ? x.roundRect(cx, cy, 300, 150, 18) : x.rect(cx, cy, 300, 150); x.fill(); x.stroke();
+        x.fillStyle = "#c2500a"; x.font = `700 ${String(v).length > 9 ? 36 : 50}px ${FB}`; x.fillText(/^[\d\s/%()—]+$/.test(v) ? v.replace(/\d+/g, (m) => num.format(+m)) : v, cx + 150, cy + 75); x.fillStyle = "#6e5643"; x.font = `400 28px ${FB}`; x.fillText(l, cx + 150, cy + 120); });
+      /* कॅलेंडर पट्टी */
+      const L = P().log, n = o.b - o.a + 1, cw = Math.min(30, Math.floor(940 / n)), sx = (W - cw * n) / 2, t = dayN();
+      x.fillStyle = "#2a1709"; x.font = `500 30px ${FB}`; x.fillText("दिवसनिहाय अभ्यास", W / 2, 885);
+      for (let i = 0; i < n; i++) { const d = o.a + i, e = L[d], f = e ? e[3] : 0; x.fillStyle = d > t ? "#f6efe8" : (f & 3) === 3 ? "#c2500a" : f ? "#f5b47a" : "#eadfd4"; x.fillRect(sx + i * cw + 2, 910, cw - 4, 70); }
+      x.fillStyle = "#6e5643"; x.font = `400 24px ${FB}`; x.fillText("गडद = ⭐ पूर्ण लक्ष्य · फिकट = अभ्यास-दिवस · राखाडी = अभ्यास नाही", W / 2, 1020);
+      if (o.bd.length) { x.font = `400 40px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif`; x.fillText(o.bd.map((b) => b[1]).join("  ").slice(0, 60), W / 2, 1110); }
+      x.fillStyle = "#c2500a"; x.font = `600 34px ${FONT}`; x.fillText("नियमित अभ्यास, निश्चित यश!", W / 2, 1210);
+      x.fillStyle = "#6e5643"; x.font = `400 26px ${FB}`; x.fillText("shivdisha.in", W / 2, 1270);
+      return cv;
+    }
+
+    /* ---- मुख्यपृष्ठ पट्टी ---- */
+    function homeBar() {
+      const el = $("home-pr"); if (!el) return; const { p, t, sk } = sync(), e = p.log[t] || [0, 0, 0, 0], g = p.g, v = Math.round((pct(e[0], g.q) + pct(e[2], g.m)) / 2);
+      el.innerHTML = `<a class="pr-home" href="#protsahan"><span class="pr-fire${sk.n ? "" : " off"}">🔥</span><span class="t"><b>${num.format(sk.n)} दिवस सलग अभ्यास</b>${sk.live ? " ✔" : ""}<br><small>आजचे लक्ष्य: ${num.format(e[0])}/${num.format(g.q)} प्रश्न · ${num.format(e[2])}/${num.format(g.m)} मि.</small><span class="pr-bar${e[3] ? " ok" : ""}"><i style="width:${e[3] ? 100 : v}%"></i></span></span></a>`;
+    }
+
+    $("pr-tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-prt]"); if (!b) return; tab = b.dataset.prt; history.replaceState(null, "", "#protsahan" + (tab === "aaj" ? "" : "/" + tab)); draw(); });
+    const onHash = () => { const [h, sub] = location.hash.slice(1).split("/"); if (h === "protsahan") { if (TABS.includes(sub)) tab = sub; draw(); } if (!h || h === "home") homeBar(); };
+    window.addEventListener("hashchange", onHash);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { sync(); onHash(); } });
+    setInterval(() => { if (!document.hidden) { sync(); const h = location.hash.slice(1).split("/")[0]; if (!h || h === "home") homeBar(); } }, 20000);
+    window.__prSync = () => { sync(); homeBar(); };
+    homeBar(); onHash();
+  })();
 
   /* ================= आधुनिक परीक्षा प्रणाली व डिजिटल अभ्यासिका (2026-12-21) ================= */
   (function modernExam() {
