@@ -3,6 +3,7 @@
 // 2) साप्ताहिक लीडरबोर्ड (टोपणनाव + जिल्हा फक्त)
 // 4) Google ने लॉगिन (ऐच्छिक): ID token इथे Google च्या keys ने तपासला जातो; फक्त sub, नाव, फोटो व प्रगती (localStorage vd-*) साठवली जाते. ईमेल साठवला जात नाही.
 // 3) Telegram चॅनेलवर रोजच्या घडामोडी + ५ प्रश्न (secrets: TG_TOKEN, TG_CHAT; नसल्यास काही करत नाही)
+// 5) शिवमित्र (/api/ai): Cloudflare Workers AI (binding AI, मोफत दैनिक कोटा). प्रति विद्यार्थी व एकूण दैनिक मर्यादा; कोटा संपल्यास पोर्टल स्वतःच्या माहितीवरून उत्तर देते.
 // सर्व माहिती एकाच SQLite Durable Object (Hub) मध्ये. VAPID key पहिल्यांदा इथेच तयार होते व बाहेर जात नाही.
 import { DurableObject } from "cloudflare:workers";
 
@@ -24,7 +25,8 @@ export class Hub extends DurableObject {
       CREATE TABLE IF NOT EXISTS subs (ep TEXT PRIMARY KEY, sub TEXT, edu INTEGER, dist TEXT, ts INTEGER, pending TEXT);
       CREATE TABLE IF NOT EXISTS lb (wk INTEGER, id TEXT, nick TEXT, dist INTEGER, r INTEGER, n INTEGER, ts INTEGER, PRIMARY KEY (wk, id));
       CREATE TABLE IF NOT EXISTS users (sub TEXT PRIMARY KEY, name TEXT, pic TEXT, data TEXT, dts INTEGER, created INTEGER, seen INTEGER);
-      CREATE TABLE IF NOT EXISTS sess (tok TEXT PRIMARY KEY, sub TEXT, exp INTEGER);`);
+      CREATE TABLE IF NOT EXISTS sess (tok TEXT PRIMARY KEY, sub TEXT, exp INTEGER);
+      CREATE TABLE IF NOT EXISTS aiuse (day TEXT, id TEXT, n INTEGER, PRIMARY KEY (day, id));`);
   }
   kget(k) { const r = this.sql.exec("SELECT v FROM kv WHERE k=?", k).toArray()[0]; return r ? r.v : null; }
   kset(k, v) { this.sql.exec("INSERT OR REPLACE INTO kv (k, v) VALUES (?, ?)", k, v); }
@@ -158,6 +160,19 @@ export class Hub extends DurableObject {
         return J({ wk, now: weekOf(), top: top.map((x, i) => ({ rank: i + 1, nick: x.nick, dist: x.dist, r: x.r, n: x.n, me: x.id === me || undefined })), dists });
       }
       if (p === "/api/users") return J({ n: this.sql.exec("SELECT COUNT(*) AS n FROM users").toArray()[0].n });
+      if (p === "/aiq" && m === "POST") { // फक्त Worker आतूनच (बाहेरून /aiq assets कडे जाते)
+        const b = await req.json(), w = await this.who(req), day = istDate();
+        const id = w ? "u:" + w.sub : "ip:" + (await sha("ip|" + (b.ip || ""))).slice(0, 24);
+        const lim = w ? AI_USER_LOGGED : AI_USER_ANON, cap = +this.env.AI_DAILY_CAP || AI_DAILY_CAP;
+        if (b.undo) { this.sql.exec("UPDATE aiuse SET n=MAX(0,n-1) WHERE day=? AND id IN (?, '*')", day, id); return J({ ok: true }); }
+        const used = (this.sql.exec("SELECT n FROM aiuse WHERE day=? AND id=?", day, id).toArray()[0] || {}).n || 0;
+        const all = (this.sql.exec("SELECT n FROM aiuse WHERE day=? AND id='*'", day).toArray()[0] || {}).n || 0;
+        if (used >= lim) return J({ ok: false, why: "user", lim, login: !w });
+        if (all >= cap) return J({ ok: false, why: "all" });
+        this.sql.exec("INSERT INTO aiuse (day, id, n) VALUES (?, ?, 1), (?, '*', 1) ON CONFLICT(day, id) DO UPDATE SET n=n+1", day, id, day);
+        this.sql.exec("DELETE FROM aiuse WHERE day<?", istDate(Date.now() - 3 * 864e5));
+        return J({ ok: true, left: lim - used - 1, login: !w });
+      }
       if (p === "/cron") return J(await this.cron(req.headers.get("x-origin") || "https://shivdisha.in"));
       return J({ ok: false }, 404);
     } catch (e) { return J({ ok: false, err: String(e && e.message || e) }, 500); }
@@ -212,11 +227,62 @@ export class Hub extends DurableObject {
   }
 }
 
+/* ---------- शिवमित्र: Workers AI ---------- */
+const AI_USER_ANON = 5, AI_USER_LOGGED = 15, AI_DAILY_CAP = 150; // मोफत 10,000 neurons/दिवस मध्ये बसेल इतके
+const AI_MODELS = ["@cf/google/gemma-4-26b-a4b-it", "@cf/meta/llama-4-scout-17b-16e-instruct", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"];
+const AI_BASE = `तुम्ही "शिवमित्र" आहात: शिवदिशा (shivdisha.in) या महाराष्ट्रातील स्पर्धा परीक्षा देणाऱ्या विद्यार्थ्यांसाठीच्या मोफत पोर्टलवरील अभ्यास सहाय्यक.
+नियम:
+- नेहमी सोप्या, शुद्ध मराठीत (देवनागरी लिपीत) उत्तर द्या, प्रश्न इंग्रजीत असला तरीही. विद्यार्थ्याला "तुम्ही" असे संबोधा.
+- माहितीची खात्री नसेल तर अंदाज करू नका; "याबाबत खात्रीशीर माहिती नाही; अधिकृत स्रोत तपासा" असे स्पष्ट लिहा.
+- राजकीय मत, पक्ष किंवा नेत्यांविषयी मत देऊ नका. अभ्यास, परीक्षा, करिअर याशिवायचे प्रश्न नम्रपणे टाळून अभ्यासाचा प्रश्न विचारायला सांगा.
+- Markdown चिन्हे (*, #, **) वापरू नका. यादी हवी असल्यास 1. 2. 3. असे क्रमांक वापरा.
+- जिल्ह्यांची नवीन नावे वापरा: अहिल्यानगर, धाराशिव, छत्रपती संभाजीनगर.`;
+const AI_MODE = {
+  q: "विद्यार्थ्याच्या प्रश्नाचे परीक्षाभिमुख उत्तर द्या. खाली पोर्टलमधील संदर्भ मुद्दे दिले असतील तर तेच आधी वापरा; त्यांच्याशी विसंगत माहिती देऊ नका. उत्तर 80 ते 180 शब्दांत. शेवटी \"लक्षात ठेवा:\" या ओळीखाली परीक्षेसाठी 1-2 छोटे वन-लायनर द्या.",
+  math: "हे गणित टप्प्याटप्प्याने सोडवा: आधी \"दिलेली माहिती\", मग \"सूत्र\", मग प्रत्येक पायरी स्वतंत्र ओळीत (पायरी 1, पायरी 2 ...), आणि शेवटी \"उत्तर:\" ही ओळ. प्रत्येक आकडेमोड पुन्हा तपासा. स्पर्धा परीक्षेसाठी उपयोगी शॉर्टकट युक्ती असल्यास शेवटी \"युक्ती:\" या ओळीत द्या.",
+  career: "विद्यार्थ्याची माहिती आणि पोर्टलने काढलेले त्याच्यासाठी पात्र पर्याय खाली दिले आहेत. वैयक्तिक करिअर सल्ला द्या: 1. त्याच्यासाठी सर्वांत योग्य 2-3 मार्ग आणि का; 2. पुढील 6 महिन्यांची महिनानिहाय कृती योजना; 3. एक महत्त्वाची सावधगिरी. 150 ते 250 शब्द. वयोमर्यादा किंवा तारखा स्वतः ठरवू नका; अर्जापूर्वी अधिकृत जाहिरात पाहायला सांगा.",
+  wrong: "विद्यार्थ्याने हा बहुपर्यायी प्रश्न चुकवला. दिलेले बरोबर उत्तरच अंतिम माना. ते उत्तर का बरोबर आहे ते सोप्या भाषेत समजावा, इतर पर्याय का चुकीचे ते थोडक्यात सांगा, आणि लक्षात ठेवण्यासाठी एक सोपी युक्ती द्या. 80 ते 150 शब्द."
+};
+const clip = (x, n) => String(x == null ? "" : x).replace(/[\u0000-\u0008\u000b-\u001f]/g, " ").slice(0, n);
+const aiText = (r) => {
+  if (!r) return "";
+  if (typeof r === "string") return r;
+  if (typeof r.response === "string") return r.response;
+  if (r.response && typeof r.response === "object") return JSON.stringify(r.response);
+  const c = r.choices && r.choices[0]; if (c) return (c.message && c.message.content) || c.text || "";
+  if (r.result) return aiText(r.result);
+  return "";
+};
+async function shivmitra(req, env, ctx) {
+  if (req.method === "GET") return J({ on: !!env.AI });
+  if (!env.AI) return J({ ok: false, why: "off" }, 503);
+  let b; try { b = await req.json(); } catch (e) { return J({ ok: false }, 400); }
+  const mode = AI_MODE[b.mode] ? b.mode : null; if (!mode) return J({ ok: false }, 400);
+  const q = clip(b.q, mode === "career" ? 1500 : 700).trim(); if (q.length < 2) return J({ ok: false }, 400);
+  const ctxs = (Array.isArray(b.ctx) ? b.ctx : []).slice(0, 8).map((x) => clip(x, 500)).filter(Boolean);
+  const hub = env.HUB.get(env.HUB.idFromName("main"));
+  const ip = req.headers.get("cf-connecting-ip") || "";
+  const qh = { "content-type": "application/json", authorization: req.headers.get("authorization") || "" };
+  const qr = await (await hub.fetch(new Request("https://shivdisha.in/aiq", { method: "POST", headers: qh, body: JSON.stringify({ ip }) }))).json();
+  if (!qr.ok) return J({ ok: false, why: qr.why, lim: qr.lim, login: qr.login }, 429);
+  let user = mode === "q" ? `${ctxs.length ? "पोर्टलमधील संदर्भ:\n" + ctxs.map((x, i) => `${i + 1}. ${x}`).join("\n") + "\n\n" : ""}विद्यार्थ्याचा प्रश्न: ${q}`
+    : mode === "math" ? `गणित: ${q}` : mode === "career" ? q : q;
+  const messages = [{ role: "system", content: AI_BASE + "\n\n" + AI_MODE[mode] }, { role: "user", content: user }];
+  let text = "", used = "";
+  for (const model of (env.AI_MODEL ? [env.AI_MODEL, ...AI_MODELS] : AI_MODELS)) {
+    try { text = aiText(await env.AI.run(model, { messages, max_tokens: mode === "career" ? 1100 : 800, temperature: mode === "math" ? 0.1 : 0.3 })).trim(); used = model; if (text) break; } catch (e) { text = ""; }
+  }
+  text = text.replace(/<think>[\s\S]*?<\/think>/g, "").replace(/\*\*|__|^#+\s*/gm, "").replace(/^\s*[*-]\s+/gm, "• ").trim();
+  if (!text) { ctx.waitUntil(hub.fetch(new Request("https://shivdisha.in/aiq", { method: "POST", headers: qh, body: JSON.stringify({ ip, undo: 1 }) }))); return J({ ok: false, why: "fail" }, 502); }
+  return J({ ok: true, text, left: qr.left, login: qr.login, m: used.split("/").pop() });
+}
+
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const u = new URL(req.url);
+    if (u.pathname === "/api/ai") return shivmitra(req, env, ctx);
     if (u.pathname.startsWith("/api/")) {
-      if (u.pathname === "/api/status") { const st = env.HUB.get(env.HUB.idFromName("main")); const r = await st.fetch(new Request(u.origin + "/api/lb")); const lb = await r.json(); const us = await (await st.fetch(new Request(u.origin + "/api/users"))).json(); return J({ ok: true, telegram: !!(env.TG_TOKEN && env.TG_CHAT), players: lb.top.length, google_users: us.n }); }
+      if (u.pathname === "/api/status") { const st = env.HUB.get(env.HUB.idFromName("main")); const r = await st.fetch(new Request(u.origin + "/api/lb")); const lb = await r.json(); const us = await (await st.fetch(new Request(u.origin + "/api/users"))).json(); return J({ ok: true, telegram: !!(env.TG_TOKEN && env.TG_CHAT), ai: !!env.AI, players: lb.top.length, google_users: us.n }); }
       return env.HUB.get(env.HUB.idFromName("main")).fetch(req);
     }
     return env.ASSETS.fetch(req);

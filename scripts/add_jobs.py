@@ -6,6 +6,11 @@
 #   for offline forms leave apply empty and say so in note). Never use private/coaching sites for these.
 #   src is internal only (not shown on the site).
 # Optional: posts (int), postsApprox, age, pay, open, last (YYYY-MM-DD or null), lastText, exam, note
+# Smart bharti (#smartbharti, 2026-12-21) also reads, when present:
+#   edu: ["iti","dip"] extra qualification tags (10/iti/12/dip/grad) beyond level; ITI/डिप्लोमा in qual is auto-detected
+#   pay: "S-8: ₹25,500 ते ₹81,100" (text) and payMin: 25500 (starting basic, int) -> पगारानुसार filter
+#   dist: {"पुणे": 120, "नाशिक": 45} district-wise vacancies (Marathi district names, new names) -> जिल्हानिहाय tab
+#   age as "18 ते 38 वर्षे ..." so the age calculator can check it.
 # An entry with the same "key" (or same org+post) replaces the old one. Jobs whose last date has
 # passed are removed (Ajit, 21 Dec 2026). Prints what changed.
 import json, sys, datetime, re
