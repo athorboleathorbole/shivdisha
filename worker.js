@@ -2,6 +2,7 @@
 // 1) नवीन भरतीची सूचना (web push, payload शिवाय; SW नंतर /api/pending वरून मजकूर घेतो)
 // 2) साप्ताहिक लीडरबोर्ड (टोपणनाव + जिल्हा फक्त)
 // 4) Google ने लॉगिन (ऐच्छिक): ID token इथे Google च्या keys ने तपासला जातो; फक्त sub, नाव, फोटो व प्रगती (localStorage vd-*) साठवली जाते. ईमेल साठवला जात नाही.
+// 6) मित्रांसोबत लाइव्ह क्विझ (6 अंकी कोड, टोपणनाव व गुण फक्त 12 तास)
 // 3) Telegram चॅनेलवर रोजच्या घडामोडी + ५ प्रश्न (secrets: TG_TOKEN, TG_CHAT; नसल्यास काही करत नाही)
 // 5) शिवमित्र (/api/ai): Cloudflare Workers AI (binding AI, मोफत दैनिक कोटा). प्रति विद्यार्थी व एकूण दैनिक मर्यादा; कोटा संपल्यास पोर्टल स्वतःच्या माहितीवरून उत्तर देते.
 // सर्व माहिती एकाच SQLite Durable Object (Hub) मध्ये. VAPID key पहिल्यांदा इथेच तयार होते व बाहेर जात नाही.
@@ -15,6 +16,7 @@ const weekOf = (t = Date.now()) => { const d = Math.floor((t + 5.5 * 3600e3) / 8
 const GCLIENT = "911138551278-m6aoj1r5l3u2sobp418i10ist2pqvsv5.apps.googleusercontent.com";
 const b64uDec = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
 const sha = async (t) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+const LQ_REV = 5000; // उत्तर दाखवण्याचा वेळ (ms)
 const jobKey = (j) => [j.org, j.post, j.last || j.lastText || ""].join("|");
 
 export class Hub extends DurableObject {
@@ -26,6 +28,7 @@ export class Hub extends DurableObject {
       CREATE TABLE IF NOT EXISTS lb (wk INTEGER, id TEXT, nick TEXT, dist INTEGER, r INTEGER, n INTEGER, ts INTEGER, PRIMARY KEY (wk, id));
       CREATE TABLE IF NOT EXISTS users (sub TEXT PRIMARY KEY, name TEXT, pic TEXT, data TEXT, dts INTEGER, created INTEGER, seen INTEGER);
       CREATE TABLE IF NOT EXISTS sess (tok TEXT PRIMARY KEY, sub TEXT, exp INTEGER);
+      CREATE TABLE IF NOT EXISTS lq (code TEXT PRIMARY KEY, data TEXT, ts INTEGER);
       CREATE TABLE IF NOT EXISTS aiuse (day TEXT, id TEXT, n INTEGER, PRIMARY KEY (day, id));`);
   }
   kget(k) { const r = this.sql.exec("SELECT v FROM kv WHERE k=?", k).toArray()[0]; return r ? r.v : null; }
@@ -87,11 +90,75 @@ export class Hub extends DurableObject {
     const r = this.sql.exec("SELECT s.sub AS sub, u.name AS name, u.pic AS pic, u.dts AS dts FROM sess s JOIN users u ON u.sub = s.sub WHERE s.tok=? AND s.exp>?", await sha(t), Date.now()).toArray()[0];
     return r || null;
   }
+  // ---- मित्रांसोबत लाइव्ह क्विझ: खोली (6 अंकी कोड) 12 तास टिकते; फक्त टोपणनाव व गुण ----
+  lqGet(c) { const r = this.sql.exec("SELECT data FROM lq WHERE code=?", c).toArray()[0]; return r ? JSON.parse(r.data) : null; }
+  lqPut(c, d) { this.sql.exec("INSERT OR REPLACE INTO lq (code, data, ts) VALUES (?, ?, ?)", c, JSON.stringify(d), d.ts); }
+  lqPos(d, now) {
+    const per = d.per * 1000, slot = per + LQ_REV;
+    if (!d.start) return { st: "lobby" };
+    if (now < d.start) return { st: "run", ph: "wait", qi: -1, tl: d.start - now };
+    const i = Math.floor((now - d.start) / slot);
+    if (i >= d.qs.length) return { st: "end" };
+    const w = (now - d.start) % slot;
+    return w < per ? { st: "run", ph: "q", qi: i, tl: per - w } : { st: "run", ph: "rev", qi: i, tl: slot - w };
+  }
+  async lq(p, m, u, req) {
+    const now = Date.now(), nickOk = (s) => String(s || "").replace(/[<>&"'`\u0000-\u001f]/g, "").trim().slice(0, 20);
+    const rid = () => b64u(crypto.getRandomValues(new Uint8Array(12))).replace(/[^A-Za-z0-9]/g, "x");
+    if (p === "/api/lq/new" && m === "POST") {
+      const b = JSON.parse((await req.text()).slice(0, 120000)); const nick = nickOk(b.nick), per = Math.round(+b.per);
+      const qs = Array.isArray(b.qs) ? b.qs.slice(0, 30).map((q) => ({ q: String(q.q || "").slice(0, 500), o: (Array.isArray(q.o) ? q.o : []).slice(0, 5).map((x) => String(x).slice(0, 200)), a: Math.floor(+q.a), e: String(q.e || "").slice(0, 400) })) : [];
+      if (nick.length < 2 || !(per >= 10 && per <= 60) || qs.length < 3 || qs.some((q) => !q.q || q.o.length < 2 || !(q.a >= 0 && q.a < q.o.length))) return J({ ok: false, err: "bad" }, 400);
+      this.sql.exec("DELETE FROM lq WHERE ts<?", now - 12 * 3600e3);
+      if (this.sql.exec("SELECT COUNT(*) AS n FROM lq").toArray()[0].n > 2000) return J({ ok: false, err: "busy" }, 503);
+      let code; do { code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000)); } while (this.lqGet(code));
+      const pid = rid(), hk = rid();
+      this.lqPut(code, { title: String(b.title || "").replace(/[<>&"'`\u0000-\u001f]/g, "").slice(0, 80), per, qs, hk, host: pid, start: 0, ts: now, pl: { [pid]: { nick, sc: 0, a: {} } } });
+      return J({ ok: true, code, pid, hk });
+    }
+    const b = m === "POST" ? await req.json() : {};
+    const code = String(b.c || u.searchParams.get("c") || ""), pid = String(b.p || u.searchParams.get("p") || "");
+    if (!/^\d{6}$/.test(code)) return J({ ok: false, err: "code" }, 400);
+    const d = this.lqGet(code); if (!d) return J({ ok: false, err: "nf" }, 404);
+    const pos = this.lqPos(d, now);
+    if (p === "/api/lq/join" && m === "POST") {
+      if (pos.st === "end") return J({ ok: false, err: "ended" }, 409);
+      if (Object.keys(d.pl).length >= 60) return J({ ok: false, err: "full" }, 409);
+      let nick = nickOk(b.nick); if (nick.length < 2) return J({ ok: false, err: "nick" }, 400);
+      const names = new Set(Object.values(d.pl).map((x) => x.nick)); for (let i = 2; names.has(nick); i++) nick = nickOk(b.nick).slice(0, 17) + " " + i;
+      const np = rid(); d.pl[np] = { nick, sc: 0, a: {} }; d.ts = now; this.lqPut(code, d);
+      return J({ ok: true, pid: np, nick });
+    }
+    const me = d.pl[pid]; if (!me) return J({ ok: false, err: "player" }, 403);
+    if (p === "/api/lq/start" && m === "POST") {
+      if (b.hk !== d.hk) return J({ ok: false }, 403);
+      if (!d.start) { d.start = now + 4000; d.ts = now; this.lqPut(code, d); }
+      return J({ ok: true });
+    }
+    if (p === "/api/lq/a" && m === "POST") {
+      const qi = Math.floor(+b.qi), k = Math.floor(+b.k);
+      if (pos.ph !== "q" || pos.qi !== qi || me.a[qi] || !(k >= 0 && k < d.qs[qi].o.length)) return J({ ok: false, err: "late" }, 409);
+      const pts = k === d.qs[qi].a ? 500 + Math.round(500 * pos.tl / (d.per * 1000)) : 0;
+      me.a[qi] = [k, pts]; me.sc += pts; d.ts = now; this.lqPut(code, d);
+      return J({ ok: true });
+    }
+    if (p === "/api/lq/s") {
+      const L = Object.entries(d.pl).map(([id, x]) => ({ nick: x.nick, sc: x.sc, me: id === pid || undefined, host: id === d.host || undefined, ok: pos.ph ? (x.a[pos.qi] || [])[1] > 0 : undefined }))
+        .sort((a, b2) => b2.sc - a.sc).map((x, i) => ({ ...x, rank: i + 1 }));
+      const o = { ok: true, st: pos.st, ph: pos.ph, qi: pos.qi, tl: pos.tl, n: d.qs.length, per: d.per, title: d.title, code, host: pid === d.host, players: L.slice(0, 60), count: L.length };
+      if (pos.ph === "q") { const q = d.qs[pos.qi]; o.q = { q: q.q, o: q.o }; o.my = me.a[pos.qi] ? me.a[pos.qi][0] : -1; o.answered = Object.values(d.pl).filter((x) => x.a[pos.qi]).length; }
+      if (pos.ph === "rev") { const q = d.qs[pos.qi]; o.q = { q: q.q, o: q.o }; o.rev = { a: q.a, e: q.e, my: me.a[pos.qi] || null }; }
+      if (pos.st === "end") o.review = d.qs.map((q, i) => ({ q: q.q, o: q.o, a: q.a, e: q.e, my: me.a[i] ? me.a[i][0] : -1 }));
+      return J(o);
+    }
+    return J({ ok: false }, 404);
+  }
   async lbId(sub) { return (await sha("lb|" + sub)).replace(/[^a-z0-9]/g, "").slice(0, 20); }
 
   async fetch(req) {
     const u = new URL(req.url), p = u.pathname, m = req.method;
     try {
+      if (p.startsWith("/api/lq/")) return await this.lq(p, m, u, req);
       if (p === "/api/auth" && m === "POST") {
         const b = await req.json(); let pl;
         try { pl = await this.verifyGoogle(b.credential); } catch (e) { return J({ ok: false, err: "login" }, 401); }
@@ -228,7 +295,7 @@ export class Hub extends DurableObject {
 }
 
 /* ---------- शिवमित्र: Workers AI ---------- */
-const AI_USER_ANON = 5, AI_USER_LOGGED = 15, AI_DAILY_CAP = 150; // मोफत 10,000 neurons/दिवस मध्ये बसेल इतके
+const AI_USER_ANON = 5, AI_USER_LOGGED = 15, AI_DAILY_CAP = 120; // मोफत 10,000 neurons/दिवस मध्ये बसेल इतके
 const AI_MODELS = ["@cf/google/gemma-4-26b-a4b-it", "@cf/meta/llama-4-scout-17b-16e-instruct", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"];
 const AI_BASE = `तुम्ही "शिवमित्र" आहात: शिवदिशा (shivdisha.in) या महाराष्ट्रातील स्पर्धा परीक्षा देणाऱ्या विद्यार्थ्यांसाठीच्या मोफत पोर्टलवरील अभ्यास सहाय्यक.
 नियम:

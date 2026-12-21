@@ -711,6 +711,33 @@ img { -webkit-user-drag: none; }
 #sb-pane .dtable td, #sb-pane .dtable th { vertical-align: top; }
 @media (max-width: 600px) { .sb-tabs { flex-wrap: nowrap; overflow-x: auto; } }
 </style>
+<style id="xp-css">
+.xp-strip{margin:0 0 10px}
+.ab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:8px 0 6px}
+.ab-tile{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card,#fff);text-decoration:none;color:inherit}
+.ab-tile:hover{border-color:var(--accent)}.ab-tile .ic{font-size:1.5rem}.ab-tile small{color:var(--muted,#6b5a4a)}
+.tts-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0;font-size:.9rem}.tts-bar select{font:inherit;padding:2px 6px;border-radius:6px;border:1px solid var(--line)}
+.fc-flip{cursor:pointer}.fc-flip.on{background:#fff7ed}
+.lq-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.lq-card{padding:14px 16px;display:flex;flex-direction:column;gap:8px}.lq-card[style*="center"]{align-items:center}
+.lq-in{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;width:100%;box-sizing:border-box;background:var(--card,#fff);color:inherit}
+.lq-big{font-size:1.4rem;letter-spacing:.2em;text-align:center}
+.lq-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.lq-code{letter-spacing:.12em}.lq-code-big{font-size:2.6rem;font-weight:800;letter-spacing:.18em;margin:4px 0;color:var(--accent)}
+.lq-qbar{display:flex;justify-content:space-between;align-items:center;font-weight:600;margin-bottom:4px}
+.lq-prog{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0 10px}.lq-prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s linear}
+.lq-res{font-size:1.15rem;font-weight:700;margin:10px 0}.lq-res.ok{color:var(--ok)}.lq-res.bad{color:var(--warn)}
+.vs-bars{display:flex;align-items:flex-end;gap:6px;height:130px;padding:6px 0;border-bottom:1px solid var(--line)}
+.vs-bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.vs-bars span{width:70%;max-width:34px;background:var(--ok);border-radius:4px 4px 0 0}.vs-bars span.weak{background:var(--warn)}.vs-bars small{font-size:.7rem}
+.my-ed{padding:12px 14px;display:flex;flex-direction:column;gap:8px}.my-ed textarea{resize:vertical;min-height:140px}
+.my-body{white-space:normal;padding:8px 2px;line-height:1.7}
+#focus-ov{position:fixed;inset:0;z-index:9999;background:#1d1208;color:#fff3e6;display:grid;place-items:center;text-align:center;padding:16px}
+#focus-ov[hidden]{display:none}#focus-ov .fo-in{max-width:560px}
+#focus-ov .fo-t{font-size:clamp(4rem,22vw,9rem);font-weight:800;margin:0;font-variant-numeric:tabular-nums;color:#ffb46b}
+#focus-ov .fo-ph{font-size:1.3rem;margin:0}#focus-ov .fo-q{opacity:.85;font-size:1.1rem}#focus-ov .fo-s{opacity:.7;font-size:.9rem}
+#focus-ov .btn{background:#3a2614;color:#fff3e6;border-color:#6b4a2c}#focus-ov .btn.primary{background:#c2500a;border-color:#c2500a}
+</style>
 <style id="glogin-css">
 /* Google ने लॉगिन (ऐच्छिक) */
 #acct{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;min-height:40px}
@@ -854,7 +881,7 @@ img { -webkit-user-drag: none; }
 
 <nav class="sections" aria-label="विभाग">
   <div class="wrap groups" id="groups"><a href="#home" data-grp="home">📖 आजचा अभ्यास</a><a href="#gk" data-grp="gkg">💡 सामान्य ज्ञान</a><a href="#abhyaskram" data-grp="prep">🎯 परीक्षा तयारी</a><a href="#pravesh" data-grp="ent">🚪 प्रवेश परीक्षा</a><a href="#bharti" data-grp="job">📢 भरती</a><a href="#career" data-grp="car">🧭 करिअर</a><a href="#sarav" data-grp="exam">✍️ सराव चाचणी</a><a href="#dainik" data-grp="ca">📰 चालू घडामोडी</a><a href="#dakhle" data-grp="help">🛟 दाखले व मदत</a></div>
-  <div class="wrap" id="nav"><a href="#home" data-g="home">🏠 मुख्यपृष्ठ</a><a href="#lakshya" data-g="home">🎯 माझे लक्ष्य</a><a href="#dose" data-g="home">⏱️ रोजचा 10 मिनिटांचा डोस</a><a href="#abhyas" data-g="home">📖 अभ्यास व लेक्चर्स</a><a href="#timer" data-g="home">⏲️ अभ्यास टायमर</a><a href="#pragati" data-g="home">📈 माझी प्रगती</a><a href="#ujalni" data-g="home">🔁 माझी उजळणी</a><a href="#gk" data-g="gkg">💡 सामान्य ज्ञान</a><a href="#ghatna" data-g="gkg" class="nav-off">📜 भारतीय राज्यघटना</a><a href="#adhikar" data-g="gkg" class="nav-off">⚖️ माहिती अधिकार व सेवा हक्क</a><a href="#mahagk" data-g="gkg" class="nav-off">🚩 महाराष्ट्र विशेष</a><a href="#jilha" data-g="gkg" class="nav-off">📍 माझा जिल्हा</a><a href="#shivmitra" data-g="home">🤖 शिवमित्र</a><a href="#bharti" data-g="job">📢 नवीन भरती</a><a href="#smartbharti" data-g="job">🧠 स्मार्ट भरती विभाग</a><a href="#patrata" data-g="job">✅ पात्रतेनुसार नोकऱ्या</a><a href="#majhyanokrya" data-g="job">🧮 वय व पात्रता तपासणी</a><a href="#calendar" data-g="job">📅 परीक्षा कॅलेंडर</a><a href="#abhyaskram" data-g="prep">📋 अभ्यासक्रम</a><a href="#policebharti" data-g="prep">👮 पोलीस भरती</a><a href="#talathi" data-g="prep">🏡 तलाठी व ग्रामसेवक</a><a href="#agniveer" data-g="prep">🎖️ अग्निवीर व सैन्य भरती</a><a href="#prashnapatrika" data-g="prep">📄 मागील प्रश्नपत्रिका</a><a href="#pravesh" data-g="ent">🚪 प्रवेश परीक्षा</a><a href="#sarav" data-g="exam">✍️ सराव चाचणी</a><a href="#pariksha" data-g="exam">📝 पूर्ण सराव परीक्षा</a><a href="#vyakaran" data-g="exam">🔤 व्याकरण सराव (रोज 10)</a><a href="#uttar" data-g="exam">🖊️ उत्तरलेखन सराव</a><a href="#chuk" data-g="exam">❌ चुकलेले प्रश्न</a><a href="#dainik" data-g="ca">🗞️ दैनंदिन चालू घडामोडी</a><a href="#catest" data-g="ca">🎯 चालू घडामोडी टेस्ट</a><a href="#leaderboard" data-g="ca">🏆 साप्ताहिक लीडरबोर्ड</a><a href="#chalu" data-g="ca">📆 चालू घडामोडी 2026</a><a href="#varshik" data-g="ca">📚 2026 वार्षिक संकलन</a><a href="#career" data-g="car">🧭 करिअर निवड</a><a href="#kaushalya" data-g="car">🛠️ कौशल्य व नोकरी</a><a href="#udyog" data-g="car">🚀 उद्योग व स्टार्टअप</a><a href="#shishyavrutti" data-g="car">🎓 शिष्यवृत्ती व इंटर्नशिप</a><a href="#prashikshan" data-g="car">🏫 मोफत प्रशिक्षण</a><a href="#dakhle" data-g="help">📑 दाखले व प्रमाणपत्रे</a><a href="#yojanakosh" data-g="help">🗂️ योजना कोश</a><a href="#madat" data-g="help">🆘 मदत व सुरक्षा</a><a href="#abhipray" data-g="help">💬 प्रश्न / अभिप्राय</a><a href="#dhorane" data-g="help">📜 वेबसाइट धोरणे</a></div>
+  <div class="wrap" id="nav"><a href="#home" data-g="home">🏠 मुख्यपृष्ठ</a><a href="#lakshya" data-g="home">🎯 माझे लक्ष्य</a><a href="#dose" data-g="home">⏱️ रोजचा 10 मिनिटांचा डोस</a><a href="#abhyas" data-g="home">📖 अभ्यास व लेक्चर्स</a><a href="#abhyasika" data-g="home">🏛️ डिजिटल अभ्यासिका</a><a href="#timer" data-g="home">⏲️ अभ्यास टायमर</a><a href="#pragati" data-g="home">📈 माझी प्रगती</a><a href="#ujalni" data-g="home">🔁 माझी उजळणी</a><a href="#gk" data-g="gkg">💡 सामान्य ज्ञान</a><a href="#ghatna" data-g="gkg" class="nav-off">📜 भारतीय राज्यघटना</a><a href="#adhikar" data-g="gkg" class="nav-off">⚖️ माहिती अधिकार व सेवा हक्क</a><a href="#mahagk" data-g="gkg" class="nav-off">🚩 महाराष्ट्र विशेष</a><a href="#jilha" data-g="gkg" class="nav-off">📍 माझा जिल्हा</a><a href="#shivmitra" data-g="home">🤖 शिवमित्र</a><a href="#bharti" data-g="job">📢 नवीन भरती</a><a href="#smartbharti" data-g="job">🧠 स्मार्ट भरती विभाग</a><a href="#patrata" data-g="job">✅ पात्रतेनुसार नोकऱ्या</a><a href="#majhyanokrya" data-g="job">🧮 वय व पात्रता तपासणी</a><a href="#calendar" data-g="job">📅 परीक्षा कॅलेंडर</a><a href="#abhyaskram" data-g="prep">📋 अभ्यासक्रम</a><a href="#policebharti" data-g="prep">👮 पोलीस भरती</a><a href="#talathi" data-g="prep">🏡 तलाठी व ग्रामसेवक</a><a href="#agniveer" data-g="prep">🎖️ अग्निवीर व सैन्य भरती</a><a href="#prashnapatrika" data-g="prep">📄 मागील प्रश्नपत्रिका</a><a href="#pravesh" data-g="ent">🚪 प्रवेश परीक्षा</a><a href="#sarav" data-g="exam">✍️ सराव चाचणी</a><a href="#pariksha" data-g="exam">📝 पूर्ण सराव परीक्षा</a><a href="#livequiz" data-g="exam">👥 मित्रांसोबत Live Quiz</a><a href="#vishleshan" data-g="exam">📊 कमकुवत विषय विश्लेषण</a><a href="#vyakaran" data-g="exam">🔤 व्याकरण सराव (रोज 10)</a><a href="#uttar" data-g="exam">🖊️ उत्तरलेखन सराव</a><a href="#chuk" data-g="exam">❌ चुकलेले प्रश्न</a><a href="#dainik" data-g="ca">🗞️ दैनंदिन चालू घडामोडी</a><a href="#catest" data-g="ca">🎯 चालू घडामोडी टेस्ट</a><a href="#leaderboard" data-g="ca">🏆 साप्ताहिक लीडरबोर्ड</a><a href="#chalu" data-g="ca">📆 चालू घडामोडी 2026</a><a href="#varshik" data-g="ca">📚 2026 वार्षिक संकलन</a><a href="#career" data-g="car">🧭 करिअर निवड</a><a href="#kaushalya" data-g="car">🛠️ कौशल्य व नोकरी</a><a href="#udyog" data-g="car">🚀 उद्योग व स्टार्टअप</a><a href="#shishyavrutti" data-g="car">🎓 शिष्यवृत्ती व इंटर्नशिप</a><a href="#prashikshan" data-g="car">🏫 मोफत प्रशिक्षण</a><a href="#dakhle" data-g="help">📑 दाखले व प्रमाणपत्रे</a><a href="#yojanakosh" data-g="help">🗂️ योजना कोश</a><a href="#madat" data-g="help">🆘 मदत व सुरक्षा</a><a href="#abhipray" data-g="help">💬 प्रश्न / अभिप्राय</a><a href="#dhorane" data-g="help">📜 वेबसाइट धोरणे</a></div>
 </nav>
 <nav id="bbar" aria-label="झटपट मेनू"><a href="#home" data-bb="home"><span>🏠</span>होम</a><a href="#bharti" data-bb="bharti"><span>📢</span>भरती</a><a href="#sarav" data-bb="sarav"><span>✍️</span>सराव</a><a href="#prashnapatrika" data-bb="prashnapatrika"><span>📄</span>प्रश्नपत्रिका</a><a href="#gk" data-bb="gk"><span>💡</span>सा. ज्ञान</a><a href="#dainik" data-bb="dainik"><span>📰</span>घडामोडी</a><a href="#ujalni" data-bb="ujalni"><span>🔖</span>बुकमार्क</a></nav>
 
@@ -1257,6 +1284,7 @@ img { -webkit-user-drag: none; }
   <section id="pariksha" hidden>
     <h2>पूर्ण सराव परीक्षा व विषयवार सराव</h2>
     <p class="sub">खऱ्या परीक्षेसारखी वेळेवर आधारित चाचणी: मराठी व्याकरण, अंकगणित, बुद्धिमत्ता, सामान्य ज्ञान व चालू घडामोडी या पाच विषयांतून प्रश्न. शेवटी गुण, विषयानुसार कमकुवत भाग आणि चुकलेल्या प्रश्नांची उत्तरे दिसतात. आधी न आलेले प्रश्न आधी दिले जातात. निकाल फक्त तुमच्या फोन/ब्राउझरमध्ये जतन राहतात.</p>
+    <p class="mk-row xp-strip"><a class="chip" href="#prashnapatrika">📄 मागील प्रश्नपत्रिका (2009–2026)</a><a class="chip" href="#livequiz">👥 मित्रांसोबत Live Quiz</a><a class="chip" href="#vishleshan">📊 कमकुवत विषय विश्लेषण</a><a class="chip" href="#chuk">🔁 चुकीच्या प्रश्नांची पुनर्परीक्षा</a><a class="chip" href="#leaderboard">🏆 जिल्हा व राज्य रँकिंग</a></p>
     <div id="mk-box"><p class="sub">प्रश्नसंच लोड होत आहे…</p></div>
   </section>
 
@@ -1267,7 +1295,7 @@ img { -webkit-user-drag: none; }
   </section>
   <section id="leaderboard" hidden>
     <h2>🏆 साप्ताहिक लीडरबोर्ड</h2>
-    <p class="sub">या आठवड्यात (सोमवार ते रविवार) चालू घडामोडी टेस्टमध्ये (दैनिक, साप्ताहिक, मासिक, वार्षिक) मिळालेल्या एकूण बरोबर उत्तरांनुसार क्रमवारी. प्रत्येक टेस्टचा फक्त पहिला प्रयत्न मोजला जातो. येथे फक्त तुमचे टोपणनाव व जिल्हा दिसतो; नाव, मोबाईल नंबर किंवा ई-मेल घेतला जात नाही.</p>
+    <p class="sub">या आठवड्यात (सोमवार ते रविवार) चालू घडामोडी टेस्ट (दैनिक, साप्ताहिक, मासिक, वार्षिक) आणि पूर्ण सराव परीक्षेत (दिवसातील पहिली) मिळालेल्या एकूण बरोबर उत्तरांनुसार राज्यस्तरीय व जिल्हानिहाय क्रमवारी. प्रत्येक टेस्टचा फक्त पहिला प्रयत्न मोजला जातो. येथे फक्त तुमचे टोपणनाव व जिल्हा दिसतो; नाव, मोबाईल नंबर किंवा ई-मेल घेतला जात नाही.</p>
     <div class="card lb-join" id="lb-join"></div>
     <div class="filters" id="lb-tabs"><button class="chip" type="button" data-lbt="all" aria-pressed="true">राज्यभर</button><button class="chip" type="button" data-lbt="dist" aria-pressed="false">माझा जिल्हा</button><button class="chip" type="button" data-lbt="dists" aria-pressed="false">जिल्ह्यांची क्रमवारी</button><button class="chip" type="button" data-lbt="prev" aria-pressed="false">मागील आठवडा</button></div>
     <div id="lb-out"><p class="sub">लोड होत आहे…</p></div>
@@ -1288,9 +1316,25 @@ img { -webkit-user-drag: none; }
       <div class="mk-row" style="padding:8px 0"><input id="cal-cn" type="text" maxlength="80" placeholder="परीक्षेचे नाव" style="flex:1 1 180px;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px"><input id="cal-cd" type="date" style="font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px"><button class="btn primary" type="button" id="cal-add">जोडा व निवडा</button></div>
     </details>
   </section>
+  <section id="livequiz" hidden>
+    <h2>👥 मित्रांसोबत Live Quiz</h2>
+    <p class="sub">मित्रांसोबत किंवा वर्गात एकाच वेळी क्विझ सोडवा: एकाने क्विझ तयार करायची, 6 अंकी कोड WhatsApp वर पाठवायचा आणि सर्वांनी सामील व्हायचे. प्रत्येक प्रश्नानंतर बरोबर उत्तर व थेट क्रमवारी दिसते.</p>
+    <div id="lq-box"><p class="sub">लोड होत आहे…</p></div>
+  </section>
+  <section id="vishleshan" hidden>
+    <h2>📊 कमकुवत विषयांचे विश्लेषण</h2>
+    <p class="sub">पूर्ण सराव परीक्षा, विषयवार सराव आणि पोर्टलवरील सर्व चाचण्यांमधील तुमच्या उत्तरांवरून विषयवार अचूकता, सुधारणा / घसरण आणि आधी कोणत्या विषयावर लक्ष द्यायचे ते इथे दिसते. ही माहिती तुमच्या फोनमध्येच राहते.</p>
+    <div id="vs-box"><p class="sub">लोड होत आहे…</p></div>
+  </section>
+  <section id="abhyasika" hidden>
+    <h2>🏛️ डिजिटल अभ्यासिका</h2>
+    <p class="sub">एकाच ठिकाणी: विषयनिहाय नोट्स, अधिकृत ई-पुस्तके, ऑडिओ नोट्स, महत्त्वाच्या प्रश्नांचे Flashcards, इंटरनेटशिवाय अभ्यास, स्वतःच्या नोट्स आणि Focus Timer.</p>
+    <div id="ab-box"><p class="sub">लोड होत आहे…</p></div>
+  </section>
   <section id="chuk" hidden>
     <h2>माझे चुकलेले प्रश्न</h2>
     <p class="sub">पोर्टलवरील कोणत्याही चाचणीत (दैनंदिन चाचणी, सराव चाचणी, पूर्ण सराव परीक्षा, 10 मिनिटांचा डोस, पोलीस भरती प्रश्नसंच) चुकलेले प्रश्न आपोआप इथे जमा होतात. पुन्हा सोडवताना बरोबर आलेला प्रश्न संग्रहातून निघून जातो.</p>
+    <div id="ck-re"></div>
     <div id="ck-box"></div>
   </section>
   <section id="uttar" hidden>
@@ -1507,7 +1551,7 @@ img { -webkit-user-drag: none; }
   <section id="dhorane" hidden>
     <h2>वेबसाइट धोरणे</h2>
     <p class="sub">शिवदिशा पोर्टल वापरताना लागू असलेली धोरणे. शेवटचे अद्ययावत: 22 नोव्हेंबर 2026.</p>
-    <details class="pol"><summary>अस्वीकरण (Disclaimer)</summary><ul><li>हे पोर्टल विद्यार्थ्यांच्या मार्गदर्शनासाठी सार्वजनिक स्रोतांमधील माहिती एकत्र करते. हे कोणत्याही शासकीय विभागाचे अधिकृत संकेतस्थळ नाही.</li><li>भरती, परीक्षा, शिष्यवृत्ती व प्रवेशासंबंधी अंतिम माहिती संबंधित विभागाच्या अधिकृत जाहिरात / अधिसूचनेतूनच तपासावी. तारखा, जागा व पात्रता बदलू शकतात.</li><li>माहिती अचूक ठेवण्याचा पूर्ण प्रयत्न केला जातो; तरीही या माहितीच्या वापरामुळे होणाऱ्या कोणत्याही नुकसानीची जबाबदारी पोर्टल स्वीकारत नाही.</li><li>चालू घडामोडी शासकीय व विश्वसनीय स्रोतांवर आधारित आहेत; अधिकृत स्रोतातील बदल तपासावेत.</li></ul></details><details class="pol"><summary>कॉपीराइट धोरण</summary><ul><li>पोर्टलवरील मूळ मजकूर (वन-लायनर, प्रश्नसंच, मार्गदर्शन) शैक्षणिक व विनाव्यावसायिक वापरासाठी स्रोताचा उल्लेख करून मोफत वापरता येईल.</li><li>मजकूर अचूकपणे वापरावा; तो दिशाभूल करणाऱ्या किंवा अपमानजनक पद्धतीने वापरू नये.</li><li>इतर संकेतस्थळे, व्हिडिओ, PDF यांचे हक्क त्यांच्या मूळ मालकांकडे आहेत; त्यांचा वापर त्यांच्या अटींनुसारच करावा.</li></ul></details><details class="pol"><summary>हायपरलिंक धोरण</summary><ul><li>सोयीसाठी शासकीय व इतर संकेतस्थळांच्या लिंक दिल्या आहेत. त्या संकेतस्थळांवरील मजकूर, उपलब्धता व धोरणांची जबाबदारी पोर्टलची नाही.</li><li>बाह्य लिंक नवीन टॅबमध्ये उघडतात; खाजगी स्रोत असल्यास तसे दर्शवले आहे.</li><li>इतरांनी या पोर्टलला लिंक देण्यास हरकत नाही; मात्र पोर्टलची पाने स्वतःच्या संकेतस्थळावर फ्रेममध्ये दाखवू नयेत.</li></ul></details><details class="pol"><summary>गोपनीयता धोरण</summary><ul><li>पोर्टल वापरण्यासाठी नाव, मोबाइल क्रमांक किंवा ई-मेल अशी वैयक्तिक माहिती मागितली जात नाही.</li><li>&#x27;प्रश्न / अभिप्राय&#x27; मध्ये तुम्ही स्वेच्छेने लिहिलेली माहिती फक्त पोर्टल सुधारण्यासाठी वापरली जाते; ती विकली किंवा इतरांना दिली जात नाही.</li><li>बुकमार्क (&#x27;माझी उजळणी&#x27;), निवडलेला जिल्हा यांसारख्या सोयी फक्त तुमच्या फोन/ब्राउझरमध्ये जतन होतात; त्या पोर्टलकडे पाठवल्या जात नाहीत.</li><li>पोर्टल जाहिरात किंवा ट्रॅकिंगसाठी कुकीज वापरत नाही.</li></ul></details><details class="pol"><summary>वापराच्या अटी व शर्ती</summary><ul><li>पोर्टल फक्त शैक्षणिक व माहितीपर वापरासाठी आहे.</li><li>पोर्टलमधील माहिती पूर्वसूचनेशिवाय बदलू, जोडू किंवा काढू शकते.</li><li>पोर्टलचा गैरवापर, अनधिकृत बदल किंवा सुरक्षिततेत अडथळा आणण्याचा प्रयत्न करू नये.</li><li>या अटी भारतीय कायद्यांच्या अधीन आहेत.</li></ul></details><details class="pol"><summary>मजकूर योगदान, नियंत्रण व मान्यता धोरण</summary><ul><li>मजकूर शासकीय व विश्वसनीय स्रोतांतून निवडला जातो आणि प्रकाशनापूर्वी तपासला जातो.</li><li>चालू घडामोडींमध्ये फक्त परीक्षेस उपयुक्त माहिती ठेवली जाते; राजकीय विधाने, अपघात, गुन्हे व सामन्यांचे दिवसागणिक स्कोअर वगळले जातात.</li><li>शंकास्पद किंवा परस्परविरोधी माहिती प्रसिद्ध केली जात नाही; विभागांमधील तफावत तपासून दुरुस्त केली जाते.</li><li>विद्यार्थ्यांनी सुचवलेल्या दुरुस्त्या स्रोत तपासूनच स्वीकारल्या जातात.</li></ul></details><details class="pol"><summary>मजकूर संग्रहण धोरण</summary><ul><li>दैनंदिन चालू घडामोडी तारीखनिहाय संग्रहित ठेवल्या जातात (नवीन माहिती सर्वात वरती).</li><li>शेवटची तारीख उलटलेल्या भरती जाहिराती &#x27;अर्ज बंद&#x27; म्हणून दर्शवल्या जातात व नंतर काढल्या जातात.</li><li>कालबाह्य झालेली माहिती अद्ययावत केली जाते किंवा तिचा कालावधी स्पष्ट लिहिला जातो.</li></ul></details><details class="pol"><summary>मजकूर पुनरावलोकन धोरण</summary><ul><li>चालू घडामोडी: दररोज.</li><li>भरती जाहिराती व परीक्षा वेळापत्रक: दररोज / नवीन अधिसूचना आल्यावर.</li><li>सामान्य ज्ञान, अभ्यासक्रम, जिल्हा माहिती व प्रश्नसंच: किमान दरमहा.</li><li>प्रत्येक विभागात &#x27;अद्ययावत&#x27; दिनांक दर्शवला जातो.</li></ul></details><details class="pol"><summary>आकस्मिक व्यवस्थापन योजना</summary><ul><li>पोर्टलच्या सर्व माहिती फाइल्सच्या प्रती जतन ठेवल्या जातात.</li><li>तांत्रिक बिघाड किंवा चुकीची माहिती आढळल्यास ती शक्य तितक्या लवकर दुरुस्त / पूर्ववत केली जाते.</li><li>काही काळ एखादा विभाग उपलब्ध नसल्यास संबंधित अधिकृत संकेतस्थळ पाहावे.</li></ul></details><details class="pol"><summary>सुरक्षा धोरण</summary><ul><li>पोर्टल केवळ वाचण्यासाठी आहे; वापरकर्त्यांकडून पैसे, पासवर्ड किंवा OTP कधीही मागितले जात नाहीत.</li><li>भरतीच्या नावाने पैसे मागणाऱ्या संदेशांपासून सावध राहा; अर्ज फक्त अधिकृत संकेतस्थळावरच करा.</li><li>सायबर फसवणुकीची तक्रार: 1930 किंवा cybercrime.gov.in.</li></ul></details><details class="pol"><summary>सुलभता (Accessibility)</summary><ul><li>पोर्टल मोबाइल, टॅबलेट व संगणकावर चालते; गडद (dark) मोडला समर्थन आहे.</li><li>संपूर्ण पोर्टल शोध, विभागवार फिल्टर व मोठ्या बटणांमुळे वापर सोपा आहे.</li><li>अक्षरे मोठी करण्यासाठी ब्राउझरचे झूम (Ctrl + / पिंच) वापरा.</li><li>सुलभतेबाबत अडचण आल्यास &#x27;प्रश्न / अभिप्राय&#x27; मध्ये कळवा.</li></ul></details>
+    <details class="pol"><summary>अस्वीकरण (Disclaimer)</summary><ul><li>हे पोर्टल विद्यार्थ्यांच्या मार्गदर्शनासाठी सार्वजनिक स्रोतांमधील माहिती एकत्र करते. हे कोणत्याही शासकीय विभागाचे अधिकृत संकेतस्थळ नाही.</li><li>भरती, परीक्षा, शिष्यवृत्ती व प्रवेशासंबंधी अंतिम माहिती संबंधित विभागाच्या अधिकृत जाहिरात / अधिसूचनेतूनच तपासावी. तारखा, जागा व पात्रता बदलू शकतात.</li><li>माहिती अचूक ठेवण्याचा पूर्ण प्रयत्न केला जातो; तरीही या माहितीच्या वापरामुळे होणाऱ्या कोणत्याही नुकसानीची जबाबदारी पोर्टल स्वीकारत नाही.</li><li>चालू घडामोडी शासकीय व विश्वसनीय स्रोतांवर आधारित आहेत; अधिकृत स्रोतातील बदल तपासावेत.</li></ul></details><details class="pol"><summary>कॉपीराइट धोरण</summary><ul><li>पोर्टलवरील मूळ मजकूर (वन-लायनर, प्रश्नसंच, मार्गदर्शन) शैक्षणिक व विनाव्यावसायिक वापरासाठी स्रोताचा उल्लेख करून मोफत वापरता येईल.</li><li>मजकूर अचूकपणे वापरावा; तो दिशाभूल करणाऱ्या किंवा अपमानजनक पद्धतीने वापरू नये.</li><li>इतर संकेतस्थळे, व्हिडिओ, PDF यांचे हक्क त्यांच्या मूळ मालकांकडे आहेत; त्यांचा वापर त्यांच्या अटींनुसारच करावा.</li></ul></details><details class="pol"><summary>हायपरलिंक धोरण</summary><ul><li>सोयीसाठी शासकीय व इतर संकेतस्थळांच्या लिंक दिल्या आहेत. त्या संकेतस्थळांवरील मजकूर, उपलब्धता व धोरणांची जबाबदारी पोर्टलची नाही.</li><li>बाह्य लिंक नवीन टॅबमध्ये उघडतात; खाजगी स्रोत असल्यास तसे दर्शवले आहे.</li><li>इतरांनी या पोर्टलला लिंक देण्यास हरकत नाही; मात्र पोर्टलची पाने स्वतःच्या संकेतस्थळावर फ्रेममध्ये दाखवू नयेत.</li></ul></details><details class="pol"><summary>गोपनीयता धोरण</summary><ul><li>पोर्टल वापरण्यासाठी नाव, मोबाइल क्रमांक किंवा ई-मेल अशी वैयक्तिक माहिती मागितली जात नाही.</li><li>&#x27;प्रश्न / अभिप्राय&#x27; मध्ये तुम्ही स्वेच्छेने लिहिलेली माहिती फक्त पोर्टल सुधारण्यासाठी वापरली जाते; ती विकली किंवा इतरांना दिली जात नाही.</li><li>बुकमार्क (&#x27;माझी उजळणी&#x27;), निवडलेला जिल्हा यांसारख्या सोयी फक्त तुमच्या फोन/ब्राउझरमध्ये जतन होतात; त्या पोर्टलकडे पाठवल्या जात नाहीत.</li><li>पोर्टल जाहिरात किंवा ट्रॅकिंगसाठी कुकीज वापरत नाही.</li><li>‘मित्रांसोबत Live Quiz’ मध्ये फक्त टोपणनाव व गुण 12 तासांसाठी सर्व्हरवर राहतात व नंतर आपोआप हटवले जातात. ‘माझ्या नोट्स’ तुमच्या फोनमध्ये राहतात (Google लॉगिन केल्यास तुमच्या खात्यात).</li></ul></details><details class="pol"><summary>वापराच्या अटी व शर्ती</summary><ul><li>पोर्टल फक्त शैक्षणिक व माहितीपर वापरासाठी आहे.</li><li>पोर्टलमधील माहिती पूर्वसूचनेशिवाय बदलू, जोडू किंवा काढू शकते.</li><li>पोर्टलचा गैरवापर, अनधिकृत बदल किंवा सुरक्षिततेत अडथळा आणण्याचा प्रयत्न करू नये.</li><li>या अटी भारतीय कायद्यांच्या अधीन आहेत.</li></ul></details><details class="pol"><summary>मजकूर योगदान, नियंत्रण व मान्यता धोरण</summary><ul><li>मजकूर शासकीय व विश्वसनीय स्रोतांतून निवडला जातो आणि प्रकाशनापूर्वी तपासला जातो.</li><li>चालू घडामोडींमध्ये फक्त परीक्षेस उपयुक्त माहिती ठेवली जाते; राजकीय विधाने, अपघात, गुन्हे व सामन्यांचे दिवसागणिक स्कोअर वगळले जातात.</li><li>शंकास्पद किंवा परस्परविरोधी माहिती प्रसिद्ध केली जात नाही; विभागांमधील तफावत तपासून दुरुस्त केली जाते.</li><li>विद्यार्थ्यांनी सुचवलेल्या दुरुस्त्या स्रोत तपासूनच स्वीकारल्या जातात.</li></ul></details><details class="pol"><summary>मजकूर संग्रहण धोरण</summary><ul><li>दैनंदिन चालू घडामोडी तारीखनिहाय संग्रहित ठेवल्या जातात (नवीन माहिती सर्वात वरती).</li><li>शेवटची तारीख उलटलेल्या भरती जाहिराती &#x27;अर्ज बंद&#x27; म्हणून दर्शवल्या जातात व नंतर काढल्या जातात.</li><li>कालबाह्य झालेली माहिती अद्ययावत केली जाते किंवा तिचा कालावधी स्पष्ट लिहिला जातो.</li></ul></details><details class="pol"><summary>मजकूर पुनरावलोकन धोरण</summary><ul><li>चालू घडामोडी: दररोज.</li><li>भरती जाहिराती व परीक्षा वेळापत्रक: दररोज / नवीन अधिसूचना आल्यावर.</li><li>सामान्य ज्ञान, अभ्यासक्रम, जिल्हा माहिती व प्रश्नसंच: किमान दरमहा.</li><li>प्रत्येक विभागात &#x27;अद्ययावत&#x27; दिनांक दर्शवला जातो.</li></ul></details><details class="pol"><summary>आकस्मिक व्यवस्थापन योजना</summary><ul><li>पोर्टलच्या सर्व माहिती फाइल्सच्या प्रती जतन ठेवल्या जातात.</li><li>तांत्रिक बिघाड किंवा चुकीची माहिती आढळल्यास ती शक्य तितक्या लवकर दुरुस्त / पूर्ववत केली जाते.</li><li>काही काळ एखादा विभाग उपलब्ध नसल्यास संबंधित अधिकृत संकेतस्थळ पाहावे.</li></ul></details><details class="pol"><summary>सुरक्षा धोरण</summary><ul><li>पोर्टल केवळ वाचण्यासाठी आहे; वापरकर्त्यांकडून पैसे, पासवर्ड किंवा OTP कधीही मागितले जात नाहीत.</li><li>भरतीच्या नावाने पैसे मागणाऱ्या संदेशांपासून सावध राहा; अर्ज फक्त अधिकृत संकेतस्थळावरच करा.</li><li>सायबर फसवणुकीची तक्रार: 1930 किंवा cybercrime.gov.in.</li></ul></details><details class="pol"><summary>सुलभता (Accessibility)</summary><ul><li>पोर्टल मोबाइल, टॅबलेट व संगणकावर चालते; गडद (dark) मोडला समर्थन आहे.</li><li>संपूर्ण पोर्टल शोध, विभागवार फिल्टर व मोठ्या बटणांमुळे वापर सोपा आहे.</li><li>अक्षरे मोठी करण्यासाठी ब्राउझरचे झूम (Ctrl + / पिंच) वापरा.</li><li>सुलभतेबाबत अडचण आल्यास &#x27;प्रश्न / अभिप्राय&#x27; मध्ये कळवा.</li></ul></details>
   </section>
 
   <section id="abhipray" hidden>
@@ -2686,7 +2730,7 @@ img { -webkit-user-drag: none; }
   /* ---------- home: tiles + whole-portal search ---------- */
   let SEARCHLOAD = null, SEARCHN = (s) => String(s || "").toLowerCase();
   (function home() {
-    const T = [["pragati","माझी प्रगती","आज काय करावे, गुण व अचूकता"],["calendar","परीक्षा कॅलेंडर","परीक्षा व शेवटच्या तारखांची उलटी गणना"],["dose","रोजचा 10 मिनिटांचा डोस","10 घडामोडी, 5 प्रश्न, 1 संकल्पना"],["chuk","चुकलेले प्रश्न","सर्व चाचण्यांतील चुकांचा संग्रह"],["uttar","उत्तरलेखन सराव","रोज एक वर्णनात्मक प्रश्न"],["yojana","माझा अभ्यास आराखडा","परीक्षेनुसार रोजचे वेळापत्रक"],["majhyanokrya","माझ्यासाठी नोकऱ्या","शिक्षण व वयानुसार पात्र भरती"],["pyqan","PYQ विश्लेषण","कोणत्या विषयावर जास्त प्रश्न"],["shivmitra","🤖 शिवमित्र","प्रश्न, गणित, करिअर, वेळापत्रक"],["bharti","नवीन भरती","सध्या सुरू असलेल्या जाहिराती"],["smartbharti","स्मार्ट भरती विभाग","शिक्षण, वय, पगार, जिल्हा, निकाल व कागदपत्रे"],["policebharti","पोलीस भरती","मार्गदर्शन व पोलीस प्रशासन नोट्स"],["dainik","दैनंदिन चालू घडामोडी","तारीखनिहाय वन-लायनर"],["chalu","चालू घडामोडी 2026","विषयवार प्रश्नोत्तरे"],["gk","सामान्य ज्ञान","500+ वन-लायनर"],["prashnapatrika","मागील प्रश्नपत्रिका","PYQ व जिल्हानिहाय वन-लायनर"],["pariksha","पूर्ण सराव परीक्षा","100 प्रश्न, वेळ, गुण व कमकुवत विषय"],["sarav","सराव चाचणी","रोजची चालू घडामोडी, सामान्य ज्ञान, पोलीस, व्याकरण, गणित व बुद्धिमत्ता चाचणी"],["abhyaskram","अभ्यासक्रम","परीक्षानिहाय अभ्यासक्रम"],["jilha","माझा जिल्हा","जिल्ह्याच्या उपविषयवार नोट्स व भरती"],["ujalni","माझी उजळणी","बुकमार्क व फ्लॅशकार्ड"],["shishyavrutti","शिष्यवृत्ती व इंटर्नशिप","अर्ज सुरू असलेल्या योजना"],["dakhle","दाखले व प्रमाणपत्रे","लागणारी कागदपत्रे"],["lakshya","माझे लक्ष्य","परीक्षा निवडा; रोजचा क्रम व भरती"],["ghatna","भारतीय राज्यघटना","कलमे, दुरुस्त्या, नवीन फौजदारी कायदे (BNS) व प्रश्न"],["adhikar","माहिती अधिकार व सेवा हक्क","RTI 2005, लोकसेवा हक्क 2015: कलमे, अपील व प्रश्न"],["mahagk","महाराष्ट्र विशेष","भूगोल, वारसा, संत व जिल्हा क्विझ"],["vyakaran","व्याकरण सराव","रोज 10 प्रश्न: मराठी व इंग्रजी"],["timer","अभ्यास टायमर","25 मिनिटे अभ्यास, 5 मिनिटे विश्रांती"],["talathi","तलाठी व ग्रामसेवक","महसूल, गाव नमुने, पंचायत राज"],["agniveer","अग्निवीर भरती","पात्रता, शारीरिक चाचणी व प्रश्न"],["yojanakosh","योजना कोश","शिष्यवृत्ती, कर्ज, प्रशिक्षण योजना"],["varshik","2026 वार्षिक संकलन","विषयवार PDF व 200 प्रश्नांची टेस्ट"]];
+    const T = [["pragati","माझी प्रगती","आज काय करावे, गुण व अचूकता"],["calendar","परीक्षा कॅलेंडर","परीक्षा व शेवटच्या तारखांची उलटी गणना"],["dose","रोजचा 10 मिनिटांचा डोस","10 घडामोडी, 5 प्रश्न, 1 संकल्पना"],["chuk","चुकलेले प्रश्न","सर्व चाचण्यांतील चुकांचा संग्रह"],["uttar","उत्तरलेखन सराव","रोज एक वर्णनात्मक प्रश्न"],["yojana","माझा अभ्यास आराखडा","परीक्षेनुसार रोजचे वेळापत्रक"],["majhyanokrya","माझ्यासाठी नोकऱ्या","शिक्षण व वयानुसार पात्र भरती"],["pyqan","PYQ विश्लेषण","कोणत्या विषयावर जास्त प्रश्न"],["shivmitra","🤖 शिवमित्र","प्रश्न, गणित, करिअर, वेळापत्रक"],["bharti","नवीन भरती","सध्या सुरू असलेल्या जाहिराती"],["smartbharti","स्मार्ट भरती विभाग","शिक्षण, वय, पगार, जिल्हा, निकाल व कागदपत्रे"],["policebharti","पोलीस भरती","मार्गदर्शन व पोलीस प्रशासन नोट्स"],["dainik","दैनंदिन चालू घडामोडी","तारीखनिहाय वन-लायनर"],["chalu","चालू घडामोडी 2026","विषयवार प्रश्नोत्तरे"],["gk","सामान्य ज्ञान","500+ वन-लायनर"],["prashnapatrika","मागील प्रश्नपत्रिका","PYQ व जिल्हानिहाय वन-लायनर"],["pariksha","पूर्ण सराव परीक्षा","100 प्रश्न, वेळ, गुण व कमकुवत विषय"],["livequiz","मित्रांसोबत Live Quiz","कोड पाठवा, एकाच वेळी सोडवा"],["vishleshan","कमकुवत विषय विश्लेषण","सर्व परीक्षांतील विषयवार अचूकता"],["abhyasika","डिजिटल अभ्यासिका","नोट्स, ई-पुस्तके, ऑडिओ, Flashcards, माझ्या नोट्स"],["sarav","सराव चाचणी","रोजची चालू घडामोडी, सामान्य ज्ञान, पोलीस, व्याकरण, गणित व बुद्धिमत्ता चाचणी"],["abhyaskram","अभ्यासक्रम","परीक्षानिहाय अभ्यासक्रम"],["jilha","माझा जिल्हा","जिल्ह्याच्या उपविषयवार नोट्स व भरती"],["ujalni","माझी उजळणी","बुकमार्क व फ्लॅशकार्ड"],["shishyavrutti","शिष्यवृत्ती व इंटर्नशिप","अर्ज सुरू असलेल्या योजना"],["dakhle","दाखले व प्रमाणपत्रे","लागणारी कागदपत्रे"],["lakshya","माझे लक्ष्य","परीक्षा निवडा; रोजचा क्रम व भरती"],["ghatna","भारतीय राज्यघटना","कलमे, दुरुस्त्या, नवीन फौजदारी कायदे (BNS) व प्रश्न"],["adhikar","माहिती अधिकार व सेवा हक्क","RTI 2005, लोकसेवा हक्क 2015: कलमे, अपील व प्रश्न"],["mahagk","महाराष्ट्र विशेष","भूगोल, वारसा, संत व जिल्हा क्विझ"],["vyakaran","व्याकरण सराव","रोज 10 प्रश्न: मराठी व इंग्रजी"],["timer","अभ्यास टायमर","25 मिनिटे अभ्यास, 5 मिनिटे विश्रांती"],["talathi","तलाठी व ग्रामसेवक","महसूल, गाव नमुने, पंचायत राज"],["agniveer","अग्निवीर भरती","पात्रता, शारीरिक चाचणी व प्रश्न"],["yojanakosh","योजना कोश","शिष्यवृत्ती, कर्ज, प्रशिक्षण योजना"],["varshik","2026 वार्षिक संकलन","विषयवार PDF व 200 प्रश्नांची टेस्ट"]];
     $("tiles").innerHTML = T.map(([h, t, d]) => `<a class="tile${h === "shanka" ? " need-ai" : ""}" href="#${h}"><b>${esc(t)}</b><small>${esc(d)}</small></a>`).join("");
     const N = (s) => String(s ?? "").toLowerCase().replace(/[०-९]/g, (c) => "०१२३४५६७८९".indexOf(c)).replace(/,/g, "");
     const SRC = [
@@ -3565,6 +3609,7 @@ img { -webkit-user-drag: none; }
     const box = $("mk-box"); let POOL = null, timer = null;
     const SUBJ = [{ id: "mr", n: "मराठी व्याकरण", sets: ["marathi"], go: "sarav" }, { id: "ga", n: "अंकगणित", sets: ["ganit"], go: "sarav" }, { id: "bu", n: "बुद्धिमत्ता चाचणी", sets: ["buddhi"], go: "sarav" },
       { id: "gk", n: "सामान्य ज्ञान", sets: ["mpsc", "police", "talathi", "vidnyan", "bb-ib"], go: "gk" }, { id: "ca", n: "चालू घडामोडी", dq: true, go: "dainik" }];
+    const PAT = [{ id: "std", n: "शिवदिशा सराव पद्धत", neg: "0" }, { id: "police", n: "पोलीस भरती पद्धत (100 प्रश्न / 90 मिनिटे, निगेटिव्ह नाही)", s: "पोलीस भरती पद्धत", min: 90, neg: "0" }, { id: "mpsc", n: "MPSC गट-ब / गट-क पूर्व पद्धत (100 प्रश्न / 60 मिनिटे, ¼ निगेटिव्ह)", s: "MPSC गट-ब/क पद्धत", min: 60, neg: "0.25" }, { id: "rajya", n: "MPSC राज्यसेवा पूर्व पद्धत (100 प्रश्न / 120 मिनिटे, ¼ निगेटिव्ह)", s: "राज्यसेवा पद्धत", min: 120, neg: "0.25" }, { id: "upsc", n: "UPSC पूर्व पद्धत (100 प्रश्न / 120 मिनिटे, ⅓ निगेटिव्ह)", s: "UPSC पद्धत", min: 120, neg: "0.3333" }];
     const MODES = { full: { n: "पूर्ण परीक्षा", per: 20, min: 90 }, mini: { n: "लघु परीक्षा", per: 10, min: 45 }, prac: { n: "विषयवार सराव", per: 20, min: 0 } };
     const sn = (id) => SUBJ.find((s) => s.id === id).n;
     const seen = () => new Set(LS.get("vd-mk-seen", []));
@@ -3580,12 +3625,15 @@ img { -webkit-user-drag: none; }
         <label>चाचणीचा प्रकार</label>
         <div class="mk-row" id="mk-modes">${Object.entries(MODES).map(([k, m], i) => `<button class="chip" type="button" data-mkm="${k}" aria-pressed="${i === 0}">${m.n}${m.min ? ` (${num.format(m.per * SUBJ.length)} प्रश्न, ${num.format(m.min)} मिनिटे)` : ` (${num.format(m.per)} प्रश्न, वेळेचे बंधन नाही)`}</button>`).join("")}</div>
         <div class="mk-row" id="mk-subw" hidden><label for="mk-sub">विषय:</label><select id="mk-sub">${SUBJ.map((s) => `<option value="${s.id}">${s.n} (${num.format(POOL[s.id].length)} प्रश्न)</option>`).join("")}</select></div>
-        <label class="mk-row" style="font-weight:400" id="mk-negw"><input type="checkbox" id="mk-neg"> चुकीच्या उत्तरासाठी ¼ गुण वजा करा (निगेटिव्ह मार्किंग)</label>
+        <div class="mk-row" id="mk-patw"><label for="mk-pat">परीक्षा पद्धत:</label><select id="mk-pat">${PAT.map((p) => `<option value="${p.id}">${p.n}</option>`).join("")}</select></div>
+        <div class="mk-row" id="mk-negw"><label for="mk-neg">निगेटिव्ह मार्किंग:</label><select id="mk-neg"><option value="0">नाही</option><option value="0.25">चुकीच्या उत्तरासाठी ¼ गुण वजा (MPSC)</option><option value="0.3333">चुकीच्या उत्तरासाठी ⅓ गुण वजा (UPSC)</option></select></div>
+        <label class="mk-row" style="font-weight:400" id="mk-fsw"><input type="checkbox" id="mk-fs" checked> प्रत्यक्ष परीक्षा मोड: पूर्ण स्क्रीन; परीक्षेदरम्यान दुसरे ॲप / टॅब उघडल्यास नोंद होते</label>
         <div><button class="btn" type="button" id="mk-go">▶ चाचणी सुरू करा</button></div>
         </div>` + (h.length ? `<h3 class="sec">माझे मागील निकाल</h3><table class="mk-tbl"><tr><th>दिनांक</th><th>प्रकार</th><th>गुण</th><th>कमकुवत विषय</th></tr>${h.slice(0, 10).map((r) => `<tr><td>${esc(fmt.format(new Date(r.d)))}</td><td>${esc(r.m)}</td><td>${num.format(r.sc)} / ${num.format(r.t)}</td><td>${esc(r.w || "—")}</td></tr>`).join("")}</table>` : "");
       let mode = "full";
-      chipTabs("mk-modes", "mkm", (k) => { mode = k; $("mk-subw").hidden = k !== "prac"; $("mk-negw").hidden = k === "prac"; });
-      $("mk-go").onclick = () => mode === "prac" ? practice($("mk-sub").value) : exam(mode, $("mk-neg").checked);
+      chipTabs("mk-modes", "mkm", (k) => { mode = k; $("mk-subw").hidden = k !== "prac"; $("mk-negw").hidden = $("mk-patw").hidden = $("mk-fsw").hidden = k === "prac"; });
+      $("mk-pat").onchange = () => { const p = PAT.find((x) => x.id === $("mk-pat").value); if (p) $("mk-neg").value = p.neg; };
+      $("mk-go").onclick = () => mode === "prac" ? practice($("mk-sub").value) : exam(mode, +$("mk-neg").value, $("mk-pat").value, $("mk-fs").checked);
     }
     function practice(sid) {
       const qs = pick(sid, MODES.prac.per); markSeen(qs); let done = 0, right = 0;
@@ -3596,13 +3644,17 @@ img { -webkit-user-drag: none; }
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
         card.querySelectorAll(".opt").forEach((x) => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add("right"); });
         if (k === q.a) right++; else { b.classList.add("wrong"); srsWrong(q); }
+        try { window.__mkPrac && window.__mkPrac(sid, k === q.a); } catch (e) {}
         card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर. " : "✘ चूक. "}${esc(q.e || "")}</p>`);
         if (++done === qs.length) $("mk-ps").textContent = `गुण: ${num.format(right)} / ${num.format(qs.length)} (${num.format(Math.round(right * 100 / qs.length))}%)`;
       };
     }
-    function exam(mode, neg) {
-      const M = MODES[mode]; const qs = SUBJ.flatMap((s) => pick(s.id, M.per)); markSeen(qs);
+    function exam(mode, neg, pat, fs) {
+      const P0 = PAT.find((p) => p.id === pat) || PAT[0], M = { ...MODES[mode] }; if (P0.min) { M.min = Math.round(P0.min * M.per * SUBJ.length / 100); M.n += " · " + P0.s; } const qs = SUBJ.flatMap((s) => pick(s.id, M.per)); markSeen(qs);
       const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = M.min * 60, armed = false; const t0 = Date.now();
+      let away = 0; const onVis = () => { if (document.hidden) away++; }, onUnload = (e) => { e.preventDefault(); e.returnValue = ""; };
+      document.addEventListener("visibilitychange", onVis); window.addEventListener("beforeunload", onUnload);
+      if (fs) { try { const r = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
       box.innerHTML = `<div id="mk-q"></div><div class="mk-row"><button class="chip" type="button" id="mk-prev">← मागील</button><button class="chip" type="button" id="mk-mark">नंतर पाहा</button><button class="chip" type="button" id="mk-clr">उत्तर पुसा</button><button class="chip" type="button" id="mk-next">पुढील →</button></div>
         <div class="mk-pal" id="mk-pal"></div><p class="sub" style="margin:0">हिरवा = उत्तर दिले · केशरी = नंतर पाहा</p>
         <div class="mk-bar"><span class="mk-time" id="mk-t"></span><span id="mk-cnt" class="sub" style="margin:0"></span><button class="btn" type="button" id="mk-done">उत्तरपत्रिका जमा करा</button></div>`;
@@ -3617,22 +3669,24 @@ img { -webkit-user-drag: none; }
       const TOT = left; const tick = () => { left = Math.max(0, TOT - Math.floor((Date.now() - t0) / 1000)); $("mk-t").textContent = "⏱ " + mmss(left); $("mk-t").classList.toggle("low", left <= 300); if (left <= 0) { clearInterval(timer); finish(); } };
       const finish = () => {
         clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
+        document.removeEventListener("visibilitychange", onVis); window.removeEventListener("beforeunload", onUnload); try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {}
         const by = {}; SUBJ.forEach((s) => (by[s.id] = { r: 0, w: 0, u: 0 }));
         qs.forEach((q, i) => { const b = by[q.s]; if (ans[i] < 0) b.u++; else if (ans[i] === q.a) b.r++; else { b.w++; srsWrong(q); } });
         const R = qs.filter((q, i) => ans[i] === q.a).length, W = qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a).length, U = qs.length - R - W;
-        const sc = Math.round((R - (neg ? W / 4 : 0)) * 100) / 100;
+        const sc = Math.round((R - (neg ? W * neg : 0)) * 100) / 100;
         const rows = SUBJ.map((s) => { const b = by[s.id], t = b.r + b.w + b.u, p = t ? Math.round(b.r * 100 / t) : 0; return { s, b, t, p }; }).filter((x) => x.t);
         const weak = rows.filter((x) => x.p < 60).sort((a, b) => a.p - b.p);
         const h = hist(); h.unshift({ d: new Date().toISOString().slice(0, 10), m: M.n, sc, t: qs.length, w: weak.map((x) => x.s.n).join(", ") }); LS.set("vd-mk-hist", h.slice(0, 30));
         const wrong = qs.map((q, i) => ({ q, i })).filter(({ q, i }) => ans[i] >= 0 && ans[i] !== q.a);
         box.innerHTML = `<h3 class="sec">निकाल: ${esc(M.n)}</h3>
-          <div class="mk-big"><div><b>${num.format(sc)} / ${num.format(qs.length)}</b><span>एकूण गुण${neg ? " (निगेटिव्हसह)" : ""}</span></div><div><b>${num.format(R)}</b><span>बरोबर</span></div><div><b>${num.format(W)}</b><span>चूक</span></div><div><b>${num.format(U)}</b><span>सोडवले नाहीत</span></div><div><b>${mmss(Math.min(used, M.min * 60))}</b><span>लागलेला वेळ</span></div></div>
+          <div class="mk-big"><div><b>${num.format(sc)} / ${num.format(qs.length)}</b><span>एकूण गुण${neg ? ` (${neg > 0.3 ? "⅓" : "¼"} निगेटिव्हसह)` : ""}</span></div><div><b>${num.format(R)}</b><span>बरोबर</span></div><div><b>${num.format(W)}</b><span>चूक</span></div><div><b>${num.format(U)}</b><span>सोडवले नाहीत</span></div><div><b>${mmss(Math.min(used, M.min * 60))}</b><span>लागलेला वेळ</span></div></div>
           <table class="mk-tbl"><tr><th>विषय</th><th>बरोबर</th><th>चूक</th><th>टक्के</th><th></th></tr>${rows.map(({ s, b, p }) => `<tr><td>${esc(s.n)}</td><td>${num.format(b.r)}</td><td>${num.format(b.w)}</td><td>${num.format(p)}%</td><td><div class="mk-meter"><i class="${p < 60 ? "weak" : ""}" style="width:${p}%"></i></div></td></tr>`).join("")}</table>
           ${weak.length ? `<p><b>कमकुवत विषय (60% पेक्षा कमी):</b> ${weak.map((x) => `<a href="#${x.s.go}">${esc(x.s.n)} (${num.format(x.p)}%)</a>`).join(", ")}. या विषयांचा अधिक सराव करा.</p>` : `<p><b>सर्व विषयांत 60% किंवा अधिक. छान!</b></p>`}
           <p class="sub">चुकलेले प्रश्न आपोआप ‘माझी उजळणी’मध्ये उजळणीसाठी जोडले आहेत.</p>
           <p class="mk-row"><button class="btn" type="button" id="mk-new">🔁 नवीन चाचणी</button></p>
           ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz">${wrong.map(({ q, i }) => `<div class="qcard"><span class="mk-tag">${esc(sn(q.s))}</span><h3><b>${num.format(i + 1)}.</b>${esc(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${esc(q.o[ans[i]])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${esc(q.o[q.a])}</b></p>${q.e ? `<p class="exp">${esc(q.e)}</p>` : ""}</div>`).join("")}</div>` : ""}`;
         $("mk-new").onclick = setup; box.scrollIntoView({ block: "start" });
+        try { window.__mkDone && window.__mkDone({ mode, qs, ans, by, R, W, U, n: qs.length, away, subj: SUBJ }); } catch (e) {}
       };
       show(); tick(); timer = setInterval(tick, 1000);
     }
@@ -3640,7 +3694,7 @@ img { -webkit-user-drag: none; }
       POOL = {}; const ok = (q) => q && q.q && Array.isArray(q.o) && q.o.length >= 2 && q.a >= 0 && q.a < q.o.length;
       SUBJ.forEach((s) => { const seenQ = new Set(); const src = s.dq ? (dq ? dq.days.flatMap((d) => d.qs) : []) : qz.sets.filter((x) => s.sets.includes(x.id)).flatMap((x) => x.qs);
         POOL[s.id] = src.filter((q) => ok(q) && !seenQ.has(q.q) && seenQ.add(q.q)); });
-      setup();
+      setup(); window.__mkPractice = (sid) => { clearInterval(timer); practice(sid); box.scrollIntoView({ block: "start" }); }; window.__mkSubj = SUBJ.map((x) => ({ id: x.id, n: x.n }));
     }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नसंच लोड झाला नाही.</p>`; });
   })();
 
@@ -4520,7 +4574,7 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
       const seen = new Set(); return rows.filter((r) => !seen.has(r.t) && seen.add(r.t));
     })());
     const STOP = new Set(["काय", "आहे", "आहेत", "होता", "होते", "होती", "कोणत्या", "कोणता", "कोणती", "कोणते", "कोण", "कोणी", "कोणाला", "कोणाच्या", "म्हणजे", "किती", "कधी", "कुठे", "कोठे", "कसे", "कशी", "कसा", "का", "या", "ह्या", "व", "आणि", "की", "मध्ये", "हे", "ही", "हा", "तो", "ती", "ते", "यात", "सांगा", "माहिती", "द्या", "एक", "झाली", "झाले", "झाला", "करा", "विषयी", "बद्दल", "संदर्भात", "मला", "आम्हाला", "please", "what", "is", "the", "of", "who", "which", "a", "an", "in", "मी", "तू", "तुम्ही", "आहेस", "नाही", "पाहिजे", "असते", "असतो", "असतात", "दिले", "दिली", "दिला", "जाते", "जातो", "जातात", "प्रश्न", "उत्तर"]);
-    const stem = (w) => w.length > 3 ? w.replace(/(ांच्या|ाच्या|ाचे|ाची|ाचा|ाला|ाने|ामध्ये|ांना|ांनी|च्या|चे|ची|चा|ला|ने|नी|मध्ये|ात|ाने|ांत|त)$/, "") : w;
+    const stem = (w) => w.length > 3 ? w.replace(/(वरील|वर|कडे|पासून|साठी)$/, "").replace(/(ांच्या|ाच्या|ाचे|ाची|ाचा|ाला|ाने|ामध्ये|ांना|ांनी|च्या|चे|ची|चा|ला|ने|नी|मध्ये|ात|ांत|त)$/, "") : w;
     const keywords = (q) => {
       const raw = N(q).replace(/[?.,!:;()"'“”‘’।\-–]/g, " ").split(/\s+/).filter((w) => w.length > 1 && !STOP.has(w));
       const P = window.BIL ? BIL.parse(raw.join(" ")) : { words: raw.map((w) => ({ w, alts: [w] })) };
@@ -4619,8 +4673,11 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
         return (has(/चक्रवाढ|compound/i) ? G.ci : G.si).s({ p, r, t: y });
       }
       if (has(/सवलत|discount/i) && n.length >= 2) { const d = tag("%|टक्के") ?? n[1]; return G.disc.s({ a: n.find((x) => x !== d) ?? n[0], b: d }); }
-      if (has(/नफा|तोटा|विकल|विक्री|खरेदी/) && n.length >= 2 && !has(/%|टक्के/)) return G.pl.s({ a: n[0], b: n[1] });
-      if (has(/वाढ|घट/) && has(/टक्के|%/) && n.length >= 2) return G.chg.s({ a: n[0], b: n[1] });
+      const pt = tag("%|टक्के|टक्क्यांनी");
+      if (pt != null && n.length === 2 && has(/वाढ|घट|कमी|जास्त/) && has(/मूळ|आधी|पूर्वी|सुरुवातीची/)) { const y = n.find((x) => x !== pt) ?? n[1], up = !has(/घट|कमी/); const o = y * 100 / (100 + (up ? pt : -pt));
+        return box(`${f(pt)}% ${up ? "वाढ" : "घट"} झाल्यावर ${f(y)}: मूळ किंमत?`, [`मूळ किंमत 100 मानली तर नवीन किंमत = 100 ${up ? "+" : "−"} ${f(pt)} = ${f(100 + (up ? pt : -pt))}`, `सूत्र: ${fx(`मूळ = नवीन × 100 ÷ (100 ${up ? "+" : "−"} टक्के)`)}`, `= ${f(y)} × 100 ÷ ${f(100 + (up ? pt : -pt))}`], `उत्तर: मूळ किंमत ${f(o)}`, "सावध: नवीन किमतीतून थेट टक्के वजा/बेरीज करू नका; टक्के मूळ किमतीवर असतात."); }
+      if (has(/नफा|तोटा|विकल|विक्री|खरेदी/) && n.length === 2 && pt == null) return G.pl.s({ a: n[0], b: n[1] });
+      if (has(/वाढ|घट/) && pt == null && n.length === 2) return G.chg.s({ a: n[0], b: n[1] });
       if (has(/सरासरी|average/i) && n.length >= 2) return G.avg.s({ l: n });
       if (has(/लसावि|मसावि|lcm|hcf|gcd/i) && n.length >= 2) return G.lcm.s({ l: n });
       if (has(/दिवसांत|दिवसात/) && has(/मिळून|एकत्र|दोघे/) && n.length >= 2) return G.work.s({ a: n[0], b: n[1] });
@@ -4679,7 +4736,7 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
       if (mr) return solveHTML(mr) + `<div class="sm-act">${go("shivmitra/ganit", "➗ आणखी गणित")}</div>`;
       if (looksMath(q)) { const t = await ai("math", q); if (t) return aiHTML(t) + `<div class="sm-act">${sayBtn(t)}${go("shivmitra/ganit", "➗ आणखी गणित")}</div>`; }
       if (/वेळापत्रक|टाइम ?टेबल|time ?table|अभ्यास\s*(कसा|किती)\s*कर/i.test(nq)) return `<p class="sm-main">तुमच्या परीक्षेनुसार, रोजच्या वेळेनुसार आणि कमकुवत विषयांनुसार तासवार वेळापत्रक बनवूया.</p><div class="sm-act">${go("shivmitra/vel", "🗓️ माझे वेळापत्रक बनवा")}</div>`;
-      if (/करिअर|career|कोणत्या\s*नोकर|नोकरी\s*कोणती|पुढे\s*काय|कोणता\s*कोर्स|पात्र\s*आहे|पात्रता/i.test(nq)) {
+      if (/करिअर|career|कोणत्या\s*(नोकर|नोकऱ)|नोकरी\s*कोणती|पुढे\s*काय|कोणता\s*कोर्स|पात्र\s*आहे|पात्रता/i.test(nq)) {
         const e = /पदवी|ग्रॅज्युएट|graduate|बी\.?\s?ए|बी\.?\s?कॉम|बी\.?\s?एस/i.test(nq) ? "grad" : /12|बारावी/.test(toL(nq)) ? "12a" : /10|दहावी/.test(toL(nq)) ? "10" : /iti|आयटीआय|डिप्लोमा|पदविका/i.test(nq) ? "iti" : "";
         if (e) { $("sm-cedu").value = e; }
         return `<p class="sm-main">तुमचे शिक्षण, वय, प्रवर्ग व आवड यानुसार पात्र सरकारी नोकऱ्या, प्रवेश परीक्षा व कौशल्य अभ्यासक्रम दाखवतो.</p><div class="sm-act">${go("shivmitra/career", "🧭 करिअर मार्गदर्शन उघडा")}${go("majhyanokrya", "सध्या सुरू असलेल्या भरती")}</div>`;
@@ -4864,10 +4921,10 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
       kb.innerHTML = `<p class="sm-right">✅ बरोबर उत्तर: <b>${esc(right)}</b></p>
         <p class="sub" style="margin:4px 0">पर्याय: ${x.o.map((o, k) => k === x.a ? `<b class="sm-ok">${esc(o)}</b>` : `<s>${esc(o)}</s>`).join(" · ")}</p>
         ${x.e ? `<div class="sm-why">📘 <b>स्पष्टीकरण:</b> ${esc(x.e)}</div>` : ""}${mr ? solveHTML(mr) : ""}<p class="sub">संबंधित नोट्स शोधत आहे…</p>`;
-      let hits = []; try { hits = why.get(x.q) || await search(x.q.replace(/[_.…]{2,}/g, " ") + " " + right, 4); why.set(x.q, hits); } catch (err) {}
+      let hits = []; if (!mr) try { hits = why.get(x.q) || await search(x.q.replace(/[_.…]{2,}/g, " ") + " " + right, 4); why.set(x.q, hits); } catch (err) {}
       const ql = N(x.q), rl = N(right);
       hits = hits.filter((h) => N(h.t).includes(rl.slice(0, Math.max(3, Math.min(rl.length, 12)))) || keywords(x.q).filter((a) => a.some((w) => h.n.includes(w))).length >= 2 || h.n.includes(ql.slice(0, 20)));
-      kb.lastElementChild.outerHTML = hits.length ? `<p class="sm-src" style="margin-top:6px"><b>पोर्टलमधील संबंधित मुद्दे:</b></p><ol class="gk">${hits.slice(0, 3).map((h, i) => `<li><b>${num.format(i + 1)}.</b><span>${esc(h.t)}<span class="c"><a href="#${esc(h.h)}">${esc(h.src)}</a></span></span></li>`).join("")}</ol>`
+      kb.lastElementChild.outerHTML = mr ? "<span></span>" : hits.length ? `<p class="sm-src" style="margin-top:6px"><b>पोर्टलमधील संबंधित मुद्दे:</b></p><ol class="gk">${hits.slice(0, 3).map((h, i) => `<li><b>${num.format(i + 1)}.</b><span>${esc(h.t)}<span class="c"><a href="#${esc(h.h)}">${esc(h.src)}</a></span></span></li>`).join("")}</ol>`
         : `<p class="sub">💡 लक्षात ठेवा: “${esc(x.q.slice(0, 120))}” → <b>${esc(right)}</b>. ${x.e ? "" : "या विषयाचे नोट्स ‘सामान्य ज्ञान’ विभागात वाचा."}</p>`;
       if (!AIOFF) kb.insertAdjacentHTML("beforeend", `<div class="sm-kai"><button class="btn" type="button" data-kai="1">🤖 शिवमित्र, सविस्तर समजावून सांगा</button></div>`);
     }, true);
@@ -5341,6 +5398,410 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
     DISTS.then((d) => { DD = d; drawJoin(); go(); }); window.addEventListener("hashchange", go);
   })();
 
+
+  /* ================= आधुनिक परीक्षा प्रणाली व डिजिटल अभ्यासिका (2026-12-21) ================= */
+  (function modernExam() {
+    const pct = (r, t) => (t ? Math.round((r * 100) / t) : 0);
+    const shuf = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const secName = (id) => { const a = document.querySelector(`#nav a[href="#${id}"]`); return a ? a.textContent.replace(/^[^\u0900-\u097FA-Za-z]+/, "").trim() : id; };
+    const mmss = (s) => num.format(Math.floor(s / 60)).padStart(2, "०") + ":" + num.format(s % 60).padStart(2, "०");
+
+    /* ---- 1. सराव परीक्षेनंतर: विषयवार आकडे, रँक, विचलन ---- */
+    const WA = () => { const w = LS.get("vd-wa", {}); return w && typeof w === "object" ? w : {}; };
+    window.__mkPrac = (sid, ok) => { const w = WA(), x = (w[sid] = w[sid] || { r: 0, w: 0, u: 0, h: [] }); ok ? x.r++ : x.w++; LS.set("vd-wa", w); };
+    async function rankLine(el) {
+      if (!el) return;
+      if (!HASAPI) { el.innerHTML = ""; return; }
+      const m = LS.get("vd-lb", null);
+      if (!m) { el.innerHTML = `<p class="callout">🏆 जिल्हा व राज्य रँकिंगमध्ये तुमचा क्रमांक पाहण्यासाठी <a href="#leaderboard">टोपणनाव व जिल्हा देऊन सहभागी व्हा</a>.</p>`; return; }
+      try {
+        const d = await api(`/api/lb?wk=${weekNow()}&me=${m.id}`), mine = d.top.find((x) => x.me);
+        const dl = d.top.filter((x) => x.dist === m.dist), dm = dl.findIndex((x) => x.me);
+        el.innerHTML = `<div class="pg-grid"><div class="pg-c"><b>${mine ? num.format(mine.rank) + " / " + num.format(d.top.length) : "—"}</b><span>🏆 राज्यस्तरीय क्रमांक (या आठवड्यात)</span></div><div class="pg-c"><b>${dm >= 0 ? num.format(dm + 1) + " / " + num.format(dl.length) : "—"}</b><span>📍 जिल्हानिहाय क्रमांक</span></div></div>`;
+      } catch (e) { el.innerHTML = ""; }
+    }
+    window.__mkDone = (o) => {
+      const w = WA();
+      Object.entries(o.by).forEach(([sid, b]) => { const x = (w[sid] = w[sid] || { r: 0, w: 0, u: 0, h: [] }); x.r += b.r; x.w += b.w; x.u += b.u; const t = b.r + b.w + b.u; if (t) { x.h = (x.h || []).concat(pct(b.r, t)).slice(-10); } });
+      LS.set("vd-wa", w);
+      const sn = Object.fromEntries(o.subj.map((s) => [s.id, s.n])), Wr = LS.get("vd-wrong", {});
+      o.qs.forEach((q, i) => { if (o.ans[i] >= 0 && o.ans[i] !== q.a) { const k = hsh(q.q); if (Wr[k]) Wr[k].sb = sn[q.s]; } });
+      LS.set("vd-wrong", Wr);
+      const big = $("mk-box").querySelector(".mk-big"); if (!big) return;
+      let h = "";
+      if (o.away) h += `<p class="callout">⚠️ परीक्षेदरम्यान तुम्ही ${num.format(o.away)} वेळा परीक्षा सोडून दुसरे ॲप / टॅब उघडले. खऱ्या परीक्षेत असे करता येत नाही; पुढच्या वेळी पूर्ण लक्ष परीक्षेवर ठेवा.</p>`;
+      if (LS.get("vd-mk-lbday", 0) !== dayN() && window.__lbAdd) { LS.set("vd-mk-lbday", dayN()); window.__lbAdd(o.R, o.n); h += `<p class="sub">✅ आजच्या पहिल्या परीक्षेतील ${num.format(o.R)} बरोबर उत्तरे साप्ताहिक जिल्हा व राज्य रँकिंगमध्ये जोडली.</p>`; }
+      h += `<div id="xp-rank"></div><p class="mk-row"><a class="chip" href="#vishleshan">📊 सर्व परीक्षांचे विषयवार विश्लेषण</a><a class="chip" href="#chuk">🔁 चुकीच्या प्रश्नांची पुनर्परीक्षा</a><a class="chip" href="#leaderboard">🏆 रँकिंग पाहा</a></p>`;
+      const div = document.createElement("div"); div.innerHTML = h; big.after(div);
+      setTimeout(() => rankLine($("xp-rank")), 1500);
+    };
+
+    /* ---- 2. कमकुवत विषयांचे विश्लेषण ---- */
+    function drawVish() {
+      const box = $("vs-box"); if (!box) return;
+      const w = WA(), S = (window.__mkSubj || []), ANS = LS.get("vd-ans", { d: {}, s: {} }), Wr = LS.get("vd-wrong", {}), H = LS.get("vd-mk-hist", []);
+      const rows = S.map((s) => { const x = w[s.id] || { r: 0, w: 0, u: 0, h: [] }, t = x.r + x.w + x.u, h = x.h || [];
+        const tr = h.length >= 4 ? (h.slice(-2).reduce((a, b) => a + b, 0) / 2) - (h.slice(0, -2).reduce((a, b) => a + b, 0) / (h.length - 2)) : null;
+        return { ...s, r: x.r, t, p: pct(x.r, t), tr }; }).filter((x) => x.t);
+      const secs = Object.entries(ANS.s || {}).map(([id, x]) => ({ id, n: secName(id), r: x.r, t: x.r + x.w, p: pct(x.r, x.r + x.w) })).filter((x) => x.t >= 5 && x.id !== "?").sort((a, b) => a.p - b.p);
+      const bySb = {}; Object.values(Wr).forEach((x) => { const k = x.sb || "इतर"; bySb[k] = (bySb[k] || 0) + 1; });
+      if (!rows.length && !secs.length) { box.innerHTML = `<p class="callout">अजून विश्लेषणासाठी पुरेशी माहिती नाही. <a href="#pariksha">पूर्ण सराव परीक्षा</a> किंवा <a href="#sarav">सराव चाचणी</a> सोडवा; त्यानंतर इथे तुमचे कमकुवत विषय दिसतील.</p>`; return; }
+      const weak = rows.filter((x) => x.p < 60 && x.t >= 5).sort((a, b) => a.p - b.p);
+      const meter = (p) => `<div class="mk-meter"><i class="${p < 60 ? "weak" : ""}" style="width:${p}%"></i></div>`;
+      const arrow = (t) => t == null ? "—" : t > 4 ? `<span style="color:var(--ok)">▲ सुधारणा</span>` : t < -4 ? `<span style="color:var(--warn)">▼ घसरण</span>` : "▬ स्थिर";
+      box.innerHTML = (weak.length ? `<div class="callout"><b>🎯 सर्वात आधी लक्ष द्या:</b> ${weak.slice(0, 3).map((x) => `${esc(x.n)} (${num.format(x.p)}%)`).join(", ")}. <div class="mk-row" style="margin-top:8px">${weak.slice(0, 3).map((x) => `<button class="chip" type="button" data-vsp="${x.id}">▶ ${esc(x.n)}: 20 प्रश्नांचा सराव</button>`).join("")}</div></div>` : rows.length ? `<p class="callout">👍 सराव परीक्षांमध्ये सर्व विषयांत 60% किंवा अधिक अचूकता. आता <a href="#pariksha">वेळेवर पूर्ण परीक्षा</a> देऊन वेग वाढवा.</p>` : "") +
+        (rows.length ? `<h3 class="sec">सराव परीक्षांतील विषयवार अचूकता</h3><table class="mk-tbl"><tr><th>विषय</th><th>सोडवलेले</th><th>अचूकता</th><th></th><th>कल</th></tr>${rows.sort((a, b) => a.p - b.p).map((x) => `<tr><td>${esc(x.n)}</td><td>${num.format(x.t)}</td><td>${num.format(x.p)}%</td><td>${meter(x.p)}</td><td>${arrow(x.tr)}</td></tr>`).join("")}</table>` : "") +
+        (secs.length ? `<h3 class="sec">पोर्टलवरील विभागवार अचूकता</h3><table class="mk-tbl"><tr><th>विभाग</th><th>उत्तरे</th><th>अचूकता</th><th></th></tr>${secs.map((x) => `<tr><td><a href="#${x.id}">${esc(x.n)}</a></td><td>${num.format(x.t)}</td><td>${num.format(x.p)}%</td><td>${meter(x.p)}</td></tr>`).join("")}</table>` : "") +
+        (H.length ? `<h3 class="sec">मागील सराव परीक्षांचे गुण</h3><div class="vs-bars">${H.slice(0, 12).reverse().map((r) => { const p = pct(Math.max(0, r.sc), r.t); return `<div title="${esc(r.d)}"><span style="height:${Math.max(4, p)}%" class="${p < 60 ? "weak" : ""}"></span><small>${num.format(p)}%</small></div>`; }).join("")}</div>` : "") +
+        (Object.keys(bySb).length ? `<h3 class="sec">चुकलेले प्रश्न (विषयानुसार)</h3><p>${Object.entries(bySb).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<span class="chip" style="cursor:default">${esc(k)}: ${num.format(n)}</span>`).join(" ")}</p><p><a class="btn" href="#chuk">🔁 चुकीच्या प्रश्नांची पुनर्परीक्षा द्या</a></p>` : "");
+    }
+    document.addEventListener("click", (e) => { const b = e.target.closest("[data-vsp]"); if (!b) return; const sid = b.dataset.vsp; location.hash = "#pariksha"; let n = 0; const t = setInterval(() => { if (window.__mkPractice || ++n > 40) { clearInterval(t); window.__mkPractice && window.__mkPractice(sid); } }, 150); });
+
+    /* ---- 3. चुकीच्या प्रश्नांची स्वतंत्र पुनर्परीक्षा ---- */
+    let reTimer = null, reSb = "";
+    function drawRe() {
+      const box = $("ck-re"); if (!box || box.dataset.busy) return;
+      const L = Object.entries(LS.get("vd-wrong", {})).map(([id, x]) => ({ id, ...x })).filter((x) => Array.isArray(x.o) && x.o.length >= 2);
+      if (L.length < 3) { box.innerHTML = ""; return; }
+      const by = {}; L.forEach((x) => { const k = x.sb || "इतर"; by[k] = (by[k] || 0) + 1; });
+      if (reSb && !by[reSb]) reSb = "";
+      box.innerHTML = `<div class="card" style="padding:12px 14px;margin-bottom:12px"><h3 class="sec" style="margin-top:0">📝 चुकीच्या प्रश्नांची स्वतंत्र पुनर्परीक्षा</h3><p class="sub" style="margin:0 0 8px">खऱ्या परीक्षेसारखी वेळ (प्रत्येक प्रश्नाला 1 मिनिट), उत्तरे शेवटी. बरोबर आलेले प्रश्न संग्रहातून निघतात; पुन्हा चुकलेले कायम राहतात.</p>
+        ${Object.keys(by).length > 1 ? `<div class="filters" id="re-sb"><button class="chip" type="button" data-resb="" aria-pressed="${!reSb}">सर्व (${num.format(L.length)})</button>${Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<button class="chip" type="button" data-resb="${esc(k)}" aria-pressed="${reSb === k}">${esc(k)} (${num.format(n)})</button>`).join("")}</div>` : ""}
+        <div class="mk-row"><label for="re-n">प्रश्नसंख्या:</label><select id="re-n">${[10, 25, 50].filter((n, i) => i === 0 || L.length > [10, 25, 50][i - 1]).map((n) => `<option value="${n}">${num.format(Math.min(n, L.length))}</option>`).join("")}</select><button class="btn primary" type="button" id="re-go">▶ पुनर्परीक्षा सुरू करा</button></div></div>`;
+      const sb = $("re-sb"); if (sb) sb.onclick = (e) => { const b = e.target.closest("[data-resb]"); if (!b) return; reSb = b.dataset.resb; drawRe(); };
+      $("re-go").onclick = () => { const pool = L.filter((x) => !reSb || (x.sb || "इतर") === reSb).sort((a, b) => (b.n || 1) - (a.n || 1) || b.t - a.t); reExam(shuf(pool.slice(0, +$("re-n").value))); };
+    }
+    function reExam(qs) {
+      const box = $("ck-re"); box.dataset.busy = "1"; const ans = new Array(qs.length).fill(-1), T = qs.length * 60, t0 = Date.now();
+      box.innerHTML = `<div class="mk-bar"><span class="mk-time" id="re-t"></span><span class="sub" id="re-c" style="margin:0"></span><button class="btn" type="button" id="re-done">उत्तरपत्रिका जमा करा</button></div><div class="quiz" id="re-q">${qs.map((q, i) => `<div class="qcard" data-i="${i}"><h3><b>${num.format(i + 1)}.</b>${esc(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div></div>`).join("")}</div>`;
+      const cnt = () => { $("re-c").textContent = `${num.format(ans.filter((a) => a >= 0).length)} / ${num.format(qs.length)} सोडवले`; };
+      $("re-q").onclick = (e) => { const b = e.target.closest(".opt"); if (!b) return; const c = b.closest(".qcard"), i = +c.dataset.i; ans[i] = +b.dataset.k; c.querySelectorAll(".opt").forEach((x) => x.classList.toggle("sel", x === b)); cnt(); };
+      const finish = () => {
+        clearInterval(reTimer); delete box.dataset.busy;
+        const W2 = LS.get("vd-wrong", {}); let R = 0;
+        qs.forEach((q, i) => { if (ans[i] === q.a) { R++; delete W2[q.id]; } else if (W2[q.id]) { W2[q.id].n = (W2[q.id].n || 1) + 1; W2[q.id].t = Date.now(); } });
+        LS.set("vd-wrong", W2);
+        const bad = qs.map((q, i) => ({ q, i })).filter(({ q, i }) => ans[i] !== q.a);
+        box.innerHTML = `<h3 class="sec">पुनर्परीक्षेचा निकाल</h3><div class="mk-big"><div><b>${num.format(R)} / ${num.format(qs.length)}</b><span>बरोबर (संग्रहातून काढले)</span></div><div><b>${num.format(bad.length)}</b><span>पुन्हा चूक / सोडवले नाहीत</span></div><div><b>${mmss(Math.min(T, Math.round((Date.now() - t0) / 1000)))}</b><span>लागलेला वेळ</span></div></div>
+          <p class="mk-row"><button class="btn" type="button" id="re-back">← चुकलेल्या प्रश्नांकडे परत</button></p>
+          ${bad.length ? `<div class="quiz">${bad.map(({ q, i }) => `<div class="qcard"><h3><b>${num.format(i + 1)}.</b>${esc(q.q)}</h3><p style="margin:0">${ans[i] >= 0 ? `तुमचे उत्तर: <span style="color:var(--warn)">${esc(q.o[ans[i]])}</span><br>` : ""}बरोबर उत्तर: <b style="color:var(--ok)">${esc(q.o[q.a])}</b></p>${q.e ? `<p class="exp">${esc(q.e)}</p>` : ""}</div>`).join("")}</div>` : ""}`;
+        $("re-back").onclick = () => { drawRe(); window.dispatchEvent(new HashChangeEvent("hashchange")); };
+        box.scrollIntoView({ block: "start" });
+      };
+      let armed = false;
+      $("re-done").onclick = (e) => { if (!armed) { armed = true; e.currentTarget.textContent = "खात्री असल्यास पुन्हा दाबा"; setTimeout(() => { armed = false; const b = $("re-done"); if (b) b.textContent = "उत्तरपत्रिका जमा करा"; }, 5000); return; } finish(); };
+      const tick = () => { const l = Math.max(0, T - Math.floor((Date.now() - t0) / 1000)); $("re-t").textContent = "⏱ " + mmss(l); $("re-t").classList.toggle("low", l <= 60); if (!l) finish(); };
+      cnt(); tick(); clearInterval(reTimer); reTimer = setInterval(tick, 1000); box.scrollIntoView({ block: "start" });
+    }
+
+    /* ---- 4. मित्रांसोबत लाइव्ह क्विझ ---- */
+    const LQ = { s: null, poll: null, last: null, sent: {}, t0: 0 };
+    const lqMe = () => LS.get("vd-lq", null);
+    const LQERR = { nf: "हा कोड सापडला नाही. कोड तपासा (क्विझ 12 तासांनी आपोआप बंद होते).", ended: "ही क्विझ संपली आहे.", full: "या क्विझमध्ये जागा शिल्लक नाही (कमाल 60).", nick: "टोपणनाव किमान 2 अक्षरांचे द्या.", busy: "सर्व्हर व्यस्त आहे; थोड्या वेळाने प्रयत्न करा.", code: "6 अंकी कोड टाका." };
+    const lqApi = (p, body) => fetch(p, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : { cache: "no-store" }).then(async (r) => { const j = await r.json().catch(() => ({})); if (!r.ok) { const e = new Error(j.err || r.status); e.code = j.err; throw e; } return j; });
+    async function lqSets() {
+      const [qz, dq] = await Promise.all([get("data/quiz.json"), get("data/dainik_quiz.json").catch(() => null)]);
+      const ok = (q) => q && q.q && Array.isArray(q.o) && q.o.length >= 2 && q.a >= 0 && q.a < q.o.length;
+      const S = qz.sets.map((s) => ({ id: s.id, n: s.name || s.title || s.id, qs: s.qs.filter(ok) }));
+      if (dq) S.unshift({ id: "ca", n: "चालू घडामोडी (मागील 30 दिवस)", qs: dq.days.slice(0, 30).flatMap((d) => d.qs).filter(ok) });
+      S.push({ id: "mix", n: "मिश्र: सर्व विषय", qs: S.flatMap((s) => s.qs) });
+      return S;
+    }
+    function lqHome(msg) {
+      const box = $("lq-box"); if (!box) return; stopPoll();
+      const code = (location.hash.split("/")[1] || "").replace(/\D/g, "").slice(0, 6), H = LS.get("vd-lq-hist", []), nick = LS.get("vd-lq-nick", "") || ((LS.get("vd-lb", null) || {}).nick || "");
+      if (!HASAPI) { box.innerHTML = `<p class="callout">लाइव्ह क्विझ shivdisha.in वरच चालते.</p>`; return; }
+      box.innerHTML = `${msg ? `<p class="callout">${esc(msg)}</p>` : ""}<div class="lq-two">
+        <div class="card lq-card"><h3 class="sec" style="margin-top:0">🔑 क्विझमध्ये सामील व्हा</h3><p class="sub">मित्राने पाठवलेला 6 अंकी कोड टाका.</p>
+          <input id="lq-code" inputmode="numeric" maxlength="6" placeholder="उदा. 482913" value="${esc(code)}" aria-label="क्विझ कोड" class="lq-in lq-big">
+          <input id="lq-nick" maxlength="20" placeholder="तुमचे टोपणनाव" value="${esc(nick)}" aria-label="टोपणनाव" class="lq-in">
+          <button class="btn primary" type="button" id="lq-join">सामील व्हा →</button></div>
+        <div class="card lq-card"><h3 class="sec" style="margin-top:0">➕ नवीन क्विझ तयार करा</h3><p class="sub">विषय निवडा, कोड मित्रांना पाठवा आणि सर्वांनी एकाच वेळी सोडवा.</p>
+          <select id="lq-set" class="lq-in" aria-label="विषय"><option>लोड होत आहे…</option></select>
+          <div class="mk-row"><label for="lq-n">प्रश्न:</label><select id="lq-n"><option value="10">१०</option><option value="15">१५</option><option value="20">२०</option></select><label for="lq-per">वेळ / प्रश्न:</label><select id="lq-per"><option value="15">१५ सेकंद</option><option value="20" selected>२० सेकंद</option><option value="30">३० सेकंद</option></select></div>
+          <input id="lq-hnick" maxlength="20" placeholder="तुमचे टोपणनाव" value="${esc(nick)}" aria-label="टोपणनाव" class="lq-in">
+          <button class="btn primary" type="button" id="lq-new">क्विझ तयार करा</button></div></div>
+        <p class="sub" id="lq-err" role="alert"></p>
+        <details class="art-sec"><summary>हे कसे चालते?</summary><ul class="bullets"><li>क्विझ तयार करणाऱ्याला 6 अंकी कोड मिळतो; तो WhatsApp वर मित्रांना पाठवा (कमाल 60 जण).</li><li>सर्वजण आल्यावर तयार करणारा ‘सुरू करा’ दाबतो. प्रत्येक प्रश्न सर्वांना एकाच वेळी दिसतो.</li><li>बरोबर उत्तराला 500 गुण + जितके लवकर उत्तर तितके जास्त (कमाल 1000). चुकीच्या उत्तराला 0.</li><li>प्रत्येक प्रश्नानंतर बरोबर उत्तर व क्रमवारी दिसते. फक्त टोपणनाव व गुण 12 तास सर्व्हरवर राहतात, नंतर आपोआप हटवले जातात.</li></ul></details>
+        ${H.length ? `<h3 class="sec">माझ्या मागील लाइव्ह क्विझ</h3><table class="mk-tbl"><tr><th>दिनांक</th><th>क्विझ</th><th>क्रमांक</th><th>गुण</th></tr>${H.slice(0, 10).map((r) => `<tr><td>${esc(fmt.format(new Date(r.d)))}</td><td>${esc(r.t)}</td><td>${num.format(r.rank)} / ${num.format(r.of)}</td><td>${num.format(r.sc)}</td></tr>`).join("")}</table>` : ""}`;
+      const err = (t) => { $("lq-err").textContent = t; };
+      lqSets().then((S) => { LQ.sets = S; const el = $("lq-set"); if (el) el.innerHTML = S.filter((s) => s.qs.length >= 10).map((s) => `<option value="${s.id}">${esc(s.n)} (${num.format(s.qs.length)})</option>`).join(""); }).catch(() => err("प्रश्नसंच लोड झाला नाही."));
+      $("lq-join").onclick = async () => {
+        const c = $("lq-code").value.replace(/\D/g, ""), n = $("lq-nick").value.trim();
+        if (c.length !== 6) return err(LQERR.code); if (n.length < 2) return err(LQERR.nick);
+        try { const r = await lqApi("/api/lq/join", { c, nick: n }); LS.set("vd-lq-nick", n); LS.set("vd-lq", { c, p: r.pid, nick: r.nick }); startPoll(); } catch (e) { err(LQERR[e.code] || "सामील होता आले नाही. इंटरनेट तपासा."); }
+      };
+      $("lq-new").onclick = async () => {
+        const n = $("lq-hnick").value.trim(); if (n.length < 2) return err(LQERR.nick); if (!LQ.sets) return;
+        const s = LQ.sets.find((x) => x.id === $("lq-set").value); if (!s) return;
+        const qs = shuf(s.qs.slice()).slice(0, +$("lq-n").value).map((q) => ({ q: q.q, o: q.o, a: q.a, e: q.e || "" }));
+        try { const r = await lqApi("/api/lq/new", { nick: n, title: s.n, per: +$("lq-per").value, qs }); LS.set("vd-lq-nick", n); LS.set("vd-lq", { c: r.code, p: r.pid, hk: r.hk, nick: n }); startPoll(); } catch (e) { err(LQERR[e.code] || "क्विझ तयार झाली नाही. इंटरनेट तपासा."); }
+      };
+    }
+    function stopPoll() { clearInterval(LQ.poll); LQ.poll = null; clearInterval(LQ.tk); LQ.tk = null; }
+    function startPoll() { stopPoll(); LQ.last = null; LQ.saved = false; LQ.sent = {}; lqTick(); LQ.poll = setInterval(lqTick, 1500); LQ.tk = setInterval(lqClock, 250); }
+    function lqLeave() { LS.set("vd-lq", null); stopPoll(); if (location.hash.startsWith("#livequiz/")) history.replaceState(null, "", "#livequiz"); lqHome(); }
+    async function lqTick() {
+      const me = lqMe(); if (!me) return stopPoll();
+      if (!location.hash.startsWith("#livequiz") && LQ.s && LQ.s.st === "lobby") return;
+      let s; try { s = await lqApi(`/api/lq/s?c=${me.c}&p=${me.p}`); } catch (e) { if (e.code === "nf" || e.code === "player") { LS.set("vd-lq", null); lqHome(LQERR.nf); } return; }
+      s.at = Date.now(); LQ.s = s; lqDraw(s);
+    }
+    function lqClock() { const s = LQ.s, el = $("lq-t"); if (!s || !el) return; const l = Math.max(0, Math.ceil((s.tl - (Date.now() - s.at)) / 1000)); el.textContent = num.format(l); el.classList.toggle("low", s.ph === "q" && l <= 5); const bar = $("lq-bar"); if (bar && s.ph === "q") bar.style.width = Math.max(0, Math.min(100, ((s.tl - (Date.now() - s.at)) / (s.per * 1000)) * 100)) + "%"; }
+    const board = (s, n) => `<table class="lb-t"><thead><tr><th>क्र.</th><th>टोपणनाव</th><th class="n">गुण</th></tr></thead><tbody>${s.players.slice(0, n).map((x) => `<tr class="${x.me ? "me" : ""}"><td>${x.rank <= 3 ? ["🥇", "🥈", "🥉"][x.rank - 1] : num.format(x.rank)}</td><td>${esc(x.nick)}${x.host ? " 👑" : ""}${s.ph === "rev" && x.ok ? " ✔" : ""}</td><td class="n">${num.format(x.sc)}</td></tr>`).join("")}</tbody></table>`;
+    function lqDraw(s) {
+      const box = $("lq-box"); if (!box) return; const me = lqMe(); if (!me) return;
+      const key = [s.st, s.ph, s.qi, s.my, s.count, s.answered].join("|");
+      if (LQ.last === key) return; LQ.last = key;
+      const head = `<div class="lq-head"><span>🎯 <b>${esc(s.title)}</b> · कोड <b class="lq-code">${esc(s.code)}</b></span><button class="chip" type="button" id="lq-leave">बाहेर पडा</button></div>`;
+      if (s.st === "lobby") {
+        const link = `https://shivdisha.in/#livequiz/${s.code}`, txt = `शिवदिशा लाइव्ह क्विझमध्ये माझ्यासोबत सामील व्हा! विषय: ${s.title}. कोड: ${s.code}\n${link}`;
+        box.innerHTML = head + `<div class="card lq-card" style="text-align:center"><p class="sub" style="margin:0">क्विझ कोड</p><p class="lq-code-big">${esc(s.code)}</p>
+          <p class="mk-row" style="justify-content:center"><a class="btn" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">📲 WhatsApp वर पाठवा</a><button class="btn ghost" type="button" id="lq-cp">🔗 लिंक कॉपी करा</button></p>
+          <p class="sub">${num.format(s.n)} प्रश्न · प्रत्येकी ${num.format(s.per)} सेकंद</p>
+          ${s.host ? `<button class="btn primary" type="button" id="lq-start">▶ सर्वजण आले, क्विझ सुरू करा (${num.format(s.count)} जण)</button>` : `<p><b>क्विझ तयार करणारे क्विझ सुरू करेपर्यंत थांबा…</b></p>`}</div>
+          <h3 class="sec">सहभागी (${num.format(s.count)})</h3><p>${s.players.map((x) => `<span class="chip" style="cursor:default">${esc(x.nick)}${x.host ? " 👑" : ""}${x.me ? " (तुम्ही)" : ""}</span>`).join(" ")}</p>`;
+        if ($("lq-start")) $("lq-start").onclick = async (e) => { e.currentTarget.disabled = true; try { await lqApi("/api/lq/start", { c: me.c, p: me.p, hk: me.hk }); lqTick(); } catch (x) { e.currentTarget.disabled = false; } };
+        $("lq-cp").onclick = () => navigator.clipboard.writeText(txt).then(() => { $("lq-cp").textContent = "✅ कॉपी झाली"; }).catch(() => {});
+      } else if (s.st === "run" && s.ph === "wait") {
+        box.innerHTML = head + `<div class="card lq-card" style="text-align:center"><p>क्विझ सुरू होत आहे…</p><p class="lq-code-big" id="lq-t"></p></div>`;
+      } else if (s.st === "run" && s.ph === "q") {
+        const done = s.my >= 0 || LQ.sent[s.qi] != null, pick = s.my >= 0 ? s.my : LQ.sent[s.qi];
+        box.innerHTML = head + `<div class="lq-qbar"><span>प्रश्न ${num.format(s.qi + 1)} / ${num.format(s.n)}</span><span class="mk-time" id="lq-t"></span></div><div class="lq-prog"><i id="lq-bar"></i></div>
+          <div class="qcard"><h3>${esc(s.q.q)}</h3><div class="opts" id="lq-opts">${s.q.o.map((o, k) => `<button class="opt${pick === k ? " sel" : ""}" type="button" data-k="${k}"${done ? " disabled" : ""}>${esc(o)}</button>`).join("")}</div></div>
+          <p class="sub">${done ? "✅ उत्तर नोंदवले. इतरांची वाट पाहत आहे…" : "लवकर उत्तर द्या: जितके लवकर, तितके जास्त गुण."} (${num.format(s.answered || 0)} / ${num.format(s.count)} जणांनी उत्तर दिले)</p>`;
+        $("lq-opts").onclick = async (e) => {
+          const b = e.target.closest(".opt"); if (!b || b.disabled) return; const k = +b.dataset.k; LQ.sent[s.qi] = k;
+          $("lq-opts").querySelectorAll(".opt").forEach((x) => { x.disabled = true; x.classList.toggle("sel", x === b); });
+          try { await lqApi("/api/lq/a", { c: me.c, p: me.p, qi: s.qi, k }); } catch (x) {}
+          lqTick();
+        };
+      } else if (s.st === "run" && s.ph === "rev") {
+        const my = s.rev.my, ok = my && my[1] > 0;
+        box.innerHTML = head + `<div class="lq-qbar"><span>प्रश्न ${num.format(s.qi + 1)} / ${num.format(s.n)}: उत्तर</span><span class="sub" style="margin:0">पुढचा प्रश्न <b id="lq-t"></b> सेकंदांत</span></div>
+          <div class="qcard"><h3>${esc(s.q.q)}</h3><div class="opts">${s.q.o.map((o, k) => `<button class="opt${k === s.rev.a ? " right" : my && my[0] === k ? " wrong" : ""}" type="button" disabled>${esc(o)}</button>`).join("")}</div>${s.rev.e ? `<p class="exp">${esc(s.rev.e)}</p>` : ""}</div>
+          <p class="lq-res ${ok ? "ok" : "bad"}">${ok ? `✔ बरोबर! +${num.format(my[1])} गुण` : my ? "✘ चूक" : "⏱ वेळ संपली"}</p>${board(s, 5)}`;
+      } else if (s.st === "end") {
+        const mine = s.players.find((x) => x.me);
+        if (mine && !LQ.saved) { LQ.saved = true; const H = LS.get("vd-lq-hist", []); if (!H.some((r) => r.c === s.code && r.d === new Date().toISOString().slice(0, 10))) { H.unshift({ c: s.code, d: new Date().toISOString().slice(0, 10), t: s.title, rank: mine.rank, of: s.count, sc: mine.sc }); LS.set("vd-lq-hist", H.slice(0, 30)); (s.review || []).forEach((q) => { if (q.my !== q.a) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e }); }); } }
+        stopPoll(); LS.set("vd-lq", null);
+        box.innerHTML = head + `<h3 class="sec">🏁 क्विझ संपली! अंतिम क्रमवारी</h3>${mine ? `<p class="lq-res ok">तुमचा क्रमांक: ${num.format(mine.rank)} / ${num.format(s.count)} · गुण ${num.format(mine.sc)}</p>` : ""}${board(s, 60)}
+          <p class="mk-row"><button class="btn primary" type="button" id="lq-again">➕ नवीन क्विझ</button></p>
+          <details class="art-sec"><summary>सर्व प्रश्न व उत्तरे पाहा</summary><div class="quiz">${(s.review || []).map((q, i) => `<div class="qcard"><h3><b>${num.format(i + 1)}.</b>${esc(q.q)}</h3><p style="margin:0">${q.my >= 0 && q.my !== q.a ? `तुमचे उत्तर: <span style="color:var(--warn)">${esc(q.o[q.my])}</span><br>` : ""}बरोबर उत्तर: <b style="color:var(--ok)">${esc(q.o[q.a])}</b></p>${q.e ? `<p class="exp">${esc(q.e)}</p>` : ""}</div>`).join("")}</div></details>
+          <p class="sub">चुकलेले प्रश्न ‘चुकलेले प्रश्न’ व ‘माझी उजळणी’ मध्ये जोडले आहेत.</p>`;
+        $("lq-again").onclick = lqLeave;
+      }
+      const lv = $("lq-leave"); if (lv) lv.onclick = lqLeave;
+      lqClock();
+    }
+    function lqRoute() {
+      if (!location.hash.startsWith("#livequiz")) return;
+      const me = lqMe(), code = (location.hash.split("/")[1] || "").replace(/\D/g, "");
+      if (me && (!code || code === me.c)) { if (!LQ.poll) startPoll(); } else if (!(LQ.s && LQ.s.st === "end" && $("lq-again"))) lqHome();
+    }
+
+    /* ---- 5. डिजिटल अभ्यासिका ---- */
+    const NOTES = [
+      ["🏛️", "इतिहास", "प्राचीन ते आधुनिक भारत, महाराष्ट्र, समाजसुधारक", "gk", "इतिहास"],
+      ["🌍", "भूगोल व पर्यावरण", "प्राकृतिक, भारत, महाराष्ट्र, जग, नकाशा", "gk", "भूगोल व पर्यावरण"],
+      ["⚖️", "राज्यघटना व राज्यशास्त्र", "संविधान, संसद, न्यायव्यवस्था, पंचायत राज", "gk", "राज्यघटना व राज्यशास्त्र"],
+      ["💰", "अर्थव्यवस्था", "सूक्ष्म-स्थूल, बँकिंग, अर्थसंकल्प, योजना", "gk", "अर्थव्यवस्था"],
+      ["🔬", "सामान्य विज्ञान", "भौतिक, रसायन, जीवशास्त्र, तंत्रज्ञान", "gk", "विज्ञान व तंत्रज्ञान"],
+      ["👮", "पोलीस प्रशासन", "रचना, पदे, नवे फौजदारी कायदे", "gk", "पोलीस प्रशासन"],
+      ["🔤", "मराठी व्याकरण", "२५ प्रकरणे: नियम, उदाहरणे, तक्ते", "gk", "मराठी"],
+      ["🅰️", "English Grammar", "२६ प्रकरणे, स्पष्टीकरण मराठीत", "gk", "इंग्रजी"],
+      ["➗", "अंकगणित", "सूत्रे, शॉर्टकट व तक्ते", "gk", "अंकगणित"],
+      ["🧩", "बुद्धिमत्ता चाचणी", "शॉर्टकट, तक्ते, सूत्रे", "gk", "बुद्धिमत्ता"],
+      ["📜", "भारतीय राज्यघटना", "कलमे, परिशिष्टे, घटनादुरुस्त्या", "ghatna", ""],
+      ["🚩", "महाराष्ट्र विशेष", "महाराष्ट्राची सर्वांगीण माहिती", "mahagk", ""],
+      ["📍", "माझा जिल्हा", "प्रत्येक जिल्ह्याच्या उपविषयवार नोट्स", "jilha", ""],
+      ["🗞️", "चालू घडामोडी 2026", "विषयवार प्रश्नोत्तरे व वार्षिक संकलन", "chalu", ""]];
+    const BOOKS = [
+      ["https://books.ebalbharati.in/", "ई-बालभारती पाठ्यपुस्तके", "इयत्ता 1 ली ते 12 वी, मराठी व इतर माध्यमे (महाराष्ट्र राज्य मंडळ)"],
+      ["https://ncert.nic.in/textbook.php", "NCERT पाठ्यपुस्तके", "इयत्ता 1 ली ते 12 वी, UPSC साठी मूलभूत पुस्तके"],
+      ["https://epathshala.nic.in/", "ई-पाठशाला (NCERT)", "ई-पुस्तके, ऑडिओ व व्हिडिओ"],
+      ["https://ndl.iitkgp.ac.in/", "राष्ट्रीय डिजिटल ग्रंथालय (NDLI)", "लाखो पुस्तके, प्रश्नपत्रिका व संदर्भ साहित्य"],
+      ["https://publicationsdivision.nic.in/", "प्रकाशन विभाग: योजना, कुरुक्षेत्र", "चालू घडामोडी व शासकीय योजनांसाठी मासिके"]];
+    function drawAbh() {
+      const box = $("ab-box"); if (!box || box.dataset.done) return; box.dataset.done = "1";
+      box.innerHTML = `<div class="filters" id="ab-jump">${[["ab-notes", "📚 विषयनिहाय नोट्स"], ["ab-books", "📖 ई-पुस्तके"], ["ab-audio", "🔊 ऑडिओ नोट्स"], ["ab-fc", "🃏 Flashcards"], ["ab-off", "📴 इंटरनेटशिवाय अभ्यास"], ["ab-my", "✍️ माझ्या नोट्स"], ["ab-focus", "⏲️ Focus Timer"]].map(([id, t]) => `<button class="chip" type="button" data-abj="${id}">${t}</button>`).join("")}</div>
+        <h3 class="sec" id="ab-notes">📚 विषयनिहाय नोट्स</h3><p class="sub">बालभारती व अधिकृत स्रोतांवर आधारित संपूर्ण नोट्स, पोर्टलवरच वाचा. विषयावर टॅप करा.</p>
+        <div class="ab-grid">${NOTES.map(([ic, t, d, h, g]) => `<a class="ab-tile" href="#${h}"${g ? ` data-gko="${esc(g)}"` : ""}><span class="ic">${ic}</span><b>${esc(t)}</b><small>${esc(d)}</small></a>`).join("")}</div>
+        <h3 class="sec" id="ab-books">📖 ई-पुस्तके (अधिकृत, मोफत)</h3><p class="sub">शासनाच्या अधिकृत संकेतस्थळांवरील मोफत ई-पुस्तके. लिंक नवीन टॅबमध्ये उघडतात.</p>
+        <div class="ab-grid">${BOOKS.map(([u, t, d]) => `<a class="ab-tile" href="${u}" target="_blank" rel="noopener"><span class="ic">📘</span><b>${esc(t)} ↗</b><small>${esc(d)}</small></a>`).join("")}</div>
+        <h3 class="sec" id="ab-audio">🔊 ऑडिओ नोट्स</h3><div id="ab-tts"></div>
+        <h3 class="sec" id="ab-fc">🃏 महत्त्वाच्या प्रश्नांचे Flashcards</h3><p class="sub">आधी प्रश्न, टॅप केल्यावर उत्तर. ‘माहीत आहे’ दाबलेले कार्ड पुढच्या वेळी येत नाहीत; ⭐ दाबून कार्ड ‘माझी उजळणी’त (1-3-7-30 दिवस) जोडा.</p><div class="filters" id="fc-tabs"><span class="sub">लोड होत आहे…</span></div><div class="flash" id="fc-card"></div>
+        <h3 class="sec" id="ab-off">📴 इंटरनेटशिवाय अभ्यासाची सुविधा</h3><div id="off-box"></div>
+        <h3 class="sec" id="ab-my">✍️ माझ्या नोट्स</h3><div id="my-box"></div>
+        <h3 class="sec" id="ab-focus">⏲️ अभ्यासाचा Focus Timer</h3><p>पोमोडोरो पद्धतीने 25 किंवा 50 मिनिटे पूर्ण लक्ष देऊन अभ्यास. <b>फोकस मोड</b>मध्ये स्क्रीन पूर्ण भरते, स्क्रीन बंद होत नाही आणि अभ्यासादरम्यान फोनवर दुसरीकडे किती वेळा गेलात त्याची नोंद होते.</p><p><a class="btn primary" href="#timer" data-focus="1">🎯 फोकस मोड सुरू करा</a> <a class="btn" href="#timer">⏲️ अभ्यास टायमर</a></p>`;
+      $("ab-jump").onclick = (e) => { const b = e.target.closest("[data-abj]"); if (!b) return; const el = $(b.dataset.abj), nv = document.querySelector("nav.sections"); window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - (nv ? nv.offsetHeight : 0) - 8, behavior: "smooth" }); };
+      $("ab-tts").innerHTML = "speechSynthesis" in window ? `<p>सर्व विषयांच्या नोट्स आता <b>ऐकता</b> येतात: कोणत्याही नोट्समधील प्रकरण / टॉपिक उघडा आणि वर दिसणारे <b>🔊 ऐका</b> बटण दाबा. वेग कमी-जास्त करता येतो. प्रवासात किंवा डोळ्यांना विश्रांती देताना उपयोगी.</p><p class="sub">${ttsVoice() ? "✅ तुमच्या फोन / ब्राउझरमध्ये मराठी किंवा हिंदी आवाज उपलब्ध आहे." : "ℹ️ फोनमध्ये मराठी आवाज नसल्यास: Settings → Text-to-speech → Google Speech Services → भाषा ‘मराठी’ डाउनलोड करा."}</p><p><button class="btn" type="button" id="tts-demo">🔊 नमुना ऐका</button></p>` : `<p class="sub">या ब्राउझरमध्ये ऐकण्याची सुविधा (Text-to-speech) नाही. Chrome किंवा Safari वापरा.</p>`;
+      if ($("tts-demo")) $("tts-demo").onclick = () => ttsSpeak("नमस्कार! शिवदिशा डिजिटल अभ्यासिकेत आपले स्वागत आहे. कोणत्याही नोट्समधील टॉपिक उघडा आणि ऐका बटण दाबा.", $("tts-demo"));
+      fcInit(); offDraw(); myDraw();
+    }
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("[data-gko]"); if (a) { const g = a.dataset.gko; let n = 0; const t = setInterval(() => { const b = [...document.querySelectorAll("#gk-grp [data-gkg]")].find((x) => x.textContent.replace(/\s*\(.*$/, "").trim().endsWith(g)); if (b || ++n > 60) { clearInterval(t); if (b) { b.click(); b.scrollIntoView({ block: "nearest" }); } } }, 150); }
+      if (e.target.closest("[data-focus]")) { let n = 0; const t = setInterval(() => { if (window.__focusOpen || ++n > 30) { clearInterval(t); window.__focusOpen && window.__focusOpen(); } }, 120); }
+    });
+
+    /* ऑडिओ नोट्स (Text-to-speech) */
+    const TTS = { on: false, btn: null, rate: +LS.get("vd-tts-rate", 1) || 1 };
+    function ttsVoice() { const V = window.speechSynthesis ? speechSynthesis.getVoices() : []; return V.find((v) => /^mr/i.test(v.lang)) || V.find((v) => /^hi/i.test(v.lang)) || null; }
+    function ttsStop() { if (window.speechSynthesis) speechSynthesis.cancel(); TTS.on = false; if (TTS.btn) TTS.btn.textContent = "🔊 ऐका"; TTS.btn = null; }
+    function ttsSpeak(text, btn) {
+      if (!window.speechSynthesis) return; const same = TTS.btn === btn && TTS.on; ttsStop(); if (same) return;
+      const parts = String(text).replace(/\s+/g, " ").split(/(?<=[।.!?:;])\s+/).flatMap((s) => s.length > 220 ? s.match(/.{1,220}(\s|$)/g) : [s]).filter((s) => s.trim());
+      const v = ttsVoice(); TTS.on = true; TTS.btn = btn; if (btn) btn.textContent = "⏹ थांबवा";
+      parts.forEach((p, i) => { const u = new SpeechSynthesisUtterance(p); u.lang = v ? v.lang : "mr-IN"; if (v) u.voice = v; u.rate = TTS.rate; if (i === parts.length - 1) u.onend = () => { if (TTS.btn === btn) ttsStop(); }; speechSynthesis.speak(u); });
+    }
+    if ("speechSynthesis" in window) {
+      try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch (e) {}
+      document.addEventListener("toggle", (e) => {
+        const d = e.target; if (!(d instanceof HTMLDetailsElement) || !d.open || d.querySelector(":scope > .tts-bar")) return;
+        if (!d.closest(".nn-notes, .dnotes, .kwbox")) return; const sm = d.querySelector(":scope > summary"); if (!sm) return;
+        const bar = document.createElement("div"); bar.className = "tts-bar";
+        bar.innerHTML = `<button class="chip" type="button" data-tts="go">🔊 ऐका</button><label>वेग <select data-tts="rate">${[0.75, 0.9, 1, 1.15, 1.3].map((r) => `<option value="${r}"${r === TTS.rate ? " selected" : ""}>${num.format(r)}×</option>`).join("")}</select></label>`;
+        sm.after(bar);
+      }, true);
+      document.addEventListener("click", (e) => {
+        const b = e.target.closest('[data-tts="go"]'); if (!b) return; const d = b.closest("details");
+        const c = d.cloneNode(true); c.querySelectorAll(".tts-bar, summary ~ details:not([open]), style, script, .bm").forEach((x) => x.remove());
+        const title = (d.querySelector(":scope > summary") || {}).textContent || "";
+        c.querySelectorAll("summary").forEach((s, i) => { if (i === 0) s.remove(); });
+        ttsSpeak(title + ". " + c.textContent, b);
+      });
+      document.addEventListener("change", (e) => { const s = e.target.closest('[data-tts="rate"]'); if (!s) return; TTS.rate = +s.value; LS.set("vd-tts-rate", TTS.rate); document.querySelectorAll('[data-tts="rate"]').forEach((x) => { x.value = s.value; }); });
+      window.addEventListener("hashchange", ttsStop);
+    }
+
+    /* Flashcards */
+    const FC = { decks: [], cur: null, q: [], i: 0, show: false };
+    const fcKnown = () => LS.get("vd-fc-known", {});
+    async function fcInit() {
+      try {
+        const [qz, pp, dq] = await Promise.all([get("data/quiz.json"), get("data/police_pyq.json").catch(() => null), get("data/dainik_quiz.json").catch(() => null)]);
+        const ok = (q) => q && q.q && Array.isArray(q.o) && q.a >= 0 && q.a < q.o.length;
+        if (dq) FC.decks.push({ id: "ca", n: "🗞️ चालू घडामोडी (30 दिवस)", c: dq.days.slice(0, 30).flatMap((d) => d.qs).filter(ok).map((q) => ({ q: q.q, a: q.o[q.a], e: q.e || "" })) });
+        qz.sets.forEach((s) => FC.decks.push({ id: "qz-" + s.id, n: s.name || s.title || s.id, c: s.qs.filter(ok).map((q) => ({ q: q.q, a: q.o[q.a], e: q.e || "" })) }));
+        if (pp) pp.categories.forEach((c) => FC.decks.push({ id: "pp-" + c.id, n: "👮 PYQ: " + c.name, c: c.items.filter((x) => x && x[0] && x[1]).map((x) => ({ q: x[0], a: String(x[1]).split(/\s*·\s*परीक्षा:/)[0], e: "" })) }));
+        FC.decks = FC.decks.filter((d) => d.c.length >= 5);
+      } catch (e) { $("fc-tabs").innerHTML = `<span class="sub">प्रश्नसंच लोड झाला नाही.</span>`; return; }
+      $("fc-tabs").innerHTML = FC.decks.map((d, i) => `<button class="chip" type="button" data-fcd="${d.id}" aria-pressed="${i === 0}">${esc(d.n)} (${num.format(d.c.length)})</button>`).join("");
+      chipTabs("fc-tabs", "fcd", fcOpen); fcOpen(FC.decks[0].id);
+    }
+    function fcOpen(id) { const d = FC.decks.find((x) => x.id === id); if (!d) return; FC.cur = d; const K = new Set(fcKnown()[id] || []); FC.q = shuf(d.c.filter((x) => !K.has(hsh(x.q)))); FC.i = 0; FC.show = false; fcDraw(); }
+    function fcDraw() {
+      const el = $("fc-card"), d = FC.cur; if (!el || !d) return; const K = (fcKnown()[d.id] || []).length;
+      if (FC.i >= FC.q.length) { el.innerHTML = `<div class="fc"><p class="fq">🎉 हा संच पूर्ण! ${num.format(d.c.length)} पैकी ${num.format(K)} कार्ड तुम्हाला माहीत आहेत.</p><div class="fbtn"><button class="btn" type="button" data-fca="re">↻ पुन्हा सुरू करा (माहीत असलेली कार्डही)</button></div></div>`; return; }
+      const x = FC.q[FC.i], sid = "fc:" + hsh(x.q), inS = !!SRS[sid];
+      el.innerHTML = `<div class="fc fc-flip${FC.show ? " on" : ""}" data-fca="flip"><span class="k">${esc(d.n)} · ${num.format(FC.i + 1)} / ${num.format(FC.q.length)} · माहीत: ${num.format(K)}</span><p class="fq">${esc(x.q)}</p>${FC.show ? `<p class="fa">${esc(x.a)}</p>${x.e ? `<span class="c">${esc(x.e)}</span>` : ""}` : `<span class="c">👆 उत्तर पाहण्यासाठी कार्डवर टॅप करा</span>`}</div>
+        <div class="fbtn">${FC.show ? `<button class="btn" type="button" data-fca="know">✔ माहीत आहे</button><button class="btn ghost" type="button" data-fca="again">↻ पुन्हा विचारा</button>` : `<button class="btn" type="button" data-fca="flip">उत्तर पाहा</button><button class="btn ghost" type="button" data-fca="skip">पुढे →</button>`}<button class="btn ghost" type="button" data-fca="star" aria-pressed="${inS}">${inS ? "⭐ उजळणीत आहे" : "☆ उजळणीत जोडा"}</button></div>`;
+    }
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-fca]"); if (!b || !$("fc-card") || !$("fc-card").contains(b)) return; const a = b.dataset.fca, d = FC.cur, x = FC.q[FC.i];
+      if (a === "flip") FC.show = !FC.show;
+      else if (a === "know") { const K = fcKnown(); K[d.id] = [...new Set([...(K[d.id] || []), hsh(x.q)])]; LS.set("vd-fc-known", K); FC.i++; FC.show = false; }
+      else if (a === "again") { FC.q.push(x); FC.i++; FC.show = false; }
+      else if (a === "skip") { FC.i++; FC.show = false; }
+      else if (a === "star") { const id = "fc:" + hsh(x.q); if (SRS[id]) { delete SRS[id]; saveSRS(); } else srsAdd(id, { s: "qz", q: x.q, a: x.a, c: x.e }, dayN() + 1); }
+      else if (a === "re") { const K = fcKnown(); delete K[d.id]; LS.set("vd-fc-known", K); fcOpen(d.id); return; }
+      fcDraw();
+    });
+
+    /* इंटरनेटशिवाय अभ्यास */
+    const OFFC = "shivdisha-offline";
+    async function offDraw(msg) {
+      const box = $("off-box"); if (!box) return;
+      const sw = "serviceWorker" in navigator && "caches" in window && HASAPI, st = LS.get("vd-off", null);
+      let est = ""; try { if (navigator.storage && navigator.storage.estimate) { const e = await navigator.storage.estimate(); est = `फोनमध्ये वापरलेली जागा: सुमारे ${num.format(Math.round((e.usage || 0) / 1048576))} MB`; } } catch (e) {}
+      box.innerHTML = `<p>आत्ता: <b>${navigator.onLine ? "🟢 इंटरनेट सुरू" : "🔴 इंटरनेट बंद (ऑफलाइन)"}</b>. एकदा पोर्टल उघडल्यावर मुख्य भाग इंटरनेटशिवायही उघडतो. खालील बटण दाबून सर्व नोट्स, सामान्य ज्ञान, चालू घडामोडी, सराव प्रश्न व जिल्हा नोट्स फोनमध्ये जतन करा; मग गावात, प्रवासात किंवा नेट नसताना अभ्यास करा.</p>
+        ${sw ? `<p class="mk-row"><button class="btn primary" type="button" id="off-core">📥 अभ्यास साहित्य ऑफलाइनसाठी जतन करा</button><button class="btn" type="button" id="off-pyq">📥 मागील प्रश्नपत्रिकाही जतन करा (मोठी, Wi-Fi वर करा)</button></p><div class="lq-prog" id="off-pw" hidden><i id="off-p"></i></div><p class="sub" id="off-msg">${esc(msg || (st ? `✅ शेवटचे जतन: ${fmt.format(new Date(st.d))} (${num.format(st.n)} फाईल्स, सुमारे ${num.format(st.mb)} MB). नवीन माहितीसाठी अधूनमधून पुन्हा जतन करा.` : ""))}</p><p class="sub">${esc(est)}</p>` : `<p class="sub">ही सुविधा shivdisha.in वर Chrome / Safari मध्ये चालते. Android ॲप आधीपासूनच ऑफलाइन चालते.</p>`}`;
+      if (!sw) return;
+      const run = async (grp) => {
+        const msgEl = $("off-msg"), pw = $("off-pw"), pb = $("off-p"); ["off-core", "off-pyq"].forEach((id) => { $(id).disabled = true; });
+        try {
+          try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) {}
+          const L = await fetch("data/offline.json", { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+          const files = L.files.filter((f) => f.g === "core" || (grp === "pyq" && f.g === "pyq")), tot = files.reduce((a, f) => a + f.b, 0);
+          const c = await caches.open(OFFC); let done = 0, bytes = 0, fail = 0; pw.hidden = false;
+          const q = files.slice(); const worker = async () => { while (q.length) { const f = q.shift(); try { const r = await fetch(f.u, { cache: "no-cache" }); if (r.ok) await c.put(new URL(f.u, location.href).href, r); else fail++; } catch (e) { fail++; } done++; bytes += f.b; pb.style.width = Math.round((bytes * 100) / tot) + "%"; msgEl.textContent = `जतन होत आहे… ${num.format(done)} / ${num.format(files.length)} फाईल्स (${num.format(Math.round(bytes / 1048576))} / ${num.format(Math.round(tot / 1048576))} MB)`; } };
+          await Promise.all([1, 2, 3, 4].map(worker));
+          LS.set("vd-off", { d: new Date().toISOString().slice(0, 10), n: done - fail, mb: Math.round(tot / 1048576) });
+          offDraw(fail ? `⚠️ ${num.format(fail)} फाईल्स जतन झाल्या नाहीत; इंटरनेट तपासून पुन्हा प्रयत्न करा.` : "✅ सर्व अभ्यास साहित्य फोनमध्ये जतन झाले. आता इंटरनेटशिवायही नोट्स व सराव उघडतील.");
+        } catch (e) { msgEl.textContent = "जतन करता आले नाही. इंटरनेट तपासून पुन्हा प्रयत्न करा."; ["off-core", "off-pyq"].forEach((id) => { $(id).disabled = false; }); }
+      };
+      $("off-core").onclick = () => run("core"); $("off-pyq").onclick = () => run("pyq");
+    }
+    window.addEventListener("online", () => offDraw()); window.addEventListener("offline", () => offDraw());
+
+    /* माझ्या नोट्स */
+    const MYS = ["सामान्य", "इतिहास", "भूगोल", "राज्यघटना", "अर्थव्यवस्था", "विज्ञान", "चालू घडामोडी", "मराठी", "इंग्रजी", "गणित", "बुद्धिमत्ता", "पोलीस भरती", "इतर"];
+    const MY = () => { const a = LS.get("vd-mynotes", []); return Array.isArray(a) ? a : []; };
+    let myEdit = null, myF = "";
+    function myDraw() {
+      const box = $("my-box"); if (!box) return; const A = MY(), ed = myEdit ? A.find((x) => x.id === myEdit) : null;
+      let logged = false; try { logged = !!localStorage.getItem("vd-g-user"); } catch (e) {}
+      box.innerHTML = `<p class="sub">अभ्यास करताना स्वतःचे मुद्दे, सूत्रे, शंका लिहून ठेवा. ${logged ? "✅ Google ने लॉगिन असल्याने तुमच्या नोट्स सर्व डिव्हाइसवर दिसतील." : "नोट्स या फोनमध्ये जतन होतात; वर Google ने लॉगिन केल्यास सर्व डिव्हाइसवर दिसतील."}</p>
+        <div class="card my-ed"><input id="my-t" maxlength="120" placeholder="शीर्षक (उदा. घटनादुरुस्ती क्रमांक लक्षात ठेवण्याची ट्रिक)" value="${esc(ed ? ed.t : "")}" class="lq-in" aria-label="शीर्षक">
+          <select id="my-s" class="lq-in" aria-label="विषय">${MYS.map((s) => `<option${ed && ed.s === s ? " selected" : ""}>${s}</option>`).join("")}</select>
+          <textarea id="my-x" rows="7" maxlength="20000" placeholder="इथे तुमची नोट लिहा…" class="lq-in" aria-label="नोट">${esc(ed ? ed.x : "")}</textarea>
+          <div class="mk-row"><button class="btn primary" type="button" id="my-save">💾 ${ed ? "बदल जतन करा" : "नोट जतन करा"}</button>${ed ? `<button class="btn ghost" type="button" id="my-cancel">रद्द करा</button>` : ""}<span class="sub" id="my-msg" style="margin:0"></span></div></div>
+        ${A.length ? `<div class="mk-row" style="margin-top:12px"><input id="my-q" type="search" placeholder="माझ्या नोट्समध्ये शोधा" value="${esc(myF)}" class="lq-in" style="flex:1 1 200px;margin:0" aria-label="माझ्या नोट्समध्ये शोधा"><span class="sub" style="margin:0">${num.format(A.length)} नोट्स</span></div><div id="my-list"></div>` : ""}`;
+      const list = () => { const el = $("my-list"); if (!el) return; const t = myF.trim().toLowerCase(), tm = BIL.make(t);
+        const L = MY().filter((x) => !t || tm(x.t + " " + x.s + " " + x.x)).sort((a, b) => b.u - a.u);
+        el.innerHTML = L.length ? L.map((x) => `<details class="art-sec my-n"><summary><b>${esc(x.t || "शीर्षक नाही")}</b> <span class="chip" style="cursor:default;padding:1px 8px">${esc(x.s)}</span> <small class="sub">${esc(fmt.format(new Date(x.u)))}</small></summary><div class="my-body">${esc(x.x).replace(/\n/g, "<br>")}</div><p class="mk-row"><button class="chip" type="button" data-mye="${x.id}">✏️ संपादित करा</button><button class="chip" type="button" data-myd="${x.id}">🗑️ हटवा</button></p></details>`).join("") : `<p class="sub">काहीही सापडले नाही.</p>`; };
+      list();
+      if ($("my-q")) $("my-q").oninput = (e) => { myF = e.target.value; list(); };
+      $("my-save").onclick = () => {
+        const t = $("my-t").value.trim(), x = $("my-x").value.trim(), s = $("my-s").value; if (!t && !x) { $("my-msg").textContent = "आधी काहीतरी लिहा."; return; }
+        const B = MY(); if (myEdit) { const o = B.find((n) => n.id === myEdit); if (o) Object.assign(o, { t, x, s, u: Date.now() }); } else { if (B.length >= 500) { $("my-msg").textContent = "कमाल 500 नोट्स. जुन्या नोट्स हटवा."; return; } B.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t, x, s, u: Date.now() }); }
+        LS.set("vd-mynotes", B); myEdit = null; myDraw(); $("my-msg").textContent = "✅ जतन झाली";
+      };
+      if ($("my-cancel")) $("my-cancel").onclick = () => { myEdit = null; myDraw(); };
+      if ($("my-list")) $("my-list").onclick = (e) => {
+        const ed2 = e.target.closest("[data-mye]"), del = e.target.closest("[data-myd]");
+        if (ed2) { myEdit = ed2.dataset.mye; myDraw(); $("my-t").focus(); $("my-box").scrollIntoView({ block: "start" }); }
+        if (del) { if (del.dataset.arm) { LS.set("vd-mynotes", MY().filter((n) => n.id !== del.dataset.myd)); myDraw(); } else { del.dataset.arm = "1"; del.textContent = "खात्री? पुन्हा दाबा"; setTimeout(() => { if (del.isConnected) { delete del.dataset.arm; del.textContent = "🗑️ हटवा"; } }, 4000); } }
+      };
+    }
+
+    /* Focus Timer: फोकस मोड */
+    (function focusMode() {
+      const tb = $("tm-box"); if (!tb || !$("tm-go")) return;
+      const FD = () => { const f = LS.get("vd-focus", {}); return f && typeof f === "object" ? f : {}; };
+      const row = $("tm-go").parentElement; row.insertAdjacentHTML("beforeend", `<button class="btn" type="button" id="tm-focus">🎯 फोकस मोड</button>`);
+      tb.insertAdjacentHTML("beforeend", `<p class="sub" id="tm-dist"></p>`);
+      const ov = document.createElement("div"); ov.id = "focus-ov"; ov.hidden = true; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "फोकस मोड");
+      ov.innerHTML = `<div class="fo-in"><p class="fo-ph" id="fo-ph"></p><p class="fo-t" id="fo-t"></p><p class="fo-q" id="fo-q"></p><p class="mk-row" style="justify-content:center"><button class="btn primary" type="button" id="fo-go"></button><button class="btn" type="button" id="fo-x">✕ फोकस मोडमधून बाहेर</button></p><p class="fo-s" id="fo-s"></p></div>`;
+      document.body.appendChild(ov);
+      const Q = ["एका वेळी एकच काम: फक्त हा विषय.", "फोन बाजूला, लक्ष पुस्तकावर.", "आजचा थोडा अभ्यास, उद्याचे मोठे यश.", "सातत्य हीच यशाची गुरुकिल्ली.", "विश्रांतीच्या वेळी उठून पाणी प्या, डोळ्यांना आराम द्या."];
+      let lock = null, iv = null;
+      const running = () => /थांबवा/.test($("tm-go").textContent);
+      const distTxt = () => { const n = FD()[dayN()] || 0; return n ? `आज अभ्यासादरम्यान ${num.format(n)} वेळा फोनवर दुसरीकडे गेलात.` : "आज अभ्यासादरम्यान एकदाही लक्ष विचलित झाले नाही. 👍"; };
+      const sync = () => { $("fo-t").textContent = $("tm-t").textContent; $("fo-ph").textContent = $("tm-ph").textContent; $("fo-go").textContent = running() ? "⏸ थांबवा" : "▶ सुरू करा"; $("fo-s").textContent = distTxt(); $("tm-dist").textContent = distTxt(); };
+      const open = async () => { ov.hidden = false; $("fo-q").textContent = Q[dayN() % Q.length]; sync(); clearInterval(iv); iv = setInterval(sync, 500); try { if (ov.requestFullscreen) await ov.requestFullscreen(); } catch (e) {} try { if (navigator.wakeLock) lock = await navigator.wakeLock.request("screen"); } catch (e) {} if (!running()) $("tm-go").click(); sync(); };
+      const close = () => { ov.hidden = true; clearInterval(iv); try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} try { lock && lock.release(); } catch (e) {} lock = null; sync(); };
+      window.__focusOpen = open;
+      $("tm-focus").onclick = open; $("fo-x").onclick = close; $("fo-go").onclick = () => { $("tm-go").click(); sync(); };
+      document.addEventListener("visibilitychange", async () => {
+        if (document.hidden && running() && /अभ्यास/.test($("tm-ph").textContent)) { const f = FD(), t = dayN(); f[t] = (f[t] || 0) + 1; Object.keys(f).forEach((k) => { if (+k < t - 60) delete f[k]; }); LS.set("vd-focus", f); }
+        if (!document.hidden && !ov.hidden && navigator.wakeLock) { try { lock = await navigator.wakeLock.request("screen"); } catch (e) {} }
+        sync();
+      });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !ov.hidden) close(); });
+      sync();
+    })();
+
+    /* ---- routing hooks ---- */
+    const onR = () => { const h = location.hash.split("/")[0];
+      if (h === "#vishleshan") drawVish();
+      if (h === "#chuk") drawRe();
+      if (h === "#abhyasika") { drawAbh(); myDraw(); }
+      if (h === "#livequiz") lqRoute(); };
+    window.addEventListener("hashchange", onR); setTimeout(onR, 300);
+    if (lqMe()) setTimeout(() => { if (!location.hash.startsWith("#livequiz")) { const m = lqMe(); /* चालू क्विझ असल्यास मुख्यपृष्ठावर आठवण */ const b = $("home-tiles"); if (b && m) b.insertAdjacentHTML("afterbegin", `<a class="cd-bar" href="#livequiz" style="margin-bottom:10px"><b class="n">👥</b><span><b>तुमची लाइव्ह क्विझ (कोड ${esc(m.c)}) सुरू आहे</b><br><small>परत जाण्यासाठी टॅप करा</small></span></a>`); } }, 800);
+  })();
+
   /* रोजचा WhatsApp / Telegram संदेश */
   if (HASAPI) get("data/sandesh.json").then((s) => {
     if (!s.wa_text) return; $("sd-box").hidden = false; $("sd-text").textContent = s.wa_text;
@@ -5359,7 +5820,7 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
   /* ---------- मध्यरात्रीनंतर तारीख बदलली की पेज ताजे करणे ---------- */
   (function dayWatch() {
     const day0 = dayN();
-    const TIMERS = ["mk-t", "rs-t", "pq-t", "gq-t", "gb-t", "mx-t", "up-t", "ct-tm", "pjt-tm", "pbd-tm"];
+    const TIMERS = ["lq-t", "re-t", "mk-t", "rs-t", "pq-t", "gq-t", "gb-t", "mx-t", "up-t", "ct-tm", "pjt-tm", "pbd-tm"];
     const busy = () => TIMERS.some((id) => { const el = $(id); return el && el.offsetParent !== null; });
     const check = () => {
       if (dayN() === day0) return;

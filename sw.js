@@ -1,6 +1,8 @@
 // शिवदिशा पोर्टल: ऑफलाइन वापरासाठी service worker.
 // पेज व चित्रे: आधी cache मधून; data/*.json: आधी इंटरनेटवरून, नसल्यास शेवटची सेव्ह केलेली प्रत.
-const CACHE = "vidyarthi-disha-v187";
+const CACHE = "vidyarthi-disha-v188";
+// "अभ्यास साहित्य ऑफलाइनसाठी जतन करा" (डिजिटल अभ्यासिका) चा cache; इंटरनेट नसताना fallback
+const OFFLINE = "shivdisha-offline";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png",
   "data/portal.json", "data/guide.json", "data/feeds.json", "data/youtube.json", "data/quiz.json", "data/districts.json", "data/exams.json", "data/extras.json", "data/gk.json", "data/chalu2026.json", "data/bharti_ol.json", "data/rajya_ol.json", "data/dainik.json", "data/dainik_recent.json", "data/police_ol.json", "data/police_pyq.json", "data/vishay_pyq.json", "data/dainik_quiz.json", "data/uttar.json", "data/smart_bharti.json"];
 
@@ -8,7 +10,7 @@ self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== OFFLINE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", (e) => {
   const req = e.request;
