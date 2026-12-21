@@ -1,4 +1,4 @@
-// Mounted inside the existing Hub Durable Object. Study records stay on the device.
+import {validStudyData} from './study-data.js';
 const response=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 const cookie=(k,v,s)=>'__Host-'+k+'='+v+'; Secure; HttpOnly; SameSite=Lax; Path=/; Max-Age='+s;
 const go=(url,c)=>new Response(null,{status:302,headers:{Location:url,'Set-Cookie':c,'Cache-Control':'no-store','Referrer-Policy':'no-referrer'}});
@@ -39,6 +39,16 @@ export async function student(req,env,sql){
  if(op==='logout'){run('DELETE FROM student_sessions WHERE id=?',sid);return response({ok:true})}
  const b=await req.json(),uid=user.uid,day=new Date(now+19800000).toISOString().slice(0,10);
  const text=(v,n)=>String(v||'').trim().slice(0,n);
+ if(op==='copy'){
+  const current=run('SELECT version,updated,body FROM study_copies WHERE uid=?',uid)[0];
+  const version=current?.version??null;
+  if(b.action==='read')return response({version,updated:current?.updated,data:current?JSON.parse(current.body):null});
+  if(b.version!==version)return response({error:'changed'},409);
+  if(b.action==='delete'){run('DELETE FROM study_copies WHERE uid=?',uid);return response({ok:true})}
+  if(b.action!=='put'||!validStudyData(b.data))return response({},400);
+  run('INSERT OR REPLACE INTO study_copies VALUES(?,?,?,?)',uid,crypto.randomUUID(),now,JSON.stringify(b.data));
+  return response({ok:true});
+ }
  if(op==='ask'&&env.AI){
   const question=text(b.question,750);
   if(!question||!env.STUDY_LIMIT||!(await env.STUDY_LIMIT.limit({key:uid})).success)return response({},429);

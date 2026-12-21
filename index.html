@@ -829,7 +829,7 @@ img { -webkit-user-drag: none; }
       <div><h3 class="sec">पालकांसाठी</h3><ul class="bullets" id="parents"></ul></div>
     </div>
   </section>
-  <section id="policebharti" hidden>
+  <section id="policebharti" hidden><a class="btn" href="#campus/police">पोलीस निकाल व कटऑफ</a>
     <h2>महाराष्ट्र पोलीस भरती: शून्यापासून खाकी वर्दीपर्यंत</h2>
     <p class="sub">योग्य दिशा आणि शिस्तबद्ध नियोजनाने तयारी कशी करावी याचा संपूर्ण रोडमॅप. पात्रता, उंची व शारीरिक निकष ‘पात्रतेनुसार नोकऱ्या’ टॅबमध्ये आहेत.</p>
     <p class="callout">“पोलीस भरती म्हणजे नुसती अंधाधुंद मेहनत नाही, तर मैदानी चाचणीत आघाडी आणि लेखी परीक्षेत 90+ गुणांचे अचूक गणित!”</p>
@@ -969,7 +969,7 @@ img { -webkit-user-drag: none; }
     <div id="exam-list"></div>
   </section>
 
-  <section id="prashnapatrika" hidden>
+  <section id="prashnapatrika" hidden><a class="btn" href="#campus/papers">UPSC · २०१७–२०२६ प्रश्नपत्रिका</a>
     <h2>मागील प्रश्नपत्रिका</h2>
     <div class="filters" id="pp-tabs"><button class="chip" type="button" data-ppt="rs" aria-pressed="true">🏛️ राज्यसेवा पूर्वपरीक्षा 2009–2026 (सोडवा)</button><button class="chip" type="button" data-ppt="pb" aria-pressed="false">👮 पोलीस भरती प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="gc" aria-pressed="false">📝 MPSC गट-क प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="gb" aria-pressed="false">🏢 MPSC गट-ब (PSI/STI/ASO) प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="mx" aria-pressed="false">🎯 MPSC राज्यसेवा मुख्य, वनसेवा, तांत्रिक, कृषी व इतर (सोडवा)</button><button class="chip" type="button" data-ppt="up" aria-pressed="false">🇮🇳 UPSC पूर्वपरीक्षा GS 2010–2026 मराठीत (सोडवा)</button><button class="chip" type="button" data-ppt="papers" aria-pressed="false">प्रश्नपत्रिका</button></div>
     <div id="pp-pol" class="lvl4" hidden>
@@ -1636,6 +1636,7 @@ img { -webkit-user-drag: none; }
     $("jobs").innerHTML = rows.length ? rows.map(({ j, s }) => {
       const last = d(j.last), exam = d(j.exam);
       const facts = [
+        j.payMarathi ? esc(j.payMarathi) : "",
         j.posts ? `जागा <b>${j.postsApprox ? "सुमारे " : ""}${num.format(j.posts)}</b>` : "",
         `पात्रता <b>${esc(j.qual)}</b>`,
         j.age ? `वय <b>${esc(j.age)}</b>` : "",
