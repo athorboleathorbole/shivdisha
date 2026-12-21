@@ -895,6 +895,7 @@ img { -webkit-user-drag: none; }
   Storage.prototype.setItem = function (k, v) {
     set0.apply(this, arguments);
     try {
+      if (this === ls && (k === "dist" || k === "vd-goal")) { pinged = false; setTimeout(ping, 800); }
       if (this !== ls || !HK[k] || Date.now() - (last[k] || 0) < 3000) return; last[k] = Date.now();
       var x = HK[k];
       if (x === "mock") { var h = JSON.parse(v), m = String((h && h[0] && h[0].m) || ""); x = /पोलीस/.test(m) ? "police" : /राज्यसेवा/.test(m) ? "rajyaseva" : /गट-ब|गट ब/.test(m) ? "gatb" : /गट-क|गट क/.test(m) ? "gatc" : /UPSC/.test(m) ? "upsc" : "mock"; }
