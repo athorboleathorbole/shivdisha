@@ -199,6 +199,11 @@ a.chip.gk-link { text-decoration: none; background: var(--card); border-color: v
 .job .facts b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
 .job .links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 14px; font-size: .9rem; margin-top: 4px; }
 .job .links a { color: var(--accent); font-weight: 500; }
+.job .jlinks { gap: 8px; align-items: center; }
+.job .jlinks a.jb { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); text-decoration: none; font-weight: 600; }
+.job .jlinks a.jb-apply { background: var(--accent); border-color: var(--accent); color: #fff; }
+.job .jlinks .jb-note { font-size: .84rem; color: var(--muted); }
+.hcard .dl + .dl { margin-left: 12px; }
 .badge { align-self: start; justify-self: end; white-space: nowrap; font-size: .85rem; font-weight: 700; padding: 3px 10px; border-radius: 6px; font-variant-numeric: tabular-nums; }
 .badge.ok { background: var(--ok-soft); color: var(--ok); }
 .badge.warn { background: var(--warn-soft); color: var(--warn); }
@@ -640,6 +645,7 @@ nav.sections .groups a { flex: initial !important; white-space: normal !importan
 .lb-join{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.lb-join input,.lb-join select,#ja-row select{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px;max-width:100%}
 .lb-t{width:100%;border-collapse:collapse;background:#fff}.lb-t td,.lb-t th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}.lb-t tr.me{background:#fff1dc;font-weight:700}.lb-t td.n{text-align:right;white-space:nowrap}
 .lb-me{background:#fff1dc;border-radius:10px;padding:8px 12px;margin:8px 0}.seo-links{font-size:.85rem;margin-top:8px}.seo-links a{white-space:nowrap}
+#load-err,#day-chg{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:999;display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:min(560px,94vw);background:#fff4e5;border:1px solid #f0a35b;color:#5a2a00;border-radius:12px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.18);font-size:.9rem}#day-chg{background:#eef6ff;border-color:#8ab6e8;color:#123a66}#load-err .x,#day-chg .x{border:0;background:none;font:inherit;cursor:pointer;color:inherit;padding:2px 6px}
 #ja-new{display:block;background:#fff1dc;border:1px solid #f5b77a;border-radius:12px;padding:10px 14px;margin:10px 0;color:inherit;text-decoration:none}#ja-new b{color:#b4470a}
 /* nocopy-guard: मजकूर कॉपी बंद */
 html, body, body * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -1555,6 +1561,13 @@ img { -webkit-user-drag: none; }
   }
 
   let JOBS = [], level = "all", hideClosed = true;
+  /* भरती: अधिकृत जाहिरात + थेट अर्ज लिंक (खासगी संकेतस्थळांचे दुवे दाखवत नाही) */
+  function jobBtns(j, small) {
+    const a = (u, t, c) => u ? `<a class="${small ? "dl" : "jb " + c}" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : "";
+    return a(j.apply, "✍️ थेट अर्ज करा", "jb-apply") + a(j.notice, "📄 अधिकृत जाहिरात", "jb-notice") + a(j.notice2, "📄 " + esc(j.notice2Text || "अधिकृत जाहिरात (२)"), "jb-notice") +
+      a(j.official, small ? "अधिकृत संकेतस्थळ →" : "🏛 अधिकृत संकेतस्थळ (" + esc(host(j.official)) + ")", "jb-site") +
+      (!j.apply && j.applyText ? `<span class="jb-note">${esc(j.applyText)}</span>` : "");
+  }
 
   /* ---------- alerts: share + calendar ---------- */
   const PORTAL_URL = location.protocol.startsWith("http") && !/claude\.ai|claudeusercontent/.test(location.host) ? location.href.split("#")[0] : "";
@@ -1562,26 +1575,33 @@ img { -webkit-user-drag: none; }
     const last = d(j.last);
     return `📢 ${j.org}: ${j.post}` + (j.posts ? ` (${num.format(j.posts)} जागा)` : "") +
       `\nपात्रता: ${j.qual}` + (last ? `\nशेवटची तारीख: ${fmt.format(last)} (${s.text})` : "") +
-      `\nअधिकृत संकेतस्थळ: ${j.official}` + (PORTAL_URL ? `\nअधिक माहिती: ${PORTAL_URL}` : "");
+      (j.apply ? `\nथेट अर्ज: ${j.apply}` : "") + (j.notice ? `\nअधिकृत जाहिरात: ${j.notice}` : "") + `\nअधिकृत संकेतस्थळ: ${j.official}` + (PORTAL_URL ? `\nअधिक माहिती: ${PORTAL_URL}` : "");
   }
   const waLink = (t) => "https://wa.me/?text=" + encodeURIComponent(t);
   const tgLink = (t, u) => "https://t.me/share/url?url=" + encodeURIComponent(u || PORTAL_URL || "https://mahadbt.maharashtra.gov.in") + "&text=" + encodeURIComponent(t);
   function shareRow(text, url, idx) {
     return `<div class="share"><a class="btn wa" href="${esc(waLink(text))}" target="_blank" rel="noopener">WhatsApp वर पाठवा</a><a class="btn tg" href="${esc(tgLink(text, url))}" target="_blank" rel="noopener">Telegram वर पाठवा</a>${idx >= 0 && d(JOBS[idx].last) ? `<button class="btn" type="button" data-ics="${idx}">📅 शेवटच्या तारखेची आठवण</button>` : ""}</div>`;
   }
+  /* आठवणी: 2 दिवस आधी, 1 दिवस आधी व शेवटच्या दिवशी सकाळी 9 वाजता; जी वेळ आधीच उलटली ती वगळून. एकही उरली नाही तर 10 मिनिटांनी लगेच आठवण. */
+  function alarmsFor(last, post, clean) {
+    const at = (days, h) => { const x = new Date(last); x.setDate(x.getDate() - days); x.setHours(h, 0, 0, 0); return x; };
+    const utc = (x) => x.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+    const L = [[2, "2 दिवसांत अर्जाची मुदत संपते: "], [1, "उद्या अर्जाची शेवटची तारीख: "], [0, "आज अर्जाची शेवटची तारीख: "]]
+      .map(([n, t]) => [at(n, 9), t]).filter(([x]) => x - Date.now() > 5 * 60000);
+    if (!L.length) L.push([new Date(Date.now() + 10 * 60000), "अर्जाची मुदत लवकरच संपते: "]);
+    return L.flatMap(([x, t]) => ["BEGIN:VALARM", "TRIGGER;VALUE=DATE-TIME:" + utc(x), "ACTION:DISPLAY", "DESCRIPTION:" + clean(t + post), "END:VALARM"]);
+  }
   function icsFor(j) {
     const last = d(j.last), ymd = (x) => x.getFullYear() + String(x.getMonth() + 1).padStart(2, "0") + String(x.getDate()).padStart(2, "0");
-    const alarm=new Date(j.last+'T09:00:00+05:30').getTime()-2*86400000;
-    const when=new Date(Math.max(Date.now()+60000,alarm)).toISOString().slice(0,19).replace(/[-:]/g,'')+'Z';
     const next = new Date(last); next.setDate(next.getDate() + 1);
     const clean = (t) => String(t).replace(/[,;\\]/g, " ").replace(/\n/g, " ");
-    return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Vidyarthi Disha//MR", "BEGIN:VEVENT",
-      "UID:" + ymd(last) + "-" + encodeURIComponent(j.post).slice(0, 40) + "@vidyarthi-disha",
+    return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Shivdisha//MR", "BEGIN:VEVENT",
+      "UID:" + ymd(last) + "-" + encodeURIComponent(j.post).slice(0, 40) + "@shivdisha.in",
       "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z",
       "DTSTART;VALUE=DATE:" + ymd(last), "DTEND;VALUE=DATE:" + ymd(next),
       "SUMMARY:" + clean("अर्जाची शेवटची तारीख: " + j.org + " " + j.post),
-      "DESCRIPTION:" + clean("अधिकृत संकेतस्थळ " + j.official), "URL:" + j.official,
-      "BEGIN:VALARM", "TRIGGER;VALUE=DATE-TIME:"+when, "ACTION:DISPLAY", "DESCRIPTION:" + clean("अर्जाची अंतिम तारीख तपासा: " + j.post), "END:VALARM",
+      "DESCRIPTION:" + clean("अधिकृत संकेतस्थळ " + j.official), "URL:" + (j.apply || j.notice || j.official),
+      ...alarmsFor(last, j.post, clean),
       "END:VEVENT", "END:VCALENDAR"].join("\r\n");
   }
   async function saveFile(filename, text, type) {
@@ -1603,7 +1623,7 @@ img { -webkit-user-drag: none; }
     const text = "⏰ या आठवड्यात अर्जाची मुदत संपणाऱ्या भरती:\n" + lines.join("\n") + (PORTAL_URL ? "\n\nसर्व माहिती: " + PORTAL_URL : "\n\nअर्ज करण्यापूर्वी अधिकृत जाहिरात पाहा.");
     box.innerHTML = `<h3>⏰ या आठवड्यात अर्जाची मुदत संपणाऱ्या भरती</h3><ul>${soon.map(({ j, s }) => `<li><b>${esc(j.post)}</b> (${esc(j.org)}) · ${esc(s.text)}</li>`).join("")}</ul>
       <div class="row"><a class="btn wa" href="${esc(waLink(text))}" target="_blank" rel="noopener">मित्रांना WhatsApp वर कळवा</a><a class="btn tg" href="${esc(tgLink(text))}" target="_blank" rel="noopener">Telegram वर कळवा</a></div>
-      <p>प्रत्येक भरतीखालील “📅 आठवण” बटणाने फोनच्या कॅलेंडरमध्ये शेवटच्या तारखेच्या २ दिवस आधीची सूचना मिळते. ती वेळ गेली असल्यास एका मिनिटानंतरची आठवण तयार होते.</p>`;
+      <p>प्रत्येक भरतीखालील “📅 आठवण” बटणाने फोनच्या कॅलेंडरमध्ये शेवटच्या तारखेच्या 2 दिवस आधी, 1 दिवस आधी व शेवटच्या दिवशी सकाळी 9 वाजता सूचना लागते (मुदत जवळ असल्यास उरलेल्या वेळेनुसार).</p>`;
     box.hidden = false;
   }
 
@@ -1628,8 +1648,8 @@ img { -webkit-user-drag: none; }
         <div style="min-width:0"><div class="org">${esc(j.org)} · ${esc(j.region)}</div><h3>${esc(j.post)}</h3></div>
         <span class="badge ${s.cls}">${s.text}</span>
         <div class="facts">${facts}</div>
-        <div class="links"><a href="${esc(j.official)}" target="_blank" rel="noopener">अधिकृत संकेतस्थळ (${esc(host(j.official))})</a><a href="${esc(j.src)}" target="_blank" rel="noopener">माहितीचा स्रोत</a>${j.apply?link(j.apply,'अर्ज करा'):j.org==='UPSC'?link('https://upsconline.nic.in/','UPSC अर्ज पोर्टल'):''}${j.notice?link(j.notice,'जाहिरात'):''}${j.correction?link(j.correction,'शुद्धिपत्रक'):''}<button class="btn" data-track="${JOBS.indexOf(j)}">माझ्या अर्जांत जोडा</button></div>
-        ${s.cls !== "closed" ? shareRow(jobText(j, s), j.official, JOBS.indexOf(j)) : ""}
+        <div class="links jlinks">${jobBtns(j)}${j.correction?link(j.correction,"शुद्धिपत्रक"):""}<button class="btn" data-track="${JOBS.indexOf(j)}">माझ्या अर्जांत जोडा</button></div>
+        ${s.cls !== "closed" ? shareRow(jobText(j, s), j.notice || j.official, JOBS.indexOf(j)) : ""}
       </article>`;
     }).join("") : `<p class="empty">या निवडीनुसार भरती सापडली नाही.</p>`;
   }
@@ -1658,8 +1678,8 @@ img { -webkit-user-drag: none; }
 
   function renderCal(rows) {
     $("cal").innerHTML = rows.map((c) => {
-      const dt = d(c.date), n = daysTo(dt);
-      return `<tr><td class="d">${fmt.format(dt)}${c.end&&c.end!==c.date?' – '+fmt.format(d(c.end)):''}</td><td>${esc(c.exam)}</td><td class="left">${n<=0&&d(c.end||c.date)>=today?'आज / सुरू':n >= 0 ? num.format(n) + " दिवस" : "झाली"}</td></tr>`;
+      const dt = d(c.date), et = d(c.end) || dt, n = daysTo(dt), ne = daysTo(et);
+      return `<tr><td class="d">${fmt.format(dt)}${c.end && c.end!==c.date ? " – " + fmt.format(et) : ""}</td><td>${esc(c.exam)}</td><td class="left">${n > 0 ? num.format(n) + " दिवस" : n === 0 ? "आज" : ne >= 0 ? "सुरू आहे" : "झाली"}</td></tr>`;
     }).join("");
   }
 
@@ -1928,11 +1948,11 @@ img { -webkit-user-drag: none; }
       .map(([id, name, src]) => ({ id, name, src: src.map((k) => qz.sets.find((x) => x.id === k)).filter(Boolean) })).filter((g) => g.src.length);
     const sets = (days ? [{ id: "dca", name: "चालू घडामोडी चाचणी" }] : []).concat(QG);
     $("quiz-tabs").innerHTML = sets.map((x, i) => `<button class="chip" data-qset="${x.id}" aria-pressed="${i === 0}">${esc(x.name)}</button>`).join("");
-    if (days) { $("quiz-date").innerHTML = days.map((d0, i) => `<option value="${i}">${esc(fmt.format(new Date(d0.date)))}</option>`).join(""); $("quiz-date").onchange = () => show("dca"); }
+    if (days) { $("quiz-date").innerHTML = days.map((d0, i) => `<option value="${i}">${esc(fmt.format(new Date(d0.date + "T12:00:00")))} (${num.format(d0.qs.length)} प्रश्न)</option>`).join(""); $("quiz-date").onchange = () => show("dca"); }
     const rs = (seed) => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
     const SET = (k) => (qz.sets.find((x) => x.id === k) || { qs: [] }).qs;
     const rot = (arr, n, salt = 0) => { if (!arr.length) return []; n = Math.min(n, arr.length); const st = ((dayNo + salt) * n) % arr.length; return Array.from({ length: n }, (_, k) => arr[(st + k) % arr.length]); };
-    const caN = (n, off) => { if (!days) return []; const out = []; for (let i = off; i < days.length && out.length < n; i++) out.push(...days[i].qs); return out.slice(0, n); };
+    const caN = (n, off) => (days && days[off] ? days[off].qs.slice(0, n) : []); /* फक्त निवडलेल्या दिवसाचे प्रश्न; इतर तारखांचे मिसळत नाहीत */
     const DIG = /[0-9०-९]/;
     function gkMcq(c, salt) {
       const items = c.items.filter((x) => x[1] && x[1].length < 60), ans = [...new Set(items.map((x) => x[1]))], r = rs(dayNo * 31 + salt);
@@ -1947,7 +1967,7 @@ img { -webkit-user-drag: none; }
     }
     const GKC = ["current", "india-history", "mh-history", "bg-b2", "bg-m1", "polity", "as-k13", "science", "firsts-awards", "world", "marathi", "computer"];
     function build(id) {
-      if (id === "dca") { const i = +$("quiz-date").value || 0; return [{ name: "चालू घडामोडी (" + fmt.format(new Date(days[i].date)) + ")" }, days[i].qs.slice(0,20)]; }
+      if (id === "dca") { const i = +$("quiz-date").value || 0; return [{ name: "चालू घडामोडी (" + fmt.format(new Date(days[i].date + "T12:00:00")) + ")" }, caN(20, i)]; }
       const set = QG.find((x) => x.id === id);
       if (id === "marathi") return [set, rot(SET("marathi"), 20)];
       if(id==="en"){
@@ -2252,7 +2272,7 @@ img { -webkit-user-drag: none; }
         $("dl-box").innerHTML = `<p class="sub">स्थान, इतिहास, भूगोल व नद्या, हवामान, कृषी, उद्योग, पर्यटन व किल्ले, व्यक्तिमत्त्वे, प्रशासन, तालुके… उपविषयावर क्लिक करून नोट्स उघडा. शेवटी 📌 परीक्षेसाठी मुद्दे व झटपट उजळणी आहे.</p><div class="dnotes">${g.html}</div>`; numNotes($("dl-box").querySelector(".dnotes"));
       }).catch(() => { $("dl-box").innerHTML = `<p class="empty">या जिल्ह्याच्या नोट्स लवकरच जोडल्या जातील.</p>`; });
       const st = JOBS.map((j) => ({ j, s: status(j) })).filter(({ j, s }) => j.region === "महाराष्ट्र" && s.cls !== "closed");
-      $("d-state").innerHTML = st.map(({ j, s }) => `<article class="job"><div style="min-width:0"><div class="org">${esc(j.org)}</div><h3>${esc(j.post)}</h3></div><span class="badge ${s.cls}">${s.text}</span><div class="links"><a href="${esc(j.official)}" target="_blank" rel="noopener">अधिकृत संकेतस्थळ</a></div></article>`).join("") || `<p class="empty">सध्या राज्यस्तरीय भरती सुरू नाही.</p>`;
+      $("d-state").innerHTML = st.map(({ j, s }) => `<article class="job"><div style="min-width:0"><div class="org">${esc(j.org)}</div><h3>${esc(j.post)}</h3></div><span class="badge ${s.cls}">${s.text}</span><div class="links jlinks">${jobBtns(j)}</div></article>`).join("") || `<p class="empty">सध्या राज्यस्तरीय भरती सुरू नाही.</p>`;
     };
     $("dist").addEventListener("change", (e) => { show(e.target.value); window.__distNews && window.__distNews(e.target.value); });
     let saved = ""; try { saved = localStorage.getItem("dist") || ""; } catch (e) {}
@@ -2324,6 +2344,13 @@ img { -webkit-user-drag: none; }
     });
   }
 
+  /* ---------- डेटा लोड न झाल्यास स्पष्ट सूचना ---------- */
+  function loadErr() {
+    if (document.getElementById("load-err")) return;
+    const b = document.createElement("div"); b.id = "load-err"; b.setAttribute("role", "alert");
+    b.innerHTML = `<span>⚠️ काही विभागांची माहिती लोड झाली नाही. इंटरनेट कनेक्शन तपासा.</span><button type="button" class="btn" onclick="location.reload()">🔄 पुन्हा लोड करा</button><button type="button" class="x" aria-label="बंद करा" onclick="this.parentNode.remove()">✕</button>`;
+    document.body.appendChild(b);
+  }
   const GETC = new Map();
   function calendarRows(rows) {
     // A range is one exam window. Do not invent individual sessions inside a range.
@@ -2345,10 +2372,7 @@ img { -webkit-user-drag: none; }
       });
     }
     const k = u + "?v=" + Math.floor(Date.now() / 18e5); if (!GETC.has(k)) GETC.set(k, fetch(k).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(x=>{if(u==='data/portal.json')x.calendar=calendarRows(x.calendar);return x}).catch((e) => { GETC.delete(k);
-    if(['data/portal.json','data/guide.json','data/districts.json','data/youtube.json','data/quiz.json','data/dainik_quiz.json'].includes(u)){
-      const el=$('load-alert');el.innerHTML='काही माहिती मिळाली नाही. इंटरनेट तपासा. <button class="btn">पुन्हा लोड करा</button>';
-      el.querySelector('button').onclick=()=>location.reload(); if(!el.parentElement.matches('main'))document.querySelector('main').prepend(el);
-    } throw e; })); return GETC.get(k); };
+    if(String(e?.message)!=="404")loadErr(); throw e; })); return GETC.get(k); };
   Promise.all([get("data/portal.json"), get("data/guide.json").catch(() => null)]).then(([data, guide]) => {
     JOBS = data.jobs;
     function refreshDay(){
@@ -2367,7 +2391,7 @@ img { -webkit-user-drag: none; }
     if (guide) renderGuide(guide);
     get("data/districts.json").then((dd) => renderDistricts(dd, guide)).catch(() => {});
     setupFeedback(data.feedback_url);
-  }).catch(() => { $("jobs").innerHTML = `<p class="empty">माहिती लोड झाली नाही. इंटरनेट तपासून पुन्हा प्रयत्न करा.</p>`; });
+  }).catch(() => { $("jobs").innerHTML = `<p class="empty">भरतीची माहिती लोड झाली नाही. इंटरनेट कनेक्शन तपासा आणि <button class="btn" type="button" onclick="location.reload()">🔄 पुन्हा लोड करा</button></p>`; });
   get("data/youtube.json").then(renderYoutube).catch(() => {});
   get("data/extras.json").then((x) => {
     renderExtras(x);
@@ -2498,7 +2522,7 @@ img { -webkit-user-drag: none; }
     get("data/portal.json").then((p) => {
       const rows = p.jobs.map((j) => ({ j, s: status(j) })).filter(({ s }) => s.cls !== "closed")
         .sort((a, b) => a.s.rank - b.s.rank || (a.s.n ?? 999) - (b.s.n ?? 999)).slice(0, 6);
-      $("home-jobs").innerHTML = rows.map(({ j, s }) => { const last = d(j.last); return `<div class="hcard job2"><span class="k">${esc(j.org)} · ${esc(j.region || "")}</span><h4>${esc(j.post)}</h4><p>${j.posts ? "जागा: <b>" + num.format(j.posts) + "</b> · " : ""}पात्रता: ${esc(j.qual)}</p><p>शेवटची तारीख: <b>${last ? fmt.format(last) : esc(j.lastText || "जाहीर व्हायची")}</b> <span class="badge ${s.cls}">${s.text}</span></p>${j.official ? `<a class="dl" href="${esc(j.official)}" target="_blank" rel="noopener">अधिकृत संकेतस्थळ →</a>` : ""}</div>`; }).join("") || `<p class="sub">सध्या अर्ज सुरू असलेली जाहिरात नाही.</p>`;
+      $("home-jobs").innerHTML = rows.map(({ j, s }) => { const last = d(j.last); return `<div class="hcard job2"><span class="k">${esc(j.org)} · ${esc(j.region || "")}</span><h4>${esc(j.post)}</h4><p>${j.posts ? "जागा: <b>" + num.format(j.posts) + "</b> · " : ""}पात्रता: ${esc(j.qual)}</p><p>शेवटची तारीख: <b>${last ? fmt.format(last) : esc(j.lastText || "जाहीर व्हायची")}</b> <span class="badge ${s.cls}">${s.text}</span></p>${jobBtns(j, 1)}</div>`; }).join("") || `<p class="sub">सध्या अर्ज सुरू असलेली जाहिरात नाही.</p>`;
     }).catch(() => { $("home-jobs").innerHTML = `<p class="sub">जाहिराती लोड झाल्या नाहीत.</p>`; });
   })();
 
@@ -2558,8 +2582,8 @@ img { -webkit-user-drag: none; }
     }
     /* 2. कॅलेंडर */
     let EV = [];
-    const myEx = () => { const m = LS.get("vd-myexam", null); if (m && m.d && nOf(m.d) >= T0()) return m; const P = LS.get("vd-plan", {}); return P && P.date && P.exam && nOf(P.date) >= T0() ? { k: "plan", n: P.exam, d: P.date } : null; };
-    const left = (iso) => { const n = nOf(iso) - T0(); return n === 0 ? "आज" : n === 1 ? "उद्या" : num.format(n) + " दिवस बाकी"; };
+    const myEx = () => { const m = LS.get("vd-myexam", null); if (m && m.d && nOf(m.e || m.d) >= T0()) return m; const P = LS.get("vd-plan", {}); return P && P.date && P.exam && nOf(P.date) >= T0() ? { k: "plan", n: P.exam, d: P.date } : null; };
+    const left = (iso) => { const n = nOf(iso) - T0(); return n < 0 ? "सुरू आहे" : n === 0 ? "आज" : n === 1 ? "उद्या" : num.format(n) + " दिवस बाकी"; };
     function drawHomeCd() {
       const el = $("home-cd"); if (!el) return; const m = myEx();
       el.innerHTML = m ? `<a class="cd-bar" href="#calendar"><b class="n">${nOf(m.d) - T0() <= 1 ? "🔔" : num.format(nOf(m.d) - T0())}</b><span><b>${esc(m.n)}</b><br><small>${nOf(m.d) - T0() <= 1 ? left(m.d) : "दिवस बाकी"} · ${esc(fDM.format(new Date(m.d + "T12:00:00")))}</small></span></a>`
@@ -2568,19 +2592,19 @@ img { -webkit-user-drag: none; }
     let calT = "all";
     function drawCal() {
       if (!$("cal-list")) return; const m = myEx(), t = T0();
-      $("cal-my").innerHTML = m ? `<a class="cd-bar" href="#calendar" onclick="return false"><b class="n">${num.format(nOf(m.d) - t)}</b><span><b>🎯 ${esc(m.n)}</b><br><small>दिवस बाकी · ${esc(fDM.format(new Date(m.d + "T12:00:00")))}</small></span></a>` : "";
-      const L = EV.filter((x) => nOf(x.d) >= t && (calT === "all" || x.k === calT)).sort((a, b) => (a.d < b.d ? -1 : 1));
+      $("cal-my").innerHTML = m ? `<a class="cd-bar" href="#calendar" onclick="return false"><b class="n">${nOf(m.d) - t > 0 ? num.format(nOf(m.d) - t) : "🔔"}</b><span><b>🎯 ${esc(m.n)}</b><br><small>${nOf(m.d) - t > 0 ? "दिवस बाकी" : left(m.d)} · ${esc(fDM.format(new Date(m.d + "T12:00:00")))}</small></span></a>` : "";
+      const L = EV.filter((x) => nOf(x.e || x.d) >= t && (calT === "all" || x.k === calT)).sort((a, b) => (a.d < b.d ? -1 : 1));
       let lastM = "";
       $("cal-list").innerHTML = L.length ? L.map((x) => { const mo = x.d.slice(0, 7), h = mo !== lastM ? `<p class="cal-m">${esc(fMY.format(new Date(x.d + "T12:00:00")))}</p>` : ""; lastM = mo; const dt = new Date(x.d + "T12:00:00"); const on = m && m.k === x.id;
-        return h + `<div class="cal-row"><div class="cal-d"><b>${num.format(dt.getDate())}</b><span>${esc(new Intl.DateTimeFormat("mr-IN", { month: "short" }).format(dt))}</span></div><div class="cal-t"><b>${esc(x.n)}</b><small><span class="cal-k${x.k === "last" ? " l" : ""}">${x.k === "last" ? "अर्जाची शेवटची तारीख" : "परीक्षा"}</span>${esc(x.o || "")}</small></div><span class="cal-left">${left(x.d)}</span>${x.k === "exam" ? `<button class="cal-my-b" type="button" data-my="${esc(x.id)}" aria-pressed="${!!on}" title="माझी परीक्षा म्हणून निवडा" aria-label="माझी परीक्षा म्हणून निवडा">🎯</button>` : ""}</div>`; }).join("") : `<p class="empty">या प्रकारात आगामी तारीख नाही.</p>`;
+        return h + `<div class="cal-row"><div class="cal-d"><b>${num.format(dt.getDate())}</b><span>${esc(new Intl.DateTimeFormat("mr-IN", { month: "short" }).format(dt))}</span></div><div class="cal-t"><b>${esc(x.n)}</b><small><span class="cal-k${x.k === "last" ? " l" : ""}">${x.k === "last" ? "अर्जाची शेवटची तारीख" : "परीक्षा"}</span>${esc(x.o || "")}</small></div><span class="cal-left">${nOf(x.d) < t ? "सुरू आहे" : left(x.d)}${x.e ? `<br><small>${esc(fDM.format(new Date(x.e + "T12:00:00")))} पर्यंत</small>` : ""}</span>${x.k === "exam" ? `<button class="cal-my-b" type="button" data-my="${esc(x.id)}" aria-pressed="${!!on}" title="माझी परीक्षा म्हणून निवडा" aria-label="माझी परीक्षा म्हणून निवडा">🎯</button>` : ""}</div>`; }).join("") : `<p class="empty">या प्रकारात आगामी तारीख नाही.</p>`;
     }
     $("cal-tabs") && chipTabs("cal-tabs", "calt", (id) => { calT = id; drawCal(); });
     $("cal-list")?.addEventListener("click", (e) => { const b = e.target.closest("[data-my]"); if (!b) return; const x = EV.find((v) => v.id === b.dataset.my); const cur = LS.get("vd-myexam", null);
-      if (cur && cur.k === x.id) LS.set("vd-myexam", null); else LS.set("vd-myexam", { k: x.id, n: x.n, d: x.d }); drawCal(); drawHomeCd(); });
+      if (cur && cur.k === x.id) LS.set("vd-myexam", null); else LS.set("vd-myexam", { k: x.id, n: x.n, d: x.d, e: x.e || "" }); drawCal(); drawHomeCd(); });
     $("cal-add") && ($("cal-add").onclick = () => { const n = $("cal-cn").value.trim(), d = $("cal-cd").value; if (!n || !d || nOf(d) < T0()) { $("cal-cn").focus(); return; }
       LS.set("vd-myexam", { k: "own", n, d }); $("cal-cn").value = ""; drawCal(); drawHomeCd(); $("cal-my").scrollIntoView({ block: "center" }); });
     get("data/portal.json").then((p) => {
-      EV = (p.calendar || []).filter((c) => /^\d{4}-\d{2}-\d{2}$/.test(c.date)).map((c, i) => ({ id: "c" + c.date + i, k: "exam", n: c.exam, o: c.org, d: c.date }));
+      EV = (p.calendar || []).filter((c) => /^\d{4}-\d{2}-\d{2}$/.test(c.date)).map((c, i) => ({ id: "c" + c.date + i, k: "exam", n: c.exam, o: c.org, d: c.date, e: /^\d{4}-\d{2}-\d{2}$/.test(c.end || "") ? c.end : "" }));
       (p.jobs || []).forEach((j, i) => {
         if (/^\d{4}-\d{2}-\d{2}$/.test(j.exam || "")) EV.push({ id: "je" + i + j.exam, k: "exam", n: j.org + ": " + j.post, o: "", d: j.exam });
         if (/^\d{4}-\d{2}-\d{2}$/.test(j.last || "")) EV.push({ id: "jl" + i + j.last, k: "last", n: j.org + ": " + j.post, o: "", d: j.last });
@@ -2613,7 +2637,7 @@ img { -webkit-user-drag: none; }
       const days14 = [...Array(14)].map((_, i) => t - 13 + i), v14 = days14.map((d) => { const x = ANS.d[d]; return x ? x.r + x.w : 0; }), mx = Math.max(1, ...v14);
       const secs = Object.entries(ANS.s).map(([k, v]) => ({ k, n: v.r + v.w, p: Math.round((v.r * 100) / Math.max(1, v.r + v.w)) })).filter((x) => x.n >= 3).sort((a, b) => b.n - a.n);
       const c = (v, l) => `<div class="pg-c"><b>${v}</b><span>${l}</span></div>`;
-      box.innerHTML = (m ? `<a class="cd-bar" href="#calendar"><b class="n">${num.format(nOf(m.d) - t)}</b><span><b>🎯 ${esc(m.n)}</b><br><small>दिवस बाकी</small></span></a>` : "") +
+      box.innerHTML = (m ? `<a class="cd-bar" href="#calendar"><b class="n">${nOf(m.d) - t > 0 ? num.format(nOf(m.d) - t) : "🔔"}</b><span><b>🎯 ${esc(m.n)}</b><br><small>${nOf(m.d) - t > 0 ? "दिवस बाकी" : left(m.d)}</small></span></a>` : "") +
         `<h3 class="sec">आज काय करावे?</h3><ul class="pg-todo">${todo.map(([h, x]) => `<li><a href="${h}">${esc(x)} →</a></li>`).join("")}</ul>
         <h3 class="sec">एका नजरेत</h3><div class="pg-grid">${c(num.format(sn) + " दिवस", "सलग अभ्यास (सर्वोत्तम " + num.format(st.best || 0) + ")")}${c(num.format(td.r + td.w), "आज सोडवलेले प्रश्न")}${c(num.format(r7 + w7), "7 दिवसांत सोडवलेले प्रश्न")}${c(r7 + w7 ? num.format(Math.round((r7 * 100) / (r7 + w7))) + "%" : "–", "7 दिवसांतील अचूकता")}${c(num.format(H.length), "दिलेल्या सराव परीक्षा")}${c(best != null ? num.format(best) + "%" : "–", "सराव परीक्षेतील सर्वोत्तम गुण")}${c(num.format(srsDue), "आज उजळणी बाकी")}${c(num.format(nW), "चुकलेल्या प्रश्नांचा संग्रह")}${trkDays.length ? c(num.format(trkDays.filter((k) => nOf(k) > t - 7).length) + " / 7", "पोलीस ट्रॅकर: या आठवड्यातील नोंदी") : ""}</div>
         <h3 class="sec">मागील 14 दिवसांत सोडवलेले प्रश्न</h3><div class="pg-bars" aria-hidden="true">${v14.map((v, i) => `<div class="${v ? "" : "z"}" style="height:${Math.max(2, Math.round((v / mx) * 100))}%" title="${esc(fDM.format(fromDayN(days14[i])))}: ${num.format(v)}"></div>`).join("")}</div><div class="trk-bl">${days14.map((d, i) => `<span>${i % 2 ? "" : num.format(fromDayN(d).getDate())}</span>`).join("")}</div>
@@ -2643,7 +2667,7 @@ img { -webkit-user-drag: none; }
       $("ut-prev").onclick = () => { utI = (utI - 1 + UT.qs.length) % UT.qs.length; drawUt(); };
       $("ut-next").onclick = () => { utI = (utI + 1) % UT.qs.length; drawUt(); };
       $("ut-tp").onclick = (e) => { const b = e.target.closest("[data-utt]"); if (!b) return; utI = UT.qs.findIndex((x) => x.t === b.dataset.utt); drawUt(); };
-      $("ut-start").onclick = () => { clearInterval(utTimer); let s = mins * 60; const tk = () => { $("ut-tm").textContent = s > 0 ? `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "⏰ वेळ संपली! आता मुद्दे तपासा."; if (s-- <= 0) clearInterval(utTimer); }; tk(); utTimer = setInterval(tk, 1000); ta.focus(); };
+      $("ut-start").onclick = () => { clearInterval(utTimer); const uEnd = Date.now() + mins * 60000; let s = mins * 60; const tk = () => { s = Math.max(0, Math.round((uEnd - Date.now()) / 1000)); $("ut-tm").textContent = s > 0 ? `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "⏰ वेळ संपली! आता मुद्दे तपासा."; if (s <= 0) clearInterval(utTimer); }; tk(); utTimer = setInterval(tk, 1000); ta.focus(); };
     }
     get("data/uttar.json").then((u) => { UT = u; utI = T0() % u.qs.length; drawUt(); }).catch(() => { if ($("ut-box")) $("ut-box").innerHTML = `<p class="empty">प्रश्न लोड झाले नाहीत.</p>`; });
     /* 4. नवीन खूण */
@@ -3354,7 +3378,7 @@ img { -webkit-user-drag: none; }
       $("mk-prev").onclick = () => go(cur - 1); $("mk-next").onclick = () => go(cur + 1);
       $("mk-mark").onclick = () => { mark[cur] = !mark[cur]; show(); }; $("mk-clr").onclick = () => { ans[cur] = -1; show(); };
       $("mk-done").onclick = (e) => { if (!armed) { armed = true; const un = ans.filter((a) => a < 0).length; e.currentTarget.textContent = un ? `${num.format(un)} प्रश्न बाकी. खात्री असल्यास पुन्हा दाबा` : "खात्री असल्यास पुन्हा दाबा"; setTimeout(() => { armed = false; const b = $("mk-done"); if (b) b.textContent = "उत्तरपत्रिका जमा करा"; }, 5000); return; } finish(); };
-      const deadline=t0+left*1000; const tick = () => { left=Math.max(0,Math.ceil((deadline-Date.now())/1000)); $("mk-t").textContent = "⏱ " + mmss(left); $("mk-t").classList.toggle("low", left <= 300); if (left <= 0) finish(); };
+      const TOT = left; const tick = () => { left = Math.max(0, TOT - Math.floor((Date.now() - t0) / 1000)); $("mk-t").textContent = "⏱ " + mmss(left); $("mk-t").classList.toggle("low", left <= 300); if (left <= 0) { clearInterval(timer); finish(); } };
       const finish = () => {
         clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
         const by = {}; SUBJ.forEach((s) => (by[s.id] = { r: 0, w: 0, u: 0 }));
@@ -3447,7 +3471,7 @@ img { -webkit-user-drag: none; }
       $("rs-prev").onclick = () => go(cur - 1); $("rs-next").onclick = () => go(cur + 1);
       $("rs-mark").onclick = () => { mark[cur] = !mark[cur]; show(); }; $("rs-clr").onclick = () => { ans[cur] = -1; show(); };
       $("rs-done").onclick = (e) => { if (!armed) { armed = true; const un = ans.filter((a) => a < 0).length; e.currentTarget.textContent = un ? `${num.format(un)} प्रश्न बाकी. खात्री असल्यास पुन्हा दाबा` : "खात्री असल्यास पुन्हा दाबा"; setTimeout(() => { armed = false; const b = $("rs-done"); if (b) b.textContent = "उत्तरपत्रिका जमा करा"; }, 5000); return; } finish(); };
-      const deadline=t0+left*1000; const tick = () => { left=Math.max(0,Math.ceil((deadline-Date.now())/1000)); $("rs-t").textContent = "⏱ " + mmss(left); $("rs-t").classList.toggle("low", left <= 600); if (left <= 0) finish(); };
+      const TOT = left; const tick = () => { left = Math.max(0, TOT - Math.floor((Date.now() - t0) / 1000)); $("rs-t").textContent = "⏱ " + mmss(left); $("rs-t").classList.toggle("low", left <= 600); if (left <= 0) { clearInterval(timer); finish(); } };
       const finish = () => {
         clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
         const R = qs.filter((q, i) => ans[i] === q.a).length, W = qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a).length, U = qs.length - R - W;
@@ -3543,7 +3567,7 @@ img { -webkit-user-drag: none; }
       $("pq-prev").onclick = () => go(cur - 1); $("pq-next").onclick = () => go(cur + 1);
       $("pq-mark").onclick = () => { mark[cur] = !mark[cur]; show(); }; $("pq-clr").onclick = () => { ans[cur] = -1; show(); };
       $("pq-done").onclick = (e) => { if (!armed) { armed = true; const un = ans.filter((a) => a < 0).length; e.currentTarget.textContent = un ? `${num.format(un)} प्रश्न बाकी. खात्री असल्यास पुन्हा दाबा` : "खात्री असल्यास पुन्हा दाबा"; setTimeout(() => { armed = false; const b = $("pq-done"); if (b) b.textContent = "उत्तरपत्रिका जमा करा"; }, 5000); return; } finish(); };
-      const deadline=t0+left*1000; const tick = () => { left=Math.max(0,Math.ceil((deadline-Date.now())/1000)); const t = $("pq-t"); if (!t) { clearInterval(timer); return; } t.textContent = "⏱ " + mmss(left); t.classList.toggle("low", left <= 600); if (left <= 0) finish(); };
+      const TOT = left; const tick = () => { left = Math.max(0, TOT - Math.floor((Date.now() - t0) / 1000)); const t = $("pq-t"); if (!t) { clearInterval(timer); return; } t.textContent = "⏱ " + mmss(left); t.classList.toggle("low", left <= 600); if (left <= 0) { clearInterval(timer); finish(); } };
       const finish = () => {
         clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
         const R = qs.filter((q, i) => ans[i] === q.a).length, W = qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a).length, U = qs.length - R - W;
@@ -3638,7 +3662,7 @@ img { -webkit-user-drag: none; }
       $("gq-prev").onclick = () => go(cur - 1); $("gq-next").onclick = () => go(cur + 1);
       $("gq-mark").onclick = () => { mark[cur] = !mark[cur]; show(); }; $("gq-clr").onclick = () => { ans[cur] = -1; show(); };
       $("gq-done").onclick = (e) => { if (!armed) { armed = true; const un = ans.filter((a) => a < 0).length; e.currentTarget.textContent = un ? `${num.format(un)} प्रश्न बाकी. खात्री असल्यास पुन्हा दाबा` : "खात्री असल्यास पुन्हा दाबा"; setTimeout(() => { armed = false; const b = $("gq-done"); if (b) b.textContent = "उत्तरपत्रिका जमा करा"; }, 5000); return; } finish(); };
-      const deadline=t0+left*1000; const tick = () => { left=Math.max(0,Math.ceil((deadline-Date.now())/1000)); const t = $("gq-t"); if (!t) { clearInterval(timer); return; } t.textContent = "⏱ " + mmss(left); t.classList.toggle("low", left <= 600); if (left <= 0) finish(); };
+      const TOT = left; const tick = () => { left = Math.max(0, TOT - Math.floor((Date.now() - t0) / 1000)); const t = $("gq-t"); if (!t) { clearInterval(timer); return; } t.textContent = "⏱ " + mmss(left); t.classList.toggle("low", left <= 600); if (left <= 0) { clearInterval(timer); finish(); } };
       const finish = () => {
         clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
         const R = qs.filter((q, i) => ans[i] === q.a).length, W = qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a).length, U = qs.length - R - W;
@@ -3734,7 +3758,7 @@ img { -webkit-user-drag: none; }
       $("gb-prev").onclick = () => go(cur - 1); $("gb-next").onclick = () => go(cur + 1);
       $("gb-mark").onclick = () => { mark[cur] = !mark[cur]; show(); }; $("gb-clr").onclick = () => { ans[cur] = -1; show(); };
       $("gb-done").onclick = (e) => { if (!armed) { armed = true; const un = ans.filter((a) => a < 0).length; e.currentTarget.textContent = un ? `${num.format(un)} प्रश्न बाकी. खात्री असल्यास पुन्हा दाबा` : "खात्री असल्यास पुन्हा दाबा"; setTimeout(() => { armed = false; const b = $("gb-done"); if (b) b.textContent = "उत्तरपत्रिका जमा करा"; }, 5000); return; } finish(); };
-      const deadline=t0+left*1000; const tick = () => { left=Math.max(0,Math.ceil((deadline-Date.now())/1000)); const t = $("gb-t"); if (!t) { clearInterval(timer); return; } t.textContent = "⏱ " + mmss(left); t.classList.toggle("low", left <= 600); if (left <= 0) finish(); };
+      const TOT = left; const tick = () => { left = Math.max(0, TOT - Math.floor((Date.now() - t0) / 1000)); const t = $("gb-t"); if (!t) { clearInterval(timer); return; } t.textContent = "⏱ " + mmss(left); t.classList.toggle("low", left <= 600); if (left <= 0) { clearInterval(timer); finish(); } };
       const finish = () => {
         clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
         const R = qs.filter((q, i) => ans[i] === q.a).length, W = qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a).length, U = qs.length - R - W;
@@ -3830,7 +3854,7 @@ img { -webkit-user-drag: none; }
       $("mx-prev").onclick = () => go(cur - 1); $("mx-next").onclick = () => go(cur + 1);
       $("mx-mark").onclick = () => { mark[cur] = !mark[cur]; show(); }; $("mx-clr").onclick = () => { ans[cur] = -1; show(); };
       $("mx-done").onclick = (e) => { if (!armed) { armed = true; const un = ans.filter((a) => a < 0).length; e.currentTarget.textContent = un ? `${num.format(un)} प्रश्न बाकी. खात्री असल्यास पुन्हा दाबा` : "खात्री असल्यास पुन्हा दाबा"; setTimeout(() => { armed = false; const b = $("mx-done"); if (b) b.textContent = "उत्तरपत्रिका जमा करा"; }, 5000); return; } finish(); };
-      const deadline=t0+left*1000; const tick = () => { left=Math.max(0,Math.ceil((deadline-Date.now())/1000)); const t = $("mx-t"); if (!t) { clearInterval(timer); return; } t.textContent = "⏱ " + mmss(left); t.classList.toggle("low", left <= 600); if (left <= 0) finish(); };
+      const TOT = left; const tick = () => { left = Math.max(0, TOT - Math.floor((Date.now() - t0) / 1000)); const t = $("mx-t"); if (!t) { clearInterval(timer); return; } t.textContent = "⏱ " + mmss(left); t.classList.toggle("low", left <= 600); if (left <= 0) { clearInterval(timer); finish(); } };
       const finish = () => {
         clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
         const R = qs.filter((q, i) => ans[i] === q.a).length, W = qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a).length, U = qs.length - R - W;
@@ -3926,7 +3950,7 @@ img { -webkit-user-drag: none; }
       $("up-prev").onclick = () => go(cur - 1); $("up-next").onclick = () => go(cur + 1);
       $("up-mark").onclick = () => { mark[cur] = !mark[cur]; show(); }; $("up-clr").onclick = () => { ans[cur] = -1; show(); };
       $("up-done").onclick = (e) => { if (!armed) { armed = true; const un = ans.filter((a) => a < 0).length; e.currentTarget.textContent = un ? `${num.format(un)} प्रश्न बाकी. खात्री असल्यास पुन्हा दाबा` : "खात्री असल्यास पुन्हा दाबा"; setTimeout(() => { armed = false; const b = $("up-done"); if (b) b.textContent = "उत्तरपत्रिका जमा करा"; }, 5000); return; } finish(); };
-      const deadline=t0+left*1000; const tick = () => { left=Math.max(0,Math.ceil((deadline-Date.now())/1000)); const t = $("up-t"); if (!t) { clearInterval(timer); return; } t.textContent = "⏱ " + mmss(left); t.classList.toggle("low", left <= 600); if (left <= 0) finish(); };
+      const TOT = left; const tick = () => { left = Math.max(0, TOT - Math.floor((Date.now() - t0) / 1000)); const t = $("up-t"); if (!t) { clearInterval(timer); return; } t.textContent = "⏱ " + mmss(left); t.classList.toggle("low", left <= 600); if (left <= 0) { clearInterval(timer); finish(); } };
       const finish = () => {
         clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
         const R = qs.filter((q, i) => ans[i] === q.a).length, W = qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a).length, U = qs.length - R - W;
@@ -4113,7 +4137,7 @@ img { -webkit-user-drag: none; }
       $("mj-count").textContent = shown.length === 1 ? "तुमच्यासाठी १ भरती जाहिरात सापडली." : shown.length ? `तुमच्यासाठी ${num.format(shown.length)} भरती जाहिराती सापडल्या.` : "सध्या पोर्टलवरील सुरू असलेल्या भरतींपैकी तुमच्या माहितीशी जुळणारी भरती सापडली नाही. ‘नवीन भरती’ विभाग नियमित पाहत राहा.";
       $("mj-out").innerHTML = shown.map(({ j, s }, i) => {
         const last = d(j.last), m = String(j.age || "").match(/(\d+)\s*ते\s*(\d+)\s*वर्षे/);
-        return `<div class="hcard job2"><span class="k">${esc(j.org)} · ${esc(j.region || "")}</span><h4>${esc(j.post)}</h4><p>${j.posts ? "जागा: <b>" + num.format(j.posts) + "</b> · " : ""}पात्रता: ${esc(j.qual)}</p><p>शेवटची तारीख: <b>${last ? fmt.format(last) : esc(j.lastText || "जाहीर व्हायची")}</b> <span class="badge ${s.cls}">${s.text}</span></p><span class="why">${m ? "वयोमर्यादा: " + esc(j.age) : "वयोमर्यादा: अधिकृत जाहिरातीत तपासा"}${window.__mjElig && window.__mjElig(j).txt && m ? "<br>✅ " + esc(window.__mjElig(j).txt) : ""}</span><div class="share" style="margin-top:6px">${last ? `<button class="btn" type="button" data-mjics="${i}">📅 शेवटच्या तारखेची आठवण</button>` : ""}${j.official ? `<a class="dl" href="${esc(j.official)}" target="_blank" rel="noopener">अधिकृत संकेतस्थळ →</a>` : ""}</div></div>`;
+        return `<div class="hcard job2"><span class="k">${esc(j.org)} · ${esc(j.region || "")}</span><h4>${esc(j.post)}</h4><p>${j.posts ? "जागा: <b>" + num.format(j.posts) + "</b> · " : ""}पात्रता: ${esc(j.qual)}</p><p>शेवटची तारीख: <b>${last ? fmt.format(last) : esc(j.lastText || "जाहीर व्हायची")}</b> <span class="badge ${s.cls}">${s.text}</span></p><span class="why">${m ? "वयोमर्यादा: " + esc(j.age) : "वयोमर्यादा: अधिकृत जाहिरातीत तपासा"}${window.__mjElig && window.__mjElig(j).txt && m ? "<br>✅ " + esc(window.__mjElig(j).txt) : ""}</span><div class="share" style="margin-top:6px">${last ? `<button class="btn" type="button" data-mjics="${i}">📅 शेवटच्या तारखेची आठवण</button>` : ""}${jobBtns(j, 1)}</div></div>`;
       }).join("") || `<p class="sub">सध्या तुमच्या माहितीनुसार अर्ज सुरू असलेली भरती पोर्टलवर नाही. <a href="#bharti">सर्व भरती पाहा →</a></p>`;
       $("mj-dlink").innerHTML = dist ? `<a href="#jilha" data-mjd="${esc(di)}">${esc(dist)} जिल्ह्यातील भरतीच्या बातम्या व रोजगार मेळावे पाहा →</a>` : "";
     }
@@ -4182,7 +4206,7 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
     const c = document.createElement("canvas"); c.width = 1080; c.height = 1080; const x = c.getContext("2d");
     const ff = getComputedStyle(document.body).fontFamily || "sans-serif", p = Math.round((r / Math.max(1, n)) * 100);
     x.fillStyle = "#fff7ed"; x.fillRect(0, 0, 1080, 1080); x.fillStyle = "#e8590c"; x.fillRect(0, 0, 1080, 150);
-    x.fillStyle = "#fff"; x.font = `700 56px ${ff}`; x.textAlign = "center"; x.fillText("विद्यार्थी दिशा", 540, 98);
+    x.fillStyle = "#fff"; x.font = `700 56px ${ff}`; x.textAlign = "center"; x.fillText("शिवदिशा", 540, 98);
     x.fillStyle = "#7c2d12"; x.font = `700 54px ${ff}`; x.fillText(title, 540, 270);
     x.beginPath(); x.arc(540, 540, 200, 0, Math.PI * 2); x.fillStyle = "#fff"; x.fill(); x.lineWidth = 28; x.strokeStyle = "#fed7aa"; x.stroke();
     x.beginPath(); x.arc(540, 540, 200, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * p) / 100); x.strokeStyle = p >= 60 ? "#16a34a" : "#e8590c"; x.stroke();
@@ -4227,7 +4251,7 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
     box.innerHTML = `<h3 class="sec">आजचा अभ्यास क्रम</h3><ol class="bullets">${plan.map((x) => `<li><a href="#${x[0]}">${esc(x[1])} →</a></li>`).join("")}</ol>
       <h3 class="sec">${esc(g.t)}: उपयोगी विभाग</h3><div class="tiles">${g.go.map((x) => `<a class="tile" href="#${x[0]}"><b>${esc(x[1])}</b></a>`).join("")}<a class="tile" href="#calendar"><b>परीक्षा कॅलेंडर</b><small>उलटी गणना</small></a><a class="tile" href="#pragati"><b>माझी प्रगती</b><small>गुण व अचूकता</small></a></div>
       ${ex ? `<h3 class="sec">अभ्यासक्रम पूर्णता</h3><p><span class="syl-bar"><span style="width:${pc}%"></span></span></p><p class="sub">${esc(ex.name)}: ${num.format(pc)}% पूर्ण. <a href="#abhyaskram" data-lkex="${ex.id}">अभ्यासक्रमातील पूर्ण झालेले विषय टिक करा →</a></p>` : ""}
-      <h3 class="sec">सध्या अर्ज सुरू / लवकरच सुरू होणाऱ्या भरती</h3>${jobs.length ? `<div class="hcards">${jobs.slice(0, 8).map(({ j, s }) => `<div class="hcard job2"><span class="k">${esc(j.org)}</span><h4>${esc(j.post)}</h4><p>${j.posts ? "जागा: <b>" + num.format(j.posts) + "</b> · " : ""}<span class="badge ${s.cls}">${s.text}</span></p>${j.official ? `<a class="dl" href="${esc(j.official)}" target="_blank" rel="noopener">अधिकृत संकेतस्थळ →</a>` : ""}</div>`).join("")}</div>` : `<p class="sub">या परीक्षेची सध्या पोर्टलवर अर्ज सुरू असलेली भरती नाही. <a href="#bharti">सर्व भरती पाहा →</a></p>`}
+      <h3 class="sec">सध्या अर्ज सुरू / लवकरच सुरू होणाऱ्या भरती</h3>${jobs.length ? `<div class="hcards">${jobs.slice(0, 8).map(({ j, s }) => `<div class="hcard job2"><span class="k">${esc(j.org)}</span><h4>${esc(j.post)}</h4><p>${j.posts ? "जागा: <b>" + num.format(j.posts) + "</b> · " : ""}<span class="badge ${s.cls}">${s.text}</span></p>${jobBtns(j, 1)}</div>`).join("")}</div>` : `<p class="sub">या परीक्षेची सध्या पोर्टलवर अर्ज सुरू असलेली भरती नाही. <a href="#bharti">सर्व भरती पाहा →</a></p>`}
       <p class="note">लक्ष्य बदलायचे असल्यास वरील पर्यायांपैकी दुसरा निवडा.</p>`;
   }
   (function lakshya() {
@@ -4491,6 +4515,31 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
       navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((r) => { try { r.update(); } catch (e) {} }).catch(() => {});
     } catch (e) {}
   }
+  /* ---------- मध्यरात्रीनंतर तारीख बदलली की पेज ताजे करणे ---------- */
+  (function dayWatch() {
+    const day0 = dayN();
+    const TIMERS = ["mk-t", "rs-t", "pq-t", "gq-t", "gb-t", "mx-t", "up-t", "ct-tm", "pjt-tm", "pbd-tm"];
+    const busy = () => TIMERS.some((id) => { const el = $(id); return el && el.offsetParent !== null; });
+    const check = () => {
+      if (dayN() === day0) return;
+      if (!busy()) { location.reload(); return; }
+      if ($("day-chg")) return;
+      const b = document.createElement("div"); b.id = "day-chg"; b.setAttribute("role", "status");
+      b.innerHTML = `<span>📅 तारीख बदलली आहे. चाचणी संपल्यावर नवीन तारखेची माहिती पाहण्यासाठी पेज ताजे करा.</span><button type="button" class="btn" onclick="location.reload()">🔄 ताजे करा</button><button type="button" class="x" aria-label="बंद करा" onclick="this.parentNode.remove()">✕</button>`;
+      document.body.appendChild(b);
+    };
+    setInterval(check, 60000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
+    window.addEventListener("pageshow", check); window.addEventListener("focus", check);
+  })();
+  /* ---------- "लोड होत आहे…" खूप वेळ राहिल्यास स्पष्ट सूचना ---------- */
+  setInterval(() => {
+    document.querySelectorAll("main section:not([hidden]) .sub, main section:not([hidden]) .empty").forEach((el) => {
+      if (el.textContent.trim() !== "लोड होत आहे…") return;
+      const t = +el.dataset.wt || 0; if (!t) { el.dataset.wt = Date.now(); return; }
+      if (Date.now() - t > 15000) el.outerHTML = `<p class="empty">माहिती लोड झाली नाही. इंटरनेट कनेक्शन तपासा आणि <button class="btn" type="button" onclick="location.reload()">🔄 पुन्हा लोड करा</button></p>`;
+    });
+  }, 5000);
   get("data/dainik_recent.json").catch(() => get("data/dainik.json")).then((g) => { $("stamp").textContent = g.asOf ? "चालू घडामोडी शेवटच्या अपडेट: " + fmt.format(d(g.asOf)) : ""; }).catch(() => { $("stamp").textContent = ""; });
 })();
 </script>

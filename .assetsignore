@@ -6,4 +6,3 @@ wrangler.jsonc
 .assetsignore
 worker.js
 node_modules
-closed.js

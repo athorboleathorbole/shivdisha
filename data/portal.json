@@ -1,5 +1,5 @@
 {
- "verified_on": "2026-12-16",
+ "verified_on": "2026-12-21",
  "jobs": [
   {
    "org": "बँक ऑफ महाराष्ट्र",
@@ -12,9 +12,11 @@
    "lastText": "31 डिसेंबर 2026",
    "region": "अखिल भारत",
    "level": "graduate",
-   "official": "https://bankofmaharashtra.bank.in",
+   "official": "https://bankofmaharashtra.bank.in/current-openings",
    "src": "https://www.pw.live/banking/exams/bank-of-maharashtra-recruitment-2026-27",
-   "note": "अनुभवी बँक अधिकाऱ्यांसाठी भरती. निवड: ऑनलाइन लेखी परीक्षा व मुलाखत. शुल्क: खुला/OBC/EWS ₹1,180; SC/ST/दिव्यांग ₹118. अर्ज IBPS च्या पोर्टलवरून."
+   "note": "अनुभवी बँक अधिकाऱ्यांसाठी भरती. निवड: ऑनलाइन लेखी परीक्षा व मुलाखत. शुल्क: खुला/OBC/EWS ₹1,180; SC/ST/दिव्यांग ₹118. अर्ज बँकेच्या भरती पानावरील IBPS लिंकवरून (31 डिसें रात्री 11:59 पर्यंत).",
+   "notice": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/fab52346-67ac-440d-9e30-d841432bd9bd.pdf",
+   "apply": "https://ibpsreg.ibps.in/bomgeooct26/"
   },
   {
    "org": "UPSC",
@@ -29,7 +31,9 @@
    "level": "graduate",
    "official": "https://upsc.gov.in",
    "src": "https://www.pw.live/upsc/exams/upsc-direct-recruitment-2026",
-   "note": "विधी व न्याय मंत्रालयातील पदे; अर्ज upsconline.nic.in वर. मुलाखतीद्वारे निवड."
+   "note": "विधी व न्याय मंत्रालयातील पदे. मुलाखतीद्वारे निवड. अर्ज 1 जानेवारी 2027 सायं. 6 पर्यंत.",
+   "notice": "https://www.upsc.gov.in/uploads/2026/12/AdvtNo-15-2026-Engl-111226.pdf",
+   "apply": "https://upsconline.nic.in/"
   },
   {
    "org": "कर्मचारी राज्य विमा महामंडळ (ESIC)",
@@ -42,163 +46,28 @@
    "lastText": "1 फेब्रुवारी 2027 (अर्ज पोहोचण्याची तारीख)",
    "region": "अखिल भारत",
    "level": "graduate",
-   "official": "https://www.esic.gov.in",
+   "official": "https://www.esic.gov.in/recruitments",
    "src": "https://www.careerpower.in/blog/esic-insurance-medical-officer-recruitment-2027",
-   "note": "लेखी परीक्षा नाही: CMSE-2025 च्या गुणांवर गुणवत्ता यादी व कागदपत्र पडताळणी. अर्ज फक्त स्पीड पोस्टने (ऑफलाइन)."
-  },
-  {
-   "org": "UPSC",
-   "post": "केंद्र सरकारच्या सेवेतील विविध पदांसाठी थेट भरती (जाहिरात क्र. 14/2026)",
-   "posts": null,
-   "qual": "पदनिहाय (अधिकृत जाहिरात पाहा)",
-   "open": "2026-11-28",
-   "last": "2026-12-18",
-   "lastText": "18 डिसेंबर 2026",
-   "region": "अखिल भारत",
-   "level": "graduate",
-   "official": "https://upsc.gov.in",
-   "src": "https://upsc.gov.in",
-   "note": "ऑनलाइन अर्ज upsconline.nic.in वर 28 नोव्हेंबर ते 18 डिसेंबर 2026. पदे, पात्रता व वयोमर्यादा पदनिहाय; अधिकृत जाहिरातीत तपासा."
-  },
-  {
-   "org": "कृषी शास्त्रज्ञ भरती मंडळ (ASRB), ICAR",
-   "post": "टेक्निकल असिस्टंट (T-3) 1254 व सिनियर टेक्निकल असिस्टंट (T-4) 139",
-   "posts": 1393,
-   "qual": "संबंधित विषयातील पदवी (कृषी, उद्यानविद्या, पशुवैद्यक, मत्स्य, संगणक इ.); काही अभियांत्रिकी गटांसाठी पदविका",
-   "age": "21 ते 30 वर्षे (17 डिसेंबर 2026 रोजी); SC/ST 5, OBC 3 वर्षे सवलत",
-   "open": "2026-11-18",
-   "last": "2026-12-17",
-   "lastText": "17 डिसेंबर 2026",
-   "region": "अखिल भारत",
-   "level": "graduate",
-   "official": "https://asrb.gov.in",
-   "src": "https://www.careerindia.com/tips/icar-asrb-technical-assistant-recruitment-2026-1393-vacancies-eligibility-dates-011-68603.html",
-   "note": "ICAR संस्था व कृषी विज्ञान केंद्रांतील पदे; निवड पूर्व व मुख्य संगणक-आधारित परीक्षेद्वारे. पदनिहाय पात्रता अधिकृत जाहिरातीत तपासा."
-  },
-  {
-   "org": "एक्झिम बँक (Export-Import Bank of India)",
-   "post": "मॅनेजमेंट ट्रेनी (90) व मॅनेजर (30)",
-   "posts": 120,
-   "qual": "पदवी (60%) + पदव्युत्तर पदवी किंवा CA; मॅनेजरसाठी 4 वर्षांचा अनुभव",
-   "age": "MT: 21 ते 28 वर्षे; मॅनेजर: 24 ते 30 वर्षे (01.11.2026 रोजी)",
-   "open": "2026-11-27",
-   "last": "2026-12-11",
-   "region": "अखिल भारत",
-   "level": "graduate",
-   "official": "https://www.eximbankindia.in/",
-   "src": "https://www.freejobalert.com/articles/exim-bank-recruitment-2026-apply-online-for-120-management-trainee-and-manager-posts-3080153",
-   "note": "जाहिरात क्र. HRM/MT/M/2026-27/05; लेखी परीक्षा डिसेंबर 2026 (तात्पुरती)"
-  },
-  {
-   "org": "रेल्वे भरती मंडळे (RRB)",
-   "post": "आयसोलेटेड कॅटेगरी पदे (CEN 09/2026): कनिष्ठ अनुवादक, स्टाफ व वेल्फेअर इन्स्पेक्टर, लॅब असिस्टंट, पब्लिक प्रॉसिक्युटर इ.",
-   "posts": 191,
-   "qual": "पदानुसार: 12 वी (भौतिकशास्त्र, रसायनशास्त्र) ते पदव्युत्तर/कायदा पदवी",
-   "age": "किमान 18; कमाल पदानुसार 30 ते 40 वर्षे (01.01.2027 रोजी)",
-   "open": "2026-11-05",
-   "last": "2026-12-04",
-   "region": "अखिल भारत",
-   "level": "12th",
-   "official": "https://www.rrbapply.gov.in",
-   "src": "https://www.careerindia.com/news/rrb-isolated-categories-recruitment-2026-apply-for-191-vacancies-by-december-4-068181.html",
-   "note": "फी भरण्याची शेवटची तारीख 6 डिसें 2026; संगणक आधारित परीक्षेची तारीख नंतर जाहीर होईल"
-  },
-  {
-   "org": "SIDBI (भारतीय लघु उद्योग विकास बँक)",
-   "post": "असिस्टंट मॅनेजर (ग्रेड A) व मॅनेजर (ग्रेड B), जाहिरात 8/2026-27",
-   "posts": 68,
-   "qual": "ग्रेड A: वाणिज्य/अर्थशास्त्र/गणित/सांख्यिकी/व्यवस्थापन/अभियांत्रिकी पदवी (60%) किंवा CA/CS/CMA/CFA किंवा MBA; विशेष शाखांसाठी वेगळी पात्रता",
-   "age": "ग्रेड A: 21 ते 30 वर्षे; ग्रेड B: 25 ते 33 वर्षे (21.11.2026 रोजी)",
-   "open": "2026-11-21",
-   "last": "2026-12-11",
-   "exam": "2026-12-27",
-   "region": "अखिल भारत",
-   "level": "graduate",
-   "official": "https://www.sidbi.in/",
-   "src": "https://www.sidbi.in/head/uploads/career_document/SIDBI_DETAILED_WEB_ADVT_ENGLISH_211126_21_11_2026.pdf",
-   "note": "ग्रेड A 63 व ग्रेड B 5 पदे; टप्पा 1 व 2 परीक्षा 27 डिसें 2026 (तात्पुरती), मुलाखत फेब्रु 2027"
-  },
-  {
-   "org": "MPSC",
-   "post": "गट-क सेवा संयुक्त पूर्व परीक्षा 2026 (विविध संवर्ग, OMR)",
-   "posts": 16717,
-   "qual": "पदवी (संवर्गानुसार)",
-   "age": "कमाल वयात 1 वर्ष सवलत (GR 5 नोव्हें 2026)",
-   "open": "2026-11-13",
-   "last": "2026-11-27",
-   "exam": "2027-01-24",
-   "region": "महाराष्ट्र",
-   "level": "graduate",
-   "official": "https://mpsc.gov.in",
-   "src": "https://www.careerindia.com/news/mpsc-group-c-vacancy-2026-increased-to-16-717-prelims-on-january-24-068291.html",
-   "note": "13 नोव्हें शुद्धिपत्रक: व्यवसाय निदेशक व स्थापत्य अभियांत्रिकी सहायक पदे जोडली; आधी अर्ज केलेल्यांनी पात्रता अपडेट करावी"
-  },
-  {
-   "org": "MPSC (महसूल व वन विभाग)",
-   "post": "ग्राम महसूल अधिकारी (तलाठी), जाहिरात 017/2026",
-   "posts": 1840,
-   "qual": "कोणतीही पदवी, मराठीचे ज्ञान",
-   "age": "18 ते 38 वर्षे (01.10.2026 रोजी)",
-   "pay": "₹25,500 ते ₹81,100",
-   "open": "2026-11-13",
-   "last": "2026-11-27",
-   "exam": "2027-01-24",
-   "region": "महाराष्ट्र",
-   "level": "graduate",
-   "official": "https://mpsc.gov.in",
-   "src": "https://www.karmasandhan.com/mpsc-talathi-recruitment-2026/",
-   "note": "फी भरण्याची शेवटची तारीख 30 नोव्हें 2026"
-  },
-  {
-   "org": "सर्वोच्च न्यायालय",
-   "post": "ज्युनियर कोर्ट असिस्टंट",
-   "posts": 130,
-   "qual": "10 वी उत्तीर्ण",
-   "age": "18 ते 27 वर्षे",
-   "last": "2026-11-25",
-   "region": "अखिल भारत",
-   "level": "10th",
-   "official": "https://www.sci.gov.in",
-   "src": "https://www.pw.live/railway/exams/top-10-upcoming-govt-job-vacancy-in-november-2026"
-  },
-  {
-   "org": "भारतीय रेल्वे",
-   "post": "स्टेशन मास्टर",
-   "posts": 1215,
-   "qual": "पदवी",
-   "age": "20 ते 33 वर्षे",
-   "last": "2026-11-25",
-   "region": "अखिल भारत",
-   "level": "graduate",
-   "official": "https://indianrailways.gov.in",
-   "src": "https://www.pw.live/railway/exams/top-10-upcoming-govt-job-vacancy-in-november-2026"
-  },
-  {
-   "org": "CSIR",
-   "post": "मल्टी-टास्किंग स्टाफ (MTS)",
-   "posts": null,
-   "qual": "10 वी उत्तीर्ण",
-   "age": "18 ते 25 वर्षे",
-   "last": "2026-11-23",
-   "region": "अखिल भारत",
-   "level": "10th",
-   "official": "https://www.csir.res.in",
-   "src": "https://www.pw.live/railway/exams/top-10-upcoming-govt-job-vacancy-in-november-2026"
+   "note": "लेखी परीक्षा नाही: CMSE-2025 च्या गुणांवर गुणवत्ता यादी व कागदपत्र पडताळणी. अर्ज फक्त स्पीड पोस्टने: Joint Director (Recruitment), ESI Corporation, पंचदीप भवन, CIG मार्ग, नवी दिल्ली 110002. दुर्गम भागांतील उमेदवारांसाठी 8 फेब्रुवारी 2027. जाहिरात व अर्जाचा नमुना ESIC च्या Recruitments पानावर.",
+   "apply": "",
+   "applyText": "ऑनलाइन अर्ज नाही: जाहिरातीतील अर्जाचा नमुना भरून स्पीड पोस्टने पाठवा"
   },
   {
    "org": "NABARD",
-   "post": "असिस्टंट मॅनेजर (ग्रेड A)",
-   "posts": null,
-   "qual": "पदवी",
-   "age": "साधारण 21 ते 30 वर्षे (अधिसूचनेनुसार)",
-   "pay": "",
-   "last": null,
-   "lastText": "अधिसूचना 16 डिसें 2026 पर्यंत आलेली नाही; जाहीर होताच येथे दिली जाईल",
+   "post": "असिस्टंट मॅनेजर (ग्रेड A): RDBS, राजभाषा, प्रोटोकॉल व सुरक्षा",
+   "posts": 158,
+   "qual": "RDBS: किमान 60% गुणांसह पदवी (SC/ST/दिव्यांग 55%) किंवा 55% सह पदव्युत्तर/MBA/PGDM, किंवा CA/CS/ICWA; इतर शाखांसाठी अधिसूचनेनुसार",
+   "age": "RDBS व राजभाषा 21 ते 30 वर्षे; प्रोटोकॉल व सुरक्षा 25 ते 40 वर्षे (माजी सैनिक); नियमानुसार सवलत",
+   "last": "2027-01-11",
+   "lastText": "11 जानेवारी 2027",
    "region": "अखिल भारत",
    "level": "graduate",
-   "official": "https://www.nabard.org",
+   "official": "https://www.nabard.org/careers-notices1.aspx",
    "src": "https://www.pw.live/railway/exams/top-10-upcoming-govt-job-vacancy-in-november-2026",
-   "note": "मागील वर्षीच्या पद्धतीनुसार पूर्व, मुख्य परीक्षा व मुलाखत. पदसंख्या व तारखा अधिकृत अधिसूचनेत जाहीर होतील; nabard.org च्या Careers विभागात पाहा."
+   "note": "पदे: RDBS 150, राजभाषा 4, प्रोटोकॉल व सुरक्षा 4. निवड: पूर्व, मुख्य परीक्षा व मुलाखत. शुल्क: ₹850; SC/ST/दिव्यांग ₹150. सविस्तर अधिसूचना NABARD च्या Careers पानावर येईल; अर्ज करण्यापूर्वी ती पाहा.",
+   "open": "2026-12-23",
+   "apply": "",
+   "applyText": "ऑनलाइन अर्ज 23 डिसेंबरपासून NABARD च्या Careers पानावरून"
   },
   {
    "org": "UPSC",
@@ -212,7 +81,12 @@
    "region": "अखिल भारत",
    "level": "12th",
    "official": "https://upsc.gov.in",
-   "src": "https://news.careers360.com/upsc-exam-calendar-2027-out-upsc-gov-in-cse-ifs-prelims-on-may-23-recruitment-exam-nda-na-cds-ii"
+   "src": "https://news.careers360.com/upsc-exam-calendar-2027-out-upsc-gov-in-cse-ifs-prelims-on-may-23-recruitment-exam-nda-na-cds-ii",
+   "notice": "https://upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf",
+   "notice2": "https://upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf",
+   "notice2Text": "CDS (I) अधिसूचना",
+   "apply": "https://upsconline.nic.in/",
+   "lastText": "22 डिसेंबर 2026 (सायं. 6 पर्यंत)"
   },
   {
    "org": "UPSC",
@@ -225,8 +99,10 @@
    "exam": "2027-05-23",
    "region": "अखिल भारत",
    "level": "graduate",
-   "official": "https://upsc.gov.in",
-   "src": "https://news.careers360.com/upsc-exam-calendar-2027-out-upsc-gov-in-cse-ifs-prelims-on-may-23-recruitment-exam-nda-na-cds-ii"
+   "official": "https://upsc.gov.in/exam-notification/",
+   "src": "https://news.careers360.com/upsc-exam-calendar-2027-out-upsc-gov-in-cse-ifs-prelims-on-may-23-recruitment-exam-nda-na-cds-ii",
+   "apply": "https://upsconline.nic.in/",
+   "applyText": "अधिसूचना 13 जानेवारी 2027 ला येणे अपेक्षित; त्यानंतर अर्ज"
   }
  ],
  "calendar": [
@@ -243,12 +119,14 @@
   {
    "date": "2026-12-14",
    "exam": "UGC NET (14-18 व 21 डिसें)",
-   "org": "NTA"
+   "org": "NTA",
+   "end": "2026-12-21"
   },
   {
    "date": "2026-12-19",
    "exam": "CSIR UGC NET (19, 22 व 27 डिसें)",
-   "org": "NTA"
+   "org": "NTA",
+   "end": "2026-12-27"
   },
   {
    "date": "2027-01-10",
@@ -263,7 +141,8 @@
   {
    "date": "2027-01-20",
    "exam": "JEE Main 2027 सत्र 1 सुरू (20-24 व 28 जाने)",
-   "org": "NTA"
+   "org": "NTA",
+   "end": "2027-01-28"
   },
   {
    "date": "2027-01-24",
@@ -273,7 +152,8 @@
   {
    "date": "2027-01-28",
    "exam": "MAH-MBA/MMS CET पहिली संधी (28-30 जाने)",
-   "org": "CET कक्ष"
+   "org": "CET कक्ष",
+   "end": "2027-01-30"
   },
   {
    "date": "2027-01-31",
@@ -288,7 +168,8 @@
   {
    "date": "2027-02-06",
    "exam": "GATE 2027 (6-7, 13-14, 20-21 फेब्रु)",
-   "org": "IIT मद्रास"
+   "org": "IIT मद्रास",
+   "end": "2027-02-21"
   },
   {
    "date": "2027-02-07",
@@ -298,12 +179,14 @@
   {
    "date": "2027-03-02",
    "exam": "CUET PG 2027 सुरू (2 ते 31 मार्च)",
-   "org": "NTA"
+   "org": "NTA",
+   "end": "2027-03-31"
   },
   {
    "date": "2027-04-08",
    "exam": "MHT-CET PCB पहिली संधी (8-13 एप्रिल)",
-   "org": "CET कक्ष"
+   "org": "CET कक्ष",
+   "end": "2027-04-13"
   },
   {
    "date": "2027-04-11",
@@ -313,7 +196,8 @@
   {
    "date": "2027-04-16",
    "exam": "MHT-CET PCM पहिली संधी (16-26 एप्रिल)",
-   "org": "CET कक्ष"
+   "org": "CET कक्ष",
+   "end": "2027-04-26"
   },
   {
    "date": "2027-05-23",
@@ -323,7 +207,8 @@
   {
    "date": "2027-06-08",
    "exam": "MAH B.Ed. / B.P.Ed. CET (8-10 जून)",
-   "org": "CET कक्ष"
+   "org": "CET कक्ष",
+   "end": "2027-06-10"
   },
   {
    "date": "2027-06-18",

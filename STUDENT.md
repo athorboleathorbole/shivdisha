@@ -1,6 +1,6 @@
 # Student workspace
 
-The current entry point stays closed. Test on an isolated staging Worker using worker.js, with separate Durable Object storage and no production messaging bindings. The production launch is a separate decision. Keep campus.css, campus.js and the versioned service worker in sync when rebuilding index.html.
+The main deployment serves the portal using worker.js. Test on an isolated staging Worker using worker.js, with separate Durable Object storage and no production messaging bindings. Test new features in isolation before release. Keep campus.css, campus.js and the versioned service worker in sync when rebuilding index.html.
 
 ## Optional cloud features
 
@@ -18,7 +18,7 @@ Run node tests/student.mjs from the repo root with Node 24. Test signed out, sig
 
 ## Staging and data checks
 
-Use wrangler.study.jsonc only on an isolated test deployment. It uses worker.js and a separate Durable Object with cron disabled. Restrict access to testers before connecting real accounts. The main wrangler.jsonc still uses closed.js. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET only in the staging environment, with the exact HTTPS callback described above. The optional admin view requires STUDENT_ADMIN_EMAIL. Confirm the account supports @cf/meta/llama-3.3-70b-instruct-fp8-fast and the STUDY_LIMIT binding. A successful mock test is not a live sign-in.
+Use wrangler.study.jsonc only on an isolated test deployment. It uses worker.js and a separate Durable Object with cron disabled. Restrict access to testers before connecting real accounts. The main wrangler.jsonc uses worker.js with the existing production asset routing. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET only in the staging environment, with the exact HTTPS callback described above. The optional admin view requires STUDENT_ADMIN_EMAIL. Confirm the account supports @cf/meta/llama-3.3-70b-instruct-fp8-fast and the STUDY_LIMIT binding. A successful mock test is not a live sign-in.
 
 The English dictionary covers navigation and common controls. Remaining visible text uses the browser Translator API when the Marathi to English model is available. No translation service receives page text. Keep the originals for academic review. Images, PDF contents and unsupported browsers still require separate translation.
 
