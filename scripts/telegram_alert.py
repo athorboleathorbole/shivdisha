@@ -35,7 +35,7 @@ def build(today):
             opened.append(f"• {j['org']}: {j['post']} (शेवटची तारीख {j.get('last') or 'जाहीर व्हायची'})\n  {j['official']}")
     if not closing and not opened:
         return None
-    parts = [f"📢 विद्यार्थी दिशा: भरती अलर्ट ({today.strftime('%d-%m-%Y')})"]
+    parts = [f"📢 शिवदिशा: भरती अलर्ट ({today.strftime('%d-%m-%Y')})"]
     if opened:
         parts += ["", "🆕 नवीन अर्ज सुरू:"] + opened
     if closing:

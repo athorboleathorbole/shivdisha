@@ -16,7 +16,7 @@ const doc = `<!doctype html><html lang="mr"><head><meta charset="utf-8">
 .toc{columns:2;list-style:none;padding:0;margin:8px 0 0}.toc li{margin:0 0 3px}.toc span{color:#888}
 h2{font-size:13pt;color:#fff;background:#e8590c;padding:3px 10px;border-radius:4px;margin:14px 0 6px;break-after:avoid}
 ol{margin:0;padding-left:28px}li{margin:0 0 6px;break-inside:avoid}</style></head><body>
-<div class="cov"><h1>चालू घडामोडी ${yr}: विषयवार वार्षिक संकलन</h1><p>विद्यार्थी दिशा पोर्टल · स्पर्धा परीक्षांसाठी · एकूण ${n} नोंदी · ${cats.length} विषय · अद्ययावत: ${esc(g.asOf || '')}</p>
+<div class="cov"><h1>चालू घडामोडी ${yr}: विषयवार वार्षिक संकलन</h1><p>शिवदिशा पोर्टल · स्पर्धा परीक्षांसाठी · एकूण ${n} नोंदी · ${cats.length} विषय · अद्ययावत: ${esc(g.asOf || '')}</p>
 <ul class="toc">${toc}</ul></div>${body}</body></html>`;
 (async () => {
   fs.mkdirSync(D + 'pdf', { recursive: true });

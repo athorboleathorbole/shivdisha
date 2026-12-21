@@ -34,12 +34,12 @@ def clip(t, n):
 PAGES = []  # (path, title, lastmod)
 
 CSS = """*{box-sizing:border-box}body{margin:0;font-family:Mukta,'Noto Sans Devanagari',system-ui,sans-serif;background:#fff8f1;color:#2a1709;line-height:1.6}
-header{background:linear-gradient(90deg,#d9600c,#f08a24);color:#fff;padding:10px 16px}header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem;display:inline-flex;gap:8px;align-items:center}
+header{background:linear-gradient(90deg,#c2500a,#e0731a);color:#fff;padding:10px 16px}header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem;display:inline-flex;gap:8px;align-items:center}
 header img{width:34px;height:34px;background:#fff;border-radius:50%}main{max-width:900px;margin:0 auto;padding:16px}h1{font-size:1.6rem;line-height:1.3;margin:.4em 0}h2{font-size:1.2rem;margin-top:1.4em;border-bottom:2px solid #f3d2b4}
-.cta{display:inline-block;background:#d9600c;color:#fff;padding:9px 16px;border-radius:10px;text-decoration:none;font-weight:700;margin:8px 0}.sub{color:#6b4a32}
-table{border-collapse:collapse;width:100%;background:#fff;font-size:.95rem}td,th{border:1px solid #f0d9c4;padding:6px 8px;text-align:left;vertical-align:top}th{background:#fde9d6}
-.card{background:#fff;border:1px solid #f0d9c4;border-radius:12px;padding:10px 14px;margin:10px 0}.card h3{margin:.2em 0;font-size:1.05rem}.k{color:#a4501a;font-size:.9rem}
-ol li,ul li{margin:.35em 0}nav.more{margin-top:28px;font-size:.95rem}nav.more a{display:inline-block;margin:3px 8px 3px 0;color:#a4501a}footer{text-align:center;color:#6b4a32;font-size:.85rem;padding:20px}
+.cta{display:inline-block;background:#c2500a;color:#fff;padding:9px 16px;border-radius:10px;text-decoration:none;font-weight:700;margin:8px 0}.sub{color:#6e5643}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:.95rem}td,th{border:1px solid #f1dcc6;padding:6px 8px;text-align:left;vertical-align:top}th{background:#fde9d6}
+.card{background:#fff;border:1px solid #f1dcc6;border-radius:12px;padding:10px 14px;margin:10px 0}.card h3{margin:.2em 0;font-size:1.05rem}.k{color:#a4501a;font-size:.9rem}
+ol li,ul li{margin:.35em 0}nav.more{margin-top:28px;font-size:.95rem}nav.more a{display:inline-block;margin:3px 8px 3px 0;color:#a4501a}footer{text-align:center;color:#6e5643;font-size:.85rem;padding:20px}
 .ans{color:#1d6b2f;font-size:.92rem}"""
 
 
@@ -55,7 +55,7 @@ def page(path, title, desc, body, crumbs, app_hash, app_label, ld_extra=None):
 <html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="शिवदिशा"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/shivdisha-banner.jpg"><meta property="og:locale" content="mr_IN">
-<meta name="theme-color" content="#d9600c"><link rel="icon" href="/assets/shivdisha-logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#c2500a"><link rel="icon" href="/assets/shivdisha-logo.svg" type="image/svg+xml">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>{CSS}</style></head>
 <body><header><a href="/"><img src="/assets/shivdisha-logo.svg" alt="">शिवदिशा</a></header>
@@ -88,7 +88,7 @@ p = load("portal.json")
 jobs = sorted([j for j in p.get("jobs", []) if not j.get("last") or j["last"] >= TODAY], key=lambda j: j.get("last") or "9999")
 body = f"<p class='sub'>महाराष्ट्र व केंद्र सरकारच्या सध्या अर्ज सुरू असलेल्या भरती जाहिराती: पात्रता, वयोमर्यादा, जागा आणि शेवटची तारीख. एकूण {len(jobs)} भरती.</p>"
 for j in jobs:
-    body += f"<div class='card'><span class='k'>{E(j.get('org'))} · {E(j.get('region'))}</span><h3>{E(j.get('post'))}</h3><p>{'जागा: <b>' + E(j['posts']) + '</b> · ' if j.get('posts') else ''}पात्रता: {E(j.get('qual'))}</p><p>वयोमर्यादा: {E(j.get('age'))}</p><p>शेवटची तारीख: <b>{E(j.get('lastText') or mdate(j.get('last')))}</b>{' · <a href=\"' + E(j['official']) + '\" rel=\"noopener\">अधिकृत संकेतस्थळ</a>' if j.get('official') else ''}</p>{'<p class=sub>' + E(j['note']) + '</p>' if j.get('note') else ''}</div>"
+    body += f"<div class='card'><span class='k'>{E(j.get('org'))} · {E(j.get('region'))}</span><h3>{E(j.get('post'))}</h3><p>{'जागा: <b>' + E(j['posts']) + '</b> · ' if j.get('posts') else ''}पात्रता: {E(j.get('qual'))}</p><p>वयोमर्यादा: {E(j.get('age'))}</p><p>शेवटची तारीख: <b>{E(j.get('lastText') or mdate(j.get('last')))}</b></p><p>{' · '.join(x for x in [('<a href=\"' + E(j['apply']) + '\" rel=\"noopener\"><b>थेट अर्ज करा</b></a>') if j.get('apply') else '', ('<a href=\"' + E(j['notice']) + '\" rel=\"noopener\">अधिकृत जाहिरात</a>') if j.get('notice') else '', ('<a href=\"' + E(j['official']) + '\" rel=\"noopener\">अधिकृत संकेतस्थळ</a>') if j.get('official') else '', E(j['applyText']) if j.get('applyText') and not j.get('apply') else ''] if x)}</p>{'<p class=sub>' + E(j['note']) + '</p>' if j.get('note') else ''}</div>"
 page("bharti/", f"नवीन सरकारी भरती {today.year}: महाराष्ट्र व केंद्र | शिवदिशा",
      f"{mdate(TODAY)} पर्यंतच्या नवीन सरकारी नोकरी भरती {today.year}: " + ", ".join(dict.fromkeys(j['org'] for j in jobs[:6])) + " इत्यादी. पात्रता, वय व शेवटची तारीख मराठीत.",
      body, [("नवीन भरती", "bharti/")], "bharti", "सर्व भरती व माझ्यासाठी नोकऱ्या पाहा")

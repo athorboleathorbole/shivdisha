@@ -27,7 +27,7 @@ const html = (m) => {
 h1{color:#c2410c}h2{font-size:13pt;color:#fff;background:#e8590c;padding:3px 10px;border-radius:4px;margin:14px 0 6px;break-after:avoid}
 ol{margin:0;padding-left:28px}li{margin:0 0 6px;break-inside:avoid}.pb{break-before:page}.o{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;color:#333}
 .key{line-height:2;word-spacing:2px}</style></head><body>
-<div class="cov"><h1>दैनंदिन चालू घडामोडी – ${title}</h1><p>विद्यार्थी दिशा पोर्टल · स्पर्धा परीक्षांसाठी मासिक संकलन · एकूण ${its.length} नोंदी${qs.length ? ', ' + qs.length + ' सराव प्रश्न' : ''}</p></div>${body}${quiz}</body></html>` };
+<div class="cov"><h1>दैनंदिन चालू घडामोडी – ${title}</h1><p>शिवदिशा पोर्टल · स्पर्धा परीक्षांसाठी मासिक संकलन · एकूण ${its.length} नोंदी${qs.length ? ', ' + qs.length + ' सराव प्रश्न' : ''}</p></div>${body}${quiz}</body></html>` };
 };
 (async () => {
   fs.mkdirSync(D + 'pdf', { recursive: true });
