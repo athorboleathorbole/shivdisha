@@ -1147,6 +1147,16 @@ html.lite .tiles .tile:hover, html.lite
 :root[data-theme="dark"] [style*="background:#fff"], :root[data-theme="dark"] [style*="background: #fff"] { background: var(--card) !important; color: var(--ink) !important; }
 :root[data-theme="dark"] [style*="background:#ecfdf5"], :root[data-theme="dark"] [style*="background:#fff7ed"], :root[data-theme="dark"] [style*="background: #fff7ed"], :root[data-theme="dark"] [style*="background:#f0fdf4"] { background: var(--card) !important; color: var(--ink) !important; }
 @media (max-width: 560px) { .hm-hero { padding: 18px 16px 16px; } .hm-pills { gap: 6px; } .hm-pill { font-size: .82rem; padding: 6px 10px; min-height: 36px; } }
+/* iPhone ॲप-इन्स्टॉल मार्गदर्शक */
+#ios-guide { position: fixed; inset: 0; z-index: 120; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; padding: 12px 12px calc(70px + env(safe-area-inset-bottom, 0px)); }
+#ios-guide .ig-box { position: relative; background: var(--card); color: var(--ink); border-radius: 16px; padding: 16px 16px 12px; max-width: 460px; width: 100%; max-height: 80vh; overflow: auto; }
+#ios-guide h3 { margin: 0 0 8px; font-size: 1.1rem; }
+#ios-guide ol { margin: 0 0 10px; padding-left: 1.3em; }
+#ios-guide li { margin: 0 0 8px; line-height: 1.55; }
+#ios-guide .x { position: absolute; right: 8px; top: 6px; border: 0; background: none; font-size: 1.2rem; color: var(--muted); cursor: pointer; padding: 4px 8px; }
+#ios-guide .ig-note { font-size: .82rem; color: var(--muted); margin: 8px 0 0; }
+#ios-guide .ig-arrow { position: fixed; left: 50%; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); font-size: 2.2rem; animation: igb 1s ease-in-out infinite alternate; }
+@keyframes igb { from { transform: translate(-50%, 0); } to { transform: translate(-50%, 10px); } }
 </style>
 </head>
 <body>
@@ -7464,6 +7474,17 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
     a.innerHTML = `<span class="ti" aria-hidden="true">${esc(ico || "📘")}</span><span class="tt">${a.innerHTML}</span>`;
   });
 
+  // Ajit: मागील ७ दिवसांत विद्यार्थ्यांनी जास्त वापरलेले विभाग वर (सर्व विद्यार्थ्यांचा एकत्रित, नावाशिवाय आकडा)
+  function orderTiles(secs) {
+    const box = $("tiles"); if (!box || !secs || !secs.length) return;
+    const rank = new Map(secs.map((x, i) => [x.x, i])), tiles = [...box.children], orig = new Map(tiles.map((t, i) => [t, i]));
+    const key = (t) => { const r = rank.get((t.getAttribute("href") || "").slice(1)); return r == null ? 1e6 + orig.get(t) : r; };
+    tiles.sort((a, b) => key(a) - key(b)).forEach((t) => box.appendChild(t));
+    const h = box.previousElementSibling; if (h && h.tagName === "H3" && !h.querySelector(".pop-n")) h.insertAdjacentHTML("beforeend", ` <small class="pop-n" style="font-weight:400;color:var(--muted);font-size:.8rem">${T("(मागील ७ दिवसांत विद्यार्थ्यांनी जास्त वापरलेले आधी)", "(most used by students in the last 7 days first)")}</small>`);
+  }
+  orderTiles(LSJ("sd-pop", null));
+  if (HASAPI) fetch("/api/popular", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).then((d) => { if (d && d.secs && d.secs.length) { try { localStorage.setItem("sd-pop", JSON.stringify(d.secs)); } catch (e) {} orderTiles(d.secs); } }).catch(() => {});
+
   /* ---------- ॲप इन्स्टॉल + सूचना ---------- */
   let instEvt = null;
   window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); instEvt = e; drawTools(); });
@@ -7485,7 +7506,7 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
     if (!standalone() && S.get("sd-inst-x") !== "1" && (instEvt || ios)) {
       h += `<div class="hm-tool" id="hm-inst"><button type="button" class="x" data-act="inst-x" aria-label="${T("बंद करा", "Close")}">✕</button><h3>📲 ${T("शिवदिशा ॲप फोनवर", "Get the Shivdisha app")}</h3>
         <p>${T("होम स्क्रीनवरून एका टॅपमध्ये उघडा; इंटरनेट नसतानाही पाहिलेली माहिती दिसते. Play Store ची गरज नाही.", "Open with one tap from your home screen; pages you have seen work offline. No Play Store needed.")}</p>
-        ${instEvt ? `<button type="button" class="btn primary" data-act="inst">${T("📲 ॲप इन्स्टॉल करा", "📲 Install app")}</button>` : `<p style="margin:0">${T("iPhone/iPad: Safari मध्ये खालचे <b>Share ⬆️</b> बटण → <b>Add to Home Screen</b>.", "iPhone/iPad: in Safari tap <b>Share ⬆️</b> → <b>Add to Home Screen</b>.")}</p>`}</div>`;
+        ${instEvt ? `<button type="button" class="btn primary" data-act="inst">${T("📲 ॲप इन्स्टॉल करा", "📲 Install app")}</button>` : `<button type="button" class="btn primary" data-act="ios-guide">${T("📲 ॲप इन्स्टॉल करा", "📲 Install app")}</button>`}</div>`;
     }
     if (HASAPI) {
       const tp = topics(), on = !!SUB && "Notification" in window && Notification.permission === "granted";
@@ -7500,10 +7521,36 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
     }
     box.innerHTML = h; box.hidden = !h;
   }
+
+  // iPhone/iPad वर ब्राउझर स्वतः इन्स्टॉल करू देत नाही: Safari → Share → Add to Home Screen हे टप्पे मोठ्या चित्रासह
+  function iosGuide() {
+    const ua = navigator.userAgent, inApp = /FBAN|FBAV|Instagram|Line\/|WhatsApp|Snapchat|GSA\//.test(ua), chrome = /CriOS/.test(ua), safari = !inApp && !chrome && !/FxiOS|EdgiOS/.test(ua);
+    const url = "https://shivdisha.in/";
+    const steps = !safari ? [
+      T(`हे पान सध्या ${inApp ? "WhatsApp/Facebook सारख्या ॲपच्या आत" : "Safari शिवाय दुसऱ्या ब्राउझरमध्ये"} उघडले आहे. iPhone वर ॲप फक्त <b>Safari</b> मधूनच जोडता येते.`, `This page is open ${inApp ? "inside another app (WhatsApp/Facebook)" : "in a browser other than Safari"}. On iPhone the app can only be added from <b>Safari</b>.`),
+      T("खालचे बटण दाबून लिंक कॉपी करा, <b>Safari</b> उघडा, वर पत्त्याच्या जागी लिंक पेस्ट करून उघडा.", "Copy the link below, open <b>Safari</b>, paste it in the address bar and open it."),
+      T("मग Safari मध्ये पुन्हा \"📲 ॲप इन्स्टॉल करा\" दाबा.", "Then tap \"📲 Install app\" again in Safari.")]
+    : [
+      T("Safari च्या खालच्या पट्टीतील <b>Share</b> बटण <span style=\"font-size:1.3em\">⬆️</span> दाबा (चौकोनातून वर जाणारा बाण). खालची पट्टी दिसत नसल्यास पान थोडे वर-खाली सरकवा.", "Tap the <b>Share</b> button <span style=\"font-size:1.3em\">⬆️</span> in Safari's bottom bar (square with an up arrow)."),
+      T("उघडलेल्या यादीत खाली सरकवा आणि <b>Add to Home Screen ➕</b> (होम स्क्रीनवर जोडा) दाबा.", "Scroll the list and tap <b>Add to Home Screen ➕</b>."),
+      T("वर उजवीकडे <b>Add</b> दाबा. आता होम स्क्रीनवर <b>शिवदिशा</b> चिन्ह दिसेल; तिथूनच ॲप उघडा.", "Tap <b>Add</b> at the top right. The <b>Shivdisha</b> icon appears on your home screen; open the app from there.")];
+    const o = document.createElement("div"); o.id = "ios-guide"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true");
+    o.innerHTML = `<div class="ig-box"><button type="button" class="x" aria-label="${T("बंद करा", "Close")}">✕</button><h3>📲 ${T("iPhone वर शिवदिशा ॲप", "Shivdisha app on iPhone")}</h3>
+      <ol>${steps.map((t) => `<li>${t}</li>`).join("")}</ol>
+      ${!safari ? `<button type="button" class="btn primary" data-copy>${T("🔗 लिंक कॉपी करा", "🔗 Copy link")}</button> <span class="ig-msg"></span>` : ""}
+      <p class="ig-note">${T("Apple च्या नियमानुसार iPhone वर ॲप एका बटणाने आपोआप इन्स्टॉल होत नाही; वरील टप्पे एकदाच करायचे आहेत.", "Apple does not allow one-tap install on iPhone; you only need to do these steps once.")}</p></div>
+      ${safari ? `<div class="ig-arrow" aria-hidden="true">⬇️</div>` : ""}`;
+    o.addEventListener("click", async (e) => {
+      if (e.target === o || e.target.closest(".x")) { o.remove(); return; }
+      if (e.target.closest("[data-copy]")) { let ok = false; try { await navigator.clipboard.writeText(url); ok = true; } catch (x) {} o.querySelector(".ig-msg").textContent = ok ? T("✅ कॉपी झाली", "✅ Copied") : url; }
+    });
+    document.body.appendChild(o);
+  }
   document.addEventListener("click", async (e) => {
     const b = e.target.closest("#hm-tools [data-act]"); if (!b) return;
     const act = b.dataset.act;
     if (act === "inst-x") { S.set("sd-inst-x", "1"); drawTools(); return; }
+    if (act === "ios-guide") { iosGuide(); return; }
     if (act === "inst" && instEvt) { instEvt.prompt(); try { await instEvt.userChoice; } catch (x) {} instEvt = null; drawTools(); return; }
     const tp = [...document.querySelectorAll("#hm-push [data-tp]")].filter((c) => c.checked).map((c) => c.dataset.tp).join("");
     try {

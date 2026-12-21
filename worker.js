@@ -332,6 +332,13 @@ export class Hub extends DurableObject {
         this.sql.exec("DELETE FROM sess WHERE sub=?", w.sub); this.sql.exec("DELETE FROM users WHERE sub=?", w.sub);
         return J({ ok: true });
       }
+      if (p === "/api/popular") { // मागील ७ दिवसांत सर्वाधिक विद्यार्थ्यांनी उघडलेले विभाग (फक्त विभाग व संख्या; होमपेजवरील टाइल्सचा क्रम)
+        const c = JSON.parse(this.kget("popular") || "null");
+        if (c && c.exp > Date.now()) return J(c.d);
+        const from = istDate(Date.now() - 6 * 864e5);
+        let secs = []; try { secs = this.sql.exec("SELECT x, COUNT(DISTINCT id) AS s FROM ev WHERE k='s' AND day>=? GROUP BY x ORDER BY s DESC LIMIT 80", from).toArray(); } catch (e) {}
+        const d = { from, secs }; this.kset("popular", JSON.stringify({ exp: Date.now() + 3600e3, d })); return J(d);
+      }
       if (p === "/api/ping" || p === "/api/ev" || p === "/api/rep") return m === "POST" ? await this.track(p, req) : J({ ok: false }, 405);
       if (p.startsWith("/api/admin/")) return await this.admin(p, m, u, req);
       if (p === "/hidden") return J(this.hidden());
