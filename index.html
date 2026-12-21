@@ -1158,6 +1158,15 @@ html.lite .tiles .tile:hover, html.lite
 #ios-guide .ig-arrow { position: fixed; left: 50%; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); font-size: 2.2rem; animation: igb 1s ease-in-out infinite alternate; }
 @keyframes igb { from { transform: translate(-50%, 0); } to { transform: translate(-50%, 10px); } }
 </style>
+<style>
+.portal-share{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px;margin:12px 0;border:1px solid var(--line);background:var(--card);border-radius:14px}
+.portal-share strong{margin-right:auto}
+.portal-share a{padding:10px 16px;border-radius:10px;font-weight:700;color:white;background:#096b43;text-decoration:none;text-align:center;min-height:44px;box-sizing:border-box}
+.portal-share a+a{background:#08669c}
+.portal-share a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+html.en .ps-mr,html:not(.en) .ps-en{display:none}
+@media(max-width:580px){.portal-share strong{width:100%}.portal-share a{flex:1;padding-inline:6px}}
+</style>
 </head>
 <body>
 
@@ -1674,6 +1683,16 @@ html.lite .tiles .tile:hover, html.lite
       <label for="hs-q" class="sub" style="margin:0 0 6px;display:block">संपूर्ण पोर्टलमध्ये मराठी किंवा इंग्रजीत शोधा: चालू घडामोडी, सामान्य ज्ञान, राज्यघटना, महाराष्ट्र विशेष, मागील प्रश्नपत्रिका, पोलीस भरती, नोकऱ्या, योजना…</label>
       <input id="hs-q" type="search" placeholder="मराठी किंवा English: उदा. रेपो दर, Koyna dam, article 21, scholarship" aria-label="संपूर्ण पोर्टलमध्ये शोधा" autocomplete="off">
       <p class="sub" id="hs-count" style="margin:6px 0 0"></p>
+    </div>
+    <div class="portal-share ps-mr" lang="mr">
+      <strong>शिवदिशा पोर्टल शेअर करा</strong>
+      <a href="https://wa.me/?text=%E0%A4%B6%E0%A4%BF%E0%A4%B5%E0%A4%A6%E0%A4%BF%E0%A4%B6%E0%A4%BE%20%7C%20%E0%A4%AE%E0%A4%B0%E0%A4%BE%E0%A4%A0%E0%A5%80%E0%A4%A4%E0%A5%82%E0%A4%A8%20%E0%A4%B8%E0%A5%8D%E0%A4%AA%E0%A4%B0%E0%A5%8D%E0%A4%A7%E0%A4%BE%20%E0%A4%AA%E0%A4%B0%E0%A5%80%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%E0%A4%82%E0%A4%9A%E0%A5%80%20%E0%A4%AE%E0%A5%8B%E0%A4%AB%E0%A4%A4%20%E0%A4%A4%E0%A4%AF%E0%A4%BE%E0%A4%B0%E0%A5%80%0A%E0%A4%B8%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%AD%E0%A4%B0%E0%A4%A4%E0%A5%80%2C%20%E0%A4%9A%E0%A4%BE%E0%A4%B2%E0%A5%82%20%E0%A4%98%E0%A4%A1%E0%A4%BE%E0%A4%AE%E0%A5%8B%E0%A4%A1%E0%A5%80%2C%20%E0%A4%AE%E0%A4%BE%E0%A4%97%E0%A5%80%E0%A4%B2%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B6%E0%A5%8D%E0%A4%A8%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%95%E0%A4%BE%20%E0%A4%86%E0%A4%A3%E0%A4%BF%20%E0%A4%B8%E0%A4%B0%E0%A4%BE%E0%A4%B5%20%E0%A4%9A%E0%A4%BE%E0%A4%9A%E0%A4%A3%E0%A5%8D%E0%A4%AF%E0%A4%BE%20%E0%A4%8F%E0%A4%95%E0%A4%BE%E0%A4%9A%20%E0%A4%A0%E0%A4%BF%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%80.%0Ahttps%3A%2F%2Fshivdisha.in%2F" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+      <a href="https://t.me/share/url?url=https%3A%2F%2Fshivdisha.in%2F&amp;text=%E0%A4%B6%E0%A4%BF%E0%A4%B5%E0%A4%A6%E0%A4%BF%E0%A4%B6%E0%A4%BE%20%7C%20%E0%A4%AE%E0%A4%B0%E0%A4%BE%E0%A4%A0%E0%A5%80%E0%A4%A4%E0%A5%82%E0%A4%A8%20%E0%A4%B8%E0%A5%8D%E0%A4%AA%E0%A4%B0%E0%A5%8D%E0%A4%A7%E0%A4%BE%20%E0%A4%AA%E0%A4%B0%E0%A5%80%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%E0%A4%82%E0%A4%9A%E0%A5%80%20%E0%A4%AE%E0%A5%8B%E0%A4%AB%E0%A4%A4%20%E0%A4%A4%E0%A4%AF%E0%A4%BE%E0%A4%B0%E0%A5%80%0A%E0%A4%B8%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%AD%E0%A4%B0%E0%A4%A4%E0%A5%80%2C%20%E0%A4%9A%E0%A4%BE%E0%A4%B2%E0%A5%82%20%E0%A4%98%E0%A4%A1%E0%A4%BE%E0%A4%AE%E0%A5%8B%E0%A4%A1%E0%A5%80%2C%20%E0%A4%AE%E0%A4%BE%E0%A4%97%E0%A5%80%E0%A4%B2%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B6%E0%A5%8D%E0%A4%A8%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%95%E0%A4%BE%20%E0%A4%86%E0%A4%A3%E0%A4%BF%20%E0%A4%B8%E0%A4%B0%E0%A4%BE%E0%A4%B5%20%E0%A4%9A%E0%A4%BE%E0%A4%9A%E0%A4%A3%E0%A5%8D%E0%A4%AF%E0%A4%BE%20%E0%A4%8F%E0%A4%95%E0%A4%BE%E0%A4%9A%20%E0%A4%A0%E0%A4%BF%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%80." target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+    </div>
+    <div class="portal-share ps-en" lang="en">
+      <strong>Share Shivdisha</strong>
+      <a href="https://wa.me/?text=Shivdisha%20%7C%20Free%20exam%20preparation%20in%20Marathi%0AExplore%20government%20jobs%2C%20current%20affairs%2C%20past%20papers%20and%20practice%20tests.%0Ahttps%3A%2F%2Fshivdisha.in%2F" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+      <a href="https://t.me/share/url?url=https%3A%2F%2Fshivdisha.in%2F&amp;text=Shivdisha%20%7C%20Free%20exam%20preparation%20in%20Marathi%0AExplore%20government%20jobs%2C%20current%20affairs%2C%20past%20papers%20and%20practice%20tests." target="_blank" rel="noopener noreferrer">Telegram ↗</a>
     </div>
     <div id="hs-out"></div>
     <div id="home-tiles">
