@@ -1,0 +1,40 @@
+import {DatabaseSync} from 'node:sqlite';
+import {student} from '../student-api.js';
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const db=new DatabaseSync(':memory:');
+db.exec(readFileSync('worker.js','utf8').split('this.sql.exec(`')[1].split('`')[0]);
+const sql={exec:(s,...a)=>({toArray:()=>db.prepare(s).all(...a)})};
+const env={ASSETS:{fetch:async()=>new Response(readFileSync('data/quiz.json'))},STUDENT_ADMIN_EMAIL:'a@example.org'};
+const origin='https://example.org';
+const api=async(op,data,key='a')=>student(new Request(origin+'/api/student/'+op,{method:'POST',headers:{origin,cookie:'__Host-session='+key},body:JSON.stringify(data)}),env,sql);
+assert.equal((await api('admin',{})).status,401);
+for(const k of ['a','b'])sql.exec('INSERT INTO student_sessions VALUES(?,?,?,?)',k,k,k+'@example.org',Date.now()+60000).toArray();
+assert.equal((await api('admin',{},'b')).status,404);
+const {code}=await (await api('room',{create:true,nick:'Host'})).json();
+await api('room',{code,nick:'Guest'},'b');
+const room=await (await api('room',{code,start:true})).json();
+assert.equal(room.players.length,2);assert.equal(room.index,0);assert.equal(room.question.a,undefined);
+assert.equal((await (await api('room',{code,index:0,choice:0})).json()).answered,true);
+await api('report',{note:'test'});await api('activity',{exam:'math',district:'test'});
+const stats=await(await api('admin',{})).json();assert.equal(stats.stats.tests,1);assert.equal(stats.issues.length,1);
+await api('logout',{});assert.equal((await api('room',{code})).status,401);
+console.log('SQL and routes passed');
+import {cutoffs} from '../history.js';
+for(const x of cutoffs){assert.equal(x.scores.flat().length,27);assert(x.scores.flat().every(Number.isFinite))}
+env.AI={run:async(model,opts)=>{assert.match(model,/llama-3.3/);assert.match(opts.messages[0].content,/English/);return {response:'test reply'}}};
+env.STUDY_LIMIT={limit:async()=>({success:true})};
+assert.equal((await(await api('ask',{question:'Help with maths',language:'en'},'b')).json()).answer,'test reply');
+env.GOOGLE_CLIENT_ID='mock-id';env.GOOGLE_CLIENT_SECRET='mock-only';
+const login=await student(new Request(origin+'/api/student/login'),env,sql);
+const u=new URL(login.headers.get('location'));
+assert.equal(u.searchParams.get('redirect_uri'),origin+'/api/student/callback');
+const state=u.searchParams.get('state');
+const realFetch=globalThis.fetch;
+try{
+ globalThis.fetch=async url=>url.includes('oauth2.googleapis')?Response.json({access_token:'test-only'}):Response.json({email_verified:true,sub:'student-1',email:'student@example.org'});
+ const r=await student(new Request(origin+'/api/student/callback?code=test&state='+state,{headers:{cookie:'__Host-state='+state}}),env,sql);
+ assert.equal(r.headers.get('location'),'/#campus');
+ assert.ok(r.headers.get('set-cookie').includes('__Host-session='));
+}finally{globalThis.fetch=realFetch}
+console.log('Mock OAuth and AI passed');

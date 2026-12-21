@@ -1,7 +1,7 @@
 // शिवदिशा पोर्टल: ऑफलाइन वापरासाठी service worker.
 // पेज व चित्रे: आधी cache मधून; data/*.json: आधी इंटरनेटवरून, नसल्यास शेवटची सेव्ह केलेली प्रत.
-const CACHE = "vidyarthi-disha-v185";
-const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png",
+const CACHE = "vidyarthi-disha-v186-study";
+const SHELL = ["./", "campus.js", "campus.css", "history.js", "english.js", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png",
   "data/portal.json", "data/guide.json", "data/feeds.json", "data/youtube.json", "data/quiz.json", "data/districts.json", "data/exams.json", "data/extras.json", "data/gk.json", "data/chalu2026.json", "data/bharti_ol.json", "data/rajya_ol.json", "data/dainik.json", "data/dainik_recent.json", "data/police_ol.json", "data/police_pyq.json", "data/vishay_pyq.json", "data/dainik_quiz.json", "data/uttar.json"];
 
 self.addEventListener("install", (e) => {
@@ -22,7 +22,7 @@ self.addEventListener("fetch", (e) => {
   if (isData || req.mode === "navigate") {
     const key = isData ? url.origin + url.pathname : req;
     e.respondWith(fetch(isData ? new Request(req, { cache: "no-cache" }) : req).then((r) => { if (r.ok) { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(key, copy)); } return r; })
-      .catch(() => caches.match(key, { ignoreSearch: true }).then((m) => m || caches.match("index.html"))));
+      .catch(() => caches.match(key, { ignoreSearch: true }).then((m) => m || (isData ? Response.error() : caches.match("index.html")))));
     return;
   }
   e.respondWith(caches.match(req).then((m) => m || fetch(req).then((r) => { if (r.ok || r.type === "opaque") { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return r; })));
