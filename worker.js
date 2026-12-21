@@ -36,6 +36,7 @@ export class Hub extends DurableObject {
       CREATE TABLE IF NOT EXISTS ev (day TEXT, id TEXT, k TEXT, x TEXT, n INTEGER, PRIMARY KEY (day, id, k, x));
       CREATE TABLE IF NOT EXISTS ipd (day TEXT, ip TEXT, kind TEXT, n INTEGER, PRIMARY KEY (day, ip, kind));
       CREATE TABLE IF NOT EXISTS rep (qh TEXT PRIMARY KEY, q TEXT, o TEXT, sec TEXT, n INTEGER, why TEXT, notes TEXT, first INTEGER, last INTEGER, st TEXT);`);
+    try { this.sql.exec("ALTER TABLE subs ADD COLUMN topics TEXT"); } catch (e) {} // j = नवीन भरती, d = रोजच्या चालू घडामोडी
   }
   kget(k) { const r = this.sql.exec("SELECT v FROM kv WHERE k=?", k).toArray()[0]; return r ? r.v : null; }
   kset(k, v) { this.sql.exec("INSERT OR REPLACE INTO kv (k, v) VALUES (?, ?)", k, v); }
@@ -339,7 +340,9 @@ export class Hub extends DurableObject {
         const b = await req.json(); const s = b.sub || {};
         if (!s.endpoint || !/^https:\/\//.test(s.endpoint) || !s.keys || JSON.stringify(s).length > 2000) return J({ ok: false }, 400);
         const edu = Math.min(3, Math.max(1, +b.edu || 1)), dist = String(b.dist || "").slice(0, 40);
-        this.sql.exec("INSERT OR REPLACE INTO subs (ep, sub, edu, dist, ts, pending) VALUES (?, ?, ?, ?, ?, NULL)", s.endpoint, JSON.stringify(s), edu, dist, Date.now());
+        const old = this.sql.exec("SELECT topics FROM subs WHERE ep=?", s.endpoint).toArray()[0];
+        const topics = b.topics != null ? String(b.topics).replace(/[^jd]/g, "").slice(0, 2) || "j" : (old && old.topics) || "j";
+        this.sql.exec("INSERT OR REPLACE INTO subs (ep, sub, edu, dist, ts, pending, topics) VALUES (?, ?, ?, ?, ?, NULL, ?)", s.endpoint, JSON.stringify(s), edu, dist, Date.now(), topics);
         return J({ ok: true });
       }
       if (p === "/api/unsub" && m === "POST") { const b = await req.json(); this.sql.exec("DELETE FROM subs WHERE ep=?", String(b.endpoint || "")); return J({ ok: true }); }
@@ -403,7 +406,7 @@ export class Hub extends DurableObject {
         const fresh = jobs.filter((j) => !seen.includes(jobKey(j)));
         out.newJobs = fresh.length; let sent = 0;
         if (fresh.length) {
-          for (const s of this.sql.exec("SELECT ep, edu, dist FROM subs").toArray()) {
+          for (const s of this.sql.exec("SELECT ep, edu, dist FROM subs WHERE topics IS NULL OR topics LIKE '%j%'").toArray()) {
             const mine = fresh.filter((j) => (LV[j.level] || 1) <= s.edu && (!s.dist || /अखिल भारत|महाराष्ट्र|राज्य/.test(j.region || "") || (j.region || "").includes(s.dist)));
             if (!mine.length) continue;
             const msg = { title: mine.length === 1 ? "नवीन भरती: " + mine[0].org : `तुमच्यासाठी ${mine.length} नवीन भरती`, body: mine.slice(0, 3).map((j) => `${j.org}: ${j.post}`.slice(0, 90)).join("\n"), url: "/#majhyanokrya" };
@@ -415,6 +418,23 @@ export class Hub extends DurableObject {
       }
       this.kset("seenJobs", JSON.stringify([...new Set([...(seen || []), ...keys])].slice(-500)));
     } catch (e) { out.jobsErr = String(e.message || e); }
+    // --- रोज सकाळी: आजच्या चालू घडामोडी व चाचणीची सूचना (topics मध्ये d) ---
+    try {
+      const today = istDate();
+      if (this.kget("dailyPush") !== today) {
+        const g = await this.asset(origin, "/data/dainik_recent.json");
+        if (g.asOf === today) {
+          const all = (g.categories || []).flatMap((c) => c.items || []).filter((x) => x[2]), top = all.map((x) => x[2]).sort().pop();
+          const n = all.filter((x) => x[2] === top).length; let sent = 0;
+          const msg = JSON.stringify({ title: "आजच्या चालू घडामोडी", body: `${n} नवीन घडामोडी वाचा आणि आजची सराव चाचणी सोडवा.`, url: "/#dainik", tag: "shivdisha-daily" });
+          for (const s of this.sql.exec("SELECT ep FROM subs WHERE topics LIKE '%d%' AND pending IS NULL").toArray()) {
+            this.sql.exec("UPDATE subs SET pending=? WHERE ep=?", msg, s.ep);
+            try { await this.push(s.ep); sent++; } catch (e) {}
+          }
+          this.kset("dailyPush", today); out.dailyPushed = sent;
+        }
+      }
+    } catch (e) { out.dailyErr = String(e.message || e); }
     // --- Telegram ---
     try {
       if (this.env.TG_TOKEN && this.env.TG_CHAT) {
