@@ -1,3 +1,4 @@
+import {student} from "./student-api.js";
 // शिवदिशा: Cloudflare Worker (फक्त /api/* आणि रोजचा cron). बाकी सर्व पाने static assets मधून थेट येतात.
 // 1) नवीन भरतीची सूचना (web push, payload शिवाय; SW नंतर /api/pending वरून मजकूर घेतो)
 // 2) साप्ताहिक लीडरबोर्ड (टोपणनाव + जिल्हा फक्त)
@@ -16,7 +17,11 @@ export class Hub extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
     this.sql = ctx.storage.sql;
-    this.sql.exec(`CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS student_sessions(id TEXT PRIMARY KEY, uid TEXT,email TEXT, expires INTEGER);
+      CREATE TABLE IF NOT EXISTS study_activity(day TEXT,uid TEXT,exam TEXT,district TEXT,total INTEGER,PRIMARY KEY(day,uid,exam));
+      CREATE TABLE IF NOT EXISTS study_reports(id INTEGER PRIMARY KEY,note TEXT,done INTEGER DEFAULT 0);
+      CREATE TABLE IF NOT EXISTS study_rooms(code TEXT PRIMARY KEY,state TEXT,expires INTEGER);
+      CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT);
       CREATE TABLE IF NOT EXISTS subs (ep TEXT PRIMARY KEY, sub TEXT, edu INTEGER, dist TEXT, ts INTEGER, pending TEXT);
       CREATE TABLE IF NOT EXISTS lb (wk INTEGER, id TEXT, nick TEXT, dist INTEGER, r INTEGER, n INTEGER, ts INTEGER, PRIMARY KEY (wk, id));`);
   }
@@ -51,6 +56,7 @@ export class Hub extends DurableObject {
   async fetch(req) {
     const u = new URL(req.url), p = u.pathname, m = req.method;
     try {
+      if (p.startsWith("/api/student/")) return await student(req,this.env,this.sql);
       if (p === "/api/vapid") return J({ key: (await this.vapid()).pub });
       if (p === "/api/sub" && m === "POST") {
         const b = await req.json(); const s = b.sub || {};

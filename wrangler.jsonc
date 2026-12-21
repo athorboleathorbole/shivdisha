@@ -2,9 +2,46 @@
   "name": "summer-bush-a219",
   "main": "closed.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": true },
-  "durable_objects": { "bindings": [{ "name": "HUB", "class_name": "Hub" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Hub"] }],
-  "triggers": { "crons": ["*/15 1-4 * * *"] },
-  "observability": { "enabled": true }
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "HUB",
+        "class_name": "Hub"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "Hub"
+      ]
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/15 1-4 * * *"
+    ]
+  },
+  "observability": {
+    "enabled": true
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "ratelimits": [
+    {
+      "name": "STUDY_LIMIT",
+      "namespace_id": "3104",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    }
+  ]
 }
