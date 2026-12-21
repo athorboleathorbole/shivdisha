@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#c2500a">
+<title>शिवदिशा Admin Dashboard</title>
+<style>
+:root { --bg: #fff8f1; --card: #fff; --ink: #2a1709; --muted: #6e5643; --line: #f1dcc6; --acc: #c2500a; --ok: #1f7a3a; --warn: #b4232a; --amber: #a86400; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Mukta, "Noto Sans Devanagari", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+header { background: linear-gradient(90deg, #c2500a, #e0761f); color: #fff; padding: 12px 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+header h1 { margin: 0; font-size: 1.35rem; } header .who { margin-left: auto; font-size: .9rem; display: flex; gap: 8px; align-items: center; }
+header a { color: #fff; }
+main { max-width: 1200px; margin: 0 auto; padding: 14px; }
+nav#tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; position: sticky; top: 0; background: var(--bg); padding: 8px 0; z-index: 5; }
+nav#tabs button, .chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; font: inherit; cursor: pointer; color: var(--ink); }
+nav#tabs button[aria-pressed=true] { background: var(--acc); color: #fff; border-color: var(--acc); }
+.btn { background: var(--acc); color: #fff; border: 0; border-radius: 10px; padding: 7px 14px; font: inherit; cursor: pointer; }
+.btn.sm, .chip.sm { padding: 3px 10px; font-size: .85rem; }
+.btn.ok { background: var(--ok); } .btn.bad { background: var(--warn); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
+.card h2 { margin: 0 0 8px; font-size: 1.12rem; } .sub { color: var(--muted); font-size: .88rem; margin: 2px 0 8px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.kpi { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.kpi b { display: block; font-size: 1.6rem; color: var(--acc); line-height: 1.2; } .kpi span { font-size: .85rem; color: var(--muted); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } @media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } }
+.bars { display: grid; gap: 5px; }
+.bar { display: grid; grid-template-columns: minmax(90px, 34%) 1fr auto; gap: 8px; align-items: center; font-size: .92rem; }
+.bar i { display: block; height: 14px; border-radius: 4px; background: var(--acc); min-width: 2px; } .bar i.b2 { background: #d9822b; }
+.bar .lab { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .bar .v { font-variant-numeric: tabular-nums; color: var(--muted); }
+.cols { display: flex; align-items: flex-end; gap: 3px; height: 140px; border-bottom: 1px solid var(--line); padding-top: 6px; }
+.cols div { flex: 1; background: var(--acc); border-radius: 3px 3px 0 0; min-height: 1px; position: relative; }
+.cols div:hover::after { content: attr(data-t); position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; font-size: .75rem; padding: 2px 6px; border-radius: 6px; white-space: nowrap; }
+.axis { display: flex; justify-content: space-between; font-size: .75rem; color: var(--muted); }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; } th, td { border-bottom: 1px solid var(--line); padding: 6px; text-align: left; vertical-align: top; }
+th { background: #fdf1e5; font-weight: 600; } .tw { overflow-x: auto; }
+.pill { display: inline-block; border-radius: 999px; padding: 0 8px; font-size: .78rem; border: 1px solid currentColor; margin: 1px 2px 1px 0; white-space: nowrap; }
+.pill a { color: inherit; }
+.p-ok { color: var(--ok); } .p-bad { color: var(--warn); } .p-amb { color: var(--amber); } .p-mut { color: var(--muted); }
+.rep { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; background: #fff; }
+.rep .q { font-weight: 600; } .rep ol { margin: 4px 0 6px 20px; padding: 0; font-size: .9rem; } .rep .acts { display: flex; gap: 6px; flex-wrap: wrap; }
+.notes { font-size: .88rem; background: #fdf6ee; border-radius: 8px; padding: 6px 8px; margin: 6px 0; }
+#login { text-align: center; padding: 40px 10px; } #login input { font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--line); width: min(320px, 90%); text-transform: uppercase; }
+.err { color: var(--warn); } .hide { display: none !important; }
+.sw { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; font-weight: 600; } .sw input { width: 20px; height: 20px; }
+input.note { font: inherit; font-size: .85rem; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; width: 100%; margin-top: 4px; }
+</style>
+</head>
+<body>
+<header><h1>🛠️ शिवदिशा Admin Dashboard</h1><div class="who" id="who"></div></header>
+<main>
+  <div id="login" class="card"><p>लोड होत आहे…</p></div>
+  <div id="app" class="hide">
+    <nav id="tabs" aria-label="विभाग">
+      <button data-t="ov" aria-pressed="true">📊 आढावा</button>
+      <button data-t="di">🗺️ जिल्हानिहाय</button>
+      <button data-t="ex">📝 परीक्षा व टेस्ट</button>
+      <button data-t="rp">⚠️ प्रश्न तक्रारी <span id="rp-n"></span></button>
+      <button data-t="jb">✅ भरती पडताळणी</button>
+      <button data-t="xp">⏳ कालबाह्य माहिती</button>
+      <button class="chip" id="reload" style="margin-left:auto">🔄 ताजे करा</button>
+    </nav>
+    <section id="t-ov"></section>
+    <section id="t-di" class="hide"></section>
+    <section id="t-ex" class="hide"></section>
+    <section id="t-rp" class="hide"></section>
+    <section id="t-jb" class="hide"></section>
+    <section id="t-xp" class="hide"></section>
+  </div>
+</main>
+<script>
+(function () {
+  "use strict";
+  var CID = "911138551278-m6aoj1r5l3u2sobp418i10ist2pqvsv5.apps.googleusercontent.com", UK = "vd-g-user";
+  var $ = function (id) { return document.getElementById(id); };
+  var num = new Intl.NumberFormat("mr-IN"), N = function (x) { return num.format(+x || 0); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var user = null; try { user = JSON.parse(localStorage.getItem(UK)); } catch (e) {}
+  var EX = { police: "पोलीस भरती", rajyaseva: "MPSC राज्यसेवा", combined: "MPSC गट-ब / गट-क", gatb: "MPSC गट-ब", gatc: "MPSC गट-क", talathi: "तलाठी / ग्रामसेवक / ZP", ssc: "SSC", bank: "बँक भरती", rrb: "रेल्वे भरती", agniveer: "अग्निवीर / सैन्य", upsc: "UPSC", mpsc: "MPSC इतर परीक्षा", chalu: "चालू घडामोडी टेस्ट", livequiz: "लाइव्ह क्विझ", mock: "सराव परीक्षा (इतर)" };
+  var WHY = { ans: "उत्तर चुकीचे", q: "प्रश्न चुकीचा", opt: "पर्याय चुकीचे", old: "माहिती जुनी", typo: "शुद्धलेखन/भाषांतर", x: "इतर" };
+  var DIST = [], SECN = {}, S = null, JB = null;
+  var day = function (t) { return new Date((t || Date.now()) + 19800000).toISOString().slice(0, 10); };
+  var fd = function (d) { if (!d) return "—"; var x = new Date(String(d).slice(0, 10) + "T00:00:00"); return isNaN(x) ? String(d) : x.toLocaleDateString("mr-IN", { day: "numeric", month: "short", year: "numeric" }); };
+  var ago = function (d) { if (!d) return null; var x = new Date(String(d).slice(0, 10) + "T00:00:00"); if (isNaN(x)) return null; return Math.round((new Date(day() + "T00:00:00") - x) / 864e5); };
+
+  function api(p, body) {
+    var h = { "content-type": "application/json" }; if (user && user.token) h.authorization = "Bearer " + user.token;
+    return fetch(p, { method: body ? "POST" : "GET", headers: h, body: body ? JSON.stringify(body) : undefined, cache: "no-store" }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { j._s = r.status; return j; });
+    });
+  }
+  function who() {
+    $("who").innerHTML = user ? (user.pic ? '<img src="' + esc(user.pic) + '" alt="" width="28" height="28" style="border-radius:50%" referrerpolicy="no-referrer">' : "") + "<span>" + esc(user.name || "") + '</span> · <a href="#" id="out">लॉगआउट</a> · <a href="/">पोर्टल</a>' : '<a href="/">← पोर्टल</a>';
+    var o = $("out"); if (o) o.onclick = function (e) { e.preventDefault(); api("/api/logout", {}); localStorage.removeItem(UK); localStorage.removeItem("vd-g-sync"); user = null; start(); };
+  }
+  function loginBox(msg) {
+    $("app").classList.add("hide"); var L = $("login"); L.classList.remove("hide");
+    L.innerHTML = "<h2>🔒 फक्त प्रशासकासाठी</h2><p>" + (msg || "पुढे जाण्यासाठी तुमच्या Google खात्याने लॉगिन करा.") + '</p><div id="gbtn" style="display:inline-block"></div>';
+    var s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client?hl=mr"; s.async = true;
+    s.onload = function () {
+      google.accounts.id.initialize({ client_id: CID, callback: function (resp) {
+        fetch("/api/auth", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ credential: resp.credential }) }).then(function (r) { return r.json(); }).then(function (r) {
+          if (!r.ok) throw 0; user = { token: r.token, name: r.name, pic: r.pic, lbid: r.lbid }; localStorage.setItem(UK, JSON.stringify(user)); start();
+        }).catch(function () { loginBox('<span class="err">लॉगिन झाले नाही. पुन्हा प्रयत्न करा.</span>'); });
+      }, use_fedcm_for_prompt: true });
+      google.accounts.id.renderButton($("gbtn"), { type: "standard", theme: "filled_blue", size: "large", text: "signin_with", shape: "pill", locale: "mr" });
+    };
+    document.head.appendChild(s);
+  }
+  function claimBox() {
+    var L = $("login"); L.classList.remove("hide"); $("app").classList.add("hide");
+    L.innerHTML = '<h2>🔑 प्रशासक म्हणून नोंद</h2><p>हे खाते अजून प्रशासक नाही. तुम्हाला दिलेला एकदाच वापरायचा कोड टाका. कोड वापरल्यावर फक्त हेच Google खाते प्रशासक राहील.</p><form id="cf"><input id="code" autocomplete="off" placeholder="SD-XXXXXX-XXXXXX-XXXXXX" required> <button class="btn">नोंद करा</button></form><p id="cerr" class="err"></p>';
+    $("cf").onsubmit = function (e) { e.preventDefault(); api("/api/admin/claim", { code: $("code").value }).then(function (r) { if (r.ok) start(); else $("cerr").textContent = r.err === "used" ? "कोड आधीच वापरला गेला आहे." : r.err === "limit" ? "आज खूप प्रयत्न झाले. उद्या पुन्हा करा." : "कोड चुकीचा आहे."; }); };
+  }
+  function start() {
+    who();
+    if (!user || !user.token) return loginBox();
+    api("/api/admin/me").then(function (r) {
+      if (r._s === 401) { localStorage.removeItem(UK); user = null; who(); return loginBox("सत्र संपले. पुन्हा लॉगिन करा."); }
+      if (!r.ok) return loginBox('<span class="err">सर्व्हरशी संपर्क झाला नाही.</span>');
+      if (!r.admin) { if (r.claimable) return claimBox(); $("login").classList.remove("hide"); $("login").innerHTML = "<h2>⛔ प्रवेश नाही</h2><p>हे पान फक्त शिवदिशा प्रशासकासाठी आहे.</p><p><a href='/'>← पोर्टलवर परत</a></p>"; return; }
+      $("login").classList.add("hide"); $("app").classList.remove("hide"); loadAll();
+    }).catch(function () { loginBox('<span class="err">सर्व्हरशी संपर्क झाला नाही.</span>'); });
+  }
+
+  /* ---------- सहाय्यक: बार ---------- */
+  function bars(rows, opt) {
+    opt = opt || {}; if (!rows.length) return '<p class="sub">अजून माहिती नाही.</p>';
+    var mx = Math.max.apply(null, rows.map(function (r) { return r.v; }).concat(1));
+    return '<div class="bars">' + rows.map(function (r) {
+      return '<div class="bar"><span class="lab" title="' + esc(r.l) + '">' + esc(r.l) + '</span><i class="' + (opt.c || "") + '" style="width:' + Math.max(1, Math.round(r.v * 100 / mx)) + '%"></i><span class="v">' + N(r.v) + (r.x ? " · " + esc(r.x) : "") + "</span></div>";
+    }).join("") + "</div>";
+  }
+  function cols(series, days, lab) {
+    var m = {}; series.forEach(function (r) { m[r.day] = r[lab || "n"]; });
+    var L = []; for (var i = days - 1; i >= 0; i--) L.push(day(Date.now() - i * 864e5));
+    var mx = Math.max.apply(null, L.map(function (d) { return m[d] || 0; }).concat(1));
+    return '<div class="cols">' + L.map(function (d) { var v = m[d] || 0; return '<div style="height:' + Math.round(v * 100 / mx) + '%" data-t="' + esc(fd(d)) + ": " + N(v) + '"></div>'; }).join("") + '</div><div class="axis"><span>' + fd(L[0]) + "</span><span>आज</span></div>";
+  }
+  var kpi = function (v, l) { return '<div class="kpi"><b>' + N(v) + "</b><span>" + l + "</span></div>"; };
+  var dn = function (i) { return i < 0 || i == null ? "जिल्हा निवडलेला नाही" : (DIST[i] || "जिल्हा #" + i); };
+
+  function loadAll() {
+    var meta = Promise.all([
+      DIST.length ? 0 : fetch("/data/districts.json").then(function (r) { return r.json(); }).then(function (d) { DIST = (d.districts || []).map(function (x) { return x.mr; }); }).catch(function () {}),
+      Object.keys(SECN).length ? 0 : fetch("/").then(function (r) { return r.text(); }).then(function (t) {
+        var doc = new DOMParser().parseFromString(t, "text/html");
+        doc.querySelectorAll('a[href^="#"]').forEach(function (a) { var k = a.getAttribute("href").slice(1).split("/")[0], tx = (a.textContent || "").replace(/\s+/g, " ").trim(); if (k && tx && !SECN[k] && tx.length < 60) SECN[k] = tx; });
+      }).catch(function () {})
+    ]);
+    return meta.then(function () { return Promise.all([api("/api/admin/stats"), api("/api/admin/jobs")]); }).then(function (a) {
+      S = a[0]; JB = a[1]; if (!S.ok) { $("t-ov").innerHTML = '<p class="err">आकडेवारी मिळाली नाही.</p>'; return; }
+      $("rp-n").textContent = S.repOpen ? "(" + N(S.repOpen) + ")" : "";
+      drawOv(); drawDi(); drawEx(); drawRp("open"); drawJb(); drawXp();
+    });
+  }
+
+  /* ---------- १. आढावा ---------- */
+  function drawOv() {
+    var d = S.dev, t = S.testTakers;
+    $("t-ov").innerHTML =
+      '<div class="card"><h2>👥 एकूण आणि सक्रिय विद्यार्थी</h2><p class="sub">एक डिव्हाइस (मोबाईल/संगणक) = एक विद्यार्थी. लॉगिन न करताही मोजले जाते; नाव/ईमेल साठवले जात नाही. आज = ' + fd(S.today) + " (भारतीय वेळ).</p><div class=\"kpis\">" +
+      kpi(d.total, "एकूण विद्यार्थी (नोंद सुरू झाल्यापासून)") + kpi(d.a1, "आज सक्रिय") + kpi(d.a7, "मागील ७ दिवसांत सक्रिय") + kpi(d.a30, "मागील ३० दिवसांत सक्रिय") + kpi(d.newToday, "आज नवीन") + kpi(d.new7, "७ दिवसांत नवीन") + kpi(d.ret, "३+ दिवस परत आलेले") +
+      "</div></div>" +
+      '<div class="card"><h2>📝 आज किती विद्यार्थ्यांनी टेस्ट दिली</h2><div class="kpis">' + kpi(t.today.n, "आज टेस्ट दिलेले विद्यार्थी") + kpi(t.today.t, "आज पूर्ण झालेल्या टेस्ट") + kpi(t.d7.n, "७ दिवसांत टेस्ट दिलेले") + kpi(t.d7.t, "७ दिवसांतील टेस्ट") + "</div>" +
+      '<p class="sub" style="margin-top:10px">आज प्रकारानुसार (विद्यार्थी · टेस्ट):</p>' + bars(S.testsToday.map(function (r) { return { l: EX[r.x] || r.x, v: r.s, x: N(r.t) + " टेस्ट" }; })) + "</div>" +
+      '<div class="grid2"><div class="card"><h2>📈 रोज सक्रिय विद्यार्थी (३० दिवस)</h2>' + cols(S.daily, 30) + '</div><div class="card"><h2>🆕 रोज नवीन विद्यार्थी (३० दिवस)</h2>' + cols(S.newDaily, 30) + "</div></div>" +
+      '<div class="card"><h2>⚙️ इतर सुविधा</h2><div class="kpis">' + kpi(S.google.n, "Google लॉगिन खाती") + kpi(S.google.a7, "७ दिवसांत लॉगिन वापरलेले") + kpi(S.push, "भरती सूचना (push) सुरू") + kpi(S.lb, "या आठवड्याच्या लीडरबोर्डमध्ये") + kpi(S.ai, "आज शिवमित्र AI प्रश्न") + kpi(S.repOpen, "उघड्या प्रश्न तक्रारी") + "</div>" +
+      (S.lastCron ? '<p class="sub" style="margin-top:8px">रोजचे स्वयंचलित काम शेवटचे: ' + esc(new Date(S.lastCron.at).toLocaleString("mr-IN")) + (S.lastCron.jobsErr ? ' · <span class="err">भरती तपासणी त्रुटी: ' + esc(S.lastCron.jobsErr) + "</span>" : "") + (S.lastCron.tgErr ? ' · <span class="err">Telegram त्रुटी</span>' : "") + "</p>" : "") + "</div>";
+  }
+  /* ---------- २. जिल्हानिहाय ---------- */
+  function drawDi() {
+    var rows = S.dists.slice(), unk = rows.filter(function (r) { return r.dist < 0; })[0];
+    var known = rows.filter(function (r) { return r.dist >= 0; });
+    var seen = {}; known.forEach(function (r) { seen[r.dist] = 1; });
+    var zero = DIST.map(function (n, i) { return seen[i] ? null : n; }).filter(Boolean);
+    var mx = known.length ? known[0].n : 1;
+    $("t-di").innerHTML = '<div class="card"><h2>🗺️ जिल्हानिहाय वापरकर्त्यांची संख्या</h2><p class="sub">विद्यार्थ्याने पोर्टलमध्ये (माझा जिल्हा / लीडरबोर्ड) निवडलेल्या जिल्ह्यानुसार. ' + N(unk ? unk.n : 0) + " विद्यार्थ्यांनी अजून जिल्हा निवडलेला नाही.</p>" +
+      (known.length ? '<div class="tw"><table><tr><th>#</th><th>जिल्हा</th><th>एकूण</th><th>७ दिवसांत सक्रिय</th><th>आज सक्रिय</th><th style="width:36%"></th></tr>' +
+      known.map(function (r, i) { return "<tr><td>" + N(i + 1) + "</td><td>" + esc(dn(r.dist)) + "</td><td>" + N(r.n) + "</td><td>" + N(r.a7) + "</td><td>" + N(r.a1) + '</td><td><div class="bar" style="grid-template-columns:1fr"><i style="width:' + Math.max(1, Math.round(r.n * 100 / mx)) + '%"></i></div></td></tr>'; }).join("") +
+      "</table></div>" : '<p class="sub">अजून माहिती नाही.</p>') + (zero.length ? '<p class="sub" style="margin-top:8px">अजून एकही विद्यार्थी नसलेले जिल्हे (' + N(zero.length) + "): " + esc(zero.join(", ")) + "</p>" : "") + "</div>";
+  }
+  /* ---------- ३. परीक्षा ---------- */
+  function drawEx() {
+    var g = {}, t = {}, score = {};
+    S.goals.forEach(function (r) { g[r.goal] = r.n; score[r.goal] = (score[r.goal] || 0) + r.n; });
+    S.tests7.forEach(function (r) { if (/^(chalu|livequiz|mock)$/.test(r.x)) return; var k = r.x === "gatb" || r.x === "gatc" ? "combined" : r.x; t[k] = (t[k] || 0) + r.s; score[k] = (score[k] || 0) + r.s; });
+    var top = Object.keys(score).sort(function (a, b) { return score[b] - score[a]; });
+    $("t-ex").innerHTML =
+      '<div class="card"><h2>🏆 सर्वाधिक लोकप्रिय परीक्षा</h2><p class="sub">गुण = ‘माझे लक्ष्य’ मध्ये ही परीक्षा निवडलेले (३० दिवसांत सक्रिय) विद्यार्थी + मागील ७ दिवसांत या परीक्षेची टेस्ट दिलेले विद्यार्थी.</p>' +
+      bars(top.map(function (k) { return { l: EX[k] || k, v: score[k], x: "लक्ष्य " + N(g[k]) + " · टेस्ट " + N(t[k]) }; })) + "</div>" +
+      '<div class="grid2"><div class="card"><h2>🎯 विद्यार्थ्यांचे लक्ष्य (‘माझे लक्ष्य’)</h2>' + bars(S.goals.map(function (r) { return { l: EX[r.goal] || r.goal, v: r.n }; })) + "</div>" +
+      '<div class="card"><h2>📝 ७ दिवसांतील टेस्ट (प्रकारानुसार)</h2>' + bars(S.tests7.map(function (r) { return { l: EX[r.x] || r.x, v: r.s, x: N(r.t) + " टेस्ट" }; }), { c: "b2" }) + "</div></div>" +
+      '<div class="card"><h2>📅 रोज टेस्ट देणारे विद्यार्थी (१४ दिवस)</h2>' + cols(S.testDaily, 14, "s") + "</div>" +
+      '<div class="card"><h2>📂 सर्वाधिक उघडलेले विभाग (७ दिवस)</h2>' + bars(S.secs7.map(function (r) { return { l: SECN[r.x] || r.x, v: r.s }; })) + "</div>";
+  }
+  /* ---------- ४. प्रश्न तक्रारी ---------- */
+  function drawRp(st) {
+    var box = $("t-rp");
+    box.innerHTML = '<div class="card"><h2>⚠️ चुकीच्या प्रश्नांची विद्यार्थ्यांकडून तक्रार</h2><p class="sub">प्रत्येक प्रश्नाखालील “⚠️ या प्रश्नात चूक आहे? कळवा” मधून आलेल्या तक्रारी. एकाच प्रश्नाच्या सर्व तक्रारी एकत्र. दुरुस्ती झाल्यावर “दुरुस्त केले” दाबा (पुन्हा तक्रार आल्यास ती परत उघडते).</p>' +
+      "<p>" + [["open", "उघड्या"], ["fixed", "दुरुस्त केलेल्या"], ["ignored", "दुर्लक्षित"], ["all", "सर्व"]].map(function (x) { return '<button class="chip sm" data-st="' + x[0] + '"' + (x[0] === st ? ' style="background:var(--acc);color:#fff"' : "") + ">" + x[1] + "</button>"; }).join(" ") + '</p><div id="rp-list"><p class="sub">लोड होत आहे…</p></div></div>';
+    box.querySelectorAll("[data-st]").forEach(function (b) { b.onclick = function () { drawRp(b.dataset.st); }; });
+    api("/api/admin/reports?st=" + st).then(function (r) {
+      var L = $("rp-list"); if (!r.ok) { L.innerHTML = '<p class="err">मिळाले नाही.</p>'; return; }
+      if (!r.rows.length) { L.innerHTML = '<p class="sub">या गटात तक्रार नाही. 👍</p>'; return; }
+      L.innerHTML = r.rows.map(function (x) {
+        return '<div class="rep" data-qh="' + esc(x.qh) + '"><div class="q">' + esc(x.q) + "</div>" + (x.o.length ? "<ol type='A'>" + x.o.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ol>" : "") +
+          '<div><span class="pill p-bad">' + N(x.n) + " तक्रारी</span>" + Object.keys(x.why).map(function (k) { return '<span class="pill p-amb">' + esc(WHY[k] || k) + " × " + N(x.why[k]) + "</span>"; }).join("") +
+          '<span class="pill p-mut">विभाग: ' + esc(SECN[(x.sec || "").split("/")[0]] || x.sec || "—") + '</span><span class="pill p-mut">शेवटची: ' + esc(new Date(x.last).toLocaleString("mr-IN")) + "</span>" + (x.st !== "open" ? '<span class="pill p-ok">' + (x.st === "fixed" ? "दुरुस्त" : "दुर्लक्षित") + "</span>" : "") + "</div>" +
+          (x.notes.length ? '<div class="notes"><b>विद्यार्थ्यांच्या नोंदी:</b><br>' + x.notes.map(esc).join("<br>") + "</div>" : "") +
+          '<div class="acts"><button class="btn ok sm" data-a="fixed">✓ दुरुस्त केले</button><button class="chip sm" data-a="ignored">दुर्लक्ष करा (चूक नाही)</button><button class="chip sm" data-a="open">पुन्हा उघडा</button><button class="chip sm" data-a="del">🗑️ हटवा</button></div></div>';
+      }).join("");
+      L.querySelectorAll("[data-a]").forEach(function (b) {
+        b.onclick = function () { var c = b.closest(".rep"); api("/api/admin/report", { qh: c.dataset.qh, st: b.dataset.a }).then(function () { c.remove(); api("/api/admin/stats").then(function (s) { if (s.ok) { S = s; $("rp-n").textContent = s.repOpen ? "(" + N(s.repOpen) + ")" : ""; } }); }); };
+      });
+    });
+  }
+  /* ---------- ५. भरती पडताळणी ---------- */
+  var GOV = /(\.gov\.in|\.nic\.in|\.gov|\.bank\.in|\.ac\.in|\.edu\.in|\.res\.in|(^|\.)ibps\.in|(^|\.)sbi\.co\.in|(^|\.)rbi\.org\.in|(^|\.)joinindianarmy\.nic\.in|(^|\.)agnipathvayu\.cdac\.in|(^|\.)joinindiannavy\.gov\.in)$/i;
+  var host = function (u) { try { return new URL(u).hostname; } catch (e) { return ""; } };
+  function linkPill(name, u) {
+    if (!u) return '<span class="pill p-amb">' + name + ": नाही</span>";
+    var c = JB.links[u], gov = GOV.test(host(u));
+    var st = !c ? "तपासले नाही" : c.s >= 200 && c.s < 400 ? "चालू ✓" : c.s ? "त्रुटी " + c.s : "उघडले नाही";
+    var cls = c && !(c.s >= 200 && c.s < 400) ? "p-bad" : gov ? "p-ok" : "p-amb";
+    return '<span class="pill ' + cls + '"><a href="' + esc(u) + '" target="_blank" rel="noopener">' + name + "</a> · " + (gov ? "अधिकृत" : "खाजगी/इतर") + " · " + st + "</span>";
+  }
+  function drawJb() {
+    var box = $("t-jb"); if (!JB || !JB.ok) { box.innerHTML = '<p class="err">भरती माहिती मिळाली नाही.</p>'; return; }
+    var today = JB.today;
+    var rows = JB.jobs.map(function (j) {
+      var v = JB.jobv[j.key] || {}, left = j.last ? -ago(j.last) : null, flags = [];
+      if (!j.last) flags.push('<span class="pill p-amb">अंतिम तारीख नाही</span>');
+      else if (j.last < today) flags.push('<span class="pill p-bad">मुदत संपली' + (JB.auto ? " · आपोआप लपवली" : "") + "</span>");
+      else if (left <= 3) flags.push('<span class="pill p-amb">' + (left === 0 ? "आज शेवटचा दिवस" : N(left) + " दिवस बाकी") + "</span>");
+      if (!j.notice) flags.push('<span class="pill p-amb">अधिकृत जाहिरात (PDF) लिंक नाही</span>');
+      if (j.src && !GOV.test(host(j.src))) flags.push('<span class="pill p-mut">माहितीचा स्रोत: ' + esc(host(j.src)) + "</span>");
+      var vs = v.st === "ok" ? '<span class="pill p-ok">✓ पडताळले ' + (v.ts ? esc(new Date(v.ts).toLocaleDateString("mr-IN")) : "") + "</span>" : v.st === "bad" ? '<span class="pill p-bad">✗ चुकीची · विद्यार्थ्यांना लपवली</span>' : '<span class="pill p-amb">पडताळणी बाकी</span>';
+      return '<tr data-k="' + esc(j.key) + '"><td><b>' + esc(j.org) + "</b><br>" + esc(j.post) + (j.posts ? " · " + N(j.posts) + " पदे" : "") + '<div class="sub">' + esc(j.region || "") + "</div></td><td>" + fd(j.open) + " ते<br><b>" + esc(j.lastText || fd(j.last)) + "</b></td><td>" +
+        linkPill("संकेतस्थळ", j.official) + linkPill("जाहिरात", j.notice) + linkPill("अर्ज", j.apply) + "<div>" + flags.join("") + "</div></td><td>" + vs +
+        '<input class="note" placeholder="टीप (ऐच्छिक)" value="' + esc(v.note || "") + '"><div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px"><button class="btn ok sm" data-v="ok">✓ पडताळले</button><button class="btn bad sm" data-v="bad">✗ चुकीची (लपवा)</button><button class="chip sm" data-v="">रीसेट</button></div></td></tr>';
+    });
+    var nOk = JB.jobs.filter(function (j) { return (JB.jobv[j.key] || {}).st === "ok"; }).length;
+    box.innerHTML = '<div class="card"><h2>✅ भरती आणि जाहिरातींची पडताळणी</h2><p class="sub">पोर्टलवरील सध्याच्या ' + N(JB.jobs.length) + " भरती जाहिराती (माहिती शेवटची तपासली: " + fd(JB.verified_on) + "). " + N(nOk) + " पडताळलेल्या. अधिकृत जाहिरात उघडून तपशील जुळवा; “✗ चुकीची” केल्यास ती जाहिरात लगेच विद्यार्थ्यांना दिसणे बंद होते.</p>" +
+      '<p><button class="btn" id="lc">🔗 सर्व लिंक आत्ता तपासा</button> <span id="lc-s" class="sub"></span></p><div class="tw"><table><tr><th>भरती</th><th>कालावधी</th><th>लिंक व तपासणी</th><th style="min-width:200px">पडताळणी</th></tr>' + rows.join("") + "</table></div></div>";
+    $("lc").onclick = function () { $("lc-s").textContent = "तपासत आहे… (३०-४० सेकंद लागू शकतात)"; api("/api/admin/linkcheck", {}).then(function (r) { if (r.ok) { JB.links = r.links; drawJb(); $("lc-s").textContent = N(r.checked) + " लिंक तपासल्या."; } else $("lc-s").textContent = "तपासता आले नाही."; }); };
+    box.querySelectorAll("[data-v]").forEach(function (b) {
+      b.onclick = function () { var tr = b.closest("tr"); api("/api/admin/jobv", { k: tr.dataset.k, st: b.dataset.v, note: tr.querySelector(".note").value }).then(function (r) { if (r.ok) { JB.jobv = r.jobv; drawJb(); } }); };
+    });
+  }
+  /* ---------- ६. कालबाह्य माहिती ---------- */
+  function drawXp() {
+    var box = $("t-xp"); box.innerHTML = '<div class="card"><p class="sub">लोड होत आहे…</p></div>';
+    var get = function (p) { return fetch(p, { cache: "no-store" }).then(function (r) { return r.json(); }).catch(function () { return null; }); };
+    Promise.all([get("/data/dainik.json"), get("/data/smart_bharti.json"), get("/data/exams.json"), get("/data/feeds.json")]).then(function (a) {
+      var dk = a[0] || {}, sb = a[1] || {}, ex = a[2] || {}, fe = a[3] || {}, today = JB.today;
+      var fresh = [["दैनिक चालू घडामोडी", dk.asOf, 1], ["भरती जाहिराती", JB.verified_on, 2], ["स्मार्ट भरती (MPSC सूचना)", sb.asOf, 2], ["बातम्या (feeds)", fe.updated, 2], ["परीक्षा माहिती (नमुना/अभ्यासक्रम)", ex.checked_on, 60]];
+      var expired = JB.jobs.filter(function (j) { return j.last && j.last < today; }), soon = JB.jobs.filter(function (j) { return j.last && j.last >= today && ago(j.last) >= -3; }), nolast = JB.jobs.filter(function (j) { return !j.last; });
+      var ind = (JB.industry || []).filter(function (x) { return x.last && x.last < today; }), cal = (JB.calendar || []).filter(function (c) { return c.date && c.date < today; });
+      var li = function (arr, f) { return arr.length ? "<ul>" + arr.map(function (x) { return "<li>" + f(x) + "</li>"; }).join("") + "</ul>" : '<p class="sub">काही नाही.</p>'; };
+      box.innerHTML =
+        '<div class="card"><h2>⏳ कालबाह्य माहितीचे स्वयंचलित व्यवस्थापन</h2><label class="sw"><input type="checkbox" id="auto"' + (JB.auto ? " checked" : "") + "> मुदत संपलेल्या भरती जाहिराती व स्टार्टअप योजना विद्यार्थ्यांना आपोआप लपवा</label>" +
+        '<p class="sub">सुरू असताना अंतिम तारीख उलटताच (भारतीय वेळेनुसार मध्यरात्री) ती जाहिरात पोर्टलवर दिसणे बंद होते; मूळ माहिती हटत नाही. सर्व्हर रोज १२० दिवसांहून जुनी वापर आकडेवारीही आपोआप हटवतो.</p></div>' +
+        '<div class="card"><h2>🗓️ माहिती किती ताजी आहे</h2><div class="tw"><table><tr><th>माहिती</th><th>शेवटची अपडेट</th><th>स्थिती</th></tr>' + fresh.map(function (f) {
+          var d = ago(f[1]), cls = d == null ? "p-amb" : d <= f[2] ? "p-ok" : "p-bad";
+          return "<tr><td>" + f[0] + "</td><td>" + fd(f[1]) + '</td><td><span class="pill ' + cls + '">' + (d == null ? "माहिती नाही" : d <= 0 ? "आज" : N(d) + " दिवसांपूर्वी") + (d != null && d > f[2] ? " · जुनी!" : "") + "</span></td></tr>";
+        }).join("") + "</table></div></div>" +
+        '<div class="grid2"><div class="card"><h2>🔴 मुदत संपलेल्या भरती (' + N(expired.length) + ")</h2>" + li(expired, function (j) { return esc(j.org + ": " + j.post) + " · " + fd(j.last) + (JB.auto ? ' <span class="pill p-ok">लपवली</span>' : ' <span class="pill p-bad">अजून दिसते</span>'); }) + "</div>" +
+        '<div class="card"><h2>🟠 ३ दिवसांत मुदत संपणाऱ्या (' + N(soon.length) + ")</h2>" + li(soon, function (j) { return esc(j.org + ": " + j.post) + " · " + fd(j.last); }) + "</div>" +
+        '<div class="card"><h2>❔ अंतिम तारीख नसलेल्या भरती (' + N(nolast.length) + ")</h2>" + li(nolast, function (j) { return esc(j.org + ": " + j.post); }) + '<p class="sub">यांची मुदत आपोआप ठरवता येत नाही; अधिकृत जाहिरात तपासून “भरती पडताळणी” मध्ये निर्णय घ्या.</p></div>' +
+        '<div class="card"><h2>💡 मुदत संपलेल्या स्टार्टअप / उद्योग योजना (' + N(ind.length) + ")</h2>" + li(ind, function (x) { return esc(x.name) + " · " + fd(x.last) + (JB.auto ? ' <span class="pill p-ok">लपवली</span>' : ""); }) + "</div></div>" +
+        '<div class="card"><h2>📅 दिनदर्शिकेतील होऊन गेलेल्या परीक्षा (' + N(cal.length) + ")</h2>" + li(cal.slice(-15), function (c) { return fd(c.date) + " · " + esc(c.exam); }) + "</div>";
+      $("auto").onchange = function (e) { api("/api/admin/cfg", { auto: e.target.checked }).then(function (r) { if (r.ok) { JB.auto = r.auto; drawJb(); drawXp(); } }); };
+    });
+  }
+
+  document.querySelectorAll("#tabs [data-t]").forEach(function (b) {
+    b.onclick = function () {
+      document.querySelectorAll("#tabs [data-t]").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); $("t-" + x.dataset.t).classList.toggle("hide", x !== b); });
+    };
+  });
+  $("reload").onclick = function () { loadAll(); };
+  start();
+})();
+</script>
+</body>
+</html>

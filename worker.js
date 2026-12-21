@@ -18,6 +18,7 @@ const b64uDec = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "
 const sha = async (t) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, "0")).join("");
 const LQ_REV = 5000; // उत्तर दाखवण्याचा वेळ (ms)
 const jobKey = (j) => [j.org, j.post, j.last || j.lastText || ""].join("|");
+const ADMIN_CLAIM = "8ebef74605320009263bdc3c0f7dcc1aca1bac6b843a10db9b67b9043faba8ee"; // Admin Dashboard: एकदाच वापरायच्या कोडचा sha256
 
 export class Hub extends DurableObject {
   constructor(ctx, env) {
@@ -29,7 +30,12 @@ export class Hub extends DurableObject {
       CREATE TABLE IF NOT EXISTS users (sub TEXT PRIMARY KEY, name TEXT, pic TEXT, data TEXT, dts INTEGER, created INTEGER, seen INTEGER);
       CREATE TABLE IF NOT EXISTS sess (tok TEXT PRIMARY KEY, sub TEXT, exp INTEGER);
       CREATE TABLE IF NOT EXISTS lq (code TEXT PRIMARY KEY, data TEXT, ts INTEGER);
-      CREATE TABLE IF NOT EXISTS aiuse (day TEXT, id TEXT, n INTEGER, PRIMARY KEY (day, id));`);
+      CREATE TABLE IF NOT EXISTS aiuse (day TEXT, id TEXT, n INTEGER, PRIMARY KEY (day, id));
+      CREATE TABLE IF NOT EXISTS dev (id TEXT PRIMARY KEY, first TEXT, last TEXT, days INTEGER, dist INTEGER, goal TEXT);
+      CREATE TABLE IF NOT EXISTS act (day TEXT, id TEXT, PRIMARY KEY (day, id));
+      CREATE TABLE IF NOT EXISTS ev (day TEXT, id TEXT, k TEXT, x TEXT, n INTEGER, PRIMARY KEY (day, id, k, x));
+      CREATE TABLE IF NOT EXISTS ipd (day TEXT, ip TEXT, kind TEXT, n INTEGER, PRIMARY KEY (day, ip, kind));
+      CREATE TABLE IF NOT EXISTS rep (qh TEXT PRIMARY KEY, q TEXT, o TEXT, sec TEXT, n INTEGER, why TEXT, notes TEXT, first INTEGER, last INTEGER, st TEXT);`);
   }
   kget(k) { const r = this.sql.exec("SELECT v FROM kv WHERE k=?", k).toArray()[0]; return r ? r.v : null; }
   kset(k, v) { this.sql.exec("INSERT OR REPLACE INTO kv (k, v) VALUES (?, ?)", k, v); }
@@ -153,6 +159,133 @@ export class Hub extends DurableObject {
     }
     return J({ ok: false }, 404);
   }
+  // ---- Admin Dashboard (फक्त अजित यांचे Google खाते) ----
+  // वापर नोंद अनामिक: डिव्हाइसचा random id, जिल्हा क्रमांक, लक्ष्य परीक्षा, टेस्ट प्रकार, उघडलेले विभाग. नाव/ईमेल/फोन/IP साठवले जात नाहीत (IP फक्त hash करून रोजच्या मर्यादेसाठी).
+  admins() { return JSON.parse(this.kget("admins") || "[]"); }
+  isAdmin(sub) { return !!sub && this.admins().includes(sub); }
+  addAdmin(sub) { const a = this.admins(); if (!a.includes(sub)) { a.push(sub); this.kset("admins", JSON.stringify(a)); } }
+  async ipOk(req, kind, lim) {
+    const h = (await sha("ip|" + (req.headers.get("cf-connecting-ip") || ""))).slice(0, 20), day = istDate();
+    this.sql.exec("INSERT INTO ipd (day, ip, kind, n) VALUES (?, ?, ?, 1) ON CONFLICT(day, ip, kind) DO UPDATE SET n=n+1", day, h, kind);
+    return this.sql.exec("SELECT n FROM ipd WHERE day=? AND ip=? AND kind=?", day, h, kind).toArray()[0].n <= lim;
+  }
+  hidden() { const v = JSON.parse(this.kget("jobv") || "{}"); return { bad: Object.keys(v).filter((k) => v[k].st === "bad"), auto: this.kget("autoExpire") !== "0" }; }
+  async track(p, req) {
+    let b; try { b = await req.json(); } catch (e) { return J({ ok: false }, 400); }
+    const day = istDate();
+    if (p === "/api/rep") {
+      const q = clip(b.q, 700).trim(), o = (Array.isArray(b.o) ? b.o : []).slice(0, 6).map((x) => clip(x, 200).trim()), why = /^[a-z]{1,8}$/.test(b.r || "") ? b.r : "x";
+      if (q.length < 5) return J({ ok: false }, 400);
+      if (!(await this.ipOk(req, "rep", 40))) return J({ ok: false, err: "limit" }, 429);
+      const qh = (await sha(q + "|" + o.join("|"))).slice(0, 24), now = Date.now(), note = clip(b.t, 300).trim(), sec = clip(b.s, 40).replace(/[^a-z0-9/_-]/gi, "");
+      const old = this.sql.exec("SELECT why, notes FROM rep WHERE qh=?", qh).toArray()[0];
+      const W = old ? JSON.parse(old.why) : {}; W[why] = (W[why] || 0) + 1;
+      const N = old ? JSON.parse(old.notes) : []; if (note) N.push(note);
+      if (old) this.sql.exec("UPDATE rep SET n=n+1, why=?, notes=?, last=?, st=CASE WHEN st='fixed' THEN 'open' ELSE st END WHERE qh=?", JSON.stringify(W), JSON.stringify(N.slice(-8)), now, qh);
+      else this.sql.exec("INSERT INTO rep (qh, q, o, sec, n, why, notes, first, last, st) VALUES (?, ?, ?, ?, 1, ?, ?, ?, ?, 'open')", qh, q, JSON.stringify(o), sec, JSON.stringify(W), JSON.stringify(N), now, now);
+      return J({ ok: true });
+    }
+    const id = String(b.id || "");
+    if (!/^[a-z0-9]{16,32}$/.test(id)) return J({ ok: false }, 400);
+    if (p === "/api/ping") {
+      const dist = b.d === null || b.d === undefined || b.d === "" ? -1 : Math.floor(+b.d), d = dist >= 0 && dist < 40 ? dist : -1;
+      const goal = /^[a-z]{2,12}$/.test(b.g || "") ? b.g : "";
+      const ex = this.sql.exec("SELECT last FROM dev WHERE id=?", id).toArray()[0];
+      if (!ex) {
+        if (!(await this.ipOk(req, "new", 30))) return J({ ok: true });
+        this.sql.exec("INSERT INTO dev (id, first, last, days, dist, goal) VALUES (?, ?, ?, 1, ?, ?)", id, day, day, d, goal);
+      } else this.sql.exec("UPDATE dev SET days=days+(CASE WHEN last<? THEN 1 ELSE 0 END), last=?, dist=CASE WHEN ?>=0 THEN ? ELSE dist END, goal=CASE WHEN ?<>'' THEN ? ELSE goal END WHERE id=?", day, day, d, d, goal, goal, id);
+      this.sql.exec("INSERT OR IGNORE INTO act (day, id) VALUES (?, ?)", day, id);
+      return J({ ok: true });
+    }
+    // /api/ev: k = t (टेस्ट पूर्ण) / s (विभाग उघडला)
+    const k = b.k === "t" || b.k === "s" ? b.k : "", x = String(b.x || "");
+    if (!k || !/^[a-z0-9-]{2,24}$/.test(x)) return J({ ok: false }, 400);
+    if (!this.sql.exec("SELECT 1 FROM dev WHERE id=?", id).toArray().length) return J({ ok: true });
+    if (this.sql.exec("SELECT COUNT(*) AS n FROM ev WHERE day=? AND id=?", day, id).toArray()[0].n >= 80) return J({ ok: true });
+    this.sql.exec("INSERT INTO ev (day, id, k, x, n) VALUES (?, ?, ?, ?, 1) ON CONFLICT(day, id, k, x) DO UPDATE SET n=MIN(n+1, 50)", day, id, k, x);
+    return J({ ok: true });
+  }
+  async admin(p, m, u, req) {
+    const w = await this.who(req);
+    if (!w) return J({ ok: false, err: "login" }, 401);
+    if (p === "/api/admin/me") return J({ ok: true, name: w.name, admin: this.isAdmin(w.sub), claimable: !this.kget("adminClaimed") });
+    if (p === "/api/admin/claim" && m === "POST") {
+      // एकदाच वापरता येणारा कोड (फक्त अजित यांना thread मध्ये दिला); hash इथे, कोड नाही
+      if (this.kget("adminClaimed")) return J({ ok: false, err: "used" }, 403);
+      if (!(await this.ipOk(req, "claim", 10))) return J({ ok: false, err: "limit" }, 429);
+      const b = await req.json();
+      if ((await sha(String(b.code || "").trim().toUpperCase())) !== ADMIN_CLAIM) return J({ ok: false, err: "code" }, 403);
+      this.addAdmin(w.sub); this.kset("adminClaimed", String(Date.now()));
+      return J({ ok: true });
+    }
+    if (!this.isAdmin(w.sub)) return J({ ok: false, err: "forbidden" }, 403);
+    const one = (q, ...a) => this.sql.exec(q, ...a).toArray()[0] || {}, all = (q, ...a) => this.sql.exec(q, ...a).toArray();
+    const day = istDate(), d7 = istDate(Date.now() - 6 * 864e5), d30 = istDate(Date.now() - 29 * 864e5);
+    if (p === "/api/admin/stats") {
+      return J({
+        ok: true, today: day,
+        dev: { total: one("SELECT COUNT(*) AS n FROM dev").n, newToday: one("SELECT COUNT(*) AS n FROM dev WHERE first=?", day).n, new7: one("SELECT COUNT(*) AS n FROM dev WHERE first>=?", d7).n,
+          a1: one("SELECT COUNT(*) AS n FROM act WHERE day=?", day).n, a7: one("SELECT COUNT(DISTINCT id) AS n FROM act WHERE day>=?", d7).n, a30: one("SELECT COUNT(DISTINCT id) AS n FROM act WHERE day>=?", d30).n,
+          ret: one("SELECT COUNT(*) AS n FROM dev WHERE days>=3").n },
+        daily: all("SELECT day, COUNT(*) AS n FROM act WHERE day>=? GROUP BY day ORDER BY day", d30),
+        newDaily: all("SELECT first AS day, COUNT(*) AS n FROM dev WHERE first>=? GROUP BY first ORDER BY first", d30),
+        dists: all("SELECT dist, COUNT(*) AS n, SUM(CASE WHEN last>=? THEN 1 ELSE 0 END) AS a7, SUM(CASE WHEN last=? THEN 1 ELSE 0 END) AS a1 FROM dev GROUP BY dist ORDER BY n DESC", d7, day),
+        goals: all("SELECT goal, COUNT(*) AS n FROM dev WHERE goal<>'' AND last>=? GROUP BY goal ORDER BY n DESC", d30),
+        testsToday: all("SELECT x, COUNT(*) AS s, SUM(n) AS t FROM ev WHERE k='t' AND day=? GROUP BY x ORDER BY s DESC", day),
+        testTakers: { today: one("SELECT COUNT(DISTINCT id) AS n, SUM(n) AS t FROM ev WHERE k='t' AND day=?", day), d7: one("SELECT COUNT(DISTINCT id) AS n, SUM(n) AS t FROM ev WHERE k='t' AND day>=?", d7) },
+        tests7: all("SELECT x, COUNT(DISTINCT id) AS s, SUM(n) AS t FROM ev WHERE k='t' AND day>=? GROUP BY x ORDER BY s DESC", d7),
+        testDaily: all("SELECT day, COUNT(DISTINCT id) AS s, SUM(n) AS t FROM ev WHERE k='t' AND day>=? GROUP BY day ORDER BY day", istDate(Date.now() - 13 * 864e5)),
+        secs7: all("SELECT x, COUNT(DISTINCT id) AS s FROM ev WHERE k='s' AND day>=? GROUP BY x ORDER BY s DESC LIMIT 30", d7),
+        google: one("SELECT COUNT(*) AS n, SUM(CASE WHEN seen>=? THEN 1 ELSE 0 END) AS a7 FROM users", Date.now() - 7 * 864e5),
+        push: one("SELECT COUNT(*) AS n FROM subs").n,
+        lb: one("SELECT COUNT(*) AS n FROM lb WHERE wk=?", weekOf()).n,
+        ai: one("SELECT n FROM aiuse WHERE day=? AND id='*'", day).n || 0,
+        repOpen: one("SELECT COUNT(*) AS n FROM rep WHERE st='open'").n,
+        lastCron: JSON.parse(this.kget("lastCron") || "null"), auto: this.kget("autoExpire") !== "0"
+      });
+    }
+    if (p === "/api/admin/reports") {
+      const st = u.searchParams.get("st") || "open";
+      const rows = st === "all" ? all("SELECT * FROM rep ORDER BY last DESC LIMIT 300") : all("SELECT * FROM rep WHERE st=? ORDER BY n DESC, last DESC LIMIT 300", st);
+      return J({ ok: true, rows: rows.map((r) => ({ ...r, o: JSON.parse(r.o), why: JSON.parse(r.why), notes: JSON.parse(r.notes) })) });
+    }
+    if (p === "/api/admin/report" && m === "POST") {
+      const b = await req.json(), qh = String(b.qh || "");
+      if (b.st === "del") this.sql.exec("DELETE FROM rep WHERE qh=?", qh);
+      else if (["open", "fixed", "ignored"].includes(b.st)) this.sql.exec("UPDATE rep SET st=? WHERE qh=?", b.st, qh);
+      return J({ ok: true });
+    }
+    if (p === "/api/admin/jobs") {
+      const pj = await this.asset(u.origin, "/data/portal.json");
+      return J({ ok: true, today: day, verified_on: pj.verified_on, jobs: (pj.jobs || []).map((j) => ({ ...j, key: jobKey(j) })), calendar: pj.calendar || [], industry: (pj.industry || []).map((x) => ({ name: x.name, last: x.last, url: x.url })),
+        jobv: JSON.parse(this.kget("jobv") || "{}"), links: JSON.parse(this.kget("links") || "{}"), auto: this.kget("autoExpire") !== "0" });
+    }
+    if (p === "/api/admin/jobv" && m === "POST") {
+      const b = await req.json(), v = JSON.parse(this.kget("jobv") || "{}"), k = String(b.k || "").slice(0, 600);
+      if (!k) return J({ ok: false }, 400);
+      if (b.st === "ok" || b.st === "bad") v[k] = { st: b.st, note: clip(b.note, 300), ts: Date.now() }; else delete v[k];
+      this.kset("jobv", JSON.stringify(v)); return J({ ok: true, jobv: v });
+    }
+    if (p === "/api/admin/linkcheck" && m === "POST") {
+      const pj = await this.asset(u.origin, "/data/portal.json"), urls = [];
+      for (const j of pj.jobs || []) for (const f of ["official", "notice", "apply"]) if (/^https?:\/\//.test(j[f] || "") && !urls.includes(j[f])) urls.push(j[f]);
+      const res = JSON.parse(this.kget("links") || "{}");
+      await Promise.all(urls.slice(0, 40).map(async (x) => {
+        try {
+          const r = await fetch(x, { method: "GET", redirect: "follow", headers: { "user-agent": "Mozilla/5.0 (compatible; shivdisha-linkcheck)" }, signal: AbortSignal.timeout(9000) });
+          res[x] = { s: r.status, t: Date.now() }; try { r.body && r.body.cancel(); } catch (e) {}
+        } catch (e) { res[x] = { s: 0, e: String(e && e.name || "err").slice(0, 40), t: Date.now() }; }
+      }));
+      this.kset("links", JSON.stringify(Object.fromEntries(Object.entries(res).filter(([, v]) => v.t > Date.now() - 30 * 864e5))));
+      return J({ ok: true, links: res, checked: Math.min(40, urls.length) });
+    }
+    if (p === "/api/admin/cfg" && m === "POST") {
+      const b = await req.json(); if (typeof b.auto === "boolean") this.kset("autoExpire", b.auto ? "1" : "0");
+      return J({ ok: true, auto: this.kget("autoExpire") !== "0" });
+    }
+    return J({ ok: false }, 404);
+  }
   async lbId(sub) { return (await sha("lb|" + sub)).replace(/[^a-z0-9]/g, "").slice(0, 20); }
 
   async fetch(req) {
@@ -170,7 +303,10 @@ export class Hub extends DurableObject {
         this.sql.exec("INSERT INTO sess (tok, sub, exp) VALUES (?, ?, ?)", await sha(tok), pl.sub, now + 180 * 864e5);
         this.sql.exec("DELETE FROM sess WHERE exp<?", now);
         const row = this.sql.exec("SELECT dts FROM users WHERE sub=?", pl.sub).toArray()[0];
-        return J({ ok: true, token: tok, name, pic, lbid: await this.lbId(pl.sub), dts: row.dts || 0 });
+        // Admin: Worker secret ADMIN_EMAIL (स्वल्पविरामाने अनेक) शी जुळल्यास फक्त sub admins यादीत; ईमेल साठवला जात नाही
+        const ae = String(this.env.ADMIN_EMAIL || "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean);
+        if (ae.length && pl.email_verified && ae.includes(String(pl.email || "").toLowerCase())) this.addAdmin(pl.sub);
+        return J({ ok: true, token: tok, name, pic, lbid: await this.lbId(pl.sub), dts: row.dts || 0, admin: this.isAdmin(pl.sub) || undefined });
       }
       if (p === "/api/me") {
         const w = await this.who(req); if (!w) return J({ ok: false }, 401);
@@ -195,6 +331,9 @@ export class Hub extends DurableObject {
         this.sql.exec("DELETE FROM sess WHERE sub=?", w.sub); this.sql.exec("DELETE FROM users WHERE sub=?", w.sub);
         return J({ ok: true });
       }
+      if (p === "/api/ping" || p === "/api/ev" || p === "/api/rep") return m === "POST" ? await this.track(p, req) : J({ ok: false }, 405);
+      if (p.startsWith("/api/admin/")) return await this.admin(p, m, u, req);
+      if (p === "/hidden") return J(this.hidden());
       if (p === "/api/vapid") return J({ key: (await this.vapid()).pub });
       if (p === "/api/sub" && m === "POST") {
         const b = await req.json(); const s = b.sub || {};
@@ -256,7 +395,8 @@ export class Hub extends DurableObject {
     // --- नवीन भरती सूचना ---
     try {
       const p = await this.asset(origin, "/data/portal.json"), today = istDate();
-      const jobs = (p.jobs || []).filter((j) => !j.last || j.last >= today);
+      const bad = new Set(this.hidden().bad);
+      const jobs = (p.jobs || []).filter((j) => (!j.last || j.last >= today) && !bad.has(jobKey(j)));
       const seen = JSON.parse(this.kget("seenJobs") || "null");
       const keys = jobs.map(jobKey);
       if (seen) {
@@ -289,6 +429,8 @@ export class Hub extends DurableObject {
         }
       } else out.telegram = "not configured";
     } catch (e) { out.tgErr = String(e.message || e); }
+    // Admin Dashboard: जुन्या अनामिक नोंदी आपोआप हटवणे (वापर 120 दिवस, IP मर्यादा 3 दिवस)
+    try { const old = istDate(Date.now() - 120 * 864e5); this.sql.exec("DELETE FROM act WHERE day<?", old); this.sql.exec("DELETE FROM ev WHERE day<?", old); this.sql.exec("DELETE FROM ipd WHERE day<?", istDate(Date.now() - 3 * 864e5)); } catch (e) {}
     this.kset("lastCron", JSON.stringify({ at: new Date().toISOString(), ...out }));
     return out;
   }
@@ -344,10 +486,24 @@ async function shivmitra(req, env, ctx) {
   return J({ ok: true, text, left: qr.left, login: qr.login, m: used.split("/").pop() });
 }
 
+// भरती माहिती: Admin ने "चुकीची" ठरवलेल्या आणि (स्वयंचलित व्यवस्थापन सुरू असल्यास) अंतिम तारीख उलटलेल्या जाहिराती विद्यार्थ्यांना दिसत नाहीत
+async function portalJson(req, env) {
+  const raw = () => env.ASSETS.fetch(new Request(req.url));
+  try {
+    const r = await raw(); if (!r.ok) return r;
+    const p = await r.json(), h = await (await env.HUB.get(env.HUB.idFromName("main")).fetch(new Request("https://shivdisha.in/hidden"))).json();
+    const bad = new Set(h.bad || []), today = istDate();
+    p.jobs = (p.jobs || []).filter((j) => !bad.has(jobKey(j)) && !(h.auto && j.last && j.last < today));
+    if (h.auto && Array.isArray(p.industry)) p.industry = p.industry.filter((x) => !x.last || x.last >= today);
+    return new Response(JSON.stringify(p), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-cache" } });
+  } catch (e) { return raw(); }
+}
+
 export default {
   async fetch(req, env, ctx) {
     const u = new URL(req.url);
     if (u.pathname === "/api/ai") return shivmitra(req, env, ctx);
+    if (u.pathname === "/data/portal.json") return portalJson(req, env);
     if (u.pathname.startsWith("/api/")) {
       if (u.pathname === "/api/status") { const st = env.HUB.get(env.HUB.idFromName("main")); const r = await st.fetch(new Request(u.origin + "/api/lb")); const lb = await r.json(); const us = await (await st.fetch(new Request(u.origin + "/api/users"))).json(); return J({ ok: true, telegram: !!(env.TG_TOKEN && env.TG_CHAT), ai: !!env.AI, players: lb.top.length, google_users: us.n }); }
       return env.HUB.get(env.HUB.idFromName("main")).fetch(req);
