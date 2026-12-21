@@ -8,6 +8,7 @@ export async function student(req,env,sql){
  const run=(q,...args)=>sql.exec(q,...args).toArray();
  const ready=!!(env.GOOGLE_CLIENT_ID&&env.GOOGLE_CLIENT_SECRET);
  const redirect=url.origin+'/api/student/callback';
+ if((op==='login'||op==='callback')&&!ready)return go('/?signin=failed#campus',cookie('state','',0));
  if(op==='login'&&ready){
   const state=crypto.randomUUID();
   const params=new URLSearchParams({client_id:env.GOOGLE_CLIENT_ID,response_type:'code',scope:'openid email',redirect_uri:redirect,state,prompt:'select_account'});
@@ -32,7 +33,7 @@ export async function student(req,env,sql){
  const sid=read('session')||'';
  const user=run('SELECT * FROM student_sessions WHERE id=? AND expires>?',sid,now)[0];
  const admin=!!user&&user.email===env.STUDENT_ADMIN_EMAIL;
- if(op==='me')return response({ready,signed:!!user,admin,ai:!!env.AI});
+ if(op==='me')return response({ready,signed:!!user,admin,ai:!!(env.AI&&env.STUDY_LIMIT)});
  if(!user)return response({},401);
  if(req.method!=='POST'||req.headers.get('origin')!==url.origin)return response({},403);
  if(op==='logout'){run('DELETE FROM student_sessions WHERE id=?',sid);return response({ok:true})}
@@ -41,9 +42,10 @@ export async function student(req,env,sql){
  if(op==='ask'&&env.AI){
   const question=text(b.question,750);
   if(!question||!env.STUDY_LIMIT||!(await env.STUDY_LIMIT.limit({key:uid})).success)return response({},429);
-  const out=await env.AI.run('@cf/meta/llama-3.1-8b-instruct-fast',{messages:[
-   {role:'system',content:'You are Shivmitra, an exam tutor. Answer in Marathi unless asked in English. Explain maths step by step, study plans, careers and mistakes. Do not invent announcements, cutoffs or eligibility. Refer to official notices for current information.'},
+  const out=await env.AI.run('@cf/meta/llama-3.3-70b-instruct-fp8-fast',{messages:[
+   {role:'system',content:'You are Shivmitra, an exam tutor. Answer in '+(b.language==='en'?'English':'Marathi')+'. Explain maths step by step, study plans, careers and mistakes. Do not invent announcements, cutoffs or eligibility. Refer to official notices for current information.'},
    {role:'user',content:question}],max_tokens:650});
+  if(typeof out?.response!=='string'||!out.response.trim())return response({},502);
   return response({answer:out.response});
  }
  if(op==='activity'){

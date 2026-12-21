@@ -15,7 +15,7 @@ const field=(id,label,type='text',value='',extra='')=>'<label>'+label+'<input id
 const select=(id,t,items,val)=>'<label>'+t+'<select id="'+id+'">'+items.map((s,i)=>'<option value="'+i+'" '+(i==val?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select></label>';
 const call=async(op,data)=>{
  const res=await fetch('/api/student/'+op,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{});
- if(!res.ok)throw Error(res.status);
+ if(!res.ok){if(res.status===401){me.signed=false;me.admin=false;draw()}throw Error(res.status)}
  return res.json();
 };
 const files={};
@@ -31,21 +31,22 @@ function theme(){
 theme();
 function hero(){
  $('welcome').innerHTML='<div class="sd-hero"><small>शिवदिशा  /  '+new Date().toLocaleDateString(en?'en-IN':'mr-IN',{dateStyle:'long',timeZone:'Asia/Kolkata'})+'</small><h2>'+t('आज काय शिकणार?','What will you learn today?')+'</h2><p>'+t('तुमचा अभ्यास आराखडा, भरतीचे अर्ज आणि सरावाचे गुण एकाच ठिकाणी.','Your study plan, applications and practice scores in one place.')+'</p>'+row(link('#campus',t('माझी अभ्यासिका →','My dashboard →'))+link('#sarav',t('आजची चाचणी','Daily quiz'))+link('#majhyanokrya',t('माझ्यासाठी नोकऱ्या','Job matches'))+btn('sd-lang',en?'मराठी':'English'))+'</div>';
- $('sd-lang').onclick=()=>{en=!en;save('sd-en',en);hero();draw()};
+ $('sd-lang').onclick=()=>{en=!en;save('sd-en',en);hero();draw();account();window.sdLanguage(en,true)};
 }
 hero();
 function draw(){
  clearTimeout(poll);view++;
  const names=en?['Overview','Jobs','Library','Shivmitra','Live quiz','Physical test','Scholarships','Report']:['माझी प्रगती','भरती','अभ्यासिका','शिवमित्र','लाइव्ह क्विझ','मैदानी चाचणी','शिष्यवृत्ती','चूक कळवा'];
+ names.push(t("मागील कटऑफ","Past cutoffs"));
  if(me.admin)names.push('Admin');
  if(!names[tab])tab=0;
  root.innerHTML='<div class="sd-hero"><small>शिवदिशा / STUDY</small><h2>'+names[tab]+'</h2>'+row(btn('sd-en',en?'मराठी':'English')+btn('sd-dark',t('रंग बदला','Theme'))+btn('sd-lite',get('sd-lite',false)?'Full mode':'Lite mode')+(me.signed?btn('sd-out',t('बाहेर पडा','Sign out')):me.ready?link('/api/student/login','Google Login'):''))+'</div><div class="sd-nav">'+names.map((n,i)=>'<button data-sd="'+i+'" aria-pressed="'+(i===tab)+'">'+n+'</button>').join('')+'</div><div id="sd-page" aria-live="polite">…</div>';
- root.querySelectorAll('[data-sd]').forEach(b=>b.onclick=()=>{tab=+b.dataset.sd;draw()});
+ root.querySelectorAll('[data-sd]').forEach(b=>b.onclick=()=>{tab=+b.dataset.sd;if(location.hash==='#campus/shivmitra')history.replaceState(null,'','#campus');draw()});
  $('sd-en').onclick=$('sd-lang').onclick;
  for(const k of ['dark','lite'])$('sd-'+k).onclick=()=>{save('sd-'+k,!get('sd-'+k,false));theme();draw()};
  if($('sd-out'))$('sd-out').onclick=async()=>{try{await call('logout',{});location.replace('/')}catch{alert('Sign out failed')}};
  const page=$('sd-page');
- Promise.resolve().then(()=>[dashboard,jobs,library,assistant,live,fitness,aid,report,admin][tab](page)).catch(()=>{
+ Promise.resolve().then(()=>[dashboard,jobs,library,assistant,live,fitness,aid,report,references,admin][tab](page)).catch(()=>{
   page.innerHTML=box(t('माहिती लोड झाली नाही','Unable to load'),btn('sd-retry',t('पुन्हा प्रयत्न करा','Retry')));
   page.querySelector('button').onclick=draw;
  });
@@ -140,7 +141,7 @@ function assistant(p){
  out.innerHTML=hits.map(x=>link('#'+x[1],x[2])).join(' ')||link('#home',t('संपूर्ण पोर्टल शोधा','Search all topics'));return;
  }
  const b=e.currentTarget;b.disabled=true;out.textContent='…';
- try{out.textContent=(await call('ask',{question})).answer||'—'}catch{out.textContent=t('उत्तर मिळाले नाही. नंतर पुन्हा प्रयत्न करा.','Please retry later.')}finally{b.disabled=false}
+ try{out.textContent=(await call('ask',{question,language:en?'en':'mr'})).answer||'—'}catch{out.textContent=t('उत्तर मिळाले नाही. नंतर पुन्हा प्रयत्न करा.','Please retry later.')}finally{b.disabled=false}
  };
 }
 function live(p){
@@ -181,6 +182,13 @@ async function aid(p){
  const show=()=>{$('matches').innerHTML=grid([...g.scholarships,...g.institutes].filter(x=>JSON.stringify(x).toLowerCase().includes($('sd-filter').value.trim().toLowerCase())).map(x=>box(x.name,'<p>'+esc(x.what||[x.for,...(x.offers||[])].join(' · '))+'</p>'+link(x.url,t('अधिकृत पान','Official page')))).join(''))||'—'};
  $('sd-filter').oninput=show;show();
 }
+async function references(p){
+ const {cutoffs,categories,facts}=await import('./history.js');
+ if(!p.isConnected)return;
+ const labels=en?['Category','Prelims','Main','Final']:['प्रवर्ग','पूर्व','मुख्य','अंतिम'];
+ p.innerHTML='<p>'+t('पूर्व परीक्षेचे गुण GS-I चे आहेत. GS-II साठी किमान ३३% आवश्यक. हे मागील निकाल आहेत.','Prelims cutoffs use GS-I. GS-II requires 33%. These are historical results.')+'</p>'+cutoffs.map(x=>box('UPSC Civil Services · '+x.year,'<div class="tablebox"><table class="cal"><thead><tr>'+labels.map(l=>'<th>'+l+'</th>').join('')+'</tr></thead><tbody>'+categories.map((c,i)=>'<tr><td>'+c+'</td>'+x.scores.map((s,k)=>'<td>'+s[i].toFixed(k?0:2)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+link(x.source,t('अधिकृत PDF','Official PDF')))).join('')+box(t('पडताळलेल्या नोंदी','Checked facts'),facts.map(f=>'<p>'+f[en?1:0]+' '+link(f[3],f[2])+'</p>').join(''));
+}
+
 function report(p){
  p.innerHTML=box(t('चुकीचा प्रश्न किंवा माहिती कळवा','Report a question or listing'),'<textarea id="sd-issue" rows="5" maxlength="500" placeholder="प्रश्न, विभाग व दुरुस्तीचा स्रोत लिहा. वैयक्तिक माहिती टाळा."></textarea>'+btn('sendIssue',t('पाठवा','Submit'))+'<output id="sd-result"></output>'+link('#abhipray',t('इतर अभिप्राय','Feedback')));
  if(!me.signed){$('sendIssue').disabled=true;$('sd-result').textContent=t('Google प्रवेश आवश्यक','Google sign-in required')}
@@ -192,7 +200,19 @@ async function admin(p){
  p.innerHTML=box('संमती दिलेल्या विद्यार्थ्यांचा सराव','३० दिवस · '+a.stats.users+' विद्यार्थी · आज '+a.stats.active+' सक्रिय · '+(a.stats.tests||0)+' चाचण्या')+grid(box('जिल्हे',counts(a.districts,'district'))+box('चाचण्या',counts(a.exams,'exam')))+box('पडताळणी बाकी',a.issues.map(x=>'<p>'+esc(x.note)+'</p>'+btn('resolve'+x.id,'निकाली')).join('')||'—')+box('जाहिरात तपासणी',d.jobs.map(j=>'<p>'+esc(j.post)+' · '+(j.last?j.last<iso()?'मुदत संपली':esc(j.last):'तारीख तपासा')+' '+link(j.official,'स्रोत')+'</p>').join(''));
  a.issues.forEach(x=>$('resolve'+x.id).onclick=async()=>{await call('admin',{close:x.id});draw()});
 }
-function route(){clearTimeout(poll);view++;if(!root.hidden)draw()}
+function route(){clearTimeout(poll);view++;if(location.hash==="#campus/shivmitra")tab=3;if(!root.hidden)draw()}
 window.addEventListener('hashchange',route);
-call('me').then(x=>{me=x}).catch(()=>{}).finally(route);
+function account(){
+ call('me').then(x=>{me=x}).catch(()=>{me={}}).finally(()=>{
+  const alert=$('sd-auth');if(alert)alert.remove();
+  const bar=document.createElement('div');bar.id='sd-auth';bar.className='sd-row';
+  const failed=new URLSearchParams(location.search).get('signin')==='failed';
+  bar.innerHTML=(failed?t('Google प्रवेश अयशस्वी. पुन्हा प्रयत्न करा.','Google login failed. Try again.'):'')+(me.signed?t('Google प्रवेश झाला','Signed in with Google'):me.ready?link('/api/student/login','Google Login'):t('स्थानिक अभ्यास · Google प्रवेश उपलब्ध नाही','Local study · Google login unavailable'));
+  $('welcome').querySelector('.sd-hero').append(bar);
+  route();
+ });
+}
+account();
+window.addEventListener('pageshow',e=>{if(e.persisted)account()});
+$('sk-na').innerHTML=link('#campus/shivmitra',t('शिवमित्र उघडा','Open Shivmitra'));
 })();

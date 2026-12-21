@@ -10,8 +10,16 @@ The student's notes, application tracker, fitness log and practice history are d
 
 ## Editorial checks
 
-Use numeric salaryMin in INR per month only with a verified source. Optional job fields apply, notice and correction take official URLs. For multiple exam windows use windows as an array of YYYY-MM-DD start/end pairs or single-element arrays. Date ranges group the published window without assuming a session every day. Check deadlines and official notifications before launch. The English switch covers workspace navigation and selected labels. The source learning materials remain in Marathi.
+Use numeric salaryMin in INR per month only with a verified source. Optional job fields apply, notice and correction take official URLs. For multiple exam windows use windows as an array of YYYY-MM-DD start/end pairs or single-element arrays. Date ranges group the published window without assuming a session every day. Check deadlines and official notifications before launch. See the language coverage notes below.
 
 ## Verification
 
 Run node tests/student.mjs from the repo root with Node 24. Test signed out, signed in, logout, consent, admin access, two browsers in the same room, connectivity loss and the Google callback on staging. Confirm the existing push and ranking flows separately. No live credentials are required by the local SQL tests.
+
+## Staging and data checks
+
+Use wrangler.study.jsonc only on an isolated test deployment. It uses worker.js and a separate Durable Object with cron disabled. Restrict access to testers before connecting real accounts. The main wrangler.jsonc still uses closed.js. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET only in the staging environment, with the exact HTTPS callback described above. The optional admin view requires STUDENT_ADMIN_EMAIL. Confirm the account supports @cf/meta/llama-3.3-70b-instruct-fp8-fast and the STUDY_LIMIT binding. A successful mock test is not a live sign-in.
+
+The English dictionary covers navigation and common controls. Remaining visible text uses the browser Translator API when the Marathi to English model is available. No translation service receives page text. Keep the originals for academic review. Images, PDF contents and unsupported browsers still require separate translation.
+
+The Past cutoffs tab records the three stages and nine categories from each UPSC CSE PDF linked in history.js. Values were compared against all 54 cells. This check does not cover other exams or certify the rest of the question bank. The RBI timeline and constitutional article references are listed separately.
