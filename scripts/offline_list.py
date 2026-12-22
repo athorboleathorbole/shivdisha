@@ -3,7 +3,7 @@
 वापर: python3 offline_list.py <site-dir>   (sync_to_github.sh मधून, PDF काढल्यानंतर)"""
 import json, os, sys
 root = sys.argv[1]; d = os.path.join(root, 'data'); out = []
-PYQ = {'rspyq', 'pbpyq', 'gbpyq', 'gcpyq', 'mxpyq', 'upscpyq', 'rrbpyq', 'pbdaily'}
+PYQ = {'rspyq', 'pbpyq', 'gbpyq', 'gcpyq', 'mxpyq', 'upscpyq', 'cdspyq', 'rrbpyq', 'bkpyq', 'pbdaily'}
 SKIP_TOP = {'feeds.json', 'offline.json', 'sandesh.json'}
 for dp, dn, fn in os.walk(d):
     dn.sort(); rel = os.path.relpath(dp, d); top = rel.split(os.sep)[0]
