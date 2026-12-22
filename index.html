@@ -842,7 +842,7 @@ img { -webkit-user-drag: none; }
 #acct .g-wrap{position:relative}
 </style>
 <script id="glogin">
-/* Google ने लॉगिन (ऐच्छिक): लॉगिन न करताही सर्व पोर्टल खुले. लॉगिन केल्यास प्रगती (vd-* नोंदी) सर्व्हरवर साठते व दुसऱ्या मोबाईल/संगणकावर मिळते. */
+/* Google ने लॉगिन (आवश्यक; पडदा vg-js मध्ये). लॉगिन केल्यास प्रगती (vd-* नोंदी) सर्व्हरवर साठते व दुसऱ्या मोबाईल/संगणकावर मिळते. */
 (function () {
   var CID = "911138551278-m6aoj1r5l3u2sobp418i10ist2pqvsv5.apps.googleusercontent.com";
   if (!/^(www\.)?shivdisha\.in$/.test(location.hostname) && !/[?&]glogin=1/.test(location.search)) return;
@@ -860,7 +860,7 @@ img { -webkit-user-drag: none; }
   var snapshot = function () { var d = {}; for (var i = 0; i < ls.length; i++) { var k = ls.key(i); if (mine(k)) d[k] = ls.getItem(k); } return d; };
   var save = function (keep) {
     clearTimeout(timer); timer = null; if (!user || busy) return;
-    call("/api/me", { data: snapshot() }, keep ? { keepalive: true } : null).then(function (r) { put(SK, r.dts); }).catch(function () {});
+    return call("/api/me", { data: snapshot() }, keep ? { keepalive: true } : null).then(function (r) { put(SK, r.dts); }).catch(function () {});
   };
   var dirty = function () { if (user && !busy) { clearTimeout(timer); timer = setTimeout(save, 4000); } };
   Storage.prototype.setItem = function (k, v) { raw.apply(this, arguments); if (this === ls && mine(k)) dirty(); };
@@ -894,9 +894,9 @@ img { -webkit-user-drag: none; }
     fetch("/api/auth", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ credential: resp.credential }) })
       .then(function (r) { return r.json(); }).then(function (r) {
         if (!r.ok) throw 0;
-        user = { token: r.token, name: r.name, pic: r.pic, lbid: r.lbid }; put(UK, user);
+        user = { token: r.token, name: r.name, pic: r.pic, lbid: r.lbid }; put(UK, user); put("vd-g-pick", "1");
         toast("नमस्कार " + r.name.split(" ")[0] + "! तुमची प्रगती आता तुमच्या Google खात्याशी जोडली आहे.");
-        return pull(true);
+        return pull(true).then(draw);
       }).catch(function () { toast("लॉगिन झाले नाही. थोड्या वेळाने पुन्हा प्रयत्न करा."); });
   }
   function toast(t) {
@@ -910,7 +910,8 @@ img { -webkit-user-drag: none; }
     return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client?hl=mr"; s.async = true; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
   }
   function draw() {
-    var box = document.getElementById("acct"); if (!box) return;
+    if (window.VG) VG.login(!!user);
+    var box = (!user && document.getElementById("vg-gbtn")) || document.getElementById("acct"); if (!box) return;
     var esc = function (s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
     if (user) {
       var first = String(user.name || "").split(" ")[0];
@@ -919,11 +920,11 @@ img { -webkit-user-drag: none; }
         "<b>" + esc(first) + "</b><small>▾</small></button></div>";
       return;
     }
-    box.innerHTML = '<span class="g-hint">प्रगती सर्व डिव्हाइसवर जपण्यासाठी (ऐच्छिक):</span><div id="g-btn"></div>';
+    box.innerHTML = '<div id="g-btn"></div>';
     loadGis().then(function () {
       if (!gisReady) { google.accounts.id.initialize({ client_id: CID, callback: onCred, auto_select: false, cancel_on_tap_outside: true, use_fedcm_for_prompt: true }); gisReady = true; }
       var b = document.getElementById("g-btn"); if (b) google.accounts.id.renderButton(b, { type: "standard", theme: "outline", size: "medium", text: "signin_with", shape: "pill", locale: "mr", logo_alignment: "left" });
-    }).catch(function () { box.innerHTML = ""; });
+    }).catch(function () { box.innerHTML = '<p>Google लॉगिन लोड झाले नाही. इंटरनेट तपासा.</p><button type="button" class="btn">पुन्हा प्रयत्न करा</button>'; box.lastChild.onclick = draw; });
   }
   document.addEventListener("click", function (e) {
     var m = document.getElementById("g-menu");
@@ -1292,8 +1293,258 @@ html.en .ps-mr,html:not(.en) .ps-en{display:none}
     html.parse = parse; return html;
   })();
 </script>
+<style id="vg-css">
+/* लॉगिन + विभाग निवड (Ajit, 2026-12-22) */
+html.vg-lock body > *:not(#vg):not([role="status"]){display:none!important}
+html.vg-lock body{padding:0!important}
+html:not(.vg-lock):not(.vg-edit) #vg{display:none}
+html.vg-edit{overflow:hidden}
+#vg{background:var(--paper);color:var(--ink);min-height:100vh;min-height:100dvh;padding:calc(env(safe-area-inset-top,0px) + 18px) 14px calc(env(safe-area-inset-bottom,0px) + 18px);display:grid;place-items:start center;box-sizing:border-box}
+html.vg-edit #vg{position:fixed;inset:0;z-index:900;overflow-y:auto}
+#vg .vg-box{width:100%;max-width:860px}
+#vg .vg-login{max-width:440px;margin-top:8vh;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--accent);border-radius:16px;padding:26px 20px;text-align:center}
+#vg .vg-login img{width:84px;height:84px;margin:0 auto}
+#vg h1{margin:6px 0 4px;color:var(--accent);font-size:1.9rem;line-height:1.35}
+#vg h2{margin:0 0 4px;font-size:1.45rem;line-height:1.4}
+#vg p{margin:0 0 12px;line-height:1.6}
+#vg .vg-sub{color:var(--muted);font-size:.95rem}
+#vg #g-btn,#vg #vg-gbtn{min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+#vg fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}
+#vg legend{font-weight:700;padding:0;margin:0 0 8px}
+#vg .vg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+#vg .vg-c{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:11px 12px;cursor:pointer}
+#vg .vg-c:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+#vg .vg-c:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+#vg .vg-c input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--accent)}
+#vg .vg-c b{display:block;line-height:1.4}
+#vg .vg-c small{display:block;color:var(--muted);font-size:.86rem;line-height:1.45}
+#vg .vg-go{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);padding:12px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#vg .vg-go button{font:inherit;font-weight:700;border-radius:10px;padding:11px 22px;cursor:pointer;border:1px solid var(--accent);background:var(--card);color:var(--accent)}
+#vg .vg-go button.p{background:var(--accent);color:var(--on-accent)}
+#vg .vg-go button:disabled{opacity:.5;cursor:not-allowed}
+#vg-chg{font:inherit;font-size:.85rem;font-weight:600;border:0;background:rgba(255,255,255,.95);color:#8a3b12;border-radius:999px;padding:7px 12px;cursor:pointer;max-width:100%}
+.vg-off,#seo-links a:not([href="/privacy/"]){display:none!important}
+#seo-links{font-size:0}#seo-links a[href="/privacy/"]{font-size:.9rem}
+html nav.sections .groups.groups.vgn[class]{grid-template-columns:repeat(var(--n),minmax(0,1fr))!important}
+@media (max-width:600px){html nav.sections .groups.groups.vgn[class]{grid-template-columns:repeat(var(--nm),minmax(0,1fr))!important}}
+#bbar.vgn{grid-template-columns:repeat(var(--n),1fr)}
+</style>
+<script id="vg-js">
+/* पोर्टल फक्त Google लॉगिननेच उघडते; लॉगिननंतर विद्यार्थी चेकबॉक्सने विभाग निवडतो आणि फक्त तेच विभाग दिसतात (Ajit, 2026-12-22).
+   निवड: localStorage "vd-parts" (Google खात्यासोबत सिंक होते). "vd-g-pick" = नुकतेच लॉगिन झाले, निवड पुन्हा विचारायची.
+   नवीन विभाग (section) जोडल्यास तो खाली STUDY मध्ये किंवा योग्य भागाच्या sec मध्ये घाला; कुठेच नसलेला विभाग सर्वांना दिसतो. */
+(function () {
+  var root = document.documentElement, ls = window.localStorage;
+  var getJ = function (k) { try { return JSON.parse(ls.getItem(k)); } catch (e) { return null; } };
+  var en = function () { return root.classList.contains("en"); }, T = function (a, b) { return en() ? b : a; };
+  // Google लॉगिन फक्त shivdisha.in वर चालते; इतर प्रतींत (Android ॲप, चाचणी) थेट विभाग निवड
+  var NEED = /^(www\.)?shivdisha\.in$/.test(location.hostname) || /[?&]glogin=1/.test(location.search);
+
+  var STUDY = "gk ghatna adhikar mahagk jilha abhyas yojana abhyasika timer pragati protsahan ujalni dose lakshya sarav pariksha livequiz vishleshan vyakaran chuk dainik catest leaderboard chalu varshik shanka dashboard".split(" ");
+  var EXAM = STUDY.concat("prashnapatrika", "calendar");
+  var PARTS = [
+    { id: "mpsc", g: 0, i: "🏛️", n: ["MPSC", "MPSC"], d: ["राज्यसेवा, गट-ब (PSI/STI/ASO), गट-क", "Rajyaseva, Group B (PSI/STI/ASO), Group C"], sec: EXAM.concat("abhyaskram", "uttar", "pyqan"), pp: ["rs", "gc", "gb", "mx"], ex: ["rajyaseva", "combined"], go: ["rajyaseva", "combined"], pat: ["mpsc", "rajya"], re: /MPSC|राज्यसेवा|गट[- ]?[बक]|महाराष्ट्र लोकसेवा/ },
+    { id: "police", g: 0, i: "👮", n: ["पोलीस भरती", "Police Bharti"], d: ["शिपाई, चालक, SRPF, कारागृह; मैदानी व लेखी", "Constable, driver, SRPF, prison; physical & written"], sec: EXAM.concat("abhyaskram", "policebharti", "pyqan"), pp: ["pb"], ex: ["police"], go: ["police"], pat: ["police"], re: /पोलीस (शिपाई|भरती|चालक)|SRPF|कारागृह/, bb: ["policebharti", "👮", "पोलीस"] },
+    { id: "talathi", g: 0, i: "🏡", n: ["तलाठी, ग्रामसेवक व जिल्हा परिषद", "Talathi, Gramsevak & ZP"], d: ["महसूल व पंचायत राज, गट-क पद्धतीच्या प्रश्नपत्रिका", "Revenue & panchayat raj, Group C papers"], sec: EXAM.concat("abhyaskram", "talathi", "pyqan"), pp: ["gc"], ex: ["talathi"], go: ["talathi"], pat: ["mpsc"], re: /तलाठी|ग्रामसेवक|जिल्हा परिषद|ग्राम महसूल/, bb: ["talathi", "🏡", "तलाठी"] },
+    { id: "upsc", g: 0, i: "🇮🇳", n: ["UPSC", "UPSC"], d: ["नागरी सेवा (IAS, IPS) व CDS", "Civil Services (IAS, IPS) & CDS"], sec: EXAM.concat("abhyaskram", "uttar"), pp: ["up", "cd"], ex: ["upsc"], go: ["upsc"], pat: ["upsc"], re: /UPSC|संघ लोकसेवा|नागरी सेवा|\bCDS\b|\bNDA\b/ },
+    { id: "bank", g: 0, i: "🏦", n: ["बँकिंग", "Banking"], d: ["IBPS PO / Clerk, SBI", "IBPS PO / Clerk, SBI"], sec: EXAM.concat("abhyaskram"), pp: ["bk"], ex: ["ibps"], go: ["bank"], re: /बँक|IBPS|SBI|RBI|NABARD|नाबार्ड/ },
+    { id: "rail", g: 0, i: "🚆", n: ["रेल्वे", "Railway"], d: ["RRB NTPC, गट-ड, ALP, तंत्रज्ञ", "RRB NTPC, Group D, ALP, Technician"], sec: EXAM.concat("abhyaskram"), pp: ["rr"], ex: ["rrb"], go: ["rrb"], re: /रेल्वे|RRB|RRC/ },
+    { id: "ssc", g: 0, i: "📋", n: ["SSC", "SSC"], d: ["CGL, CHSL, MTS, GD", "CGL, CHSL, MTS, GD"], sec: EXAM.concat("abhyaskram"), pp: ["sc"], ex: ["ssc"], go: ["ssc"], re: /SSC|कर्मचारी निवड आयोग/ },
+    { id: "sena", g: 0, i: "🎖️", n: ["अग्निवीर व सैन्य भरती", "Agniveer & Defence"], d: ["भूदल, नौदल, हवाईदल, CDS; पात्रता व मैदानी गुण", "Army, Navy, Air Force, CDS; eligibility & physical"], sec: EXAM.concat("agniveer", "policebharti"), pp: ["cd"], ex: [], go: ["agniveer"], re: /अग्निवीर|सैन्य|लष्कर|भूदल|नौदल|हवाई ?दल|Agniveer|\bCDS\b|\bNDA\b|AFCAT/i, bb: ["agniveer", "🎖️", "अग्निवीर"] },
+    { id: "ent", g: 0, i: "🚪", n: ["प्रवेश परीक्षा", "Entrance exams"], d: ["MHT-CET, NEET, JEE व इतर", "MHT-CET, NEET, JEE and more"], sec: ["pravesh", "prashnapatrika", "calendar", "timer"], pp: [], ex: ["mhtcet", "neet", "jee"], go: [], re: /CET|JEE|NEET|CUET|GATE|CMAT|NIFT|\bNET\b|प्रवेश परीक्षा/, bb: ["pravesh", "🚪", "प्रवेश"] },
+    { id: "gkca", g: 0, i: "💡", n: ["सामान्य ज्ञान व चालू घडामोडी", "GK & Current Affairs"], d: ["परीक्षा न निवडता फक्त GK, घडामोडी व सराव", "Only GK, current affairs and practice"], sec: STUDY, pp: [], ex: [], go: [] },
+    { id: "career", g: 1, i: "🧭", n: ["करिअर मार्गदर्शन", "Career guidance"], d: ["करिअर निवड, कौशल्ये, उद्योग व स्टार्टअप", "Career choice, skills, business & startups"], sec: ["career", "kaushalya", "udyog"], pp: [], ex: [], go: [], bb: ["career", "🧭", "करिअर"], bb2: [["kaushalya", "🛠️", "कौशल्य"], ["udyog", "🚀", "उद्योग"]] },
+    { id: "job", g: 1, i: "📢", n: ["सरकारी भरती व नोकऱ्या", "Government jobs"], d: ["सर्व जाहिराती, पात्रता तपासणी, परीक्षा कॅलेंडर", "All openings, eligibility check, exam calendar"], sec: ["bharti", "smartbharti", "patrata", "majhyanokrya", "calendar", "dashboard"], pp: [], ex: [], go: [], bb2: [["majhyanokrya", "🧮", "पात्रता"], ["calendar", "📅", "कॅलेंडर"]] },
+    { id: "schol", g: 1, i: "🎓", n: ["शिष्यवृत्ती व मोफत प्रशिक्षण", "Scholarships & free training"], d: ["शिष्यवृत्ती, सारथी/बार्टी/महाज्योती, वसतिगृह, कर्ज", "Scholarships, SARTHI/BARTI/Mahajyoti, hostels, loans"], sec: ["shishyavrutti", "prashikshan", "yojanakosh"], pp: [], ex: [], go: [], bb: ["shishyavrutti", "🎓", "शिष्यवृत्ती"], bb2: [["yojanakosh", "🗂️", "योजना"]] },
+    { id: "docs", g: 1, i: "📑", n: ["दाखले व प्रमाणपत्रे", "Certificates & documents"], d: ["लागणारी कागदपत्रे व अर्ज कुठे करायचा", "Documents needed and where to apply"], sec: ["dakhle"], pp: [], ex: [], go: [], bb: ["dakhle", "📑", "दाखले"] }
+  ];
+  var GRP = [["परीक्षेची तयारी", "Exam preparation"], ["करिअर, नोकरी व योजना", "Career, jobs & schemes"]];
+  var PPA = { rs: "rspyq", pb: "pbpyq", gc: "gcpyq", gb: "gbpyq", mx: "mxpyq", up: "uppyq", cd: "cdpyq", bk: "bkpyq", sc: "sscpyq", rr: "rrpyq" };
+  var uniq = function (a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); };
+  var all = function (k, list) { return uniq([].concat.apply([], list.map(function (p) { return p[k] || []; }))); };
+  var minus = function (a, b) { return a.filter(function (x) { return b.indexOf(x) < 0; }); };
+
+  var sel = [], ok = [], off = "*:not(*)", offPP = [], offEx = [], offPat = [], study = false, job = false, police = false, sena = false, res = [];
+  var has = function (id) { return sel.some(function (p) { return p.id === id; }); };
+  var readSel = function () { var v = getJ("vd-parts"); v = Array.isArray(v) ? v : []; return PARTS.filter(function (p) { return v.indexOf(p.id) >= 0; }); };
+
+  function compute() {
+    sel = readSel(); ok = all("sec", sel);
+    study = sel.some(function (p) { return p.g === 0 && p.id !== "ent"; }); job = has("job"); police = has("police"); sena = has("sena");
+    res = sel.map(function (p) { return p.re; }).filter(Boolean);
+    var gone = minus(all("sec", PARTS), ok), S = [], X = [];
+    gone.forEach(function (id) {
+      S.push("#" + id, 'a[href="#' + id + '"]', 'a[href^="#' + id + '/"]');
+      X.push('p.callout:has(> a[href="#' + id + '"]:only-child)', 'p.callout:has(> a[href^="#' + id + '/"]:only-child)');
+    });
+    if (gone.indexOf("pyqan") >= 0) S.push('a[href="#prashnapatrika/pyqan"]', "#gp-pyqan", "#pp-vg");
+    if (gone.indexOf("yojana") >= 0) S.push('a[href="#abhyas/yojana"]', "#gp-yojana");
+    offPP = minus(Object.keys(PPA), all("pp", sel));
+    offPP.forEach(function (k) { S.push('#pp-tabs [data-ppt="' + k + '"]', "#pp-" + k, 'a[href="#prashnapatrika/' + PPA[k] + '"]'); });
+    offEx = minus(all("ex", PARTS), all("ex", sel));
+    offEx.forEach(function (k) { S.push('#exam-tabs [data-exam="' + k + '"]', '#exam-list [data-ex="' + k + '"]', "#paper-list #pp-" + k); });
+    if (!all("ex", sel).length) S.push('#pp-tabs [data-ppt="papers"]');
+    minus(all("go", PARTS), all("go", sel)).forEach(function (k) { S.push('#lk-tabs [data-lk="' + k + '"]', '#dsh-ex [data-dex="' + k + '"]'); });
+    offPat = minus(all("pat", PARTS), all("pat", sel));
+    if (!police) S.push('#quiz-tabs [data-qset="police"]', "#gk-grp .vg-pol", '#gk [data-xg="पोलीस प्रशासन"]');
+    if (sena && !police) S.push('#pb-tabs [data-pbt]:not([data-pbt="vishesh"])', '#nav a[href="#policebharti"]', '#tiles a[href="#policebharti"]');
+    if (!job) { S.push("#home-jobs", "#dsh-jobs", "#home-jobs + p"); X.push(".htitle:has(+ #home-jobs)", ".tk-item:has(#t-open)", ".tk-item:has(#t-near)", ".tk-item:has(#t-exam)", 'label:has(> [data-tp="j"])'); }
+    if (!study) { S.push("#home-news", "#home-news-h", "#home-news + p", "#home-pr", "#home-ct", "#dsh-prog", "#dsh-saved", "#dsh-ex"); X.push('label:has(> [data-tp="d"])'); }
+    if (!study && !job) S.push("#home-cd", "#hm-push");
+    off = S.join(",") || "*:not(*)";
+    var st = document.getElementById("vg-dyn"); if (!st) { st = document.createElement("style"); st.id = "vg-dyn"; document.head.appendChild(st); }
+    // :has() न समजणाऱ्या जुन्या ब्राउझरमध्ये बाकीचे नियम चालावेत म्हणून प्रत्येक :has() वेगळ्या नियमात
+    st.textContent = S.join(",") + "{display:none!important}\n" + X.map(function (x) { return x + "{display:none!important}"; }).join("\n");
+  }
+  var isOff = function (el) { return !!(el && el.matches && el.matches(off)); };
+  var inOff = function (el) { return !!(el && el.closest && el.closest(off)); };
+
+  /* ---------- hash (थेट दुवे) ---------- */
+  var gated = all("sec", PARTS);
+  function hashOk(h) {
+    var a = String(h || "").replace(/^#/, "").split("/"), v = a[0], s = a[1] || "";
+    if (gated.indexOf(v) >= 0 && ok.indexOf(v) < 0) return false;
+    if (gated.indexOf(s) >= 0 && ok.indexOf(s) < 0) return false;
+    if (v === "prashnapatrika" && offPP.some(function (k) { return PPA[k] === s; })) return false;
+    if (v === "policebharti" && !police && s === "dainik") return false;
+    return true;
+  }
+  function blocked() {
+    var o = document.getElementById("vg-toast"); if (o) o.remove();
+    var d = document.createElement("div"); d.id = "vg-toast"; d.setAttribute("role", "status");
+    d.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:800;background:#2a1709;color:#fff;padding:10px 14px;border-radius:12px;width:max-content;max-width:92vw;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;gap:10px;align-items:center;font-size:.95rem";
+    d.innerHTML = "<span></span><button type='button' style='font:inherit;font-weight:700;border:0;border-radius:8px;padding:6px 10px;background:#ffd28a;color:#2a1709;cursor:pointer;flex:none'></button>";
+    d.firstChild.textContent = T("हा विभाग तुमच्या निवडीत नाही.", "This section is not in your selection."); d.lastChild.textContent = T("निवड बदला", "Change");
+    d.lastChild.onclick = function () { d.remove(); edit(); };
+    document.body.appendChild(d); setTimeout(function () { d.remove(); }, 7000);
+  }
+  window.addEventListener("hashchange", function (e) {
+    if (root.classList.contains("vg-lock") || hashOk(location.hash)) return;
+    e.stopImmediatePropagation();
+    var old = (e.oldURL || "").split("#")[1] || ""; if (!old || !hashOk(old)) old = "home";
+    history.replaceState(null, "", "#" + old); blocked();
+  });
+
+  /* ---------- पडदे: लॉगिन व विभाग निवड ---------- */
+  var logged = !NEED || !!(getJ("vd-g-user") || {}).token, shown = "";
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var mustPick = function () { return !readSel().length || ls.getItem("vd-g-pick") === "1"; };
+  function draw() {
+    var want = !logged ? "login" : mustPick() ? "pick" : "";
+    root.classList.toggle("vg-lock", !!want);
+    var box = document.getElementById("vg"); if (!box) return;
+    if (want) root.classList.remove("vg-edit"); else if (root.classList.contains("vg-edit")) return;
+    if (want === shown && box.innerHTML) return;
+    shown = want;
+    if (want === "login") loginHtml(box); else if (want === "pick") pickHtml(box, false); else box.innerHTML = "";
+  }
+  function loginHtml(box) {
+    var inapp = /FBAN|FBAV|Instagram|Line\/|Snapchat|; wv\)/.test(navigator.userAgent);
+    box.innerHTML = '<div class="vg-box vg-login" role="dialog" aria-modal="true" aria-labelledby="vg-h"><img src="assets/shivdisha-logo.svg" alt=""><h1 id="vg-h">' + T("शिवदिशा", "Shivdisha") + "</h1><p>" +
+      T("पोर्टल उघडण्यासाठी तुमच्या Google खात्याने लॉगिन करा. लॉगिन मोफत आहे.", "Sign in with your Google account to open the portal. It is free.") + '</p><div id="vg-gbtn"><p class="vg-sub">' + T("लॉगिन बटण लोड होत आहे…", "Loading sign-in…") + "</p></div>" +
+      (inapp ? '<p class="vg-sub" style="margin-top:14px"><b>' + T("लॉगिन होत नसल्यास", "If sign-in fails") + ":</b> " + T("हे पान दुसऱ्या ॲपच्या आत उघडले आहे. Chrome किंवा Safari मध्ये shivdisha.in उघडा.", "this page is open inside another app. Open shivdisha.in in Chrome or Safari.") + "</p>" : "") +
+      '<p class="vg-sub" style="margin:16px 0 0">' + T("तुमचा ईमेल साठवला जात नाही.", "Your email is not stored.") + ' <a href="/privacy/">' + T("गोपनीयता धोरण", "Privacy policy") + "</a></p></div>";
+  }
+  function pickHtml(box, cancel) {
+    var cur = readSel().map(function (p) { return p.id; });
+    box.innerHTML = '<form class="vg-box" role="dialog" aria-modal="true" aria-labelledby="vg-h"><h2 id="vg-h">' + T("तुम्हाला काय पाहायचे आहे?", "What do you want to see?") + '</h2><p class="vg-sub">' +
+      T("एक किंवा अधिक विभागांवर टिक करा. आत गेल्यावर फक्त तेच विभाग दिसतील. निवड नंतर केव्हाही बदलता येते.", "Tick one or more. Only those parts will be shown inside. You can change this any time.") + "</p>" +
+      GRP.map(function (g, gi) {
+        return "<fieldset><legend>" + T(g[0], g[1]) + '</legend><div class="vg-grid">' + PARTS.filter(function (p) { return p.g === gi; }).map(function (p) {
+          return '<label class="vg-c"><input type="checkbox" value="' + p.id + '"' + (cur.indexOf(p.id) >= 0 ? " checked" : "") + "><span><b>" + p.i + " " + esc(T(p.n[0], p.n[1])) + "</b><small>" + esc(T(p.d[0], p.d[1])) + "</small></span></label>";
+        }).join("") + "</div></fieldset>";
+      }).join("") + '<div class="vg-go"><button type="submit" class="p">' + T("पुढे जा →", "Continue →") + "</button>" + (cancel ? '<button type="button" data-x>' + T("रद्द करा", "Cancel") + "</button>" : "") + '<span class="vg-sub" aria-live="polite"></span></div></form>';
+    var f = box.firstChild, go = f.querySelector(".p"), msg = f.querySelector(".vg-go span");
+    var val = function () { return [].slice.call(f.querySelectorAll("input:checked")).map(function (i) { return i.value; }); };
+    var upd = function () { var n = val().length; go.disabled = !n; msg.textContent = n ? T(new Intl.NumberFormat("mr-IN").format(n) + " निवडले", n + " selected") : T("किमान एक विभाग निवडा.", "Choose at least one."); };
+    f.onchange = upd; upd();
+    if (cancel) f.querySelector("[data-x]").onclick = close;
+    f.onsubmit = function (e) { e.preventDefault(); var v = val(); if (v.length) { go.disabled = true; msg.textContent = T("उघडत आहे…", "Opening…"); choose(v); } };
+    window.scrollTo(0, 0);
+  }
+  function choose(v) {
+    var linked = root.classList.contains("vg-lock") ? location.hash : "";
+    ls.setItem("vd-parts", JSON.stringify(v)); ls.removeItem("vd-g-pick"); compute();
+    var goals = all("go", sel), g = getJ("vd-goal"); if (goals.length && goals.indexOf(g) < 0) ls.setItem("vd-goal", JSON.stringify(goals[0]));
+    // एकच बिगर-परीक्षा विभाग असेल तर थेट तोच उघडतो; लिंकवरून आलेला विद्यार्थी त्या पानावर जातो
+    var to = linked && linked !== "#home" && hashOk(linked) ? linked : sel.length === 1 && !study ? "#" + sel[0].sec[0] : "#home";
+    var fin = function () { history.replaceState(null, "", to); location.reload(); }, t = setTimeout(fin, 3000), done = function () { clearTimeout(t); fin(); };
+    var s = window.__glogin && window.__glogin.save(); if (s && s.then) s.then(done, done); else done();
+  }
+  function edit() { var b = document.getElementById("vg"); root.classList.add("vg-edit"); shown = "edit"; pickHtml(b, true); b.scrollTop = 0; b.querySelector("input").focus(); }
+  function close() { root.classList.remove("vg-edit"); shown = ""; document.getElementById("vg").innerHTML = ""; }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && root.classList.contains("vg-edit")) close(); });
+
+  /* ---------- निवडीनुसार मेन्यू, टाइल्स व टॅब ---------- */
+  var $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
+  function menus() {
+    if (!sel.length) return;
+    var cal = document.querySelector('#nav a[href="#calendar"]'); if (cal && !job) cal.dataset.g = "home";
+    var n = 0;
+    $$("#groups a[data-grp]").forEach(function (a) {
+      var f = $$('#nav a[data-g="' + a.dataset.grp + '"]').filter(function (x) { return !isOff(x); })[0];
+      a.classList.toggle("vg-off", !f); if (f) { a.setAttribute("href", f.getAttribute("href")); n++; }
+    });
+    var hg = document.querySelector('#groups a[data-grp="home"]'); if (hg && !study) hg.textContent = "🏠 मुख्यपृष्ठ";
+    var gs = document.getElementById("groups"); if (gs) { gs.classList.add("vgn"); gs.style.setProperty("--n", n); gs.style.setProperty("--nm", Math.min(n, 5)); }
+    var bb = document.getElementById("bbar");
+    if (bb) {
+      var vis = function () { return $$("#bbar a").filter(function (a) { return !isOff(a) && !a.classList.contains("vg-off"); }); };
+      var add = function (x) { if (!x || vis().length >= 7 || bb.querySelector('[data-bb="' + x[0] + '"]')) return; var a = document.createElement("a"); a.href = "#" + x[0]; a.dataset.bb = x[0]; a.innerHTML = "<span>" + x[1] + "</span>" + x[2]; if (!isOff(a)) bb.insertBefore(a, bb.children[1] || null); };
+      if (vis().length >= 7) { var bm = bb.querySelector('[data-bb="ujalni"]'); if (bm && sel.some(function (p) { return p.bb; })) bm.classList.add("vg-off"); }
+      sel.slice().reverse().forEach(function (p) { add(p.bb); });
+      if (vis().length < 5) sel.forEach(function (p) { (p.bb2 || []).slice().reverse().forEach(add); });
+      bb.classList.add("vgn"); bb.style.setProperty("--n", vis().length || 1);
+    }
+    var tr = document.querySelector(".toprow"), acct = document.getElementById("acct");
+    if (tr && !document.getElementById("vg-chg")) { var b = document.createElement("button"); b.type = "button"; b.id = "vg-chg"; b.onclick = edit; tr.insertBefore(b, acct || null); }
+    var cb = document.getElementById("vg-chg"); if (cb) { cb.textContent = "🎛️ " + (sel.length === 1 ? T(sel[0].n[0], sel[0].n[1]) : T(new Intl.NumberFormat("mr-IN").format(sel.length) + " विभाग", sel.length + " parts")) + " · " + T("बदला", "Change"); }
+  }
+  function tiles() {
+    // निवडलेल्या भागाचे मुख्य विभाग टाइल्समध्ये नसतील तर आधी जोडणे
+    var tl = document.getElementById("tiles"), common = STUDY.concat("prashnapatrika", "calendar", "pyqan");
+    if (tl) sel.slice().reverse().forEach(function (p) {
+      minus(p.sec, p.id === "job" ? [] : common).reverse().forEach(function (id) {
+        var href = id === "policebharti" && !police ? "#policebharti/vishesh" : "#" + id, nv = document.querySelector('#nav a[href="' + href + '"]'); if (!nv || tl.querySelector('a[href="' + href + '"]')) return;
+        var m = nv.textContent.replace(/नवीन$/, "").trim().match(/^([^\u0900-\u097FA-Za-z0-9\s]+)?\s*(.*)$/), a = document.createElement("a");
+        a.className = "tile"; a.href = href; a.innerHTML = '<span class="ti" aria-hidden="true">' + (m[1] || "📘") + '</span><span class="tt"><b>' + esc(m[2]) + "</b></span>"; tl.insertBefore(a, tl.firstChild);
+      });
+    });
+  }
+  function fix() {
+    if (!sel.length) return;
+    $$("#gk-grp [data-gkg]").forEach(function (b) { if (/पोलीस प्रशासन/.test(b.textContent)) b.classList.add("vg-pol"); });
+    ["pp-tabs", "quiz-tabs", "pb-tabs"].forEach(function (id) {
+      var p = document.querySelector("#" + id + ' .chip[aria-pressed="true"]'); if (!p || !isOff(p)) return;
+      var f = $$("#" + id + " .chip").filter(function (c) { return !isOff(c) && c.style.display !== "none"; })[0]; if (f) f.click();
+    });
+    [["mk-pat", offPat], ["yj-exam", offEx]].forEach(function (x) {
+      var s = document.getElementById(x[0]); if (!s) return;
+      [].forEach.call(s.options, function (o) { var h = x[1].indexOf(o.value) >= 0; if (o.hidden !== h) { o.hidden = h; o.disabled = h; } });
+      if (s.selectedOptions[0] && s.selectedOptions[0].disabled) { s.selectedIndex = 0; s.dispatchEvent(new Event("change", { bubbles: true })); }
+    });
+  }
+
+  compute();
+  if (logged && !mustPick() && !hashOk(location.hash)) { history.replaceState(null, "", "#home"); document.addEventListener("DOMContentLoaded", blocked); }
+  draw();
+  document.addEventListener("DOMContentLoaded", function () {
+    draw(); tiles(); fix();
+    var t = null, mo = new MutationObserver(function () { if (!t) t = setTimeout(function () { t = null; fix(); }, 250); });
+    var m = document.querySelector("main"); if (m) mo.observe(m, { childList: true, subtree: true });
+  });
+  window.VG = {
+    need: NEED, draw: draw, menus: menus,
+    login: function (on) { logged = !NEED || !!on; if (!on && NEED) shown = shown === "login" ? shown : ""; compute(); draw(); },
+    secOk: function (id, chip) { var c = chip && document.querySelector(chip); return hashOk(id) && !isOff(c); },
+    elOk: function (el) { return !inOff(el); },
+    calOk: function (t) { return job || !res.length || res.some(function (r) { return r.test(t); }); }
+  };
+})();
+</script>
 </head>
 <body>
+<div id="vg"></div><script>VG.draw()</script>
 
 
 <header class="hero">
@@ -1318,6 +1569,7 @@ html.en .ps-mr,html:not(.en) .ps-en{display:none}
   <div class="wrap" id="nav"><a href="#home" data-g="home">🏠 मुख्यपृष्ठ</a><a href="#dashboard" data-g="home">👤 माझा डॅशबोर्ड</a><a href="#lakshya" data-g="home">🎯 माझे लक्ष्य</a><a href="#dose" data-g="home">⏱️ रोजचा 10 मिनिटांचा डोस</a><a href="#abhyas" data-g="home">📖 अभ्यास व लेक्चर्स</a><a href="#abhyasika" data-g="home">🏛️ डिजिटल अभ्यासिका</a><a href="#timer" data-g="home">⏲️ अभ्यास टायमर</a><a href="#pragati" data-g="home">📈 माझी प्रगती</a><a href="#protsahan" data-g="home">🔥 अभ्यास प्रोत्साहन</a><a href="#ujalni" data-g="home">🔁 माझी उजळणी</a><a href="#gk" data-g="gkg">💡 सामान्य ज्ञान</a><a href="#ghatna" data-g="gkg" class="nav-off">📜 भारतीय राज्यघटना</a><a href="#adhikar" data-g="gkg" class="nav-off">⚖️ माहिती अधिकार व सेवा हक्क</a><a href="#mahagk" data-g="gkg" class="nav-off">🚩 महाराष्ट्र विशेष</a><a href="#jilha" data-g="gkg" class="nav-off">📍 माझा जिल्हा</a><a href="#shivmitra" data-g="home">🤖 शिवमित्र</a><a href="#bharti" data-g="job">📢 नवीन भरती</a><a href="#smartbharti" data-g="job">🧠 स्मार्ट भरती विभाग</a><a href="#patrata" data-g="job">✅ पात्रतेनुसार नोकऱ्या</a><a href="#majhyanokrya" data-g="job">🧮 वय व पात्रता तपासणी</a><a href="#calendar" data-g="job">📅 परीक्षा कॅलेंडर</a><a href="#abhyaskram" data-g="prep">📋 अभ्यासक्रम</a><a href="#policebharti" data-g="prep">👮 पोलीस भरती</a><a href="#talathi" data-g="prep">🏡 तलाठी व ग्रामसेवक</a><a href="#agniveer" data-g="prep">🎖️ अग्निवीर व सैन्य भरती</a><a href="#policebharti/vishesh" data-g="prep">🎯 पोलीस व सैन्य: पात्रता व कटऑफ</a><a href="#prashnapatrika" data-g="prep">📄 मागील प्रश्नपत्रिका</a><a href="#pravesh" data-g="ent">🚪 प्रवेश परीक्षा</a><a href="#sarav" data-g="exam">✍️ सराव चाचणी</a><a href="#pariksha" data-g="exam">📝 पूर्ण सराव परीक्षा</a><a href="#livequiz" data-g="exam">👥 मित्रांसोबत Live Quiz</a><a href="#vishleshan" data-g="exam">📊 कमकुवत विषय विश्लेषण</a><a href="#vyakaran" data-g="exam">🔤 व्याकरण सराव (रोज 10)</a><a href="#uttar" data-g="exam">🖊️ उत्तरलेखन सराव</a><a href="#chuk" data-g="exam">❌ चुकलेले प्रश्न</a><a href="#dainik" data-g="ca">🗞️ दैनंदिन चालू घडामोडी</a><a href="#catest" data-g="ca">🎯 चालू घडामोडी टेस्ट</a><a href="#leaderboard" data-g="ca">🏆 साप्ताहिक लीडरबोर्ड</a><a href="#chalu" data-g="ca">📆 चालू घडामोडी 2026</a><a href="#varshik" data-g="ca">📚 2026 वार्षिक संकलन</a><a href="#career" data-g="car">🧭 करिअर निवड</a><a href="#kaushalya" data-g="car">🛠️ कौशल्य व नोकरी</a><a href="#udyog" data-g="car">🚀 उद्योग व स्टार्टअप</a><a href="#shishyavrutti" data-g="car">🎓 शिष्यवृत्ती व इंटर्नशिप</a><a href="#prashikshan" data-g="car">🏫 मोफत प्रशिक्षण</a><a href="#dakhle" data-g="help">📑 दाखले व प्रमाणपत्रे</a><a href="#yojanakosh" data-g="help">🎓 शिष्यवृत्ती व सरकारी योजना</a><a href="#madat" data-g="help">🆘 मदत व सुरक्षा</a><a href="#abhipray" data-g="help">💬 प्रश्न / अभिप्राय</a><a href="#dhorane" data-g="help">📜 वेबसाइट धोरणे</a></div>
 </nav>
 <nav id="bbar" aria-label="झटपट मेनू"><a href="#home" data-bb="home"><span>🏠</span>होम</a><a href="#bharti" data-bb="bharti"><span>📢</span>भरती</a><a href="#sarav" data-bb="sarav"><span>✍️</span>सराव</a><a href="#prashnapatrika" data-bb="prashnapatrika"><span>📄</span>प्रश्नपत्रिका</a><a href="#gk" data-bb="gk"><span>💡</span>सा. ज्ञान</a><a href="#dainik" data-bb="dainik"><span>📰</span>घडामोडी</a><a href="#ujalni" data-bb="ujalni"><span>🔖</span>बुकमार्क</a></nav>
+<script>VG.menus()</script>
 
 <main class="wrap">
   <section id="bharti">
@@ -2748,7 +3000,7 @@ html.en .ps-mr,html:not(.en) .ps-en{display:none}
     const mk = (tabs, list, key, arr) => {
     $(tabs).innerHTML = `<button class="chip" data-${key}="all" aria-pressed="true">सर्व</button>` + arr.map((e) => `<button class="chip" data-${key}="${e.id}" aria-pressed="false">${esc(e.name.split(" (")[0])}</button>`).join("");
     const show = (id) => {
-      $(list).innerHTML = arr.filter((e) => id === "all" || e.id === id).map((e) => `<article class="exam"><h3>${esc(e.name)}</h3><p class="by">${esc(e.body)} · पात्रता: ${esc(e.level)} · ${link(e.official, "अधिकृत संकेतस्थळ")} · <a href="#prashnapatrika" data-pp="${e.id}">मागील प्रश्नपत्रिका</a></p>
+      $(list).innerHTML = arr.filter((e) => id === "all" || e.id === id).map((e) => `<article class="exam" data-ex="${e.id}"><h3>${esc(e.name)}</h3><p class="by">${esc(e.body)} · पात्रता: ${esc(e.level)} · ${link(e.official, "अधिकृत संकेतस्थळ")} · <a href="#prashnapatrika" data-pp="${e.id}">मागील प्रश्नपत्रिका</a></p>
         <div class="tablebox"><table class="dtable"><thead><tr><th>टप्पा / विषय</th><th>प्रश्न</th><th>गुण</th><th>वेळ</th></tr></thead><tbody>${e.pattern.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
         <h4 style="margin:6px 0 4px">अभ्यासक्रम</h4><ul class="bullets">${e.topics.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><p class="note">${esc(e.notes)}</p></article>`).join("");
     };
@@ -3289,7 +3541,7 @@ html.en .ps-mr,html:not(.en) .ps-en{display:none}
         if ($("hs-q").value.trim() !== raw) return;
         const BP = BIL.parse(raw); BP.words.forEach((p) => { p.alts = [...new Set([...p.alts, ...alts(N(p.w))])]; });
         const A = BP.words.map((p) => p.alts);
-        const groups = data.concat(domRows(), noteRows()).map((s) => ({ s, hits: s.rows.map((r) => [r, BIL.hit(BP, r[0], r[1])]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]).map((x) => x[0]) })).filter((g) => g.hits.length);
+        const groups = data.concat(domRows(), noteRows()).filter((s) => VG.secOk(s.h, s.chip)).map((s) => ({ s, hits: s.rows.filter((r) => !r[2] || VG.elOk(r[2])).map((r) => [r, BIL.hit(BP, r[0], r[1])]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]).map((x) => x[0]) })).filter((g) => g.hits.length);
         const tot = groups.reduce((x, g) => x + g.hits.length, 0);
         $("hs-count").textContent = (tot ? `${num.format(tot)} निकाल, ${num.format(groups.length)} विभागांत.` : "काहीही सापडले नाही. वेगळा शब्द वापरून पाहा.") + BIL.note(BP.used);
         $("hs-out").innerHTML = groups.map((g, i) => `<div class="srg"><h3><span>${esc(g.s.n)} (${num.format(g.hits.length)})</span><button type="button" data-go="${i}">सर्व पाहा →</button></h3><ul>` +
@@ -3406,7 +3658,7 @@ html.en .ps-mr,html:not(.en) .ps-en{display:none}
     function drawCal() {
       if (!$("cal-list")) return; const m = myEx(), t = T0();
       $("cal-my").innerHTML = m ? `<a class="cd-bar" href="#calendar" onclick="return false"><b class="n">${nOf(m.d) - t > 0 ? num.format(nOf(m.d) - t) : "🔔"}</b><span><b>🎯 ${esc(m.n)}</b><br><small>${nOf(m.d) - t > 0 ? "दिवस बाकी" : left(m.d)} · ${esc(fDM.format(new Date(m.d + "T12:00:00")))}</small></span></a>` : "";
-      const L = EV.filter((x) => nOf(x.e || x.d) >= t && (calT === "all" || x.k === calT)).sort((a, b) => (a.d < b.d ? -1 : 1));
+      const L = EV.filter((x) => nOf(x.e || x.d) >= t && VG.calOk(x.n + " " + (x.o || "")) && (calT === "all" || x.k === calT)).sort((a, b) => (a.d < b.d ? -1 : 1));
       let lastM = "";
       $("cal-list").innerHTML = L.length ? L.map((x) => { const mo = x.d.slice(0, 7), h = mo !== lastM ? `<p class="cal-m">${esc(fMY.format(new Date(x.d + "T12:00:00")))}</p>` : ""; lastM = mo; const dt = new Date(x.d + "T12:00:00"); const on = m && m.k === x.id;
         return h + `<div class="cal-row"><div class="cal-d"><b>${num.format(dt.getDate())}</b><span>${esc(new Intl.DateTimeFormat("mr-IN", { month: "short" }).format(dt))}</span></div><div class="cal-t"><b>${esc(x.n)}</b><small><span class="cal-k${x.k === "last" ? " l" : ""}">${x.k === "last" ? "अर्जाची शेवटची तारीख" : "परीक्षा"}</span>${esc(x.o || "")}</small></div><span class="cal-left">${nOf(x.d) < t ? "सुरू आहे" : left(x.d)}${x.e ? `<br><small>${esc(fDM.format(new Date(x.e + "T12:00:00")))} पर्यंत</small>` : ""}</span>${x.k === "exam" ? `<button class="cal-my-b" type="button" data-my="${esc(x.id)}" aria-pressed="${!!on}" title="माझी परीक्षा म्हणून निवडा" aria-label="माझी परीक्षा म्हणून निवडा">🎯</button>` : ""}</div>`; }).join("") : `<p class="empty">या प्रकारात आगामी तारीख नाही.</p>`;
@@ -7681,7 +7933,7 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
     var who = u ? (u.pic ? '<img src="' + esc(u.pic) + '" alt="" referrerpolicy="no-referrer">' : '<span class="dsh-av">' + esc(String(u.name || "?").charAt(0)) + "</span>") : '<span class="dsh-av">👤</span>';
     var sync = LS.get("vd-g-sync", 0), g;
     if (u) g = '<p class="sub">✅ Google खात्याने लॉगिन: तुमचे प्रोफाइल, अर्ज, प्रगती, बुकमार्क व नोट्स सर्व डिव्हाइसवर' + (sync ? " · शेवटचे सिंक " + esc(fDM.format(new Date(+sync))) : "") + '</p><div class="dsh-acts"><button class="btn" type="button" id="dsh-sync">🔄 आत्ता सिंक करा</button></div>';
-    else if (window.__glogin) g = '<p class="sub">Google ने लॉगिन केल्यास (ऐच्छिक) हा डॅशबोर्ड दुसऱ्या मोबाईलवरही जसाच्या तसा दिसेल. लॉगिन न करताही सर्व काही वापरता येते.</p><div id="dsh-gbtn"></div>';
+    else if (window.__glogin) g = '<p class="sub">Google ने लॉगिन केल्यावर हा डॅशबोर्ड दुसऱ्या मोबाईलवरही जसाच्या तसा दिसेल.</p><div id="dsh-gbtn"></div>';
     else g = '<p class="sub">ही माहिती या डिव्हाइसमध्ये जतन राहते. shivdisha.in वर Google ने लॉगिन केल्यास ती सर्व डिव्हाइसवर मिळते.</p>';
     var bits = [p.edu ? (EDU.filter(function (e) { return e[0] === p.edu; })[0] || ["", ""])[1] : "", ageOn(p.dob) ? num.format(ageOn(p.dob).y) + " वर्षे" : "", distName(p), goalRe(p).map(function (e) { return e.t; }).join(", ")].filter(Boolean);
     return '<div class="dsh-hero">' + who + '<div class="dsh-who"><h3>' + (u ? "नमस्कार, " + esc(String(u.name || "").split(" ")[0]) + "!" : "माझा डॅशबोर्ड") + "</h3>" +
