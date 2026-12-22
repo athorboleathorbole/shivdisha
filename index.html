@@ -912,7 +912,7 @@ img { -webkit-user-drag: none; }
   }
   function draw() {
     if (window.VG) VG.login(!!user);
-    var box = (!user && document.getElementById("vg-gbtn")) || document.getElementById("acct"); if (!box) return;
+    var box = (!user && document.getElementById("vg-gbtn")) || document.getElementById("acct"); if (!box) return; if (!user && window.VG && !VG.loginOn) { box.innerHTML = ""; return; }
     var esc = function (s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
     if (user) {
       var first = String(user.name || "").split(" ")[0];
@@ -1356,17 +1356,22 @@ html.vg-edit #vg{position:fixed;inset:0;z-index:900;overflow-y:auto}
 html nav.sections .groups.groups.vgn[class]{grid-template-columns:repeat(var(--n),minmax(0,1fr))!important}
 @media (max-width:600px){html nav.sections .groups.groups.vgn[class]{grid-template-columns:repeat(var(--nm),minmax(0,1fr))!important}}
 #bbar.vgn{grid-template-columns:repeat(var(--n),1fr)}
+/* लॉगिन बंद असताना "लॉगिन केल्यास…" असे उल्लेख लपवणे */
+html.vg-nologin .lg-only{display:none!important}
 </style>
 <script id="vg-js">
-/* पोर्टल फक्त Google लॉगिननेच उघडते; लॉगिननंतर विद्यार्थी चेकबॉक्सने विभाग निवडतो आणि फक्त तेच विभाग दिसतात (Ajit, 2026-12-22).
+/* LOGIN = true असताना पोर्टल फक्त Google लॉगिननेच उघडते; लॉगिननंतर विद्यार्थी चेकबॉक्सने विभाग निवडतो आणि फक्त तेच विभाग दिसतात (Ajit, 2026-12-22).
    निवड: localStorage "vd-parts" (Google खात्यासोबत सिंक होते). "vd-g-pick" = नुकतेच लॉगिन झाले, निवड पुन्हा विचारायची.
    नवीन विभाग (section) जोडल्यास तो खाली STUDY मध्ये किंवा योग्य भागाच्या sec मध्ये घाला; कुठेच नसलेला विभाग सर्वांना दिसतो. */
 (function () {
   var root = document.documentElement, ls = window.localStorage;
   var getJ = function (k) { try { return JSON.parse(ls.getItem(k)); } catch (e) { return null; } };
   var en = function () { return root.classList.contains("en"); }, T = function (a, b) { return en() ? b : a; };
+  // Ajit (2026-12-22 23:10): लॉगिन सध्या बंद, विभाग निवड चालू. पुन्हा सुरू करण्यासाठी false → true करा, गोपनीयता पान बदला व sync चालवा.
+  var LOGIN = false;
+  if (!LOGIN) root.classList.add("vg-nologin");
   // Google लॉगिन फक्त shivdisha.in वर चालते; इतर प्रतींत (Android ॲप, चाचणी) थेट विभाग निवड
-  var NEED = /^(www\.)?shivdisha\.in$/.test(location.hostname) || /[?&]glogin=1/.test(location.search);
+  var NEED = LOGIN && (/^(www\.)?shivdisha\.in$/.test(location.hostname) || /[?&]glogin=1/.test(location.search));
 
   var STUDY = "gk ghatna adhikar mahagk jilha abhyas yojana abhyasika timer pragati protsahan ujalni dose lakshya sarav pariksha livequiz vishleshan vyakaran chuk dainik catest leaderboard chalu varshik shanka dashboard".split(" ");
   var EXAM = STUDY.concat("prashnapatrika", "calendar");
@@ -1566,7 +1571,7 @@ html nav.sections .groups.groups.vgn[class]{grid-template-columns:repeat(var(--n
     var m = document.querySelector("main"); if (m) mo.observe(m, { childList: true, subtree: true });
   });
   window.VG = {
-    need: NEED, draw: draw, menus: menus,
+    need: NEED, loginOn: LOGIN, draw: draw, menus: menus,
     login: function (on) { logged = !NEED || !!on; if (!on && NEED) shown = shown === "login" ? shown : ""; compute(); draw(); },
     secOk: function (id, chip) { var c = chip && document.querySelector(chip); return hashOk(id) && !isOff(c); },
     elOk: function (el) { return !inOff(el); },
@@ -2072,7 +2077,7 @@ html nav.sections .groups.groups.vgn[class]{grid-template-columns:repeat(var(--n
   </section>
   <section id="protsahan" hidden>
     <h2>🔥 अभ्यास प्रोत्साहन</h2>
-    <p class="sub">रोज थोडा पण नियमित अभ्यास हाच यशाचा मार्ग. रोजचे लक्ष्य ठरवा, सलग अभ्यासाची साखळी (स्ट्रीक) वाढवा, बॅज मिळवा, साप्ताहिक आव्हान पूर्ण करा, प्रमाणपत्र मिळवा आणि दर महिन्याचा प्रगती अहवाल पाहा. ही नोंद तुमच्या फोनमध्ये राहते; Google ने लॉगिन केल्यास सर्व उपकरणांवर दिसते.</p>
+    <p class="sub">रोज थोडा पण नियमित अभ्यास हाच यशाचा मार्ग. रोजचे लक्ष्य ठरवा, सलग अभ्यासाची साखळी (स्ट्रीक) वाढवा, बॅज मिळवा, साप्ताहिक आव्हान पूर्ण करा, प्रमाणपत्र मिळवा आणि दर महिन्याचा प्रगती अहवाल पाहा. ही नोंद तुमच्या फोनमध्ये राहते<span class='lg-only'>; Google ने लॉगिन केल्यास सर्व उपकरणांवर दिसते</span>.</p>
     <div class="filters" id="pr-tabs"><button class="chip" type="button" data-prt="aaj" aria-pressed="true">🔥 स्ट्रीक व रोजचे लक्ष्य</button><button class="chip" type="button" data-prt="badge" aria-pressed="false">🏅 डिजिटल बॅज</button><button class="chip" type="button" data-prt="spardha" aria-pressed="false">🏆 साप्ताहिक स्पर्धा</button><button class="chip" type="button" data-prt="cert" aria-pressed="false">📜 प्रमाणपत्र</button><button class="chip" type="button" data-prt="ahval" aria-pressed="false">📊 मासिक प्रगती अहवाल</button></div>
     <div id="pr-box"><p class="sub">लोड होत आहे…</p></div>
   </section>
@@ -2344,7 +2349,7 @@ html nav.sections .groups.groups.vgn[class]{grid-template-columns:repeat(var(--n
   <section id="dhorane" hidden>
     <h2>वेबसाइट धोरणे</h2>
     <p class="sub">शिवदिशा पोर्टल वापरताना लागू असलेली धोरणे. शेवटचे अद्ययावत: 22 नोव्हेंबर 2026.</p>
-    <details class="pol"><summary>अस्वीकरण (Disclaimer)</summary><ul><li>हे पोर्टल विद्यार्थ्यांच्या मार्गदर्शनासाठी सार्वजनिक स्रोतांमधील माहिती एकत्र करते. हे कोणत्याही शासकीय विभागाचे अधिकृत संकेतस्थळ नाही.</li><li>भरती, परीक्षा, शिष्यवृत्ती व प्रवेशासंबंधी अंतिम माहिती संबंधित विभागाच्या अधिकृत जाहिरात / अधिसूचनेतूनच तपासावी. तारखा, जागा व पात्रता बदलू शकतात.</li><li>माहिती अचूक ठेवण्याचा पूर्ण प्रयत्न केला जातो; तरीही या माहितीच्या वापरामुळे होणाऱ्या कोणत्याही नुकसानीची जबाबदारी पोर्टल स्वीकारत नाही.</li><li>चालू घडामोडी शासकीय व विश्वसनीय स्रोतांवर आधारित आहेत; अधिकृत स्रोतातील बदल तपासावेत.</li></ul></details><details class="pol"><summary>कॉपीराइट धोरण</summary><ul><li>पोर्टलवरील मूळ मजकूर (वन-लायनर, प्रश्नसंच, मार्गदर्शन) शैक्षणिक व विनाव्यावसायिक वापरासाठी स्रोताचा उल्लेख करून मोफत वापरता येईल.</li><li>मजकूर अचूकपणे वापरावा; तो दिशाभूल करणाऱ्या किंवा अपमानजनक पद्धतीने वापरू नये.</li><li>इतर संकेतस्थळे, व्हिडिओ, PDF यांचे हक्क त्यांच्या मूळ मालकांकडे आहेत; त्यांचा वापर त्यांच्या अटींनुसारच करावा.</li></ul></details><details class="pol"><summary>हायपरलिंक धोरण</summary><ul><li>सोयीसाठी शासकीय व इतर संकेतस्थळांच्या लिंक दिल्या आहेत. त्या संकेतस्थळांवरील मजकूर, उपलब्धता व धोरणांची जबाबदारी पोर्टलची नाही.</li><li>बाह्य लिंक नवीन टॅबमध्ये उघडतात; खाजगी स्रोत असल्यास तसे दर्शवले आहे.</li><li>इतरांनी या पोर्टलला लिंक देण्यास हरकत नाही; मात्र पोर्टलची पाने स्वतःच्या संकेतस्थळावर फ्रेममध्ये दाखवू नयेत.</li></ul></details><details class="pol"><summary>गोपनीयता धोरण</summary><ul><li>पोर्टल वापरण्यासाठी नाव, मोबाइल क्रमांक किंवा ई-मेल अशी वैयक्तिक माहिती मागितली जात नाही.</li><li>&#x27;प्रश्न / अभिप्राय&#x27; मध्ये तुम्ही स्वेच्छेने लिहिलेली माहिती फक्त पोर्टल सुधारण्यासाठी वापरली जाते; ती विकली किंवा इतरांना दिली जात नाही.</li><li>बुकमार्क (&#x27;माझी उजळणी&#x27;), निवडलेला जिल्हा यांसारख्या सोयी फक्त तुमच्या फोन/ब्राउझरमध्ये जतन होतात; त्या पोर्टलकडे पाठवल्या जात नाहीत.</li><li>पोर्टल जाहिरात किंवा ट्रॅकिंगसाठी कुकीज वापरत नाही.</li><li>‘मित्रांसोबत Live Quiz’ मध्ये फक्त टोपणनाव व गुण 12 तासांसाठी सर्व्हरवर राहतात व नंतर आपोआप हटवले जातात. ‘माझ्या नोट्स’ तुमच्या फोनमध्ये राहतात (Google लॉगिन केल्यास तुमच्या खात्यात).</li></ul></details><details class="pol"><summary>वापराच्या अटी व शर्ती</summary><ul><li>पोर्टल फक्त शैक्षणिक व माहितीपर वापरासाठी आहे.</li><li>पोर्टलमधील माहिती पूर्वसूचनेशिवाय बदलू, जोडू किंवा काढू शकते.</li><li>पोर्टलचा गैरवापर, अनधिकृत बदल किंवा सुरक्षिततेत अडथळा आणण्याचा प्रयत्न करू नये.</li><li>या अटी भारतीय कायद्यांच्या अधीन आहेत.</li></ul></details><details class="pol"><summary>मजकूर योगदान, नियंत्रण व मान्यता धोरण</summary><ul><li>मजकूर शासकीय व विश्वसनीय स्रोतांतून निवडला जातो आणि प्रकाशनापूर्वी तपासला जातो.</li><li>चालू घडामोडींमध्ये फक्त परीक्षेस उपयुक्त माहिती ठेवली जाते; राजकीय विधाने, अपघात, गुन्हे व सामन्यांचे दिवसागणिक स्कोअर वगळले जातात.</li><li>शंकास्पद किंवा परस्परविरोधी माहिती प्रसिद्ध केली जात नाही; विभागांमधील तफावत तपासून दुरुस्त केली जाते.</li><li>विद्यार्थ्यांनी सुचवलेल्या दुरुस्त्या स्रोत तपासूनच स्वीकारल्या जातात.</li></ul></details><details class="pol"><summary>मजकूर संग्रहण धोरण</summary><ul><li>दैनंदिन चालू घडामोडी तारीखनिहाय संग्रहित ठेवल्या जातात (नवीन माहिती सर्वात वरती).</li><li>शेवटची तारीख उलटलेल्या भरती जाहिराती &#x27;अर्ज बंद&#x27; म्हणून दर्शवल्या जातात व नंतर काढल्या जातात.</li><li>कालबाह्य झालेली माहिती अद्ययावत केली जाते किंवा तिचा कालावधी स्पष्ट लिहिला जातो.</li></ul></details><details class="pol"><summary>मजकूर पुनरावलोकन धोरण</summary><ul><li>चालू घडामोडी: दररोज.</li><li>भरती जाहिराती व परीक्षा वेळापत्रक: दररोज / नवीन अधिसूचना आल्यावर.</li><li>सामान्य ज्ञान, अभ्यासक्रम, जिल्हा माहिती व प्रश्नसंच: किमान दरमहा.</li><li>प्रत्येक विभागात &#x27;अद्ययावत&#x27; दिनांक दर्शवला जातो.</li></ul></details><details class="pol"><summary>आकस्मिक व्यवस्थापन योजना</summary><ul><li>पोर्टलच्या सर्व माहिती फाइल्सच्या प्रती जतन ठेवल्या जातात.</li><li>तांत्रिक बिघाड किंवा चुकीची माहिती आढळल्यास ती शक्य तितक्या लवकर दुरुस्त / पूर्ववत केली जाते.</li><li>काही काळ एखादा विभाग उपलब्ध नसल्यास संबंधित अधिकृत संकेतस्थळ पाहावे.</li></ul></details><details class="pol"><summary>सुरक्षा धोरण</summary><ul><li>पोर्टल केवळ वाचण्यासाठी आहे; वापरकर्त्यांकडून पैसे, पासवर्ड किंवा OTP कधीही मागितले जात नाहीत.</li><li>भरतीच्या नावाने पैसे मागणाऱ्या संदेशांपासून सावध राहा; अर्ज फक्त अधिकृत संकेतस्थळावरच करा.</li><li>सायबर फसवणुकीची तक्रार: 1930 किंवा cybercrime.gov.in.</li></ul></details><details class="pol"><summary>सुलभता (Accessibility)</summary><ul><li>पोर्टल मोबाइल, टॅबलेट व संगणकावर चालते; गडद (dark) मोडला समर्थन आहे.</li><li>संपूर्ण पोर्टल शोध, विभागवार फिल्टर व मोठ्या बटणांमुळे वापर सोपा आहे.</li><li>अक्षरे मोठी करण्यासाठी ब्राउझरचे झूम (Ctrl + / पिंच) वापरा.</li><li>सुलभतेबाबत अडचण आल्यास &#x27;प्रश्न / अभिप्राय&#x27; मध्ये कळवा.</li></ul></details>
+    <details class="pol"><summary>अस्वीकरण (Disclaimer)</summary><ul><li>हे पोर्टल विद्यार्थ्यांच्या मार्गदर्शनासाठी सार्वजनिक स्रोतांमधील माहिती एकत्र करते. हे कोणत्याही शासकीय विभागाचे अधिकृत संकेतस्थळ नाही.</li><li>भरती, परीक्षा, शिष्यवृत्ती व प्रवेशासंबंधी अंतिम माहिती संबंधित विभागाच्या अधिकृत जाहिरात / अधिसूचनेतूनच तपासावी. तारखा, जागा व पात्रता बदलू शकतात.</li><li>माहिती अचूक ठेवण्याचा पूर्ण प्रयत्न केला जातो; तरीही या माहितीच्या वापरामुळे होणाऱ्या कोणत्याही नुकसानीची जबाबदारी पोर्टल स्वीकारत नाही.</li><li>चालू घडामोडी शासकीय व विश्वसनीय स्रोतांवर आधारित आहेत; अधिकृत स्रोतातील बदल तपासावेत.</li></ul></details><details class="pol"><summary>कॉपीराइट धोरण</summary><ul><li>पोर्टलवरील मूळ मजकूर (वन-लायनर, प्रश्नसंच, मार्गदर्शन) शैक्षणिक व विनाव्यावसायिक वापरासाठी स्रोताचा उल्लेख करून मोफत वापरता येईल.</li><li>मजकूर अचूकपणे वापरावा; तो दिशाभूल करणाऱ्या किंवा अपमानजनक पद्धतीने वापरू नये.</li><li>इतर संकेतस्थळे, व्हिडिओ, PDF यांचे हक्क त्यांच्या मूळ मालकांकडे आहेत; त्यांचा वापर त्यांच्या अटींनुसारच करावा.</li></ul></details><details class="pol"><summary>हायपरलिंक धोरण</summary><ul><li>सोयीसाठी शासकीय व इतर संकेतस्थळांच्या लिंक दिल्या आहेत. त्या संकेतस्थळांवरील मजकूर, उपलब्धता व धोरणांची जबाबदारी पोर्टलची नाही.</li><li>बाह्य लिंक नवीन टॅबमध्ये उघडतात; खाजगी स्रोत असल्यास तसे दर्शवले आहे.</li><li>इतरांनी या पोर्टलला लिंक देण्यास हरकत नाही; मात्र पोर्टलची पाने स्वतःच्या संकेतस्थळावर फ्रेममध्ये दाखवू नयेत.</li></ul></details><details class="pol"><summary>गोपनीयता धोरण</summary><ul><li>पोर्टल वापरण्यासाठी नाव, मोबाइल क्रमांक किंवा ई-मेल अशी वैयक्तिक माहिती मागितली जात नाही.</li><li>&#x27;प्रश्न / अभिप्राय&#x27; मध्ये तुम्ही स्वेच्छेने लिहिलेली माहिती फक्त पोर्टल सुधारण्यासाठी वापरली जाते; ती विकली किंवा इतरांना दिली जात नाही.</li><li>बुकमार्क (&#x27;माझी उजळणी&#x27;), निवडलेला जिल्हा यांसारख्या सोयी फक्त तुमच्या फोन/ब्राउझरमध्ये जतन होतात; त्या पोर्टलकडे पाठवल्या जात नाहीत.</li><li>पोर्टल जाहिरात किंवा ट्रॅकिंगसाठी कुकीज वापरत नाही.</li><li>‘मित्रांसोबत Live Quiz’ मध्ये फक्त टोपणनाव व गुण 12 तासांसाठी सर्व्हरवर राहतात व नंतर आपोआप हटवले जातात. ‘माझ्या नोट्स’ तुमच्या फोनमध्ये राहतात<span class='lg-only'> (Google लॉगिन केल्यास तुमच्या खात्यात)</span>.</li></ul></details><details class="pol"><summary>वापराच्या अटी व शर्ती</summary><ul><li>पोर्टल फक्त शैक्षणिक व माहितीपर वापरासाठी आहे.</li><li>पोर्टलमधील माहिती पूर्वसूचनेशिवाय बदलू, जोडू किंवा काढू शकते.</li><li>पोर्टलचा गैरवापर, अनधिकृत बदल किंवा सुरक्षिततेत अडथळा आणण्याचा प्रयत्न करू नये.</li><li>या अटी भारतीय कायद्यांच्या अधीन आहेत.</li></ul></details><details class="pol"><summary>मजकूर योगदान, नियंत्रण व मान्यता धोरण</summary><ul><li>मजकूर शासकीय व विश्वसनीय स्रोतांतून निवडला जातो आणि प्रकाशनापूर्वी तपासला जातो.</li><li>चालू घडामोडींमध्ये फक्त परीक्षेस उपयुक्त माहिती ठेवली जाते; राजकीय विधाने, अपघात, गुन्हे व सामन्यांचे दिवसागणिक स्कोअर वगळले जातात.</li><li>शंकास्पद किंवा परस्परविरोधी माहिती प्रसिद्ध केली जात नाही; विभागांमधील तफावत तपासून दुरुस्त केली जाते.</li><li>विद्यार्थ्यांनी सुचवलेल्या दुरुस्त्या स्रोत तपासूनच स्वीकारल्या जातात.</li></ul></details><details class="pol"><summary>मजकूर संग्रहण धोरण</summary><ul><li>दैनंदिन चालू घडामोडी तारीखनिहाय संग्रहित ठेवल्या जातात (नवीन माहिती सर्वात वरती).</li><li>शेवटची तारीख उलटलेल्या भरती जाहिराती &#x27;अर्ज बंद&#x27; म्हणून दर्शवल्या जातात व नंतर काढल्या जातात.</li><li>कालबाह्य झालेली माहिती अद्ययावत केली जाते किंवा तिचा कालावधी स्पष्ट लिहिला जातो.</li></ul></details><details class="pol"><summary>मजकूर पुनरावलोकन धोरण</summary><ul><li>चालू घडामोडी: दररोज.</li><li>भरती जाहिराती व परीक्षा वेळापत्रक: दररोज / नवीन अधिसूचना आल्यावर.</li><li>सामान्य ज्ञान, अभ्यासक्रम, जिल्हा माहिती व प्रश्नसंच: किमान दरमहा.</li><li>प्रत्येक विभागात &#x27;अद्ययावत&#x27; दिनांक दर्शवला जातो.</li></ul></details><details class="pol"><summary>आकस्मिक व्यवस्थापन योजना</summary><ul><li>पोर्टलच्या सर्व माहिती फाइल्सच्या प्रती जतन ठेवल्या जातात.</li><li>तांत्रिक बिघाड किंवा चुकीची माहिती आढळल्यास ती शक्य तितक्या लवकर दुरुस्त / पूर्ववत केली जाते.</li><li>काही काळ एखादा विभाग उपलब्ध नसल्यास संबंधित अधिकृत संकेतस्थळ पाहावे.</li></ul></details><details class="pol"><summary>सुरक्षा धोरण</summary><ul><li>पोर्टल केवळ वाचण्यासाठी आहे; वापरकर्त्यांकडून पैसे, पासवर्ड किंवा OTP कधीही मागितले जात नाहीत.</li><li>भरतीच्या नावाने पैसे मागणाऱ्या संदेशांपासून सावध राहा; अर्ज फक्त अधिकृत संकेतस्थळावरच करा.</li><li>सायबर फसवणुकीची तक्रार: 1930 किंवा cybercrime.gov.in.</li></ul></details><details class="pol"><summary>सुलभता (Accessibility)</summary><ul><li>पोर्टल मोबाइल, टॅबलेट व संगणकावर चालते; गडद (dark) मोडला समर्थन आहे.</li><li>संपूर्ण पोर्टल शोध, विभागवार फिल्टर व मोठ्या बटणांमुळे वापर सोपा आहे.</li><li>अक्षरे मोठी करण्यासाठी ब्राउझरचे झूम (Ctrl + / पिंच) वापरा.</li><li>सुलभतेबाबत अडचण आल्यास &#x27;प्रश्न / अभिप्राय&#x27; मध्ये कळवा.</li></ul></details>
   </section>
 
   <section id="abhipray" hidden>
@@ -2381,7 +2386,7 @@ html nav.sections .groups.groups.vgn[class]{grid-template-columns:repeat(var(--n
   </section>
   <section id="shivmitra" hidden>
     <h2>🤖 शिवमित्र: तुमचा अभ्यास सोबती</h2>
-    <p class="sub">मराठीत प्रश्न विचारा, गणित टप्प्याटप्प्याने समजून घ्या, तुमच्या पात्रतेनुसार करिअर मार्ग पाहा, स्वतःचे वेळापत्रक बनवा आणि चुकलेल्या प्रश्नांचे स्पष्टीकरण मिळवा. उत्तरे शिवदिशा पोर्टलमधील माहितीच्या आधारे दिली जातात; AI चे उत्तर कधी चुकू शकते, म्हणून परीक्षेपूर्वी अधिकृत स्रोत तपासा. तुमची माहिती फक्त तुमच्या फोनमध्ये (लॉगिन केल्यास तुमच्या खात्यात) राहते.</p>
+    <p class="sub">मराठीत प्रश्न विचारा, गणित टप्प्याटप्प्याने समजून घ्या, तुमच्या पात्रतेनुसार करिअर मार्ग पाहा, स्वतःचे वेळापत्रक बनवा आणि चुकलेल्या प्रश्नांचे स्पष्टीकरण मिळवा. उत्तरे शिवदिशा पोर्टलमधील माहितीच्या आधारे दिली जातात; AI चे उत्तर कधी चुकू शकते, म्हणून परीक्षेपूर्वी अधिकृत स्रोत तपासा. तुमची माहिती फक्त तुमच्या फोनमध्ये<span class='lg-only'> (लॉगिन केल्यास तुमच्या खात्यात)</span> राहते.</p>
     <div class="filters sm-tabs" id="sm-tabs" role="tablist">
       <button class="chip" type="button" data-smt="q" aria-pressed="true">💬 प्रश्न विचारा</button>
       <button class="chip" type="button" data-smt="ganit" aria-pressed="false">➗ गणित टप्प्याटप्प्याने</button>
@@ -6167,7 +6172,7 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
         const r = await fetch("/api/ai", { method: "POST", headers: h, body: JSON.stringify({ mode, q, ctx: ctx || [] }), cache: "no-store" });
         if (r.status === 404 || r.status === 503 || r.status === 405) { AIOFF = true; return null; }
         const j = await r.json().catch(() => ({}));
-        if (!j.ok) { AIWHY = j.why === "user" ? (j.login ? `आजचे ${num.format(j.lim)} AI प्रश्न संपले. Google ने लॉगिन केल्यास रोज जास्त प्रश्न विचारता येतात.` : `आजचे ${num.format(j.lim)} AI प्रश्न संपले; उद्या पुन्हा विचारा.`) : j.why === "all" ? "आजचा AI चा मोफत कोटा संपला; उद्या पुन्हा उपलब्ध होईल." : ""; return null; }
+        if (!j.ok) { AIWHY = j.why === "user" ? (j.login && VG.loginOn ? `आजचे ${num.format(j.lim)} AI प्रश्न संपले. Google ने लॉगिन केल्यास रोज जास्त प्रश्न विचारता येतात.` : `आजचे ${num.format(j.lim)} AI प्रश्न संपले; उद्या पुन्हा विचारा.`) : j.why === "all" ? "आजचा AI चा मोफत कोटा संपला; उद्या पुन्हा उपलब्ध होईल." : ""; return null; }
         AILEFT = j.left; AIWHY = ""; return j.text;
       } catch (e) { return null; }
     }
@@ -7350,7 +7355,7 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
           <li>पोर्टलवरील कोणत्याही चाचणीत (सराव, चालू घडामोडी टेस्ट, सराव परीक्षा, मागील प्रश्नपत्रिका…) ठरवलेले प्रश्न सोडवले, <b>किंवा</b> अभ्यास टायमरने ठरवलेला वेळ अभ्यास केला, <b>किंवा</b> रोजचा 10 मिनिटांचा डोस पूर्ण केला, तर तो दिवस “अभ्यास-दिवस” म्हणून मोजला जातो.</li>
           <li>प्रश्न आणि वेळ ही दोन्ही लक्ष्ये पूर्ण झाली तर ⭐ “पूर्ण लक्ष्य”.</li>
           <li>आठवड्यात (सोमवार ते रविवार) एक दिवस चुकला तर 🧊 सुट्टी-कार्ड आपोआप वापरले जाते आणि साखळी तुटत नाही.</li>
-          <li>ही नोंद तुमच्या फोन/ब्राउझरमध्ये राहते. Google ने लॉगिन केल्यास दुसऱ्या फोनवरही दिसते.</li></ul></details>`;
+          <li>ही नोंद तुमच्या फोन/ब्राउझरमध्ये राहते.<span class='lg-only'> Google ने लॉगिन केल्यास दुसऱ्या फोनवरही दिसते.</span></li></ul></details>`;
       box.querySelectorAll("[data-prg]").forEach((b) => (b.onclick = () => { const [q, m] = b.dataset.prg.split(",").map(Number); setGoal(q, m); }));
       $("pr-gs").onclick = () => setGoal(+$("pr-gq").value, +$("pr-gm").value);
     }
@@ -7823,7 +7828,7 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
     function myDraw() {
       const box = $("my-box"); if (!box) return; const A = MY(), ed = myEdit ? A.find((x) => x.id === myEdit) : null;
       let logged = false; try { logged = !!localStorage.getItem("vd-g-user"); } catch (e) {}
-      box.innerHTML = `<p class="sub">अभ्यास करताना स्वतःचे मुद्दे, सूत्रे, शंका लिहून ठेवा. ${logged ? "✅ Google ने लॉगिन असल्याने तुमच्या नोट्स सर्व डिव्हाइसवर दिसतील." : "नोट्स या फोनमध्ये जतन होतात; वर Google ने लॉगिन केल्यास सर्व डिव्हाइसवर दिसतील."}</p>
+      box.innerHTML = `<p class="sub">अभ्यास करताना स्वतःचे मुद्दे, सूत्रे, शंका लिहून ठेवा. ${logged ? "✅ Google ने लॉगिन असल्याने तुमच्या नोट्स सर्व डिव्हाइसवर दिसतील." : "नोट्स या फोनमध्ये जतन होतात<span class='lg-only'>; वर Google ने लॉगिन केल्यास सर्व डिव्हाइसवर दिसतील</span>."}</p>
         <div class="card my-ed"><input id="my-t" maxlength="120" placeholder="शीर्षक (उदा. घटनादुरुस्ती क्रमांक लक्षात ठेवण्याची ट्रिक)" value="${esc(ed ? ed.t : "")}" class="lq-in" aria-label="शीर्षक">
           <select id="my-s" class="lq-in" aria-label="विषय">${MYS.map((s) => `<option${ed && ed.s === s ? " selected" : ""}>${s}</option>`).join("")}</select>
           <textarea id="my-x" rows="7" maxlength="20000" placeholder="इथे तुमची नोट लिहा…" class="lq-in" aria-label="नोट">${esc(ed ? ed.x : "")}</textarea>
@@ -8096,8 +8101,8 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
     var who = u ? (u.pic ? '<img src="' + esc(u.pic) + '" alt="" referrerpolicy="no-referrer">' : '<span class="dsh-av">' + esc(String(u.name || "?").charAt(0)) + "</span>") : '<span class="dsh-av">👤</span>';
     var sync = LS.get("vd-g-sync", 0), g;
     if (u) g = '<p class="sub">✅ Google खात्याने लॉगिन: तुमचे प्रोफाइल, अर्ज, प्रगती, बुकमार्क व नोट्स सर्व डिव्हाइसवर' + (sync ? " · शेवटचे सिंक " + esc(fDM.format(new Date(+sync))) : "") + '</p><div class="dsh-acts"><button class="btn" type="button" id="dsh-sync">🔄 आत्ता सिंक करा</button></div>';
-    else if (window.__glogin) g = '<p class="sub">Google ने लॉगिन केल्यावर हा डॅशबोर्ड दुसऱ्या मोबाईलवरही जसाच्या तसा दिसेल.</p><div id="dsh-gbtn"></div>';
-    else g = '<p class="sub">ही माहिती या डिव्हाइसमध्ये जतन राहते. shivdisha.in वर Google ने लॉगिन केल्यास ती सर्व डिव्हाइसवर मिळते.</p>';
+    else if (window.__glogin && !(window.VG && !VG.loginOn)) g = '<p class="sub">Google ने लॉगिन केल्यावर हा डॅशबोर्ड दुसऱ्या मोबाईलवरही जसाच्या तसा दिसेल.</p><div id="dsh-gbtn"></div>';
+    else g = '<p class="sub">ही माहिती या डिव्हाइसमध्ये जतन राहते.<span class="lg-only"> shivdisha.in वर Google ने लॉगिन केल्यास ती सर्व डिव्हाइसवर मिळते.</span></p>';
     var bits = [p.edu ? (EDU.filter(function (e) { return e[0] === p.edu; })[0] || ["", ""])[1] : "", ageOn(p.dob) ? num.format(ageOn(p.dob).y) + " वर्षे" : "", distName(p), goalRe(p).map(function (e) { return e.t; }).join(", ")].filter(Boolean);
     return '<div class="dsh-hero">' + who + '<div class="dsh-who"><h3>' + (u ? "नमस्कार, " + esc(String(u.name || "").split(" ")[0]) + "!" : "माझा डॅशबोर्ड") + "</h3>" +
       (bits.length ? '<p class="sub">' + esc(bits.join(" · ")) + "</p>" : '<p class="sub">खाली प्रोफाइल भरा, म्हणजे तुमच्यासाठी पात्र नोकऱ्या दिसतील.</p>') + g +
