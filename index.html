@@ -1321,6 +1321,15 @@ html.en .mini-mr,html:not(.en) .mini-en{display:none!important}
     html.parse = parse; return html;
   })();
 </script>
+<style id="pb-css">
+.pb-x { margin: 8px 0 0; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; font-size: .95em; }
+.pb-x b { display: block; }
+.pb-x ul { margin: 4px 0 0; padding-left: 1.1em; }
+.pb-x li + li { margin-top: 4px; }
+</style>
+<script id="pb-js">
+function PB(q) { if (!q || !q.b || !q.b.length) return ""; const e = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); return `<div class="pb-x"><b>📚 पुस्तकांतील जादा माहिती (NCERT व राज्य मंडळ)</b><ul>${q.b.map((t) => `<li>${e(t)}</li>`).join("")}</ul></div>`; }
+</script>
 <style id="vg-css">
 /* लॉगिन + विभाग निवड (Ajit, 2026-12-22) */
 html.vg-lock body > *:not(#vg):not([role="status"]){display:none!important}
@@ -4907,7 +4916,7 @@ html.vg-nologin .lg-only{display:none!important}
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
         card.querySelectorAll(".opt").forEach((x) => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add("right"); });
         if (k === q.a) right++; else { b.classList.add("wrong"); if (q.p === undefined && !hasImg(P.P, q)) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e || "" }); }
-        card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर." : `✘ चूक. बरोबर उत्तर: ${optHtml(q, q.a)}.`}${q.e ? " " + esc(q.e) : ""}</p>`);
+        card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर." : `✘ चूक. बरोबर उत्तर: ${optHtml(q, q.a)}.`}${q.e ? " " + esc(q.e) : ""}</p>${PB(q)}`);
         done++; $("rs-ps").textContent = `आतापर्यंत: ${num.format(right)} / ${num.format(done)} बरोबर (${num.format(Math.round(right * 100 / done))}%)`;
       };
     }
@@ -4936,7 +4945,7 @@ html.vg-nologin .lg-only{display:none!important}
           <div class="mk-big"><div><b>${num.format(sc)} / ${num.format(qs.length)}</b><span>गुण (प्रश्नसंख्येनुसार)${neg ? ", ¼ निगेटिव्हसह" : ""}</span></div><div><b>${num.format(R)}</b><span>बरोबर</span></div><div><b>${num.format(W)}</b><span>चूक</span></div><div><b>${num.format(U)}</b><span>सोडवले नाहीत</span></div><div><b>${mmss(Math.min(used, mins * 60))}</b><span>लागलेला वेळ</span></div></div>
           <p class="sub">चुकलेले प्रश्न (उतारा नसलेले) आपोआप ‘माझी उजळणी’मध्ये जोडले आहेत.</p>
           <p class="mk-row"><button class="btn" type="button" id="rs-again">🔁 पुन्हा द्या</button> <button class="chip" type="button" id="rs-back">← सर्व प्रश्नपत्रिका</button></p>
-          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz rs-q">${wrong.map(({ q, i }) => `<div class="qcard"><h3><b>${num.format(i + 1)}.</b>${rich(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${optHtml(q, ans[i])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${optHtml(q, q.a)}</b></p>${q.e ? `<p class="exp">${esc(q.e)}</p>` : ""}</div>`).join("")}</div>` : ""}`;
+          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz rs-q">${wrong.map(({ q, i }) => `<div class="qcard"><h3><b>${num.format(i + 1)}.</b>${rich(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${optHtml(q, ans[i])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${optHtml(q, q.a)}</b></p>${q.e ? `<p class="exp">${esc(q.e)}</p>` : ""}${PB(q)}</div>`).join("")}</div>` : ""}`;
         $("rs-again").onclick = () => open(P.id); $("rs-back").onclick = list; box.scrollIntoView({ block: "start" });
       };
       show(); tick(); timer = setInterval(tick, 1000);
@@ -5003,7 +5012,7 @@ html.vg-nologin .lg-only{display:none!important}
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
         card.querySelectorAll(".opt").forEach((x) => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add("right"); });
         if (k === q.a) right++; else { b.classList.add("wrong"); if (q.p === undefined && !hasImg(P.P, q)) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e || "" }); }
-        card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर." : `✘ चूक. बरोबर उत्तर: ${optHtml(q, q.a)}.`}${q.e ? " " + esc(q.e) : ""}</p>`);
+        card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर." : `✘ चूक. बरोबर उत्तर: ${optHtml(q, q.a)}.`}${q.e ? " " + esc(q.e) : ""}</p>${PB(q)}`);
         done++; $("pq-ps").textContent = `आतापर्यंत: ${num.format(right)} / ${num.format(done)} बरोबर (${num.format(Math.round(right * 100 / done))}%)`;
       };
     }
@@ -5032,7 +5041,7 @@ html.vg-nologin .lg-only{display:none!important}
           <div class="mk-big"><div><b>${num.format(sc)} / ${num.format(qs.length)}</b><span>गुण${neg ? " (¼ निगेटिव्हसह)" : ""}</span></div><div><b>${num.format(R)}</b><span>बरोबर</span></div><div><b>${num.format(W)}</b><span>चूक</span></div><div><b>${num.format(U)}</b><span>सोडवले नाहीत</span></div><div><b>${mmss(Math.min(used, mins * 60))}</b><span>लागलेला वेळ</span></div></div>
           <p class="sub">चुकलेले प्रश्न (आकृती/उतारा नसलेले) आपोआप ‘माझी उजळणी’मध्ये जोडले आहेत.</p>
           <p class="mk-row"><button class="btn" type="button" id="pq-again">🔁 पुन्हा द्या</button> <button class="chip" type="button" id="pq-back">← सर्व प्रश्नपत्रिका</button></p>
-          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz rs-q">${wrong.map(({ q, i }) => `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(i + 1)}.</b>${rich(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${optHtml(q, ans[i])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${optHtml(q, q.a)}</b></p>${q.e ? `<p class="exp">${esc(q.e)}</p>` : ""}</div>`).join("")}</div>` : ""}`;
+          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz rs-q">${wrong.map(({ q, i }) => `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(i + 1)}.</b>${rich(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${optHtml(q, ans[i])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${optHtml(q, q.a)}</b></p>${q.e ? `<p class="exp">${esc(q.e)}</p>` : ""}${PB(q)}</div>`).join("")}</div>` : ""}`;
         $("pq-again").onclick = () => open(P.id); $("pq-back").onclick = list; box.scrollIntoView({ block: "start" });
       };
       show(); tick(); timer = setInterval(tick, 1000);
@@ -5098,7 +5107,7 @@ html.vg-nologin .lg-only{display:none!important}
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
         card.querySelectorAll(".opt").forEach((x) => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add("right"); });
         if (k === q.a) right++; else { b.classList.add("wrong"); if (q.p === undefined && !hasImg(P.P, q)) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e || "" }); }
-        card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर." : `✘ चूक. बरोबर उत्तर: ${optHtml(q, q.a)}.`}${q.e ? " " + esc(q.e) : ""}</p>`);
+        card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर." : `✘ चूक. बरोबर उत्तर: ${optHtml(q, q.a)}.`}${q.e ? " " + esc(q.e) : ""}</p>${PB(q)}`);
         done++; $("gq-ps").textContent = `आतापर्यंत: ${num.format(right)} / ${num.format(done)} बरोबर (${num.format(Math.round(right * 100 / done))}%)`;
       };
     }
@@ -5127,7 +5136,7 @@ html.vg-nologin .lg-only{display:none!important}
           <div class="mk-big"><div><b>${num.format(sc)} / ${num.format(qs.length)}</b><span>गुण${neg ? " (¼ निगेटिव्हसह)" : ""}</span></div><div><b>${num.format(R)}</b><span>बरोबर</span></div><div><b>${num.format(W)}</b><span>चूक</span></div><div><b>${num.format(U)}</b><span>सोडवले नाहीत</span></div><div><b>${mmss(Math.min(used, mins * 60))}</b><span>लागलेला वेळ</span></div></div>
           <p class="sub">चुकलेले प्रश्न (आकृती/उतारा नसलेले) आपोआप ‘माझी उजळणी’मध्ये जोडले आहेत.</p>
           <p class="mk-row"><button class="btn" type="button" id="gq-again">🔁 पुन्हा द्या</button> <button class="chip" type="button" id="gq-back">← सर्व प्रश्नपत्रिका</button></p>
-          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz rs-q">${wrong.map(({ q, i }) => `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(i + 1)}.</b>${rich(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${optHtml(q, ans[i])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${optHtml(q, q.a)}</b></p>${q.e ? `<p class="exp">${esc(q.e)}</p>` : ""}</div>`).join("")}</div>` : ""}`;
+          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz rs-q">${wrong.map(({ q, i }) => `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(i + 1)}.</b>${rich(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${optHtml(q, ans[i])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${optHtml(q, q.a)}</b></p>${q.e ? `<p class="exp">${esc(q.e)}</p>` : ""}${PB(q)}</div>`).join("")}</div>` : ""}`;
         $("gq-again").onclick = () => open(P.id); $("gq-back").onclick = list; box.scrollIntoView({ block: "start" });
       };
       show(); tick(); timer = setInterval(tick, 1000);
@@ -5194,7 +5203,7 @@ html.vg-nologin .lg-only{display:none!important}
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
         card.querySelectorAll(".opt").forEach((x) => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add("right"); });
         if (k === q.a) right++; else { b.classList.add("wrong"); if (q.p === undefined && !hasImg(P.P, q)) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e || "" }); }
-        card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर." : `✘ चूक. बरोबर उत्तर: ${optHtml(q, q.a)}.`}${q.e ? " " + esc(q.e) : ""}</p>`);
+        card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर." : `✘ चूक. बरोबर उत्तर: ${optHtml(q, q.a)}.`}${q.e ? " " + esc(q.e) : ""}</p>${PB(q)}`);
         done++; $("gb-ps").textContent = `आतापर्यंत: ${num.format(right)} / ${num.format(done)} बरोबर (${num.format(Math.round(right * 100 / done))}%)`;
       };
     }
@@ -5223,7 +5232,7 @@ html.vg-nologin .lg-only{display:none!important}
           <div class="mk-big"><div><b>${num.format(sc)} / ${num.format(qs.length)}</b><span>गुण${neg ? " (¼ निगेटिव्हसह)" : ""}</span></div><div><b>${num.format(R)}</b><span>बरोबर</span></div><div><b>${num.format(W)}</b><span>चूक</span></div><div><b>${num.format(U)}</b><span>सोडवले नाहीत</span></div><div><b>${mmss(Math.min(used, mins * 60))}</b><span>लागलेला वेळ</span></div></div>
           <p class="sub">चुकलेले प्रश्न (आकृती/उतारा नसलेले) आपोआप ‘माझी उजळणी’मध्ये जोडले आहेत.</p>
           <p class="mk-row"><button class="btn" type="button" id="gb-again">🔁 पुन्हा द्या</button> <button class="chip" type="button" id="gb-back">← सर्व प्रश्नपत्रिका</button></p>
-          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz rs-q">${wrong.map(({ q, i }) => `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(i + 1)}.</b>${rich(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${optHtml(q, ans[i])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${optHtml(q, q.a)}</b></p>${q.e ? `<p class="exp">${esc(q.e)}</p>` : ""}</div>`).join("")}</div>` : ""}`;
+          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz rs-q">${wrong.map(({ q, i }) => `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(i + 1)}.</b>${rich(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${optHtml(q, ans[i])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${optHtml(q, q.a)}</b></p>${q.e ? `<p class="exp">${esc(q.e)}</p>` : ""}${PB(q)}</div>`).join("")}</div>` : ""}`;
         $("gb-again").onclick = () => open(P.id); $("gb-back").onclick = list; box.scrollIntoView({ block: "start" });
       };
       show(); tick(); timer = setInterval(tick, 1000);
@@ -5290,7 +5299,7 @@ html.vg-nologin .lg-only{display:none!important}
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
         card.querySelectorAll(".opt").forEach((x) => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add("right"); });
         if (k === q.a) right++; else { b.classList.add("wrong"); if (q.p === undefined && !hasImg(P.P, q)) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e || "" }); }
-        card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर." : `✘ चूक. बरोबर उत्तर: ${optHtml(q, q.a)}.`}${q.e ? " " + esc(q.e) : ""}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>`);
+        card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर." : `✘ चूक. बरोबर उत्तर: ${optHtml(q, q.a)}.`}${q.e ? " " + esc(q.e) : ""}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>${PB(q)}`);
         done++; $("mx-ps").textContent = `आतापर्यंत: ${num.format(right)} / ${num.format(done)} बरोबर (${num.format(Math.round(right * 100 / done))}%)`;
       };
     }
@@ -5319,7 +5328,7 @@ html.vg-nologin .lg-only{display:none!important}
           <div class="mk-big"><div><b>${num.format(sc)} / ${num.format(qs.length)}</b><span>गुण${neg ? " (¼ निगेटिव्हसह)" : ""}</span></div><div><b>${num.format(R)}</b><span>बरोबर</span></div><div><b>${num.format(W)}</b><span>चूक</span></div><div><b>${num.format(U)}</b><span>सोडवले नाहीत</span></div><div><b>${mmss(Math.min(used, mins * 60))}</b><span>लागलेला वेळ</span></div></div>
           <p class="sub">चुकलेले प्रश्न (आकृती/उतारा नसलेले) आपोआप ‘माझी उजळणी’मध्ये जोडले आहेत.</p>
           <p class="mk-row"><button class="btn" type="button" id="mx-again">🔁 पुन्हा द्या</button> <button class="chip" type="button" id="mx-back">← सर्व प्रश्नपत्रिका</button></p>
-          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz rs-q">${wrong.map(({ q, i }) => `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(i + 1)}.</b>${rich(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${optHtml(q, ans[i])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${optHtml(q, q.a)}</b></p>${q.e ? `<p class="exp">${esc(q.e)}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>` : ""}</div>`).join("")}</div>` : ""}`;
+          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz rs-q">${wrong.map(({ q, i }) => `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(i + 1)}.</b>${rich(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${optHtml(q, ans[i])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${optHtml(q, q.a)}</b></p>${q.e ? `<p class="exp">${esc(q.e)}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>` : ""}${PB(q)}</div>`).join("")}</div>` : ""}`;
         $("mx-again").onclick = () => open(P.id); $("mx-back").onclick = list; box.scrollIntoView({ block: "start" });
       };
       show(); tick(); timer = setInterval(tick, 1000);
@@ -5386,7 +5395,7 @@ html.vg-nologin .lg-only{display:none!important}
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
         card.querySelectorAll(".opt").forEach((x) => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add("right"); });
         if (k === q.a) right++; else { b.classList.add("wrong"); if (q.p === undefined && !hasImg(P.P, q)) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e || "" }); }
-        card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर." : `✘ चूक. बरोबर उत्तर: ${optHtml(q, q.a)}.`}${q.e ? " " + esc(q.e) : ""}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>`);
+        card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर." : `✘ चूक. बरोबर उत्तर: ${optHtml(q, q.a)}.`}${q.e ? " " + esc(q.e) : ""}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>${PB(q)}`);
         done++; $("up-ps").textContent = `आतापर्यंत: ${num.format(right)} / ${num.format(done)} बरोबर (${num.format(Math.round(right * 100 / done))}%)`;
       };
     }
@@ -5415,7 +5424,7 @@ html.vg-nologin .lg-only{display:none!important}
           <div class="mk-big"><div><b>${num.format(sc)} / ${num.format(qs.length)}</b><span>गुण${neg ? " (⅓ निगेटिव्हसह)" : ""}</span></div><div><b>${num.format(R)}</b><span>बरोबर</span></div><div><b>${num.format(W)}</b><span>चूक</span></div><div><b>${num.format(U)}</b><span>सोडवले नाहीत</span></div><div><b>${mmss(Math.min(used, mins * 60))}</b><span>लागलेला वेळ</span></div></div>
           <p class="sub">चुकलेले प्रश्न (आकृती/उतारा नसलेले) आपोआप ‘माझी उजळणी’मध्ये जोडले आहेत.</p>
           <p class="mk-row"><button class="btn" type="button" id="up-again">🔁 पुन्हा द्या</button> <button class="chip" type="button" id="up-back">← सर्व प्रश्नपत्रिका</button></p>
-          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz rs-q">${wrong.map(({ q, i }) => `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(i + 1)}.</b>${rich(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${optHtml(q, ans[i])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${optHtml(q, q.a)}</b></p>${q.e ? `<p class="exp">${esc(q.e)}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>` : ""}</div>`).join("")}</div>` : ""}`;
+          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz rs-q">${wrong.map(({ q, i }) => `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(i + 1)}.</b>${rich(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${optHtml(q, ans[i])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${optHtml(q, q.a)}</b></p>${q.e ? `<p class="exp">${esc(q.e)}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>` : ""}${PB(q)}</div>`).join("")}</div>` : ""}`;
         $("up-again").onclick = () => open(P.id); $("up-back").onclick = list; box.scrollIntoView({ block: "start" });
       };
       show(); tick(); timer = setInterval(tick, 1000);
@@ -5482,7 +5491,7 @@ html.vg-nologin .lg-only{display:none!important}
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
         card.querySelectorAll(".opt").forEach((x) => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add("right"); });
         if (k === q.a) right++; else { b.classList.add("wrong"); if (q.p === undefined && !hasImg(P.P, q)) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e || "" }); }
-        card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर." : `✘ चूक. बरोबर उत्तर: ${optHtml(q, q.a)}.`}${q.e ? " " + esc(q.e) : ""}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>`);
+        card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर." : `✘ चूक. बरोबर उत्तर: ${optHtml(q, q.a)}.`}${q.e ? " " + esc(q.e) : ""}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>${PB(q)}`);
         done++; $("cd-ps").textContent = `आतापर्यंत: ${num.format(right)} / ${num.format(done)} बरोबर (${num.format(Math.round(right * 100 / done))}%)`;
       };
     }
@@ -5511,7 +5520,7 @@ html.vg-nologin .lg-only{display:none!important}
           <div class="mk-big"><div><b>${num.format(sc)} / ${num.format(qs.length)}</b><span>गुण${neg ? " (⅓ निगेटिव्हसह)" : ""}</span></div><div><b>${num.format(R)}</b><span>बरोबर</span></div><div><b>${num.format(W)}</b><span>चूक</span></div><div><b>${num.format(U)}</b><span>सोडवले नाहीत</span></div><div><b>${mmss(Math.min(used, mins * 60))}</b><span>लागलेला वेळ</span></div></div>
           <p class="sub">चुकलेले प्रश्न (आकृती/उतारा नसलेले) आपोआप ‘माझी उजळणी’मध्ये जोडले आहेत.</p>
           <p class="mk-row"><button class="btn" type="button" id="cd-again">🔁 पुन्हा द्या</button> <button class="chip" type="button" id="cd-back">← सर्व प्रश्नपत्रिका</button></p>
-          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz rs-q">${wrong.map(({ q, i }) => `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(i + 1)}.</b>${rich(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${optHtml(q, ans[i])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${optHtml(q, q.a)}</b></p>${q.e ? `<p class="exp">${esc(q.e)}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>` : ""}</div>`).join("")}</div>` : ""}`;
+          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz rs-q">${wrong.map(({ q, i }) => `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(i + 1)}.</b>${rich(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${optHtml(q, ans[i])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${optHtml(q, q.a)}</b></p>${q.e ? `<p class="exp">${esc(q.e)}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>` : ""}${PB(q)}</div>`).join("")}</div>` : ""}`;
         $("cd-again").onclick = () => open(P.id); $("cd-back").onclick = list; box.scrollIntoView({ block: "start" });
       };
       show(); tick(); timer = setInterval(tick, 1000);
@@ -5564,7 +5573,7 @@ html.vg-nologin .lg-only{display:none!important}
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
         card.querySelectorAll(".opt").forEach((x) => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add("right"); });
         if (k === q.a) right++; else { b.classList.add("wrong"); if (q.p === undefined && !hasImg(P.P, q)) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e || "" }); }
-        card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर." : `✘ चूक. बरोबर उत्तर: ${optHtml(q, q.a)}.`}${q.e ? " " + esc(q.e) : ""}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>`);
+        card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर." : `✘ चूक. बरोबर उत्तर: ${optHtml(q, q.a)}.`}${q.e ? " " + esc(q.e) : ""}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>${PB(q)}`);
         done++; $("nv-ps").textContent = `आतापर्यंत: ${num.format(right)} / ${num.format(done)} बरोबर (${num.format(Math.round(right * 100 / done))}%)`;
       };
     }
@@ -5593,7 +5602,7 @@ html.vg-nologin .lg-only{display:none!important}
           <div class="mk-big"><div><b>${num.format(sc)} / ${num.format(qs.length)}</b><span>गुण${neg ? ` (${P.neg.t} निगेटिव्हसह)` : ""}</span></div><div><b>${num.format(R)}</b><span>बरोबर</span></div><div><b>${num.format(W)}</b><span>चूक</span></div><div><b>${num.format(U)}</b><span>सोडवले नाहीत</span></div><div><b>${mmss(Math.min(used, mins * 60))}</b><span>लागलेला वेळ</span></div></div>
           <p class="sub">चुकलेले प्रश्न (आकृती/उतारा नसलेले) आपोआप ‘माझी उजळणी’मध्ये जोडले आहेत.</p>
           <p class="mk-row"><button class="btn" type="button" id="nv-again">🔁 पुन्हा द्या</button> <button class="chip" type="button" id="nv-back">← सर्व प्रश्नपत्रिका</button></p>
-          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz rs-q">${wrong.map(({ q, i }) => `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(i + 1)}.</b>${rich(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${optHtml(q, ans[i])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${optHtml(q, q.a)}</b></p>${q.e ? `<p class="exp">${esc(q.e)}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>` : ""}</div>`).join("")}</div>` : ""}`;
+          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz rs-q">${wrong.map(({ q, i }) => `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(i + 1)}.</b>${rich(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${optHtml(q, ans[i])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${optHtml(q, q.a)}</b></p>${q.e ? `<p class="exp">${esc(q.e)}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>` : ""}${PB(q)}</div>`).join("")}</div>` : ""}`;
         $("nv-again").onclick = () => open(P.id); $("nv-back").onclick = list; box.scrollIntoView({ block: "start" });
       };
       show(); tick(); timer = setInterval(tick, 1000);
@@ -5661,7 +5670,7 @@ html.vg-nologin .lg-only{display:none!important}
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
         card.querySelectorAll(".opt").forEach((x) => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add("right"); });
         if (k === q.a) right++; else { b.classList.add("wrong"); if (q.p === undefined && !hasImg(P.P, q)) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e || "" }); }
-        card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर." : `✘ चूक. बरोबर उत्तर: ${optHtml(q, q.a)}.`}${q.e ? " " + esc(q.e) : ""}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>`);
+        card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर." : `✘ चूक. बरोबर उत्तर: ${optHtml(q, q.a)}.`}${q.e ? " " + esc(q.e) : ""}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>${PB(q)}`);
         done++; $("bk-ps").textContent = `आतापर्यंत: ${num.format(right)} / ${num.format(done)} बरोबर (${num.format(Math.round(right * 100 / done))}%)`;
       };
     }
@@ -5690,7 +5699,7 @@ html.vg-nologin .lg-only{display:none!important}
           <div class="mk-big"><div><b>${num.format(sc)} / ${num.format(qs.length)}</b><span>गुण${neg ? " (¼ निगेटिव्हसह)" : ""}</span></div><div><b>${num.format(R)}</b><span>बरोबर</span></div><div><b>${num.format(W)}</b><span>चूक</span></div><div><b>${num.format(U)}</b><span>सोडवले नाहीत</span></div><div><b>${mmss(Math.min(used, mins * 60))}</b><span>लागलेला वेळ</span></div></div>
           <p class="sub">चुकलेले प्रश्न (आकृती/उतारा नसलेले) आपोआप ‘माझी उजळणी’मध्ये जोडले आहेत.</p>
           <p class="mk-row"><button class="btn" type="button" id="bk-again">🔁 पुन्हा द्या</button> <button class="chip" type="button" id="bk-back">← सर्व प्रश्नपत्रिका</button></p>
-          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz rs-q">${wrong.map(({ q, i }) => `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(i + 1)}.</b>${rich(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${optHtml(q, ans[i])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${optHtml(q, q.a)}</b></p>${q.e ? `<p class="exp">${esc(q.e)}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>` : ""}</div>`).join("")}</div>` : ""}`;
+          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz rs-q">${wrong.map(({ q, i }) => `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(i + 1)}.</b>${rich(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${optHtml(q, ans[i])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${optHtml(q, q.a)}</b></p>${q.e ? `<p class="exp">${esc(q.e)}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>` : ""}${PB(q)}</div>`).join("")}</div>` : ""}`;
         $("bk-again").onclick = () => open(P.id); $("bk-back").onclick = list; box.scrollIntoView({ block: "start" });
       };
       show(); tick(); timer = setInterval(tick, 1000);
@@ -5757,7 +5766,7 @@ html.vg-nologin .lg-only{display:none!important}
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
         card.querySelectorAll(".opt").forEach((x) => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add("right"); });
         if (k === q.a) right++; else { b.classList.add("wrong"); if (q.p === undefined && !hasImg(P.P, q)) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e || "" }); }
-        card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर." : `✘ चूक. बरोबर उत्तर: ${optHtml(q, q.a)}.`}${q.e ? " " + esc(q.e) : ""}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>`);
+        card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर." : `✘ चूक. बरोबर उत्तर: ${optHtml(q, q.a)}.`}${q.e ? " " + esc(q.e) : ""}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>${PB(q)}`);
         done++; $("sc-ps").textContent = `आतापर्यंत: ${num.format(right)} / ${num.format(done)} बरोबर (${num.format(Math.round(right * 100 / done))}%)`;
       };
     }
@@ -5786,7 +5795,7 @@ html.vg-nologin .lg-only{display:none!important}
           <div class="mk-big"><div><b>${num.format(sc)} / ${num.format(qs.length)}</b><span>गुण${neg ? " (¼ निगेटिव्हसह)" : ""}</span></div><div><b>${num.format(R)}</b><span>बरोबर</span></div><div><b>${num.format(W)}</b><span>चूक</span></div><div><b>${num.format(U)}</b><span>सोडवले नाहीत</span></div><div><b>${mmss(Math.min(used, mins * 60))}</b><span>लागलेला वेळ</span></div></div>
           <p class="sub">चुकलेले प्रश्न (आकृती/उतारा नसलेले) आपोआप ‘माझी उजळणी’मध्ये जोडले आहेत.</p>
           <p class="mk-row"><button class="btn" type="button" id="sc-again">🔁 पुन्हा द्या</button> <button class="chip" type="button" id="sc-back">← सर्व प्रश्नपत्रिका</button></p>
-          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz rs-q">${wrong.map(({ q, i }) => `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(i + 1)}.</b>${rich(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${optHtml(q, ans[i])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${optHtml(q, q.a)}</b></p>${q.e ? `<p class="exp">${esc(q.e)}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>` : ""}</div>`).join("")}</div>` : ""}`;
+          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz rs-q">${wrong.map(({ q, i }) => `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(i + 1)}.</b>${rich(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${optHtml(q, ans[i])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${optHtml(q, q.a)}</b></p>${q.e ? `<p class="exp">${esc(q.e)}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>` : ""}${PB(q)}</div>`).join("")}</div>` : ""}`;
         $("sc-again").onclick = () => open(P.id); $("sc-back").onclick = list; box.scrollIntoView({ block: "start" });
       };
       show(); tick(); timer = setInterval(tick, 1000);
@@ -5853,7 +5862,7 @@ html.vg-nologin .lg-only{display:none!important}
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
         card.querySelectorAll(".opt").forEach((x) => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add("right"); });
         if (k === q.a) right++; else { b.classList.add("wrong"); if (q.p === undefined && !hasImg(P.P, q)) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e || "" }); }
-        card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर." : `✘ चूक. बरोबर उत्तर: ${optHtml(q, q.a)}.`}${q.e ? " " + esc(q.e) : ""}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>`);
+        card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर." : `✘ चूक. बरोबर उत्तर: ${optHtml(q, q.a)}.`}${q.e ? " " + esc(q.e) : ""}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>${PB(q)}`);
         done++; $("rr-ps").textContent = `आतापर्यंत: ${num.format(right)} / ${num.format(done)} बरोबर (${num.format(Math.round(right * 100 / done))}%)`;
       };
     }
@@ -5882,7 +5891,7 @@ html.vg-nologin .lg-only{display:none!important}
           <div class="mk-big"><div><b>${num.format(sc)} / ${num.format(qs.length)}</b><span>गुण${neg ? " (⅓ निगेटिव्हसह)" : ""}</span></div><div><b>${num.format(R)}</b><span>बरोबर</span></div><div><b>${num.format(W)}</b><span>चूक</span></div><div><b>${num.format(U)}</b><span>सोडवले नाहीत</span></div><div><b>${mmss(Math.min(used, mins * 60))}</b><span>लागलेला वेळ</span></div></div>
           <p class="sub">चुकलेले प्रश्न (आकृती/उतारा नसलेले) आपोआप ‘माझी उजळणी’मध्ये जोडले आहेत.</p>
           <p class="mk-row"><button class="btn" type="button" id="rr-again">🔁 पुन्हा द्या</button> <button class="chip" type="button" id="rr-back">← सर्व प्रश्नपत्रिका</button></p>
-          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz rs-q">${wrong.map(({ q, i }) => `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(i + 1)}.</b>${rich(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${optHtml(q, ans[i])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${optHtml(q, q.a)}</b></p>${q.e ? `<p class="exp">${esc(q.e)}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>` : ""}</div>`).join("")}</div>` : ""}`;
+          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz rs-q">${wrong.map(({ q, i }) => `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(i + 1)}.</b>${rich(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${optHtml(q, ans[i])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${optHtml(q, q.a)}</b></p>${q.e ? `<p class="exp">${esc(q.e)}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>` : ""}${PB(q)}</div>`).join("")}</div>` : ""}`;
         $("rr-again").onclick = () => open(P.id); $("rr-back").onclick = list; box.scrollIntoView({ block: "start" });
       };
       show(); tick(); timer = setInterval(tick, 1000);
