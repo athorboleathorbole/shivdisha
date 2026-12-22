@@ -747,6 +747,7 @@ img { -webkit-user-drag: none; }
 .sb-bar i { display: block; height: 100%; background: var(--sub); }
 #sb-pane .dtable td, #sb-pane .dtable th { vertical-align: top; }
 @media (max-width: 600px) { .sb-tabs { flex-wrap: nowrap; overflow-x: auto; } }
+.cad{margin:.35rem 0 .1rem}.cad summary{cursor:pointer;color:var(--accent,#0d7a6f);font-weight:600;font-size:.92em}.cad ul{margin:.3rem 0 0 1.1rem;padding:0}.cad ul li,ol.gk .cad li{display:list-item;list-style:disc;margin:.2rem 0;padding:0;border:0;background:none;box-shadow:none;border-radius:0;min-height:0;font-size:.95em;line-height:1.5}
 </style>
 <style id="pr-css">
 /* अभ्यास प्रोत्साहन (2026-12-21) */
@@ -1168,7 +1169,34 @@ html.lite .tiles .tile:hover, html.lite
 html.en .ps-mr,html:not(.en) .ps-en{display:none}
 @media(max-width:580px){.portal-share strong{width:100%}.portal-share a{flex:1;padding-inline:6px}}
 </style>
-<style id="mq-css">
+<style>
+html.en .mini-mr,html:not(.en) .mini-en{display:none!important}
+#quick-nav{display:flex;align-items:center;gap:6px;padding-block:6px}
+#quick-nav a,#quick-nav button,.home-fold>summary{font:600 1rem/1.4 system-ui;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;box-sizing:border-box;cursor:pointer}
+#quick-nav a{text-decoration:none;display:flex;align-items:center}
+#quick-nav button{margin-left:auto;background:var(--accent-soft);color:var(--accent)}
+#quick-nav button[aria-expanded=true]{box-shadow:inset 0 0 0 2px var(--accent)}
+#quick-nav a[aria-current=page]{background:var(--accent-soft)}
+#section-list{max-height:55dvh;overflow:auto;overscroll-behavior:contain}
+#section-list[hidden]{display:none!important}
+#home .hm-hero{padding:16px 18px;margin-bottom:12px}
+#home .hm-greet{font-size:clamp(1.28rem,3vw,1.75rem);margin:4px 0}
+#home .hm-pills{gap:8px;margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+#home a.hm-pill{justify-content:flex-start;min-height:44px;border-radius:12px}
+#home .hsearch{padding:0;background:transparent}
+#home .hsearch label{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+#home .home-fold{margin:12px 0;border:0;background:transparent;padding:0}
+.home-fold>summary{list-style:revert;display:list-item}
+.home-fold[open]>summary{margin-bottom:10px}
+#home:has(#home-tiles[hidden]) :is(#hm-hero,#hm-tools,.home-fold){display:none}
+@media(max-width:600px){
+ #quick-nav :is(a,button){font-size:.88rem;padding:8px 10px}
+ #home .hm-pills{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #home .hm-pill{white-space:normal;font-size:.9rem;padding:8px}
+ #home .hm-hero{padding:14px}
+ #home .hm-bc{font-size:.8rem}
+}
+</style><style id="mq-css">
 .mq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin: 10px 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; white-space: normal; font-weight: 400; font-size: .95em; line-height: 1.45; text-align: left; }
 .mq3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .mq4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -1345,12 +1373,15 @@ html nav.sections .groups.groups.vgn[class]{grid-template-columns:repeat(var(--n
   var PARTS = [
     { id: "mpsc", g: 0, i: "🏛️", n: ["MPSC", "MPSC"], d: ["राज्यसेवा, गट-ब (PSI/STI/ASO), गट-क", "Rajyaseva, Group B (PSI/STI/ASO), Group C"], sec: EXAM.concat("abhyaskram", "uttar", "pyqan"), pp: ["rs", "gc", "gb", "mx"], ex: ["rajyaseva", "combined"], go: ["rajyaseva", "combined"], pat: ["mpsc", "rajya"], re: /MPSC|राज्यसेवा|गट[- ]?[बक]|महाराष्ट्र लोकसेवा/ },
     { id: "police", g: 0, i: "👮", n: ["पोलीस भरती", "Police Bharti"], d: ["शिपाई, चालक, SRPF, कारागृह; मैदानी व लेखी", "Constable, driver, SRPF, prison; physical & written"], sec: EXAM.concat("abhyaskram", "policebharti", "pyqan"), pp: ["pb"], ex: ["police"], go: ["police"], pat: ["police"], re: /पोलीस (शिपाई|भरती|चालक)|SRPF|कारागृह/, bb: ["policebharti", "👮", "पोलीस"] },
-    { id: "talathi", g: 0, i: "🏡", n: ["तलाठी, ग्रामसेवक व जिल्हा परिषद", "Talathi, Gramsevak & ZP"], d: ["महसूल व पंचायत राज, गट-क पद्धतीच्या प्रश्नपत्रिका", "Revenue & panchayat raj, Group C papers"], sec: EXAM.concat("abhyaskram", "talathi", "pyqan"), pp: ["gc"], ex: ["talathi"], go: ["talathi"], pat: ["mpsc"], re: /तलाठी|ग्रामसेवक|जिल्हा परिषद|ग्राम महसूल/, bb: ["talathi", "🏡", "तलाठी"] },
-    { id: "upsc", g: 0, i: "🇮🇳", n: ["UPSC", "UPSC"], d: ["नागरी सेवा (IAS, IPS) व CDS", "Civil Services (IAS, IPS) & CDS"], sec: EXAM.concat("abhyaskram", "uttar"), pp: ["up", "cd"], ex: ["upsc"], go: ["upsc"], pat: ["upsc"], re: /UPSC|संघ लोकसेवा|नागरी सेवा|\bCDS\b|\bNDA\b/ },
+    { id: "talathi", g: 0, i: "🏡", n: ["तलाठी, ग्रामसेवक, जिल्हा परिषद व नगरपरिषद", "Talathi, Gramsevak, ZP & Nagar Parishad"], d: ["महसूल व पंचायत राज, गट-क पद्धतीच्या प्रश्नपत्रिका", "Revenue & panchayat raj, Group C papers"], sec: EXAM.concat("abhyaskram", "talathi", "pyqan"), pp: ["gc", "nv"], ex: ["talathi", "zp", "nagar"], go: ["talathi", "zp", "nagar"], pat: ["mpsc"], re: /तलाठी|ग्रामसेवक|जिल्हा परिषद|ग्राम महसूल|नगर ?परिषद|नगर ?पंचायत/, bb: ["talathi", "🏡", "तलाठी"] },
+    { id: "upsc", g: 0, i: "🇮🇳", n: ["UPSC", "UPSC"], d: ["नागरी सेवा (IAS, IPS), CDS व NDA", "Civil Services (IAS, IPS), CDS & NDA"], sec: EXAM.concat("abhyaskram", "uttar"), pp: ["up", "cd", "nv"], ex: ["upsc", "nda"], go: ["upsc", "nda"], pat: ["upsc"], re: /UPSC|संघ लोकसेवा|नागरी सेवा|\bCDS\b|\bNDA\b/ },
     { id: "bank", g: 0, i: "🏦", n: ["बँकिंग", "Banking"], d: ["IBPS PO / Clerk, SBI", "IBPS PO / Clerk, SBI"], sec: EXAM.concat("abhyaskram"), pp: ["bk"], ex: ["ibps"], go: ["bank"], re: /बँक|IBPS|SBI|RBI|NABARD|नाबार्ड/ },
     { id: "rail", g: 0, i: "🚆", n: ["रेल्वे", "Railway"], d: ["RRB NTPC, गट-ड, ALP, तंत्रज्ञ", "RRB NTPC, Group D, ALP, Technician"], sec: EXAM.concat("abhyaskram"), pp: ["rr"], ex: ["rrb"], go: ["rrb"], re: /रेल्वे|RRB|RRC/ },
-    { id: "ssc", g: 0, i: "📋", n: ["SSC", "SSC"], d: ["CGL, CHSL, MTS, GD", "CGL, CHSL, MTS, GD"], sec: EXAM.concat("abhyaskram"), pp: ["sc"], ex: ["ssc"], go: ["ssc"], re: /SSC|कर्मचारी निवड आयोग/ },
-    { id: "sena", g: 0, i: "🎖️", n: ["अग्निवीर व सैन्य भरती", "Agniveer & Defence"], d: ["भूदल, नौदल, हवाईदल, CDS; पात्रता व मैदानी गुण", "Army, Navy, Air Force, CDS; eligibility & physical"], sec: EXAM.concat("agniveer", "policebharti"), pp: ["cd"], ex: [], go: ["agniveer"], re: /अग्निवीर|सैन्य|लष्कर|भूदल|नौदल|हवाई ?दल|Agniveer|\bCDS\b|\bNDA\b|AFCAT/i, bb: ["agniveer", "🎖️", "अग्निवीर"] },
+    { id: "ssc", g: 0, i: "📋", n: ["SSC", "SSC"], d: ["CGL, CHSL, MTS, GD", "CGL, CHSL, MTS, GD"], sec: EXAM.concat("abhyaskram"), pp: ["sc", "nv"], ex: ["ssc", "sscgd", "chsl", "mts"], go: ["ssc", "sscgd", "chsl", "mts"], re: /SSC|कर्मचारी निवड आयोग/ },
+    { id: "sena", g: 0, i: "🎖️", n: ["अग्निवीर व सैन्य भरती", "Agniveer & Defence"], d: ["भूदल, नौदल, हवाईदल, CDS, NDA; पात्रता व मैदानी गुण", "Army, Navy, Air Force, CDS, NDA; eligibility & physical"], sec: EXAM.concat("abhyaskram", "agniveer", "policebharti"), pp: ["cd", "nv"], ex: ["nda"], go: ["agniveer", "nda"], re: /अग्निवीर|सैन्य|लष्कर|भूदल|नौदल|हवाई ?दल|Agniveer|\bCDS\b|\bNDA\b|AFCAT/i, bb: ["agniveer", "🎖️", "अग्निवीर"] },
+    { id: "teach", g: 0, i: "👩‍🏫", n: ["शिक्षक भरती", "Teacher recruitment"], d: ["MAHA TET, TAIT, CTET", "MAHA TET, TAIT, CTET"], sec: EXAM.concat("abhyaskram"), pp: ["nv"], ex: ["tet", "tait", "ctet"], go: ["tet", "tait", "ctet"], re: /TET|TAIT|शिक्षक/ },
+    { id: "health", g: 0, i: "🏥", n: ["आरोग्य विभाग भरती", "Health department"], d: ["आरोग्य सेवक, परिचारिका व इतर पदे", "Health worker, nurse and other posts"], sec: EXAM.concat("abhyaskram"), pp: ["nv"], ex: ["arogya"], go: ["arogya"], re: /आरोग्य (सेवक|सेविका|विभाग)|परिचारिका/ },
+    { id: "forest", g: 0, i: "🌳", n: ["वनरक्षक भरती", "Forest guard"], d: ["वन विभाग: लेखी व मैदानी चाचणी", "Forest department: written & physical"], sec: EXAM.concat("abhyaskram"), pp: ["nv"], ex: ["van"], go: ["van"], re: /वनरक्षक|वन विभाग/ },
     { id: "ent", g: 0, i: "🚪", n: ["प्रवेश परीक्षा", "Entrance exams"], d: ["MHT-CET, NEET, JEE व इतर", "MHT-CET, NEET, JEE and more"], sec: ["pravesh", "prashnapatrika", "calendar", "timer"], pp: [], ex: ["mhtcet", "neet", "jee"], go: [], re: /CET|JEE|NEET|CUET|GATE|CMAT|NIFT|\bNET\b|प्रवेश परीक्षा/, bb: ["pravesh", "🚪", "प्रवेश"] },
     { id: "gkca", g: 0, i: "💡", n: ["सामान्य ज्ञान व चालू घडामोडी", "GK & Current Affairs"], d: ["परीक्षा न निवडता फक्त GK, घडामोडी व सराव", "Only GK, current affairs and practice"], sec: STUDY, pp: [], ex: [], go: [] },
     { id: "career", g: 1, i: "🧭", n: ["करिअर मार्गदर्शन", "Career guidance"], d: ["करिअर निवड, कौशल्ये, उद्योग व स्टार्टअप", "Career choice, skills, business & startups"], sec: ["career", "kaushalya", "udyog"], pp: [], ex: [], go: [], bb: ["career", "🧭", "करिअर"], bb2: [["kaushalya", "🛠️", "कौशल्य"], ["udyog", "🚀", "उद्योग"]] },
@@ -1359,7 +1390,7 @@ html nav.sections .groups.groups.vgn[class]{grid-template-columns:repeat(var(--n
     { id: "docs", g: 1, i: "📑", n: ["दाखले व प्रमाणपत्रे", "Certificates & documents"], d: ["लागणारी कागदपत्रे व अर्ज कुठे करायचा", "Documents needed and where to apply"], sec: ["dakhle"], pp: [], ex: [], go: [], bb: ["dakhle", "📑", "दाखले"] }
   ];
   var GRP = [["परीक्षेची तयारी", "Exam preparation"], ["करिअर, नोकरी व योजना", "Career, jobs & schemes"]];
-  var PPA = { rs: "rspyq", pb: "pbpyq", gc: "gcpyq", gb: "gbpyq", mx: "mxpyq", up: "uppyq", cd: "cdpyq", bk: "bkpyq", sc: "sscpyq", rr: "rrpyq" };
+  var PPA = { rs: "rspyq", pb: "pbpyq", gc: "gcpyq", gb: "gbpyq", mx: "mxpyq", up: "uppyq", cd: "cdpyq", bk: "bkpyq", sc: "sscpyq", rr: "rrpyq", nv: "nvpyq" };
   var uniq = function (a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); };
   var all = function (k, list) { return uniq([].concat.apply([], list.map(function (p) { return p[k] || []; }))); };
   var minus = function (a, b) { return a.filter(function (x) { return b.indexOf(x) < 0; }); };
@@ -1382,7 +1413,7 @@ html nav.sections .groups.groups.vgn[class]{grid-template-columns:repeat(var(--n
     offPP = minus(Object.keys(PPA), all("pp", sel));
     offPP.forEach(function (k) { S.push('#pp-tabs [data-ppt="' + k + '"]', "#pp-" + k, 'a[href="#prashnapatrika/' + PPA[k] + '"]'); });
     offEx = minus(all("ex", PARTS), all("ex", sel));
-    offEx.forEach(function (k) { S.push('#exam-tabs [data-exam="' + k + '"]', '#exam-list [data-ex="' + k + '"]', "#paper-list #pp-" + k); });
+    offEx.forEach(function (k) { S.push('#exam-tabs [data-exam="' + k + '"]', '#exam-list [data-ex="' + k + '"]', "#paper-list #pp-" + k, '#pp-nv [data-ex="' + k + '"]'); });
     if (!all("ex", sel).length) S.push('#pp-tabs [data-ppt="papers"]');
     minus(all("go", PARTS), all("go", sel)).forEach(function (k) { S.push('#lk-tabs [data-lk="' + k + '"]', '#dsh-ex [data-dex="' + k + '"]'); });
     offPat = minus(all("pat", PARTS), all("pat", sel));
@@ -1390,7 +1421,7 @@ html nav.sections .groups.groups.vgn[class]{grid-template-columns:repeat(var(--n
     if (sena && !police) S.push('#pb-tabs [data-pbt]:not([data-pbt="vishesh"])', '#nav a[href="#policebharti"]', '#tiles a[href="#policebharti"]');
     if (!job) { S.push("#home-jobs", "#dsh-jobs", "#home-jobs + p"); X.push(".htitle:has(+ #home-jobs)", ".tk-item:has(#t-open)", ".tk-item:has(#t-near)", ".tk-item:has(#t-exam)", 'label:has(> [data-tp="j"])'); }
     if (!study) { S.push("#home-news", "#home-news-h", "#home-news + p", "#home-pr", "#home-ct", "#dsh-prog", "#dsh-saved", "#dsh-ex"); X.push('label:has(> [data-tp="d"])'); }
-    if (!study && !job) S.push("#home-cd", "#hm-push");
+    if (!study && !job) { S.push("#home-cd", "#hm-push"); X.push("#home .home-fold:has(> #hm-tools):not(:has(#hm-inst))"); }
     off = S.join(",") || "*:not(*)";
     var st = document.getElementById("vg-dyn"); if (!st) { st = document.createElement("style"); st.id = "vg-dyn"; document.head.appendChild(st); }
     // :has() न समजणाऱ्या जुन्या ब्राउझरमध्ये बाकीचे नियम चालावेत म्हणून प्रत्येक :has() वेगळ्या नियमात
@@ -1503,6 +1534,7 @@ html nav.sections .groups.groups.vgn[class]{grid-template-columns:repeat(var(--n
   function tiles() {
     // निवडलेल्या भागाचे मुख्य विभाग टाइल्समध्ये नसतील तर आधी जोडणे
     var tl = document.getElementById("tiles"), common = STUDY.concat("prashnapatrika", "calendar", "pyqan");
+    var fold = tl && !study && tl.closest("details"); if (fold) fold.open = true; // थोडेच विभाग असतील तर यादी उघडीच
     if (tl) sel.slice().reverse().forEach(function (p) {
       minus(p.sec, p.id === "job" ? [] : common).reverse().forEach(function (id) {
         var href = id === "policebharti" && !police ? "#policebharti/vishesh" : "#" + id, nv = document.querySelector('#nav a[href="' + href + '"]'); if (!nv || tl.querySelector('a[href="' + href + '"]')) return;
@@ -1542,34 +1574,7 @@ html nav.sections .groups.groups.vgn[class]{grid-template-columns:repeat(var(--n
   };
 })();
 </script>
-<style>
-html.en .mini-mr,html:not(.en) .mini-en{display:none!important}
-#quick-nav{display:flex;align-items:center;gap:6px;padding-block:6px}
-#quick-nav a,#quick-nav button,.home-fold>summary{font:600 1rem/1.4 system-ui;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;box-sizing:border-box;cursor:pointer}
-#quick-nav a{text-decoration:none;display:flex;align-items:center}
-#quick-nav button{margin-left:auto;background:var(--accent-soft);color:var(--accent)}
-#quick-nav button[aria-expanded=true]{box-shadow:inset 0 0 0 2px var(--accent)}
-#quick-nav a[aria-current=page]{background:var(--accent-soft)}
-#section-list{max-height:55dvh;overflow:auto;overscroll-behavior:contain}
-#section-list[hidden]{display:none!important}
-#home .hm-hero{padding:16px 18px;margin-bottom:12px}
-#home .hm-greet{font-size:clamp(1.28rem,3vw,1.75rem);margin:4px 0}
-#home .hm-pills{gap:8px;margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-#home a.hm-pill{justify-content:flex-start;min-height:44px;border-radius:12px}
-#home .hsearch{padding:0;background:transparent}
-#home .hsearch label{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
-#home .home-fold{margin:12px 0;border:0;background:transparent;padding:0}
-.home-fold>summary{list-style:revert;display:list-item}
-.home-fold[open]>summary{margin-bottom:10px}
-#home:has(#home-tiles[hidden]) :is(#hm-hero,#hm-tools,.home-fold){display:none}
-@media(max-width:600px){
- #quick-nav :is(a,button){font-size:.88rem;padding:8px 10px}
- #home .hm-pills{grid-template-columns:repeat(2,minmax(0,1fr))}
- #home .hm-pill{white-space:normal;font-size:.9rem;padding:8px}
- #home .hm-hero{padding:14px}
- #home .hm-bc{font-size:.8rem}
-}
-</style></head>
+</head>
 <body>
 <div id="vg"></div><script>VG.draw()</script>
 
@@ -1928,7 +1933,7 @@ html.en .mini-mr,html:not(.en) .mini-en{display:none!important}
 
   <section id="prashnapatrika" hidden>
     <h2>मागील प्रश्नपत्रिका</h2>
-    <div class="filters" id="pp-tabs"><button class="chip" type="button" data-ppt="rs" aria-pressed="true">🏛️ राज्यसेवा पूर्वपरीक्षा 2009–2026 (सोडवा)</button><button class="chip" type="button" data-ppt="pb" aria-pressed="false">👮 पोलीस भरती प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="gc" aria-pressed="false">📝 MPSC गट-क प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="gb" aria-pressed="false">🏢 MPSC गट-ब (PSI/STI/ASO) प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="mx" aria-pressed="false">🎯 MPSC राज्यसेवा मुख्य, वनसेवा, तांत्रिक, कृषी व इतर (सोडवा)</button><button class="chip" type="button" data-ppt="up" aria-pressed="false">🇮🇳 UPSC पूर्वपरीक्षा GS 2010–2026 मराठीत (सोडवा)</button><button class="chip" type="button" data-ppt="cd" aria-pressed="false">🎖️ UPSC CDS 2022–2026 मराठीत (सोडवा)</button><button class="chip" type="button" data-ppt="bk" aria-pressed="false">🏦 बँकिंग: IBPS / SBI पूर्वपरीक्षा मराठीत (सोडवा)</button><button class="chip" type="button" data-ppt="sc" aria-pressed="false">📋 SSC CGL Tier 1 मागील 10 वर्षे मराठीत (सोडवा)</button><button class="chip" type="button" data-ppt="rr" aria-pressed="false">🚆 रेल्वे भरती (RRB) प्रश्नपत्रिका मराठीत (सोडवा)</button><button class="chip" type="button" data-ppt="papers" aria-pressed="false">प्रश्नपत्रिका</button></div>
+    <div class="filters" id="pp-tabs"><button class="chip" type="button" data-ppt="rs" aria-pressed="true">🏛️ राज्यसेवा पूर्वपरीक्षा 2009–2026 (सोडवा)</button><button class="chip" type="button" data-ppt="pb" aria-pressed="false">👮 पोलीस भरती प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="gc" aria-pressed="false">📝 MPSC गट-क प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="gb" aria-pressed="false">🏢 MPSC गट-ब (PSI/STI/ASO) प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="mx" aria-pressed="false">🎯 MPSC राज्यसेवा मुख्य, वनसेवा, तांत्रिक, कृषी व इतर (सोडवा)</button><button class="chip" type="button" data-ppt="up" aria-pressed="false">🇮🇳 UPSC पूर्वपरीक्षा GS 2010–2026 मराठीत (सोडवा)</button><button class="chip" type="button" data-ppt="cd" aria-pressed="false">🎖️ UPSC CDS 2022–2026 मराठीत (सोडवा)</button><button class="chip" type="button" data-ppt="nv" aria-pressed="false">🆕 शिक्षक, आरोग्य, ZP, वनरक्षक, SSC GD/CHSL/MTS, NDA (सोडवा)</button><button class="chip" type="button" data-ppt="bk" aria-pressed="false">🏦 बँकिंग: IBPS / SBI पूर्वपरीक्षा मराठीत (सोडवा)</button><button class="chip" type="button" data-ppt="sc" aria-pressed="false">📋 SSC CGL Tier 1 मागील 10 वर्षे मराठीत (सोडवा)</button><button class="chip" type="button" data-ppt="rr" aria-pressed="false">🚆 रेल्वे भरती (RRB) प्रश्नपत्रिका मराठीत (सोडवा)</button><button class="chip" type="button" data-ppt="papers" aria-pressed="false">प्रश्नपत्रिका</button></div>
     <div id="pp-pol" class="lvl4" hidden>
       <p class="sub" id="po-note"></p>
       <div class="filters" id="po-tabs"></div>
@@ -2003,6 +2008,11 @@ html.en .mini-mr,html:not(.en) .mini-en{display:none!important}
       <p class="sub">UPSC CDS (कम्बाइन्ड डिफेन्स सर्व्हिसेस) लेखी परीक्षा: 2022 ते 2026 या पाच वर्षांतील प्रश्न, योग्य उत्तर व मराठी स्पष्टीकरणासह. ‘सराव’ मध्ये उत्तर निवडताच बरोबर/चूक व स्पष्टीकरण दिसते; ‘परीक्षा’ मध्ये खऱ्या परीक्षेसारखी २ तासांची वेळ व ⅓ निगेटिव्ह मार्किंग.</p>
       <div id="cd-box"><p class="sub">प्रश्नपत्रिका लोड होत आहेत…</p></div>
       <p class="sub" id="cd-src" style="margin-top:12px"></p>
+    </div>
+    <div id="pp-nv" hidden>
+      <p class="sub">मागील प्रश्नपत्रिका मराठीत, योग्य उत्तर व स्पष्टीकरणासह. ‘सराव’ मध्ये उत्तर निवडताच बरोबर/चूक व स्पष्टीकरण दिसते; ‘परीक्षा’ मध्ये त्या परीक्षेप्रमाणे वेळ व निगेटिव्ह मार्किंग.</p>
+      <div id="nv-box"><p class="sub">प्रश्नपत्रिका लोड होत आहेत…</p></div>
+      <p class="sub" id="nv-src" style="margin-top:12px"></p>
     </div>
     <div id="pp-bk" hidden>
       <p class="sub">IBPS PO, IBPS Clerk, SBI PO व SBI Clerk पूर्वपरीक्षा: मागील वर्षांचे प्रश्न (उमेदवारांच्या आठवणीवर आधारित) मराठीत, उत्तर व स्पष्टीकरणासह. इंग्रजी विभागाचे प्रश्न इंग्रजीतच, स्पष्टीकरण मराठीत. ‘परीक्षा’ मध्ये १ तास वेळ व ¼ निगेटिव्ह मार्किंग.</p>
@@ -3228,7 +3238,7 @@ html.en .mini-mr,html:not(.en) .mini-en{display:none!important}
 
   function renderGK(g, p = "gk") {
     if ($(p + "-note")) $(p + "-note").textContent = g.note + " (अद्ययावत: " + fmt.format(new Date(g.asOf)) + ")";
-    const all = []; g.categories.forEach((c) => c.items.forEach(([q, a, dt]) => all.push({ c: c.id, cn: c.name, q, a, dt })));
+    const all = []; g.categories.forEach((c) => c.items.forEach(([q, a, dt, dd]) => all.push({ c: c.id, cn: c.name, q, a, dt, dd: Array.isArray(dd) ? dd : null })));
     byRecent(all, (x) => x.q + " " + x.a, (x) => x.dt);
     all.forEach((x, i) => { x.n = i + 1; x.id = bmReg(p, x.q, x.a); });
     let cat = "", grpSet = null, tSet = null;
@@ -3280,7 +3290,7 @@ html.en .mini-mr,html:not(.en) .mini-en{display:none!important}
       const t = $(p + "-q").value.trim().toLowerCase(), tm = BIL.make(t);
       const list = all.filter((x) => !HID.has(x.c) && (cat ? x.c === cat : tSet ? tSet.has(x.c) : !grpSet || grpSet.has(x.c)) && (!t || tm(x.q + " " + x.a + " " + x.cn)));
       $(p + "-count").textContent = `${num.format(list.length)} वन-लायनर दिसत आहेत.` + (t ? BIL.note(BIL.parse(t).used) : "");
-      const li = (x) => `<li><b>${num.format(x.n)}.</b><span>${kw(x.q)}${x.a ? ` – <span class="a">${esc(x.a)}</span>` : ""}${cat || p === "dn" ? "" : `<span class="c">${esc(x.cn)}</span>`}</span>${star(x.id)}</li>`;
+      const li = (x) => `<li><b>${num.format(x.n)}.</b><span>${kw(x.q)}${x.a ? ` – <span class="a">${esc(x.a)}</span>` : ""}${cat || p === "dn" ? "" : `<span class="c">${esc(x.cn)}</span>`}${x.dd ? `<details class="cad"><summary>सविस्तर माहिती</summary><ul>${x.dd.map((y) => `<li>${esc(y)}</li>`).join("")}</ul></details>` : ""}</span>${star(x.id)}</li>`;
       if (p === "dn" && list.length) {
         const G = new Map(); list.forEach((x) => { const k = x.dt || ""; if (!G.has(k)) G.set(k, []); G.get(k).push(x); });
         const fD = new Intl.DateTimeFormat("mr-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
@@ -3467,7 +3477,7 @@ html.en .mini-mr,html:not(.en) .mini-en{display:none!important}
     });
     organize();
   }).catch(() => {}));
-  chipTabs("pp-tabs", "ppt", (id) => { $("pp-bol").hidden = id !== "bol"; $("pp-rol").hidden = id !== "rol"; $("pp-pol").hidden = id !== "pol"; $("pp-vg").hidden = id !== "vg"; $("pp-rs").hidden = id !== "rs"; $("pp-pb").hidden = id !== "pb"; $("pp-gc").hidden = id !== "gc"; $("pp-gb").hidden = id !== "gb"; $("pp-mx").hidden = id !== "mx"; $("pp-up").hidden = id !== "up"; $("pp-cd").hidden = id !== "cd"; $("pp-bk").hidden = id !== "bk"; $("pp-sc").hidden = id !== "sc"; $("pp-rr").hidden = id !== "rr"; $("pp-papers").hidden = id !== "papers"; });
+  chipTabs("pp-tabs", "ppt", (id) => { $("pp-bol").hidden = id !== "bol"; $("pp-rol").hidden = id !== "rol"; $("pp-pol").hidden = id !== "pol"; $("pp-vg").hidden = id !== "vg"; $("pp-rs").hidden = id !== "rs"; $("pp-pb").hidden = id !== "pb"; $("pp-gc").hidden = id !== "gc"; $("pp-gb").hidden = id !== "gb"; $("pp-mx").hidden = id !== "mx"; $("pp-up").hidden = id !== "up"; $("pp-cd").hidden = id !== "cd"; $("pp-nv").hidden = id !== "nv"; $("pp-bk").hidden = id !== "bk"; $("pp-sc").hidden = id !== "sc"; $("pp-rr").hidden = id !== "rr"; $("pp-papers").hidden = id !== "papers"; });
   const distOL = (file, p) => get(file).then((g) => {
     $(`${p}-note`).textContent = g.note;
     const dists = [...new Set(g.items.map((x) => x.j))];
@@ -5506,6 +5516,88 @@ html.en .mini-mr,html:not(.en) .mini-en{display:none!important}
     ALIAS.cdpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="cd"]'); if (b) b.click(); };
     if (/\/cdpyq$/.test(location.hash)) ALIAS.cdpyq();
   })();
+  (function nvpyq() {
+    const box = $("nv-box"); if (!box) return; let IDX = null, timer = null;
+    const L = ["A", "B", "C", "D", "E"];
+    const mmss = (s) => num.format(Math.floor(s / 3600)) + ":" + num.format(Math.floor(s % 3600 / 60)).padStart(2, "०") + ":" + num.format(s % 60).padStart(2, "०");
+    const hist = () => LS.get("vd-nv-hist", {});
+    let IMG = "nvpyq"; const rich0 = (t) => esc(t).replace(/\n/g, "<br>").replace(/\u27e6i:([\w.]+)\u27e7/g, (m, f) => `<img class="rs-img" src="data/${IMG}/img/${f}" alt="आकृती" loading="lazy">`); const rich = (t) => MQ(t, rich0);
+    const hasImg = (P, q) => /\u27e6i:/.test(q.q + q.o.join("") + (q.p !== undefined ? P[q.p] || "" : ""));
+    const pass = (P, q) => q.p !== undefined && P[q.p] ? `<details class="rs-pass"${/\u27e6i:/.test(P[q.p]) || MQ.parse(P[q.p]) ? " open" : ""}><summary>📖 उतारा / सूचना वाचा</summary><div>${rich(P[q.p])}</div></details>` : "";
+    const optHtml = (q, k) => rich(`${L[k]}. ${q.o[k]}`);
+    function list() {
+      clearInterval(timer);
+      const H = hist();
+      box.innerHTML = Object.keys(IDX.K).map((k) => `<h3 class="sec" data-ex="${k}">${esc(IDX.K[k])}</h3><div class="rs-yr" data-ex="${k}">${IDX.papers.filter((p) => p.k === k).map((p) => {
+        const h = H[p.id]; return `<button class="item" type="button" data-ex="${k}" data-nvp="${p.id}"><strong>${esc(p.n)}</strong><span>${num.format(p.c)} प्रश्न · ${num.format(p.min)} मिनिटे</span>${h ? `<small>मागील गुण: ${num.format(h.r)} / ${num.format(h.t)} (${esc(h.d)})</small>` : ""}</button>`; }).join("")}</div>`).join("");
+      box.onclick = (e) => { const b = e.target.closest("[data-nvp]"); if (b) open(b.dataset.nvp); };
+    }
+    function open(id) {
+      box.innerHTML = `<p class="sub">लोड होत आहे…</p>`;
+      const meta = IDX.papers.find((x) => x.id === id) || {}; IMG = meta.f || "nvpyq";
+      get(`data/${IMG}/${id}.json`).then((P) => {
+        const mins = P.min || 60;
+        box.innerHTML = `<p><button class="chip" type="button" id="nv-back">← सर्व प्रश्नपत्रिका</button></p>
+          <h3 class="sec">${esc(P.n)}</h3>
+          <p class="sub">${esc(P.d)} · ${num.format(P.qs.length)} प्रश्न${P.total > P.qs.length ? ` (मूळ ${num.format(P.total)} पैकी)` : ""}.</p>
+          <div class="mk-row"><button class="btn" type="button" id="nv-prac">📘 सराव करा (उत्तर लगेच)</button> <button class="btn" type="button" id="nv-exam">⏱ परीक्षा द्या (${num.format(mins)} मिनिटे)</button></div>
+          ${P.neg ? `<label class="mk-row" style="font-weight:400"><input type="checkbox" id="nv-neg" checked> चुकीच्या उत्तरासाठी ${esc(P.neg.t)} गुण वजा करा (या परीक्षेची पद्धत)</label>` : `<p class="sub">या परीक्षेत चुकीच्या उत्तराचे गुण वजा होत नाहीत.</p>`}`;
+        $("nv-back").onclick = list;
+        $("nv-prac").onclick = () => practice(P);
+        $("nv-exam").onclick = () => exam(P, mins, !!P.neg && $("nv-neg").checked);
+        box.scrollIntoView({ block: "start" });
+      }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="nv-back">← परत</button></p>`; $("nv-back").onclick = list; });
+    }
+    function practice(P) {
+      const qs = P.qs; let done = 0, right = 0; const per = 25; let shown = 0;
+      box.innerHTML = `<p><button class="chip" type="button" id="nv-back">← परत</button> <b>${esc(P.n)}</b>: उत्तर निवडताच बरोबर/चूक दिसेल.</p><div class="quiz rs-q" id="nv-pq"></div><p><button class="chip" type="button" id="nv-more">आणखी प्रश्न दाखवा ↓</button></p><p class="score" id="nv-ps"></p>`;
+      $("nv-back").onclick = () => open(P.id);
+      const more = () => { const part = qs.slice(shown, shown + per); $("nv-pq").insertAdjacentHTML("beforeend", part.map((q, j) => { const i = shown + j; return `${q.s !== undefined && (!i || qs[i - 1].s !== q.s) ? `<h3 class="sec">${esc(P.S[q.s])}</h3>` : ""}<div class="qcard" data-i="${i}">${pass(P.P, q)}<h3><b>${num.format(q.n)}.</b>${rich(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`; }).join("")); shown += part.length; $("nv-more").hidden = shown >= qs.length; };
+      $("nv-more").onclick = more; more();
+      $("nv-pq").onclick = (e) => {
+        const b = e.target.closest(".opt"); if (!b || b.disabled) return;
+        const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
+        card.querySelectorAll(".opt").forEach((x) => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add("right"); });
+        if (k === q.a) right++; else { b.classList.add("wrong"); if (q.p === undefined && !hasImg(P.P, q)) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e || "" }); }
+        card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर." : `✘ चूक. बरोबर उत्तर: ${optHtml(q, q.a)}.`}${q.e ? " " + esc(q.e) : ""}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>`);
+        done++; $("nv-ps").textContent = `आतापर्यंत: ${num.format(right)} / ${num.format(done)} बरोबर (${num.format(Math.round(right * 100 / done))}%)`;
+      };
+    }
+    function exam(P, mins, neg) {
+      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const t0 = Date.now();
+      box.innerHTML = `<div id="nv-q" class="rs-q"></div><div class="mk-row"><button class="chip" type="button" id="nv-prev">← मागील</button><button class="chip" type="button" id="nv-mark">नंतर पाहा</button><button class="chip" type="button" id="nv-clr">उत्तर पुसा</button><button class="chip" type="button" id="nv-next">पुढील →</button></div>
+        <div class="mk-pal" id="nv-pal"></div><p class="sub" style="margin:0">हिरवा = उत्तर दिले · केशरी = नंतर पाहा</p>
+        <div class="mk-bar"><span class="mk-time" id="nv-t"></span><span id="nv-cnt" class="sub" style="margin:0"></span><button class="btn" type="button" id="nv-done">उत्तरपत्रिका जमा करा</button></div>`;
+      const pal = () => { $("nv-pal").innerHTML = qs.map((_, i) => `<button type="button" data-qi="${i}" class="${ans[i] >= 0 ? "ans" : ""}${mark[i] ? " mark" : ""}${i === cur ? " cur" : ""}">${num.format(i + 1)}</button>`).join(""); $("nv-cnt").textContent = `${num.format(ans.filter((a) => a >= 0).length)} / ${num.format(qs.length)} सोडवले`; };
+      const show = () => { const q = qs[cur]; $("nv-q").innerHTML = `${q.s !== undefined ? `<p class="sub" style="margin:0 0 .4rem">विषय: <b>${esc(P.S[q.s])}</b></p>` : ""}<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(cur + 1)}.</b>${rich(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt${ans[cur] === k ? " sel" : ""}" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`; $("nv-mark").setAttribute("aria-pressed", mark[cur]); pal(); };
+      const go = (i) => { cur = Math.max(0, Math.min(qs.length - 1, i)); show(); };
+      $("nv-q").onclick = (e) => { const b = e.target.closest(".opt"); if (!b) return; ans[cur] = +b.dataset.k; show(); };
+      $("nv-pal").onclick = (e) => { const b = e.target.closest("[data-qi]"); if (b) go(+b.dataset.qi); };
+      $("nv-prev").onclick = () => go(cur - 1); $("nv-next").onclick = () => go(cur + 1);
+      $("nv-mark").onclick = () => { mark[cur] = !mark[cur]; show(); }; $("nv-clr").onclick = () => { ans[cur] = -1; show(); };
+      $("nv-done").onclick = (e) => { if (!armed) { armed = true; const un = ans.filter((a) => a < 0).length; e.currentTarget.textContent = un ? `${num.format(un)} प्रश्न बाकी. खात्री असल्यास पुन्हा दाबा` : "खात्री असल्यास पुन्हा दाबा"; setTimeout(() => { armed = false; const b = $("nv-done"); if (b) b.textContent = "उत्तरपत्रिका जमा करा"; }, 5000); return; } finish(); };
+      const TOT = left; const tick = () => { left = Math.max(0, TOT - Math.floor((Date.now() - t0) / 1000)); const t = $("nv-t"); if (!t) { clearInterval(timer); return; } t.textContent = "⏱ " + mmss(left); t.classList.toggle("low", left <= 600); if (left <= 0) { clearInterval(timer); finish(); } };
+      const finish = () => {
+        clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
+        const R = qs.filter((q, i) => ans[i] === q.a).length, W = qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a).length, U = qs.length - R - W;
+        const sc = Math.round((R - (neg ? P.neg.f * qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a && q.n >= P.neg.n).length : 0)) * 100) / 100;
+        const H = hist(); H[P.id] = { r: sc, t: qs.length, d: fmt.format(new Date()) }; LS.set("vd-nv-hist", H);
+        qs.forEach((q, i) => { if (ans[i] >= 0 && ans[i] !== q.a && q.p === undefined && !hasImg(P.P, q)) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e || "" }); });
+        const wrong = qs.map((q, i) => ({ q, i })).filter(({ q, i }) => ans[i] >= 0 && ans[i] !== q.a);
+        box.innerHTML = `<h3 class="sec">निकाल: ${esc(P.n)}</h3>
+          <div class="mk-big"><div><b>${num.format(sc)} / ${num.format(qs.length)}</b><span>गुण${neg ? ` (${P.neg.t} निगेटिव्हसह)` : ""}</span></div><div><b>${num.format(R)}</b><span>बरोबर</span></div><div><b>${num.format(W)}</b><span>चूक</span></div><div><b>${num.format(U)}</b><span>सोडवले नाहीत</span></div><div><b>${mmss(Math.min(used, mins * 60))}</b><span>लागलेला वेळ</span></div></div>
+          <p class="sub">चुकलेले प्रश्न (आकृती/उतारा नसलेले) आपोआप ‘माझी उजळणी’मध्ये जोडले आहेत.</p>
+          <p class="mk-row"><button class="btn" type="button" id="nv-again">🔁 पुन्हा द्या</button> <button class="chip" type="button" id="nv-back">← सर्व प्रश्नपत्रिका</button></p>
+          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz rs-q">${wrong.map(({ q, i }) => `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(i + 1)}.</b>${rich(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${optHtml(q, ans[i])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${optHtml(q, q.a)}</b></p>${q.e ? `<p class="exp">${esc(q.e)}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>` : ""}</div>`).join("")}</div>` : ""}`;
+        $("nv-again").onclick = () => open(P.id); $("nv-back").onclick = list; box.scrollIntoView({ block: "start" });
+      };
+      show(); tick(); timer = setInterval(tick, 1000);
+    }
+    get("data/nvpyq/index.json").then((ix) => { IDX = ix; $("nv-src").textContent = ix.src; list(); })
+      .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
+    ALIAS.nvpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="nv"]'); if (b) b.click(); };
+    if (/\/nvpyq$/.test(location.hash)) ALIAS.nvpyq();
+  })();
   (function bkpyq() {
     const box = $("bk-box"); if (!box) return; let IDX = null, timer = null; const ny = new Intl.NumberFormat("mr-IN", { useGrouping: false });
     const L = ["A", "B", "C", "D", "E"]; const F = { y: "", k: "", d: "", s: "" };
@@ -5856,8 +5948,7 @@ html.en .mini-mr,html:not(.en) .mini-en{display:none!important}
 
   /* ---------- 2. वैयक्तिक अभ्यास आराखडा ---------- */
   get("data/exams.json").then((ex) => {
-    const OK = ["rajyaseva", "combined", "police", "talathi", "ssc", "rrb", "ibps", "upsc"];
-    const E = ex.exams.filter((e) => OK.includes(e.id));
+    const E = ex.exams.filter((e) => !["mhtcet", "neet", "jee"].includes(e.id));
     $("yj-exam").innerHTML = `<option value="">परीक्षा निवडा</option>` + E.map((e) => `<option value="${esc(e.id)}">${esc(e.name)}</option>`).join("");
     let P = LS.get("vd-plan", null) || {};
     if (P.exam) $("yj-exam").value = P.exam; if (P.date) $("yj-date").value = P.date; $("yj-hrs").value = String(P.hrs || 4);
@@ -6371,7 +6462,20 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
       ibps: ["बँक भरती", ["गणित", "तर्क", "इंग्रजी व्याकरण", "बँकिंग व आर्थिक जागरूकता"]],
       upsc: ["UPSC नागरी सेवा", ["इतिहास व संस्कृती", "भूगोल", "राज्यव्यवस्था", "अर्थव्यवस्था", "पर्यावरण", "विज्ञान व तंत्रज्ञान", "CSAT (गणित व बुद्धिमत्ता)"]],
       agniveer: ["अग्निवीर / सैन्य भरती", ["गणित", "सामान्य विज्ञान", "तर्क", "सामान्य ज्ञान"]],
-      school: ["शालेय अभ्यास (10 वी / 12 वी)", ["गणित", "विज्ञान", "इंग्रजी", "मराठी", "इतिहास व भूगोल", "हिंदी"]]
+      school: ["शालेय अभ्यास (10 वी / 12 वी)", ["गणित", "विज्ञान", "इंग्रजी", "मराठी", "इतिहास व भूगोल", "हिंदी"]],
+    /*navin*/
+    tet: ["MAHA TET", ["बालमानसशास्त्र व अध्यापनशास्त्र", "मराठी", "इंग्रजी", "गणित", "परिसर अभ्यास / विज्ञान / सामाजिक शास्त्र"]],
+    tait: ["TAIT", ["बुद्धिमत्ता", "गणित", "बालमानसशास्त्र व अध्यापनशास्त्र", "सामान्य ज्ञान", "मराठी व इंग्रजी"]],
+    ctet: ["CTET", ["बालविकास व अध्यापनशास्त्र", "भाषा 1", "भाषा 2", "गणित", "पर्यावरण अभ्यास / विज्ञान / सामाजिक शास्त्र"]],
+    arogya: ["आरोग्य विभाग भरती", ["तांत्रिक विषय", "मराठी व्याकरण", "इंग्रजी व्याकरण", "सामान्य ज्ञान", "बुद्धिमत्ता व अंकगणित"]],
+    zp: ["जिल्हा परिषद भरती", ["मराठी व्याकरण", "इंग्रजी व्याकरण", "सामान्य ज्ञान", "बुद्धिमत्ता व अंकगणित", "पंचायत राज", "तांत्रिक विषय"]],
+    nagar: ["नगरपरिषद भरती", ["मराठी व्याकरण", "इंग्रजी व्याकरण", "सामान्य ज्ञान", "बुद्धिमत्ता व अंकगणित", "पदाचा विषय"]],
+    sscgd: ["SSC GD Constable", ["गणित", "तर्क", "सामान्य ज्ञान", "इंग्रजी / हिंदी", "शारीरिक तयारी"]],
+    chsl: ["SSC CHSL", ["गणित", "तर्क", "इंग्रजी व्याकरण", "सामान्य ज्ञान", "संगणक व टंकलेखन"]],
+    mts: ["SSC MTS", ["गणित", "तर्क", "सामान्य ज्ञान", "इंग्रजी व्याकरण"]],
+    nda: ["NDA (12 वी नंतर सैन्य अधिकारी)", ["गणित", "इंग्रजी", "भौतिकशास्त्र", "रसायनशास्त्र", "इतिहास", "भूगोल", "चालू घडामोडी"]],
+    van: ["वनरक्षक भरती", ["मराठी व्याकरण", "इंग्रजी व्याकरण", "सामान्य ज्ञान", "बुद्धिमत्ता व अंकगणित", "वन व पर्यावरण", "शारीरिक तयारी"]]
+    /*/navin*/
     };
     const PHYS = ["police", "agniveer"];
     const linkOf = (s) => /चालू/.test(s) ? "dainik" : /गणित|अंकगणित|CSAT|बुद्धिमत्ता|तर्क/.test(s) ? "sarav" : /व्याकरण|मराठी|इंग्रजी/.test(s) ? "vyakaran" : /राज्यव्यवस्था|पंचायत/.test(s) ? "ghatna" : /पोलीस/.test(s) ? "policebharti" : "gk";
@@ -6508,10 +6612,23 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
     { id: "combined", t: "MPSC गट-ब / गट-क", ex: "combined", re: /गट-ब|गट-क|गट ब|गट क|लोकसेवा आयोग|MPSC/, go: [["abhyaskram", "अभ्यासक्रम पाहा"], ["catest", "चालू घडामोडी टेस्ट"], ["vyakaran", "व्याकरण सराव"], ["ghatna", "राज्यघटना"], ["adhikar", "माहिती अधिकार व सेवा हक्क"], ["mahagk", "महाराष्ट्र विशेष"], ["gk", "अंकगणित व बुद्धिमत्ता सूत्रे"]] },
     { id: "police", t: "पोलीस भरती", ex: "police", re: /पोलीस|SRPF|कारागृह|चालक/, go: [["policebharti", "पोलीस भरती मार्गदर्शन"], ["ghatna", "नवीन फौजदारी कायदे (BNS/BNSS)"], ["sarav", "गणित व बुद्धिमत्ता सराव"], ["vyakaran", "व्याकरण सराव"], ["mahagk", "महाराष्ट्र विशेष"], ["catest", "चालू घडामोडी टेस्ट"], ["timer", "अभ्यास टायमर"]] },
     { id: "talathi", t: "तलाठी / ग्रामसेवक / ZP", ex: "talathi", re: /तलाठी|ग्रामसेवक|जिल्हा परिषद|महसूल/, go: [["talathi", "तलाठी व ग्रामसेवक तयारी"], ["adhikar", "माहिती अधिकार व सेवा हक्क"], ["vyakaran", "व्याकरण सराव"], ["mahagk", "महाराष्ट्र विशेष"], ["ghatna", "राज्यघटना"], ["catest", "चालू घडामोडी टेस्ट"], ["sarav", "गणित व बुद्धिमत्ता सराव"]] },
-    { id: "ssc", t: "SSC (CGL, CHSL, MTS, GD)", ex: "ssc", re: /SSC|कर्मचारी निवड आयोग/, go: [["abhyaskram", "अभ्यासक्रम पाहा"], ["vyakaran", "इंग्रजी व मराठी व्याकरण"], ["ghatna", "राज्यघटना"], ["catest", "चालू घडामोडी टेस्ट"], ["sarav", "गणित व बुद्धिमत्ता सराव"], ["prashnapatrika", "मागील प्रश्नपत्रिका"]] },
+    { id: "ssc", t: "SSC CGL", ex: "ssc", re: /SSC|कर्मचारी निवड आयोग/, go: [["abhyaskram", "अभ्यासक्रम पाहा"], ["vyakaran", "इंग्रजी व मराठी व्याकरण"], ["ghatna", "राज्यघटना"], ["catest", "चालू घडामोडी टेस्ट"], ["sarav", "गणित व बुद्धिमत्ता सराव"], ["prashnapatrika", "मागील प्रश्नपत्रिका"]] },
     { id: "bank", t: "बँक भरती (IBPS, SBI)", ex: "ibps", re: /बँक|IBPS|SBI|RBI|नाबार्ड|NABARD/, go: [["abhyaskram", "अभ्यासक्रम पाहा"], ["sarav", "गणित व बुद्धिमत्ता सराव"], ["vyakaran", "इंग्रजी व्याकरण"], ["catest", "चालू घडामोडी टेस्ट"], ["timer", "अभ्यास टायमर"]] },
     { id: "rrb", t: "रेल्वे भरती", ex: "rrb", re: /रेल्वे|RRB/, go: [["abhyaskram", "अभ्यासक्रम पाहा"], ["sarav", "गणित व बुद्धिमत्ता सराव"], ["catest", "चालू घडामोडी टेस्ट"], ["ghatna", "राज्यघटना"], ["timer", "अभ्यास टायमर"]] },
-    { id: "agniveer", t: "अग्निवीर / सैन्य भरती", ex: "", re: /अग्निवीर|सैन्य|लष्कर|भूदल|नौदल|हवाईदल|Army|Navy|Air Force/i, go: [["agniveer", "अग्निवीर मार्गदर्शन"], ["sarav", "गणित व बुद्धिमत्ता सराव"], ["catest", "चालू घडामोडी टेस्ट"], ["mahagk", "महाराष्ट्र विशेष"], ["timer", "अभ्यास टायमर"]] }
+    { id: "agniveer", t: "अग्निवीर / सैन्य भरती", ex: "", re: /अग्निवीर|सैन्य|लष्कर|भूदल|नौदल|हवाईदल|Army|Navy|Air Force/i, go: [["agniveer", "अग्निवीर मार्गदर्शन"], ["sarav", "गणित व बुद्धिमत्ता सराव"], ["catest", "चालू घडामोडी टेस्ट"], ["mahagk", "महाराष्ट्र विशेष"], ["timer", "अभ्यास टायमर"]] },
+    /*navin*/
+    { id: "tet", t: "MAHA TET", ex: "tet", re: /\bTET\b|शिक्षक पात्रता/, go: [["abhyaskram", "अभ्यासक्रम पाहा"], ["vyakaran", "मराठी व इंग्रजी व्याकरण"], ["sarav", "गणित व बुद्धिमत्ता सराव"], ["gk", "सामान्य ज्ञान व विज्ञान"], ["timer", "अभ्यास टायमर"]] },
+    { id: "tait", t: "TAIT", ex: "tait", re: /TAIT|शिक्षक अभियोग्यता|शिक्षक भरती/, go: [["abhyaskram", "अभ्यासक्रम पाहा"], ["sarav", "गणित व बुद्धिमत्ता सराव"], ["vyakaran", "मराठी व इंग्रजी व्याकरण"], ["gk", "सामान्य ज्ञान व विज्ञान"], ["catest", "चालू घडामोडी टेस्ट"], ["timer", "अभ्यास टायमर"]] },
+    { id: "ctet", t: "CTET", ex: "ctet", re: /CTET/, go: [["abhyaskram", "अभ्यासक्रम पाहा"], ["vyakaran", "मराठी व इंग्रजी व्याकरण"], ["sarav", "गणित व बुद्धिमत्ता सराव"], ["gk", "सामान्य ज्ञान व विज्ञान"], ["timer", "अभ्यास टायमर"]] },
+    { id: "arogya", t: "आरोग्य विभाग भरती", ex: "arogya", re: /आरोग्य (सेवक|सेविका|विभाग)|परिचारिका|औषध निर्माता/, go: [["abhyaskram", "अभ्यासक्रम पाहा"], ["gk", "सामान्य ज्ञान व विज्ञान"], ["vyakaran", "मराठी व इंग्रजी व्याकरण"], ["sarav", "गणित व बुद्धिमत्ता सराव"], ["catest", "चालू घडामोडी टेस्ट"], ["mahagk", "महाराष्ट्र विशेष"]] },
+    { id: "zp", t: "जिल्हा परिषद भरती", ex: "zp", re: /जिल्हा परिषद|ग्रामपंचायत अधिकारी/, go: [["abhyaskram", "अभ्यासक्रम पाहा"], ["vyakaran", "मराठी व इंग्रजी व्याकरण"], ["sarav", "गणित व बुद्धिमत्ता सराव"], ["ghatna", "राज्यघटना"], ["mahagk", "महाराष्ट्र विशेष"], ["adhikar", "माहिती अधिकार व सेवा हक्क"], ["catest", "चालू घडामोडी टेस्ट"]] },
+    { id: "nagar", t: "नगरपरिषद भरती", ex: "nagar", re: /नगर ?परिषद|नगर ?पंचायत/, go: [["abhyaskram", "अभ्यासक्रम पाहा"], ["vyakaran", "मराठी व इंग्रजी व्याकरण"], ["sarav", "गणित व बुद्धिमत्ता सराव"], ["ghatna", "राज्यघटना"], ["mahagk", "महाराष्ट्र विशेष"], ["adhikar", "माहिती अधिकार व सेवा हक्क"], ["catest", "चालू घडामोडी टेस्ट"]] },
+    { id: "sscgd", t: "SSC GD Constable", ex: "sscgd", re: /SSC GD|GD (कॉन्स्टेबल|Constable)/, go: [["abhyaskram", "अभ्यासक्रम पाहा"], ["sarav", "गणित व बुद्धिमत्ता सराव"], ["gk", "सामान्य ज्ञान व विज्ञान"], ["catest", "चालू घडामोडी टेस्ट"], ["timer", "अभ्यास टायमर"]] },
+    { id: "chsl", t: "SSC CHSL", ex: "chsl", re: /CHSL/, go: [["abhyaskram", "अभ्यासक्रम पाहा"], ["sarav", "गणित व बुद्धिमत्ता सराव"], ["vyakaran", "मराठी व इंग्रजी व्याकरण"], ["catest", "चालू घडामोडी टेस्ट"], ["ghatna", "राज्यघटना"], ["timer", "अभ्यास टायमर"]] },
+    { id: "mts", t: "SSC MTS", ex: "mts", re: /\bMTS\b|मल्टी टास्किंग/, go: [["abhyaskram", "अभ्यासक्रम पाहा"], ["sarav", "गणित व बुद्धिमत्ता सराव"], ["vyakaran", "मराठी व इंग्रजी व्याकरण"], ["catest", "चालू घडामोडी टेस्ट"], ["timer", "अभ्यास टायमर"]] },
+    { id: "nda", t: "NDA (12 वी नंतर सैन्य अधिकारी)", ex: "nda", re: /\bNDA\b|राष्ट्रीय संरक्षण प्रबोधिनी/, go: [["abhyaskram", "अभ्यासक्रम पाहा"], ["gk", "सामान्य ज्ञान व विज्ञान"], ["vyakaran", "मराठी व इंग्रजी व्याकरण"], ["catest", "चालू घडामोडी टेस्ट"], ["timer", "अभ्यास टायमर"]] },
+    { id: "van", t: "वनरक्षक भरती", ex: "van", re: /वनरक्षक|वन विभाग/, go: [["abhyaskram", "अभ्यासक्रम पाहा"], ["vyakaran", "मराठी व इंग्रजी व्याकरण"], ["sarav", "गणित व बुद्धिमत्ता सराव"], ["mahagk", "महाराष्ट्र विशेष"], ["gk", "सामान्य ज्ञान व विज्ञान"], ["catest", "चालू घडामोडी टेस्ट"], ["timer", "अभ्यास टायमर"]] }
+    /*/navin*/
   ];
   const sylPct = (ex, n) => { const s = (LS.get("vd-syl", {})[ex] || []).length; return n ? Math.round((s / n) * 100) : 0; };
   let EXAMS = null, GJOBS = [];
@@ -7883,7 +8000,20 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
     { id: "ssc", t: "SSC", ex: "ssc", re: /SSC|कर्मचारी निवड आयोग/ },
     { id: "bank", t: "बँक भरती", ex: "ibps", re: /बँक|IBPS|SBI|RBI|नाबार्ड|NABARD/ },
     { id: "rrb", t: "रेल्वे भरती", ex: "rrb", re: /रेल्वे|RRB/ },
-    { id: "agniveer", t: "अग्निवीर / सैन्य", ex: "", re: /अग्निवीर|सैन्य|लष्कर|भूदल|नौदल|हवाई ?दल|Agniveer/ }
+    { id: "agniveer", t: "अग्निवीर / सैन्य", ex: "", re: /अग्निवीर|सैन्य|लष्कर|भूदल|नौदल|हवाई ?दल|Agniveer/ },
+    /*navin*/
+    { id: "tet", t: "MAHA TET", ex: "tet", re: /\bTET\b|शिक्षक पात्रता/ },
+    { id: "tait", t: "TAIT", ex: "tait", re: /TAIT|शिक्षक अभियोग्यता|शिक्षक भरती/ },
+    { id: "ctet", t: "CTET", ex: "ctet", re: /CTET/ },
+    { id: "arogya", t: "आरोग्य विभाग भरती", ex: "arogya", re: /आरोग्य (सेवक|सेविका|विभाग)|परिचारिका|औषध निर्माता/ },
+    { id: "zp", t: "जिल्हा परिषद भरती", ex: "zp", re: /जिल्हा परिषद|ग्रामपंचायत अधिकारी/ },
+    { id: "nagar", t: "नगरपरिषद भरती", ex: "nagar", re: /नगर ?परिषद|नगर ?पंचायत/ },
+    { id: "sscgd", t: "SSC GD Constable", ex: "sscgd", re: /SSC GD|GD (कॉन्स्टेबल|Constable)/ },
+    { id: "chsl", t: "SSC CHSL", ex: "chsl", re: /CHSL/ },
+    { id: "mts", t: "SSC MTS", ex: "mts", re: /\bMTS\b|मल्टी टास्किंग/ },
+    { id: "nda", t: "NDA", ex: "nda", re: /\bNDA\b|राष्ट्रीय संरक्षण प्रबोधिनी/ },
+    { id: "van", t: "वनरक्षक भरती", ex: "van", re: /वनरक्षक|वन विभाग/ }
+    /*/navin*/
   ];
   var STEPS = ["📝 अर्ज करायचा आहे", "✅ अर्ज भरला", "💳 शुल्क भरले", "🎫 प्रवेशपत्र आले", "✍️ परीक्षा दिली", "📊 निकाल लागला", "🏆 निवड झाली", "❌ निवड झाली नाही"];
   var D = { jobs: [], sb: null, dist: [], exams: [] }, loaded = false;

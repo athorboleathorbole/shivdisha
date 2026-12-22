@@ -78,7 +78,7 @@ input.note { font: inherit; font-size: .85rem; padding: 3px 6px; border: 1px sol
   var num = new Intl.NumberFormat("mr-IN"), N = function (x) { return num.format(+x || 0); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var user = null; try { user = JSON.parse(localStorage.getItem(UK)); } catch (e) {}
-  var EX = { police: "पोलीस भरती", rajyaseva: "MPSC राज्यसेवा", combined: "MPSC गट-ब / गट-क", gatb: "MPSC गट-ब", gatc: "MPSC गट-क", talathi: "तलाठी / ग्रामसेवक / ZP", ssc: "SSC", bank: "बँक भरती", rrb: "रेल्वे भरती", agniveer: "अग्निवीर / सैन्य", upsc: "UPSC", mpsc: "MPSC इतर परीक्षा", chalu: "चालू घडामोडी टेस्ट", livequiz: "लाइव्ह क्विझ", mock: "सराव परीक्षा (इतर)" };
+  var EX = { police: "पोलीस भरती", rajyaseva: "MPSC राज्यसेवा", combined: "MPSC गट-ब / गट-क", gatb: "MPSC गट-ब", gatc: "MPSC गट-क", talathi: "तलाठी / ग्रामसेवक / ZP", ssc: "SSC", bank: "बँक भरती", rrb: "रेल्वे भरती", agniveer: "अग्निवीर / सैन्य", tet: "MAHA TET", tait: "TAIT", ctet: "CTET", arogya: "आरोग्य विभाग", zp: "जिल्हा परिषद", nagar: "नगरपरिषद", sscgd: "SSC GD", chsl: "SSC CHSL", mts: "SSC MTS", nda: "NDA", van: "वनरक्षक", upsc: "UPSC", mpsc: "MPSC इतर परीक्षा", chalu: "चालू घडामोडी टेस्ट", livequiz: "लाइव्ह क्विझ", mock: "सराव परीक्षा (इतर)" };
   var WHY = { ans: "उत्तर चुकीचे", q: "प्रश्न चुकीचा", opt: "पर्याय चुकीचे", old: "माहिती जुनी", typo: "शुद्धलेखन/भाषांतर", x: "इतर" };
   var DIST = [], SECN = {}, S = null, JB = null;
   var day = function (t) { return new Date((t || Date.now()) + 19800000).toISOString().slice(0, 10); };
