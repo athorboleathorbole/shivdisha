@@ -1167,6 +1167,131 @@ html.lite .tiles .tile:hover, html.lite
 html.en .ps-mr,html:not(.en) .ps-en{display:none}
 @media(max-width:580px){.portal-share strong{width:100%}.portal-share a{flex:1;padding-inline:6px}}
 </style>
+<style id="mq-css">
+.mq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin: 10px 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; white-space: normal; font-weight: 400; font-size: .95em; line-height: 1.45; text-align: left; }
+.mq3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mq4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mq [hidden] { display: none; }
+.mq-c { display: flex; gap: 6px; padding: 8px 10px; min-width: 0; overflow-wrap: anywhere; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); margin: 0 0 -1px -1px; }
+.mq-c > span { min-width: 0; }
+.mq-c > b, .qcard h3 .mq-c > b { flex: none; margin: 0; color: var(--accent); font-weight: 700; }
+.mq-h { font-weight: 700; background: color-mix(in srgb, var(--accent) 9%, transparent); }
+@media (max-width: 480px) { .mq { font-size: .9em; } .mq-c { padding: 7px 8px; gap: 5px; } }
+</style>
+<script id="mq-js">
+  /* जोड्या जुळवा: दोन्ही स्तंभ समोरासमोर. MQ(मजकूर, स्वरूपक) → HTML; जोड्यांची रचना न सापडल्यास मूळ मजकूर जसाच्या तसा. */
+  window.MQ = (() => {
+    const E = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const GATE = /जोड|जुळ|सूची|यादी|स्तंभ|स्तम्भ|रकाना|गट\s*[-–‘'"“(]?\s*[अबAB1I]|\bmatch|\blist\b|\bcolumn/i;
+    const ASK = /जोड(?:्|़?ी(?!दार)|या|़्|ा\s*(?:लाव|जुळव))|जुळ|\bmatch|\bpairs?\b/i, LIST = /यादी|सूची|स्तंभ|स्तम्भ|रकाना|गट|\blist|\bcolumn/i;
+    const SEQ = {
+      up: "A B C D E F G H".split(" "), lo: "a b c d e f g h".split(" "),
+      ro: "i ii iii iv v vi vii viii".split(" "), RO: "I II III IV V VI VII VIII".split(" "),
+      dg: "1 2 3 4 5 6 7 8".split(" "), dv: "१ २ ३ ४ ५ ६ ७ ८".split(" "),
+      mr: "अ ब क ड इ फ ग ह".split(" "), mr2: "अ ब क ड ई फ ग ह".split(" "), hi: "क ख ग घ ङ च छ ज".split(" "), mr3: "अ आ इ ई उ ऊ".split(" "),
+      pq: "P Q R S T U V W".split(" "), pl: "p q r s t u v w".split(" ")
+    };
+    const VAL = new Set(Object.values(SEQ).flat());
+    const LAB = /(^|[\s;:,।—–|-])(\(\s*([A-Za-z]{1,4}|[0-9१-८]|[अबकडइईफगहखघङचछजआउऊ])\s*\)|([A-Za-z]{1,4}|[0-9१-८]|[अबकडइईफगहखघङचछजआउऊ])\s*[).](?![0-9०-९]))/g;
+    const clean = (s) => s.replace(/^[\s—–|:;,-]+/, "").replace(/[\s—–|;,-]+$/, "").replace(/\s*\n\s*/g, " ").trim();
+    const chain = (T, S, from) => { const r = []; for (const t of T) if (t.s >= from && t.v === S[r.length]) r.push(t); return r; };
+    const isHead = (s) => s.length < 90 && !/[?？]/.test(s);
+    // "अ गट — ब गट", "(कलमे) (तरतुदी)", "स्तंभ I स्तंभ II" → [डावे, उजवे] शीर्षक
+    const heads = (l) => {
+      l = l.trim(); if (!l || l.length > 130) return null;
+      let m = l.split(/\s+[—–|]\s+|\s+-\s+|\s*\|\s*|\t+|\s{3,}/).filter(Boolean); if (m.length === 2) return /^\([^)]*$/.test(m[0]) && /^[^(]*\)$/.test(m[1]) ? [m[0].slice(1), m[1].slice(0, -1)] : m;
+      if ((m = l.match(/^(\([^()]+\))\s+(\([^()]+\))$/))) return [m[1], m[2]];
+      if ((m = l.match(/^((?:स्तंभ|यादी|सूची|गट|रकाना|List|Column|Group).+?)\s+((?:स्तंभ|यादी|सूची|गट|रकाना|List|Column|Group).+)$/i)) && !/जोड|जुळ|match/i.test(l)) return [m[1], m[2]];
+      if ((m = l.match(/^([‘'"“(]?(?:अ|A)[’'"”)]?\s*(?:गट|स्तंभ|\([^()]+\))?)\s+([‘'"“(]?(?:ब|B)[’'"”)]?\s*(?:गट|स्तंभ|\([^()]+\))?)$/))) return [m[1], m[2]];
+      return null;
+    };
+    // प्रश्नातील शेवटची ओळ शीर्षक असल्यास वेगळी काढणे
+    const cutHead = (pre, two) => {
+      const L = pre.replace(/\s+$/, "").split("\n"), last = L[L.length - 1].trim();
+      if (L.length < 2 && !two && /^[‘'"“]?(?:अ|A)[’'"”]?\s*\(/.test(last)) return ["", last];
+      if (L.length < 2 || !isHead(last)) return [pre, null];
+      const up = L.length > 2 && !two && /^\(/.test(last) && /^(?:यादी|सूची|स्तंभ|गट|list|column)[^।.?]{0,18}$/i.test(L[L.length - 2].trim());
+      if (up) return [L.slice(0, -2).join("\n"), `${L[L.length - 2].trim()} ${last}`];
+      if (two) { const h = heads(last); return h ? [L.slice(0, -1).join("\n"), h] : [pre, null]; }
+      return !/जोड|जुळ|match/i.test(last) || /^(?:यादी|सूची|स्तंभ|गट|list|column)/i.test(last) ? [L.slice(0, -1).join("\n"), last] : [pre, null];
+    };
+    const tidy = (r, sure) => { const o = `${r.pre}\n${r.post}`; if (/तंतोतंत|जोड\s?स्तंभ/.test(o)) return null; if (!sure && !ASK.test(o) && !(LIST.test(`${o} ${r.hl || ""} ${r.hr || ""}`) && !/विधान|अनुमान|निष्कर्ष|statement/i.test(o))) return null; r.post = r.post.trim(); return r; };
+    const size = (r) => r ? r.L.length + r.R.length + (r.R[0][0] ? 1 : 0) : 0;
+    const parse = (t) => { const a = pass(t, false), b = pass(t, true); return size(b) > size(a) ? b : a; };
+    const pass = (t, strict) => {
+      if (typeof t !== "string" || t.length < 25 || t.length > 1500 || (!GATE.test(t.replace(/जोडीदार|जोडप|ध्वजस्तंभ|जोड\s?स्तंभ/g, "")) && (t.match(/[^\n]—\s*\(?[A-Za-z1-9]{1,4}[).]/g) || []).length < 3) || /^\s*\|.*\|\s*$/m.test(t)) return null;
+      const T = []; let m; LAB.lastIndex = 0;
+      while ((m = LAB.exec(t))) { T.push({ s: m.index + m[1].length, e: LAB.lastIndex, v: m[3] || m[4], raw: m[2].replace(/\s/g, "") }); }
+      for (let i = T.length - 1; i >= 0; i--) if (!VAL.has(T[i].v)) T.splice(i, 1);
+      if (strict) for (let i = T.length - 1; i >= 0; i--) if (!/(?:^|\n|[—–|-])\s*$/.test(t.slice(0, T[i].s)) || /\n?\s*\([A-DI]{1,2}\)\s*$/.test(t.slice(T[i].s, T[i].e)) && /^[^\S\n]*(?:\([^()]*\))?\s*\n/.test(t.slice(T[i].e)) && !/^\s*\n\s*$/.test(t.slice(T[i].e))) T.splice(i, 1);
+      let best = null;
+      const keys = Object.keys(SEQ);
+      for (const a of keys) for (const st of T.filter((x) => x.v === SEQ[a][0])) {
+        const X0 = chain(T, SEQ[a], st.s); if (X0.length < 2) continue;
+        for (const b of keys) { if (a === b) continue;
+          // एकाआड एक: अ — १, ब — २ …
+          let X = [], Y = [], k = T.indexOf(st);
+          while (k + 1 < T.length && T[k].v === SEQ[a][X.length] && T[k + 1].v === SEQ[b][Y.length]) { X.push(T[k]); Y.push(T[k + 1]); k += 2; }
+          if (X.length >= 2) {
+            // उजव्या यादीत जास्त पर्याय (उदा. ५ वा)
+            const ex = []; while (k < T.length && T[k].v === SEQ[b][Y.length + ex.length] && /^[\s|]*$/.test(t.slice(t.lastIndexOf("\n", T[k].s) + 1, T[k].s))) { ex.push(T[k]); k++; }
+            const sc = X.length * 10 + 5; if (!best || sc > best.sc) best = { sc, X, Y: Y.concat(ex), mode: 1 };
+          }
+          // आधी पूर्ण डावी यादी, मग उजवी
+          const i0 = T.indexOf(st); X = []; k = i0; while (k < T.length && T[k].v === SEQ[a][X.length]) X.push(T[k++]);
+          Y = []; while (k < T.length && T[k].v === SEQ[b][Y.length]) Y.push(T[k++]);
+          if (X.length >= 2 && Y.length >= 2 && Math.abs(X.length - Y.length) <= 2) {
+            const sc = Math.min(X.length, Y.length) * 10 + 3; if (!best || sc > best.sc) best = { sc, X, Y, mode: 2 };
+          }
+        }
+      }
+      // एकच क्रम पुढे चालू: a–d डावीकडे, e–h उजवीकडे (मध्ये शीर्षक)
+      if (!best && strict) for (const a of keys) { const X = chain(T, SEQ[a], 0), n = X.length / 2; if (X.length < 6 || X.length % 2 || X.length !== T.length) continue; if (t.slice(X[n - 1].e, X[n].s).trim().includes("\n") && X.every((x, i) => i === n - 1 || i === X.length - 1 || !t.slice(x.e, X[i + 1].s).trim().includes("\n"))) best = { sc: 1, X: X.slice(0, n), Y: X.slice(n), mode: 2 }; }
+      if (best && best.X.length >= 2) {
+        const { X, Y, mode } = best, all = X.concat(Y).sort((p, q) => p.s - q.s), end = {};
+        all.forEach((x, i) => { end[x.s] = i + 1 < all.length ? all[i + 1].s : -1; });
+        const last = all[all.length - 1]; let nl = t.indexOf("\n", last.e); if (nl < 0) nl = t.length;
+        let txt = (x) => t.slice(x.e, end[x.s] < 0 ? nl : end[x.s]), post = t.slice(nl), hl = null, hr = null, pre = t.slice(0, X[0].s);
+        const L = X.map((x) => [x.raw, txt(x)]), R = Y.map((x) => [x.raw, txt(x)]);
+        const lr = R[R.length - 1], pm = lr[1].match(/\s*(?:पर्यायी\s*उत्तरे|पर्याय\s*:|\(a\)\s*\(b\)).*$/); if (pm) { lr[1] = lr[1].slice(0, pm.index); post = pm[0] + post; }
+        if (mode === 2) {
+          const z = L[L.length - 1], c = z[1].search(/\n|;/); if (c >= 0) { const h = z[1].slice(c + 1).trim(); if (h) { if (h.length > 90) return null; hr = h; } z[1] = z[1].slice(0, c); } else { const w = z[1].match(/^([\s\S]+?)[.।]\s+([^.:।]{2,40}):\s*$/); if (w) { z[1] = w[1]; hr = w[2]; } }
+          const [p, h] = cutHead(pre, false); pre = p; hl = h;
+          if (!hl) { const q = pre.match(/^([\s\S]*[.:।?]\s+)([^.:।?\n]{2,40}):\s*$/); if (q && hr) { pre = q[1]; hl = q[2]; } }
+        } else { const [p, h] = cutHead(pre, true); pre = p; if (h) [hl, hr] = h; }
+        if (hl && !hr) { const h = heads(hl); if (h) [hl, hr] = h; }
+        if (L.concat(R).some((x) => !clean(x[1]))) return null;
+        if (L.concat(R).some((x) => x[1].length > 420)) return null;
+        if (hl) hl = hl.replace(/\n+/g, " "); if (hr) hr = hr.replace(/\n+/g, " ");
+        return tidy({ pre, hl, hr, L, R, post }, mode === 1 && L.length > 2 && L.every((x) => /—\s*$/.test(x[1])));
+      }
+      if (!strict) return null;
+      // उजवीकडे क्रमांक नसलेल्या जोड्या: "A. नाव — माहिती", "नाव | माहिती" (२ ते ४ स्तंभ)
+      const lab = /^\s*(\([^\s()]{1,4}\)|[^\s().]{1,4}[).])\s*(.+)$/;
+      const yr = (l) => l.replace(/(\d{4}|[०-९]{4})\s+[–-]\s+(\d{2}|[०-९]{2})(?=\s+[–-])/g, "$1–$2");
+      const sp = (l) => { l = yr(l); let p = l.split("|"); if (p.length < 2) p = l.split(/\s+[—–×•:]\s+|\s+-{1,2}\s+|\s*—\s*/); if (p.length < 2 && lab.test(l)) p = l.split(/\s*[-–×]\s*/); if (p.length < 2 && lab.test(l)) p = l.split(/\s*:\s*/); return p.length > 1 && p.length < 5 && p.every((x) => x.trim()) ? p : null; };
+      const Ls = t.split("\n"); let i = 1, b = null;
+      while (i < Ls.length) { const m0 = sp(Ls[i]); let j = i; while (j < Ls.length && m0 && (sp(Ls[j]) || []).length === m0.length) j++; if (j - i >= 2 && (!b || j - i > b[1] - b[0])) b = [i, j]; i = Math.max(j, i + 1); }
+      if (!b) return null;
+      const rows = Ls.slice(b[0], b[1]).map(sp), n = rows.map((r) => r[0].match(lab)); let H = null;
+      if (rows.length > 2 && !n[0] && (n.slice(1).every(Boolean) || rows[0].every((x) => LIST.test(x)))) { H = rows.shift(); n.shift(); }
+      else if (n[0] && b[0] > 1 && rows[0].length === 2) { const h = heads(Ls[b[0] - 1]); if (h) { H = h; b[0]--; } }
+      if (!n.every(Boolean) && !n.every((x) => !x)) return null;
+      const cell = (c) => { const m = c.match(lab); return m && VAL.has(m[1].replace(/[().]/g, "")) ? [m[1], m[2]] : ["", c]; };
+      return tidy({ pre: Ls.slice(0, b[0]).join("\n"), hl: H && H[0], hr: H && H[1], H, L: rows.map((r) => cell(r[0])), R: rows.map((r) => cell(r[1])), M: rows[0].length > 2 ? rows.map((r) => r.slice(2).map(cell)) : null, post: Ls.slice(b[1]).join("\n") });
+    };
+    const html = (t, f) => {
+      f = f || E; let r = null; try { r = parse(t); } catch (e) { r = null; } if (!r) return f(t);
+      const c = (x) => x ? `<span class="mq-c">${x[0] ? `<b>${f(x[0])}</b> ` : ""}<span>${f(clean(x[1]))}</span></span>` : `<span class="mq-c mq-n"></span>`;
+      const h = (s) => `<span class="mq-c mq-h">${f(clean(s || "").replace(/\s*[\/:]$/, ""))}</span>`; let o = "";
+      const D = `<i hidden> — </i>`;
+      for (let i = 0; i < Math.max(r.L.length, r.R.length); i++) o += c(r.L[i]) + (r.L[i] && r.R[i] ? D : "") + c(r.R[i]) + (r.M ? r.M[i].map((x) => D + c(x)).join("") : "") + "\n";
+      const H = !r.hl && !r.hr ? "" : (r.M ? r.H || [] : [r.hl, r.hr]).map(h).join(D) + "\n";
+      return `${f(r.pre.trim())}\n<span class="mq${r.M ? " mq" + (2 + r.M[0].length) : ""}">${H}${o}</span>${r.post ? f(r.post) : ""}`;
+    };
+    html.parse = parse; return html;
+  })();
+</script>
 </head>
 <body>
 
@@ -2591,7 +2716,7 @@ html.en .ps-mr,html:not(.en) .ps-en{display:none}
           let lastSec = "";
           return h + `<p class="sub">${esc(b.note)}</p><div class="quiz mcq">${b.qs.map((q, i) => {
             const head = q.sec && q.sec !== lastSec ? `<h4 style="margin:10px 0 0;color:var(--accent)">${esc(q.sec)}</h4>` : ""; lastSec = q.sec || lastSec;
-            return head + `<div class="qcard" data-a="${q.a}"><h3><b>${num.format(i + 1)}.</b>${esc(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div><details class="reveal"><summary>उत्तर व स्पष्टीकरण पहा</summary><p class="exp"><b>उत्तर: ${esc(q.o[q.a])}</b><br>${esc(q.e)}</p></details></div>`;
+            return head + `<div class="qcard" data-a="${q.a}"><h3><b>${num.format(i + 1)}.</b>${MQ(q.q, (x) => esc(x).replace(/\n/g, '<br>'))}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div><details class="reveal"><summary>उत्तर व स्पष्टीकरण पहा</summary><p class="exp"><b>उत्तर: ${esc(q.o[q.a])}</b><br>${esc(q.e)}</p></details></div>`;
           }).join("")}</div>`;
         }
         if (b.type === "html") return h + `<div class="article${/बालभारती|सूत्रे|नियम|ट्रिक्स|वन-लायनर|सखोल/.test(b.title || "") ? " kwbox" : ""}${/नोट्स/.test(b.title || "") ? " nn-notes" : ""}">${b.html}</div>`;
@@ -2692,7 +2817,7 @@ html.en .ps-mr,html:not(.en) .ps-en{display:none}
     const draw = (set, qs) => {
       let done = 0, right = 0;
       $("quiz-score").textContent = ""; $("quiz-share").innerHTML = "";
-      $("quiz").innerHTML = (set.sub ? `<p class="sub">${esc(set.sub)}</p>` : "") + qs.map((q, i) => `<div class="qcard" data-i="${i}"><h3><b>${num.format(i + 1)}.</b>${esc(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div></div>`).join("");
+      $("quiz").innerHTML = (set.sub ? `<p class="sub">${esc(set.sub)}</p>` : "") + qs.map((q, i) => `<div class="qcard" data-i="${i}"><h3><b>${num.format(i + 1)}.</b>${MQ(q.q, (x) => esc(x).replace(/\n/g, '<br>'))}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div></div>`).join("");
       $("quiz").onclick = (e) => {
         const b = e.target.closest(".opt"); if (!b || b.disabled) return;
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
@@ -2742,7 +2867,7 @@ html.en .ps-mr,html:not(.en) .ps-en{display:none}
     if (!deck.length) { el.innerHTML = `<p class="sub">${ujSrc === "bm" ? "अजून काहीही जतन केलेले नाही. कोणत्याही वन-लायनरसमोरील ☆ दाबा." : "हा संच लोड होत आहे…"}</p>`; return; }
     if (pos >= deck.length) { el.innerHTML = `<div class="fc"><p class="fq">संच पूर्ण! ${num.format(deck.length)} पैकी ${num.format(known)} माहीत होते.</p><div class="fbtn"><button class="btn" type="button" data-fc="again">पुन्हा सुरू करा</button></div></div>`; return; }
     const x = deck[pos];
-    el.innerHTML = `<div class="fc"><span class="k">${esc(DECKN[x.s] || "")} · ${num.format(pos + 1)} / ${num.format(deck.length)} · माहीत: ${num.format(known)}</span><p class="fq">${esc(x.q)}</p>` +
+    el.innerHTML = `<div class="fc"><span class="k">${esc(DECKN[x.s] || "")} · ${num.format(pos + 1)} / ${num.format(deck.length)} · माहीत: ${num.format(known)}</span><p class="fq">${MQ(x.q, esc)}</p>` +
       (x.a ? (shown ? `<p class="fa">${esc(x.a)}</p>` : "") : "") + (x.c ? `<span class="c">${esc(x.c)}</span>` : "") +
       `<div class="fbtn">${x.a && !shown ? `<button class="btn" type="button" data-fc="show">उत्तर पाहा</button>` : `<button class="btn" type="button" data-fc="know">✔ माहीत आहे</button><button class="btn ghost" type="button" data-fc="again1">↻ पुन्हा विचारा</button>`}${star(x.id)}</div></div>`;
   }
@@ -2780,7 +2905,7 @@ html.en .ps-mr,html:not(.en) .ps-en{display:none}
       return;
     }
     const x = sq[sp];
-    el.innerHTML = `<div class="fc"><span class="k">${esc(DECKN[x.s] || "")} · टप्पा ${num.format(Math.min(x.b + 1, 4))}/४ · ${num.format(sp + 1)} / ${num.format(sq.length)}</span><p class="fq">${esc(x.q)}</p>` +
+    el.innerHTML = `<div class="fc"><span class="k">${esc(DECKN[x.s] || "")} · टप्पा ${num.format(Math.min(x.b + 1, 4))}/४ · ${num.format(sp + 1)} / ${num.format(sq.length)}</span><p class="fq">${MQ(x.q, esc)}</p>` +
       (x.a && sshow ? `<p class="fa">${esc(x.a)}</p>` : "") + (x.c && (sshow || !x.a) ? `<span class="c">${esc(x.c)}</span>` : "") +
       `<div class="fbtn">${x.a && !sshow ? `<button class="btn" type="button" data-sr="show">उत्तर पाहा</button>` : `<button class="btn" type="button" data-sr="ok">✔ आठवले</button><button class="btn ghost" type="button" data-sr="no">✘ आठवले नाही</button>`}</div></div>`;
   }
@@ -3255,7 +3380,7 @@ html.en .ps-mr,html:not(.en) .ps-en{display:none}
         <details class="art-sec" style="margin-top:12px"><summary>सर्व चुकलेले प्रश्न व उत्तरे पाहा (${num.format(L.length)})</summary><ol class="gk" style="margin-top:8px">${L.map((x) => `<li><span>${esc(x.q)} – <span class="a">${esc(x.o[x.a])}</span>${x.e ? `<span class="c">${esc(x.e)}</span>` : ""}</span><a class="sm-src" href="#shivmitra/chuk/${esc(x.id)}" style="white-space:nowrap">🤖 समजावा</a><button class="bm" type="button" data-ckdel="${esc(x.id)}" title="काढा" aria-label="संग्रहातून काढा">✕</button></li>`).join("")}</ol></details>`;
       $("ck-go").onclick = () => {
         const qs = L.slice().sort((a, b) => (b.n || 1) - (a.n || 1) || a.t - b.t).slice(0, 20); let done = 0, right = 0;
-        $("ck-quiz").innerHTML = qs.map((q, i) => `<div class="qcard" data-i="${i}"><h3><b>${num.format(i + 1)}.</b>${esc(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div></div>`).join("") + `<p class="score" id="ck-score"></p>`;
+        $("ck-quiz").innerHTML = qs.map((q, i) => `<div class="qcard" data-i="${i}"><h3><b>${num.format(i + 1)}.</b>${MQ(q.q, (x) => esc(x).replace(/\n/g, '<br>'))}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div></div>`).join("") + `<p class="score" id="ck-score"></p>`;
         $("ck-quiz").onclick = (e) => {
           const b = e.target.closest(".opt"); if (!b || b.disabled) return; const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
           card.querySelectorAll(".opt").forEach((x) => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add("right"); });
@@ -3495,7 +3620,7 @@ html.en .ps-mr,html:not(.en) .ps-en{display:none}
         <p class="sub">${DESC[mode]} वेळ: ${num.format(mm)} मिनिटे.</p>
         ${today ? `<p class="callout">${M.c} ही टेस्ट तुम्ही दिली आहे: <b>${num.format(today.r)} / ${num.format(today.n || M.n)}</b>. पुन्हा सराव म्हणून सोडवू शकता; पुढच्या वेळी नवीन प्रश्नसंच येईल.</p>` : ""}
         <div class="mk-row" style="position:sticky;top:0;z-index:2;background:var(--paper);padding:6px 0"><b id="ct-tm">⏱ ${mm}:00</b><span class="sub" id="ct-cnt" style="margin:0">0 / ${num.format(N)} सोडवले</span><button class="btn primary" type="button" id="ct-sub">टेस्ट सबमिट करा</button></div>
-        <div class="quiz" id="ct-q">${QS.map((q, i) => `<div class="qcard" data-i="${i}"><h3><b>${num.format(i + 1)}.</b>${esc(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div></div>`).join("")}</div>
+        <div class="quiz" id="ct-q">${QS.map((q, i) => `<div class="qcard" data-i="${i}"><h3><b>${num.format(i + 1)}.</b>${MQ(q.q, (x) => esc(x).replace(/\n/g, '<br>'))}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div></div>`).join("")}</div>
         <p class="mk-row"><button class="btn primary" type="button" id="ct-sub2">टेस्ट सबमिट करा</button></p>
         ${h.length ? `<h3 class="sec">माझे मागील गुण (${M.t} टेस्ट)</h3><div class="tablebox"><table class="dtable"><thead><tr><th>दिनांक</th><th>गुण</th></tr></thead><tbody>${h.slice(0, 10).map((x) => `<tr><td>${esc(dl.format(fromDayN(x.day)))}</td><td>${num.format(x.r)} / ${num.format(x.n || M.n)}</td></tr>`).join("")}</tbody></table></div>` : ""}`;
       $("ct-modes").onclick = (e) => { const b = e.target.closest("[data-ctm]"); if (!b || b.dataset.ctm === mode) return; mode = b.dataset.ctm; QS = select(POOL, mode); box.dataset.per = MODES[mode].per();
@@ -3587,7 +3712,7 @@ html.en .ps-mr,html:not(.en) .ps-en{display:none}
       $("pjt-t").innerHTML = `<h3 class="sec">${esc(dn)} जिल्हा: ${esc(M.t)}</h3>
         <div class="mk-row" style="position:sticky;top:var(--navh,0);z-index:2;background:var(--paper);padding:6px 0"><b id="pjt-tm">⏱ ${num.format(M.s / 60)}:00</b><span class="sub" id="pjt-cnt" style="margin:0">0 / ${num.format(N)} सोडवले</span><button class="btn primary" type="button" id="pjt-sub">सबमिट करा</button></div>
         <div class="quiz" id="pjt-q">${QS.map((q, i) => { const hd = q.s !== last ? `<h4 style="margin:12px 0 0;color:var(--accent)">${esc(q.s)}</h4>` : ""; last = q.s;
-          return hd + `<div class="qcard" data-i="${i}"><h3><b>${num.format(i + 1)}.</b>${esc(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div></div>`; }).join("")}</div>
+          return hd + `<div class="qcard" data-i="${i}"><h3><b>${num.format(i + 1)}.</b>${MQ(q.q, (x) => esc(x).replace(/\n/g, '<br>'))}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div></div>`; }).join("")}</div>
         <p class="mk-row"><button class="btn primary" type="button" id="pjt-sub2">सबमिट करा</button></p>`;
       $("pjt-q").onclick = (e) => { if (done) return; const b = e.target.closest(".opt"); if (!b) return; const card = b.closest(".qcard"), i = +card.dataset.i; ans[i] = +b.dataset.k;
         card.querySelectorAll(".opt").forEach((x) => x.classList.toggle("sel", x === b)); $("pjt-cnt").textContent = `${num.format(ans.filter((x) => x >= 0).length)} / ${num.format(N)} सोडवले`; };
@@ -3878,7 +4003,7 @@ html.en .ps-mr,html:not(.en) .ps-en{display:none}
       $("pbd-t").innerHTML = `<h3 class="sec">पोलीस भरती सराव चाचणी: ${esc(fD.format(new Date(curDate + "T12:00:00")))}</h3>
         <div class="mk-row" style="position:sticky;top:var(--navh,0);z-index:2;background:var(--paper);padding:6px 0"><b id="pbd-tm">⏱ 90:00</b><span class="sub" id="pbd-cnt" style="margin:0">0 / ${num.format(N)} सोडवले</span><button class="btn primary" type="button" id="pbd-sub">सबमिट करा</button></div>
         <div class="quiz" id="pbd-q">${QS.map((q, i) => { const sn = SEC.find((s) => s[0] === q.sec)[1]; const hd = q.sec !== last ? `<h4 style="margin:14px 0 0;color:var(--accent)">${esc(sn)} (प्रश्न ${num.format(i + 1)}–${num.format(i + 25)})</h4>` : ""; last = q.sec;
-          return hd + `<div class="qcard" data-i="${i}"><h3><b>${num.format(i + 1)}.</b>${esc(q.q).replace(/\n/g, "<br>")}</h3>${q.t && !/मागील प्रश्नपत्रिके/.test(q.t) ? `<p class="sub" style="margin:2px 0 6px;font-size:.8em">${esc(q.t)}</p>` : ""}<div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div></div>`; }).join("")}</div>
+          return hd + `<div class="qcard" data-i="${i}"><h3><b>${num.format(i + 1)}.</b>${MQ(q.q, (x) => esc(x).replace(/\n/g, '<br>'))}</h3>${q.t && !/मागील प्रश्नपत्रिके/.test(q.t) ? `<p class="sub" style="margin:2px 0 6px;font-size:.8em">${esc(q.t)}</p>` : ""}<div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div></div>`; }).join("")}</div>
         <p class="mk-row"><button class="btn primary" type="button" id="pbd-sub2">सबमिट करा</button></p>`;
       $("pbd-q").onclick = (e) => { if (done) return; const b = e.target.closest(".opt"); if (!b) return; const card = b.closest(".qcard"), i = +card.dataset.i; ans[i] = +b.dataset.k;
         card.querySelectorAll(".opt").forEach((x) => x.classList.toggle("sel", x === b)); $("pbd-cnt").textContent = `${num.format(ans.filter((x) => x >= 0).length)} / ${num.format(N)} सोडवले`; };
@@ -4375,7 +4500,7 @@ html.en .ps-mr,html:not(.en) .ps-en{display:none}
     }
     function practice(sid) {
       const qs = pick(sid, MODES.prac.per); markSeen(qs); let done = 0, right = 0;
-      box.innerHTML = `<p><button class="chip" type="button" id="mk-back">← परत</button> <b>${esc(sn(sid))}</b>: ${num.format(qs.length)} प्रश्न. उत्तर निवडताच बरोबर/चूक दिसेल.</p><div class="quiz" id="mk-pq">${qs.map((q, i) => `<div class="qcard" data-i="${i}"><h3><b>${num.format(i + 1)}.</b>${esc(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div></div>`).join("")}</div><p class="score" id="mk-ps"></p><p><button class="btn" type="button" id="mk-again">🔁 आणखी ${num.format(MODES.prac.per)} प्रश्न</button></p>`;
+      box.innerHTML = `<p><button class="chip" type="button" id="mk-back">← परत</button> <b>${esc(sn(sid))}</b>: ${num.format(qs.length)} प्रश्न. उत्तर निवडताच बरोबर/चूक दिसेल.</p><div class="quiz" id="mk-pq">${qs.map((q, i) => `<div class="qcard" data-i="${i}"><h3><b>${num.format(i + 1)}.</b>${MQ(q.q, (x) => esc(x).replace(/\n/g, '<br>'))}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div></div>`).join("")}</div><p class="score" id="mk-ps"></p><p><button class="btn" type="button" id="mk-again">🔁 आणखी ${num.format(MODES.prac.per)} प्रश्न</button></p>`;
       $("mk-back").onclick = setup; $("mk-again").onclick = () => practice(sid);
       $("mk-pq").onclick = (e) => {
         const b = e.target.closest(".opt"); if (!b || b.disabled) return;
@@ -4397,7 +4522,7 @@ html.en .ps-mr,html:not(.en) .ps-en{display:none}
         <div class="mk-pal" id="mk-pal"></div><p class="sub" style="margin:0">हिरवा = उत्तर दिले · केशरी = नंतर पाहा</p>
         <div class="mk-bar"><span class="mk-time" id="mk-t"></span><span id="mk-cnt" class="sub" style="margin:0"></span><button class="btn" type="button" id="mk-done">उत्तरपत्रिका जमा करा</button></div>`;
       const pal = () => { $("mk-pal").innerHTML = qs.map((_, i) => `<button type="button" data-qi="${i}" class="${ans[i] >= 0 ? "ans" : ""}${mark[i] ? " mark" : ""}${i === cur ? " cur" : ""}">${num.format(i + 1)}</button>`).join(""); $("mk-cnt").textContent = `${num.format(ans.filter((a) => a >= 0).length)} / ${num.format(qs.length)} सोडवले`; };
-      const show = () => { const q = qs[cur]; $("mk-q").innerHTML = `<div class="qcard"><span class="mk-tag">${esc(sn(q.s))}</span><h3><b>${num.format(cur + 1)}.</b>${esc(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt${ans[cur] === k ? " sel" : ""}" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div></div>`; $("mk-mark").setAttribute("aria-pressed", mark[cur]); pal(); };
+      const show = () => { const q = qs[cur]; $("mk-q").innerHTML = `<div class="qcard"><span class="mk-tag">${esc(sn(q.s))}</span><h3><b>${num.format(cur + 1)}.</b>${MQ(q.q, (x) => esc(x).replace(/\n/g, '<br>'))}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt${ans[cur] === k ? " sel" : ""}" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div></div>`; $("mk-mark").setAttribute("aria-pressed", mark[cur]); pal(); };
       const go = (i) => { cur = Math.max(0, Math.min(qs.length - 1, i)); show(); };
       $("mk-q").onclick = (e) => { const b = e.target.closest(".opt"); if (!b) return; ans[cur] = +b.dataset.k; show(); };
       $("mk-pal").onclick = (e) => { const b = e.target.closest("[data-qi]"); if (b) go(+b.dataset.qi); };
@@ -4422,7 +4547,7 @@ html.en .ps-mr,html:not(.en) .ps-en{display:none}
           ${weak.length ? `<p><b>कमकुवत विषय (60% पेक्षा कमी):</b> ${weak.map((x) => `<a href="#${x.s.go}">${esc(x.s.n)} (${num.format(x.p)}%)</a>`).join(", ")}. या विषयांचा अधिक सराव करा.</p>` : `<p><b>सर्व विषयांत 60% किंवा अधिक. छान!</b></p>`}
           <p class="sub">चुकलेले प्रश्न आपोआप ‘माझी उजळणी’मध्ये उजळणीसाठी जोडले आहेत.</p>
           <p class="mk-row"><button class="btn" type="button" id="mk-new">🔁 नवीन चाचणी</button></p>
-          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz">${wrong.map(({ q, i }) => `<div class="qcard"><span class="mk-tag">${esc(sn(q.s))}</span><h3><b>${num.format(i + 1)}.</b>${esc(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${esc(q.o[ans[i]])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${esc(q.o[q.a])}</b></p>${q.e ? `<p class="exp">${esc(q.e)}</p>` : ""}</div>`).join("")}</div>` : ""}`;
+          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz">${wrong.map(({ q, i }) => `<div class="qcard"><span class="mk-tag">${esc(sn(q.s))}</span><h3><b>${num.format(i + 1)}.</b>${MQ(q.q, (x) => esc(x).replace(/\n/g, '<br>'))}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${esc(q.o[ans[i]])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${esc(q.o[q.a])}</b></p>${q.e ? `<p class="exp">${esc(q.e)}</p>` : ""}</div>`).join("")}</div>` : ""}`;
         $("mk-new").onclick = setup; box.scrollIntoView({ block: "start" });
         try { window.__mkDone && window.__mkDone({ mode, qs, ans, by, R, W, U, n: qs.length, away, subj: SUBJ }); } catch (e) {}
       };
@@ -4443,9 +4568,9 @@ html.en .ps-mr,html:not(.en) .ps-en{display:none}
     const L = ["A", "B", "C", "D", "E"];
     const mmss = (s) => num.format(Math.floor(s / 3600)) + ":" + num.format(Math.floor(s % 3600 / 60)).padStart(2, "०") + ":" + num.format(s % 60).padStart(2, "०");
     const hist = () => LS.get("vd-rs-hist", {});
-    const rich = (t) => esc(t).replace(/\u27e6i:([\w.]+)\u27e7/g, '<img class="rs-img" src="data/rspyq/img/$1" alt="आकृती" loading="lazy">');
+    const rich0 = (t) => esc(t).replace(/\u27e6i:([\w.]+)\u27e7/g, '<img class="rs-img" src="data/rspyq/img/$1" alt="आकृती" loading="lazy">'); const rich = (t) => MQ(t, rich0);
     const hasImg = (P, q) => /\u27e6i:/.test(q.q + q.o.join("") + (q.p !== undefined ? P[q.p] || "" : ""));
-    const pass = (P, q) => q.p !== undefined && P[q.p] ? `<details class="rs-pass"${/\u27e6i:/.test(P[q.p]) ? " open" : ""}><summary>📖 उतारा / सूचना वाचा</summary><div>${rich(P[q.p])}</div></details>` : "";
+    const pass = (P, q) => q.p !== undefined && P[q.p] ? `<details class="rs-pass"${/\u27e6i:/.test(P[q.p]) || MQ.parse(P[q.p]) ? " open" : ""}><summary>📖 उतारा / सूचना वाचा</summary><div>${rich(P[q.p])}</div></details>` : "";
     const optTxt = (q, k) => `${L[k]}. ${q.o[k]}`;
     const optHtml = (q, k) => rich(optTxt(q, k));
     function list() {
@@ -4527,9 +4652,9 @@ html.en .ps-mr,html:not(.en) .ps-en{display:none}
     const L = ["A", "B", "C", "D", "E"]; const F = { y: "", k: "", d: "", s: "" };
     const mmss = (s) => num.format(Math.floor(s / 3600)) + ":" + num.format(Math.floor(s % 3600 / 60)).padStart(2, "०") + ":" + num.format(s % 60).padStart(2, "०");
     const hist = () => LS.get("vd-pq-hist", {});
-    const rich = (t) => esc(t).replace(/\u27e6i:([\w.]+)\u27e7/g, '<img class="rs-img" src="data/pbpyq/img/$1" alt="आकृती" loading="lazy">');
+    const rich0 = (t) => esc(t).replace(/\u27e6i:([\w.]+)\u27e7/g, '<img class="rs-img" src="data/pbpyq/img/$1" alt="आकृती" loading="lazy">'); const rich = (t) => MQ(t, rich0);
     const hasImg = (P, q) => /\u27e6i:/.test(q.q + q.o.join("") + (q.p !== undefined ? P[q.p] || "" : ""));
-    const pass = (P, q) => q.p !== undefined && P[q.p] ? `<details class="rs-pass"${/\u27e6i:/.test(P[q.p]) ? " open" : ""}><summary>📖 उतारा / सूचना वाचा</summary><div>${rich(P[q.p])}</div></details>` : "";
+    const pass = (P, q) => q.p !== undefined && P[q.p] ? `<details class="rs-pass"${/\u27e6i:/.test(P[q.p]) || MQ.parse(P[q.p]) ? " open" : ""}><summary>📖 उतारा / सूचना वाचा</summary><div>${rich(P[q.p])}</div></details>` : "";
     const optHtml = (q, k) => rich(`${L[k]}. ${q.o[k]}`);
     function list() {
       clearInterval(timer);
@@ -4622,9 +4747,9 @@ html.en .ps-mr,html:not(.en) .ps-en{display:none}
     const L = ["A", "B", "C", "D", "E"]; const F = { y: "", k: "", d: "", s: "" };
     const mmss = (s) => num.format(Math.floor(s / 3600)) + ":" + num.format(Math.floor(s % 3600 / 60)).padStart(2, "०") + ":" + num.format(s % 60).padStart(2, "०");
     const hist = () => LS.get("vd-gq-hist", {});
-    const rich = (t) => esc(t).replace(/\n/g, "<br>").replace(/\u27e6i:([\w.]+)\u27e7/g, '<img class="rs-img" src="data/gcpyq/img/$1" alt="आकृती" loading="lazy">');
+    const rich0 = (t) => esc(t).replace(/\n/g, "<br>").replace(/\u27e6i:([\w.]+)\u27e7/g, '<img class="rs-img" src="data/gcpyq/img/$1" alt="आकृती" loading="lazy">'); const rich = (t) => MQ(t, rich0);
     const hasImg = (P, q) => /\u27e6i:/.test(q.q + q.o.join("") + (q.p !== undefined ? P[q.p] || "" : ""));
-    const pass = (P, q) => q.p !== undefined && P[q.p] ? `<details class="rs-pass"${/\u27e6i:/.test(P[q.p]) ? " open" : ""}><summary>📖 उतारा / सूचना वाचा</summary><div>${rich(P[q.p])}</div></details>` : "";
+    const pass = (P, q) => q.p !== undefined && P[q.p] ? `<details class="rs-pass"${/\u27e6i:/.test(P[q.p]) || MQ.parse(P[q.p]) ? " open" : ""}><summary>📖 उतारा / सूचना वाचा</summary><div>${rich(P[q.p])}</div></details>` : "";
     const optHtml = (q, k) => rich(`${L[k]}. ${q.o[k]}`);
     function list() {
       clearInterval(timer);
@@ -4717,9 +4842,9 @@ html.en .ps-mr,html:not(.en) .ps-en{display:none}
     const L = ["A", "B", "C", "D", "E"]; const F = { y: "", k: "", d: "", s: "" };
     const mmss = (s) => num.format(Math.floor(s / 3600)) + ":" + num.format(Math.floor(s % 3600 / 60)).padStart(2, "०") + ":" + num.format(s % 60).padStart(2, "०");
     const hist = () => LS.get("vd-gb-hist", {});
-    let IMG = "gbpyq"; const rich = (t) => esc(t).replace(/\n/g, "<br>").replace(/\u27e6i:([\w.]+)\u27e7/g, (m, f) => `<img class="rs-img" src="data/${IMG}/img/${f}" alt="आकृती" loading="lazy">`);
+    let IMG = "gbpyq"; const rich0 = (t) => esc(t).replace(/\n/g, "<br>").replace(/\u27e6i:([\w.]+)\u27e7/g, (m, f) => `<img class="rs-img" src="data/${IMG}/img/${f}" alt="आकृती" loading="lazy">`); const rich = (t) => MQ(t, rich0);
     const hasImg = (P, q) => /\u27e6i:/.test(q.q + q.o.join("") + (q.p !== undefined ? P[q.p] || "" : ""));
-    const pass = (P, q) => q.p !== undefined && P[q.p] ? `<details class="rs-pass"${/\u27e6i:/.test(P[q.p]) ? " open" : ""}><summary>📖 उतारा / सूचना वाचा</summary><div>${rich(P[q.p])}</div></details>` : "";
+    const pass = (P, q) => q.p !== undefined && P[q.p] ? `<details class="rs-pass"${/\u27e6i:/.test(P[q.p]) || MQ.parse(P[q.p]) ? " open" : ""}><summary>📖 उतारा / सूचना वाचा</summary><div>${rich(P[q.p])}</div></details>` : "";
     const optHtml = (q, k) => rich(`${L[k]}. ${q.o[k]}`);
     function list() {
       clearInterval(timer);
@@ -4813,9 +4938,9 @@ html.en .ps-mr,html:not(.en) .ps-en{display:none}
     const L = ["A", "B", "C", "D", "E"]; const F = { y: "", k: "", d: "", s: "" };
     const mmss = (s) => num.format(Math.floor(s / 3600)) + ":" + num.format(Math.floor(s % 3600 / 60)).padStart(2, "०") + ":" + num.format(s % 60).padStart(2, "०");
     const hist = () => LS.get("vd-mx-hist", {});
-    let IMG = "mxpyq"; const rich = (t) => esc(t).replace(/\n/g, "<br>").replace(/\u27e6i:([\w.]+)\u27e7/g, (m, f) => `<img class="rs-img" src="data/${IMG}/img/${f}" alt="आकृती" loading="lazy">`);
+    let IMG = "mxpyq"; const rich0 = (t) => esc(t).replace(/\n/g, "<br>").replace(/\u27e6i:([\w.]+)\u27e7/g, (m, f) => `<img class="rs-img" src="data/${IMG}/img/${f}" alt="आकृती" loading="lazy">`); const rich = (t) => MQ(t, rich0);
     const hasImg = (P, q) => /\u27e6i:/.test(q.q + q.o.join("") + (q.p !== undefined ? P[q.p] || "" : ""));
-    const pass = (P, q) => q.p !== undefined && P[q.p] ? `<details class="rs-pass"${/\u27e6i:/.test(P[q.p]) ? " open" : ""}><summary>📖 उतारा / सूचना वाचा</summary><div>${rich(P[q.p])}</div></details>` : "";
+    const pass = (P, q) => q.p !== undefined && P[q.p] ? `<details class="rs-pass"${/\u27e6i:/.test(P[q.p]) || MQ.parse(P[q.p]) ? " open" : ""}><summary>📖 उतारा / सूचना वाचा</summary><div>${rich(P[q.p])}</div></details>` : "";
     const optHtml = (q, k) => rich(`${L[k]}. ${q.o[k]}`);
     function list() {
       clearInterval(timer);
@@ -4909,9 +5034,9 @@ html.en .ps-mr,html:not(.en) .ps-en{display:none}
     const L = ["A", "B", "C", "D", "E"]; const F = { y: "", k: "", d: "", s: "" };
     const mmss = (s) => num.format(Math.floor(s / 3600)) + ":" + num.format(Math.floor(s % 3600 / 60)).padStart(2, "०") + ":" + num.format(s % 60).padStart(2, "०");
     const hist = () => LS.get("vd-up-hist", {});
-    let IMG = "upscpyq"; const rich = (t) => esc(t).replace(/\n/g, "<br>").replace(/\u27e6i:([\w.]+)\u27e7/g, (m, f) => `<img class="rs-img" src="data/${IMG}/img/${f}" alt="आकृती" loading="lazy">`);
+    let IMG = "upscpyq"; const rich0 = (t) => esc(t).replace(/\n/g, "<br>").replace(/\u27e6i:([\w.]+)\u27e7/g, (m, f) => `<img class="rs-img" src="data/${IMG}/img/${f}" alt="आकृती" loading="lazy">`); const rich = (t) => MQ(t, rich0);
     const hasImg = (P, q) => /\u27e6i:/.test(q.q + q.o.join("") + (q.p !== undefined ? P[q.p] || "" : ""));
-    const pass = (P, q) => q.p !== undefined && P[q.p] ? `<details class="rs-pass"${/\u27e6i:/.test(P[q.p]) ? " open" : ""}><summary>📖 उतारा / सूचना वाचा</summary><div>${rich(P[q.p])}</div></details>` : "";
+    const pass = (P, q) => q.p !== undefined && P[q.p] ? `<details class="rs-pass"${/\u27e6i:/.test(P[q.p]) || MQ.parse(P[q.p]) ? " open" : ""}><summary>📖 उतारा / सूचना वाचा</summary><div>${rich(P[q.p])}</div></details>` : "";
     const optHtml = (q, k) => rich(`${L[k]}. ${q.o[k]}`);
     function list() {
       clearInterval(timer);
@@ -5005,9 +5130,9 @@ html.en .ps-mr,html:not(.en) .ps-en{display:none}
     const L = ["A", "B", "C", "D", "E"]; const F = { y: "", k: "", d: "", s: "" };
     const mmss = (s) => num.format(Math.floor(s / 3600)) + ":" + num.format(Math.floor(s % 3600 / 60)).padStart(2, "०") + ":" + num.format(s % 60).padStart(2, "०");
     const hist = () => LS.get("vd-cd-hist", {});
-    let IMG = "cdspyq"; const rich = (t) => esc(t).replace(/\n/g, "<br>").replace(/\u27e6i:([\w.]+)\u27e7/g, (m, f) => `<img class="rs-img" src="data/${IMG}/img/${f}" alt="आकृती" loading="lazy">`);
+    let IMG = "cdspyq"; const rich0 = (t) => esc(t).replace(/\n/g, "<br>").replace(/\u27e6i:([\w.]+)\u27e7/g, (m, f) => `<img class="rs-img" src="data/${IMG}/img/${f}" alt="आकृती" loading="lazy">`); const rich = (t) => MQ(t, rich0);
     const hasImg = (P, q) => /\u27e6i:/.test(q.q + q.o.join("") + (q.p !== undefined ? P[q.p] || "" : ""));
-    const pass = (P, q) => q.p !== undefined && P[q.p] ? `<details class="rs-pass"${/\u27e6i:/.test(P[q.p]) ? " open" : ""}><summary>📖 उतारा / सूचना वाचा</summary><div>${rich(P[q.p])}</div></details>` : "";
+    const pass = (P, q) => q.p !== undefined && P[q.p] ? `<details class="rs-pass"${/\u27e6i:/.test(P[q.p]) || MQ.parse(P[q.p]) ? " open" : ""}><summary>📖 उतारा / सूचना वाचा</summary><div>${rich(P[q.p])}</div></details>` : "";
     const optHtml = (q, k) => rich(`${L[k]}. ${q.o[k]}`);
     function list() {
       clearInterval(timer);
@@ -5102,9 +5227,9 @@ html.en .ps-mr,html:not(.en) .ps-en{display:none}
     const mmss = (s) => num.format(Math.floor(s / 3600)) + ":" + num.format(Math.floor(s % 3600 / 60)).padStart(2, "०") + ":" + num.format(s % 60).padStart(2, "०");
     const hist = () => LS.get("vd-bk-hist", {});
     let IMG = "bkpyq"; const tbl = (h) => h.replace(/(?:^\|.*\|[ ]*(?:\n|$))+/gm, (m) => `<div class="tw" style="overflow-x:auto"><table>${m.trim().split("\n").map((l, i) => `<tr>${l.trim().slice(1, -1).split("|").map((c) => i ? `<td>${c.trim()}</td>` : `<th>${c.trim()}</th>`).join("")}</tr>`).join("")}</table></div>`);
-    const rich = (t) => tbl(esc(t)).replace(/\n/g, "<br>").replace(/\u27e6i:([\w.]+)\u27e7/g, (m, f) => `<img class="rs-img" src="data/${IMG}/img/${f}" alt="आकृती" loading="lazy">`);
+    const rich0 = (t) => tbl(esc(t)).replace(/\n/g, "<br>").replace(/\u27e6i:([\w.]+)\u27e7/g, (m, f) => `<img class="rs-img" src="data/${IMG}/img/${f}" alt="आकृती" loading="lazy">`); const rich = (t) => MQ(t, rich0);
     const hasImg = (P, q) => /\u27e6i:/.test(q.q + q.o.join("") + (q.p !== undefined ? P[q.p] || "" : ""));
-    const pass = (P, q) => q.p !== undefined && P[q.p] ? `<details class="rs-pass"${/\u27e6i:/.test(P[q.p]) ? " open" : ""}><summary>📖 उतारा / सूचना वाचा</summary><div>${rich(P[q.p])}</div></details>` : "";
+    const pass = (P, q) => q.p !== undefined && P[q.p] ? `<details class="rs-pass"${/\u27e6i:/.test(P[q.p]) || MQ.parse(P[q.p]) ? " open" : ""}><summary>📖 उतारा / सूचना वाचा</summary><div>${rich(P[q.p])}</div></details>` : "";
     const optHtml = (q, k) => rich(`${L[k]}. ${q.o[k]}`);
     function list() {
       clearInterval(timer);
@@ -5198,9 +5323,9 @@ html.en .ps-mr,html:not(.en) .ps-en{display:none}
     const L = ["A", "B", "C", "D", "E"]; const F = { y: "", k: "", d: "", s: "" };
     const mmss = (s) => num.format(Math.floor(s / 3600)) + ":" + num.format(Math.floor(s % 3600 / 60)).padStart(2, "०") + ":" + num.format(s % 60).padStart(2, "०");
     const hist = () => LS.get("vd-sc-hist", {});
-    let IMG = "sscpyq"; const rich = (t) => esc(t).replace(/\n/g, "<br>").replace(/\u27e6i:([\w.]+)\u27e7/g, (m, f) => `<img class="rs-img" src="data/${IMG}/img/${f}" alt="आकृती" loading="lazy">`);
+    let IMG = "sscpyq"; const rich0 = (t) => esc(t).replace(/\n/g, "<br>").replace(/\u27e6i:([\w.]+)\u27e7/g, (m, f) => `<img class="rs-img" src="data/${IMG}/img/${f}" alt="आकृती" loading="lazy">`); const rich = (t) => MQ(t, rich0);
     const hasImg = (P, q) => /\u27e6i:/.test(q.q + q.o.join("") + (q.p !== undefined ? P[q.p] || "" : ""));
-    const pass = (P, q) => q.p !== undefined && P[q.p] ? `<details class="rs-pass"${/\u27e6i:/.test(P[q.p]) ? " open" : ""}><summary>📖 उतारा / सूचना वाचा</summary><div>${rich(P[q.p])}</div></details>` : "";
+    const pass = (P, q) => q.p !== undefined && P[q.p] ? `<details class="rs-pass"${/\u27e6i:/.test(P[q.p]) || MQ.parse(P[q.p]) ? " open" : ""}><summary>📖 उतारा / सूचना वाचा</summary><div>${rich(P[q.p])}</div></details>` : "";
     const optHtml = (q, k) => rich(`${L[k]}. ${q.o[k]}`);
     function list() {
       clearInterval(timer);
@@ -5294,9 +5419,9 @@ html.en .ps-mr,html:not(.en) .ps-en{display:none}
     const L = ["A", "B", "C", "D", "E"]; const F = { y: "", k: "", d: "", s: "" };
     const mmss = (s) => num.format(Math.floor(s / 3600)) + ":" + num.format(Math.floor(s % 3600 / 60)).padStart(2, "०") + ":" + num.format(s % 60).padStart(2, "०");
     const hist = () => LS.get("vd-rr-hist", {});
-    let IMG = "rrbpyq"; const rich = (t) => esc(t).replace(/\n/g, "<br>").replace(/\u27e6i:([\w.]+)\u27e7/g, (m, f) => `<img class="rs-img" src="data/${IMG}/img/${f}" alt="आकृती" loading="lazy">`);
+    let IMG = "rrbpyq"; const rich0 = (t) => esc(t).replace(/\n/g, "<br>").replace(/\u27e6i:([\w.]+)\u27e7/g, (m, f) => `<img class="rs-img" src="data/${IMG}/img/${f}" alt="आकृती" loading="lazy">`); const rich = (t) => MQ(t, rich0);
     const hasImg = (P, q) => /\u27e6i:/.test(q.q + q.o.join("") + (q.p !== undefined ? P[q.p] || "" : ""));
-    const pass = (P, q) => q.p !== undefined && P[q.p] ? `<details class="rs-pass"${/\u27e6i:/.test(P[q.p]) ? " open" : ""}><summary>📖 उतारा / सूचना वाचा</summary><div>${rich(P[q.p])}</div></details>` : "";
+    const pass = (P, q) => q.p !== undefined && P[q.p] ? `<details class="rs-pass"${/\u27e6i:/.test(P[q.p]) || MQ.parse(P[q.p]) ? " open" : ""}><summary>📖 उतारा / सूचना वाचा</summary><div>${rich(P[q.p])}</div></details>` : "";
     const optHtml = (q, k) => rich(`${L[k]}. ${q.o[k]}`);
     function list() {
       clearInterval(timer);
@@ -5423,7 +5548,7 @@ html.en .ps-mr,html:not(.en) .ps-en{display:none}
     get("data/quiz.json").then((qz) => {
       const pool = qz.sets.filter((s) => s.id !== "marathi").flatMap((s) => s.qs).concat(qz.sets.filter((s) => s.id === "marathi").flatMap((s) => s.qs).slice(0, 20));
       const qs = pick(pool, 5, seeded(today * 7 + 3));
-      $("dz-quiz").innerHTML = qs.map((q, i) => `<div class="qcard" data-i="${i}"><h3><b>${num.format(i + 1)}.</b>${esc(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div></div>`).join("");
+      $("dz-quiz").innerHTML = qs.map((q, i) => `<div class="qcard" data-i="${i}"><h3><b>${num.format(i + 1)}.</b>${MQ(q.q, (x) => esc(x).replace(/\n/g, '<br>'))}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div></div>`).join("");
       let done = 0, right = 0;
       $("dz-quiz").onclick = (e) => {
         const b = e.target.closest(".opt"); if (!b || b.disabled) return;
@@ -6065,7 +6190,7 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
   /* ---------- v116: नवीन विभाग ---------- */
   const rngS = (seed) => () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const shufS = (a, r) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const qHTML = (qs, start) => qs.map((q, i) => `<div class="qcard" data-a="${q.a}"><h3><b>${num.format((start || 0) + i + 1)}.</b>${esc(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div><details class="reveal"><summary>उत्तर व स्पष्टीकरण पहा</summary><p class="exp"><b>उत्तर: ${esc(q.o[q.a])}</b><br>${esc(q.e || "")}</p></details></div>`).join("");
+  const qHTML = (qs, start) => qs.map((q, i) => `<div class="qcard" data-a="${q.a}"><h3><b>${num.format((start || 0) + i + 1)}.</b>${MQ(q.q, (x) => esc(x).replace(/\n/g, '<br>'))}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div><details class="reveal"><summary>उत्तर व स्पष्टीकरण पहा</summary><p class="exp"><b>उत्तर: ${esc(q.o[q.a])}</b><br>${esc(q.e || "")}</p></details></div>`).join("");
 
   /* गुणपत्रक प्रतिमा: शेअर / डाउनलोड */
   window.__shareScore = async function (title, r, n, sub) {
@@ -7028,7 +7153,7 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
     }
     function reExam(qs) {
       const box = $("ck-re"); box.dataset.busy = "1"; const ans = new Array(qs.length).fill(-1), T = qs.length * 60, t0 = Date.now();
-      box.innerHTML = `<div class="mk-bar"><span class="mk-time" id="re-t"></span><span class="sub" id="re-c" style="margin:0"></span><button class="btn" type="button" id="re-done">उत्तरपत्रिका जमा करा</button></div><div class="quiz" id="re-q">${qs.map((q, i) => `<div class="qcard" data-i="${i}"><h3><b>${num.format(i + 1)}.</b>${esc(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div></div>`).join("")}</div>`;
+      box.innerHTML = `<div class="mk-bar"><span class="mk-time" id="re-t"></span><span class="sub" id="re-c" style="margin:0"></span><button class="btn" type="button" id="re-done">उत्तरपत्रिका जमा करा</button></div><div class="quiz" id="re-q">${qs.map((q, i) => `<div class="qcard" data-i="${i}"><h3><b>${num.format(i + 1)}.</b>${MQ(q.q, (x) => esc(x).replace(/\n/g, '<br>'))}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div></div>`).join("")}</div>`;
       const cnt = () => { $("re-c").textContent = `${num.format(ans.filter((a) => a >= 0).length)} / ${num.format(qs.length)} सोडवले`; };
       $("re-q").onclick = (e) => { const b = e.target.closest(".opt"); if (!b) return; const c = b.closest(".qcard"), i = +c.dataset.i; ans[i] = +b.dataset.k; c.querySelectorAll(".opt").forEach((x) => x.classList.toggle("sel", x === b)); cnt(); };
       const finish = () => {
@@ -7039,7 +7164,7 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
         const bad = qs.map((q, i) => ({ q, i })).filter(({ q, i }) => ans[i] !== q.a);
         box.innerHTML = `<h3 class="sec">पुनर्परीक्षेचा निकाल</h3><div class="mk-big"><div><b>${num.format(R)} / ${num.format(qs.length)}</b><span>बरोबर (संग्रहातून काढले)</span></div><div><b>${num.format(bad.length)}</b><span>पुन्हा चूक / सोडवले नाहीत</span></div><div><b>${mmss(Math.min(T, Math.round((Date.now() - t0) / 1000)))}</b><span>लागलेला वेळ</span></div></div>
           <p class="mk-row"><button class="btn" type="button" id="re-back">← चुकलेल्या प्रश्नांकडे परत</button></p>
-          ${bad.length ? `<div class="quiz">${bad.map(({ q, i }) => `<div class="qcard"><h3><b>${num.format(i + 1)}.</b>${esc(q.q)}</h3><p style="margin:0">${ans[i] >= 0 ? `तुमचे उत्तर: <span style="color:var(--warn)">${esc(q.o[ans[i]])}</span><br>` : ""}बरोबर उत्तर: <b style="color:var(--ok)">${esc(q.o[q.a])}</b></p>${q.e ? `<p class="exp">${esc(q.e)}</p>` : ""}</div>`).join("")}</div>` : ""}`;
+          ${bad.length ? `<div class="quiz">${bad.map(({ q, i }) => `<div class="qcard"><h3><b>${num.format(i + 1)}.</b>${MQ(q.q, (x) => esc(x).replace(/\n/g, '<br>'))}</h3><p style="margin:0">${ans[i] >= 0 ? `तुमचे उत्तर: <span style="color:var(--warn)">${esc(q.o[ans[i]])}</span><br>` : ""}बरोबर उत्तर: <b style="color:var(--ok)">${esc(q.o[q.a])}</b></p>${q.e ? `<p class="exp">${esc(q.e)}</p>` : ""}</div>`).join("")}</div>` : ""}`;
         $("re-back").onclick = () => { drawRe(); window.dispatchEvent(new HashChangeEvent("hashchange")); };
         box.scrollIntoView({ block: "start" });
       };
@@ -7123,7 +7248,7 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
       } else if (s.st === "run" && s.ph === "q") {
         const done = s.my >= 0 || LQ.sent[s.qi] != null, pick = s.my >= 0 ? s.my : LQ.sent[s.qi];
         box.innerHTML = head + `<div class="lq-qbar"><span>प्रश्न ${num.format(s.qi + 1)} / ${num.format(s.n)}</span><span class="mk-time" id="lq-t"></span></div><div class="lq-prog"><i id="lq-bar"></i></div>
-          <div class="qcard"><h3>${esc(s.q.q)}</h3><div class="opts" id="lq-opts">${s.q.o.map((o, k) => `<button class="opt${pick === k ? " sel" : ""}" type="button" data-k="${k}"${done ? " disabled" : ""}>${esc(o)}</button>`).join("")}</div></div>
+          <div class="qcard"><h3>${MQ(s.q.q, (x) => esc(x).replace(/\n/g, '<br>'))}</h3><div class="opts" id="lq-opts">${s.q.o.map((o, k) => `<button class="opt${pick === k ? " sel" : ""}" type="button" data-k="${k}"${done ? " disabled" : ""}>${esc(o)}</button>`).join("")}</div></div>
           <p class="sub">${done ? "✅ उत्तर नोंदवले. इतरांची वाट पाहत आहे…" : "लवकर उत्तर द्या: जितके लवकर, तितके जास्त गुण."} (${num.format(s.answered || 0)} / ${num.format(s.count)} जणांनी उत्तर दिले)</p>`;
         $("lq-opts").onclick = async (e) => {
           const b = e.target.closest(".opt"); if (!b || b.disabled) return; const k = +b.dataset.k; LQ.sent[s.qi] = k;
@@ -7134,7 +7259,7 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
       } else if (s.st === "run" && s.ph === "rev") {
         const my = s.rev.my, ok = my && my[1] > 0;
         box.innerHTML = head + `<div class="lq-qbar"><span>प्रश्न ${num.format(s.qi + 1)} / ${num.format(s.n)}: उत्तर</span><span class="sub" style="margin:0">पुढचा प्रश्न <b id="lq-t"></b> सेकंदांत</span></div>
-          <div class="qcard"><h3>${esc(s.q.q)}</h3><div class="opts">${s.q.o.map((o, k) => `<button class="opt${k === s.rev.a ? " right" : my && my[0] === k ? " wrong" : ""}" type="button" disabled>${esc(o)}</button>`).join("")}</div>${s.rev.e ? `<p class="exp">${esc(s.rev.e)}</p>` : ""}</div>
+          <div class="qcard"><h3>${MQ(s.q.q, (x) => esc(x).replace(/\n/g, '<br>'))}</h3><div class="opts">${s.q.o.map((o, k) => `<button class="opt${k === s.rev.a ? " right" : my && my[0] === k ? " wrong" : ""}" type="button" disabled>${esc(o)}</button>`).join("")}</div>${s.rev.e ? `<p class="exp">${esc(s.rev.e)}</p>` : ""}</div>
           <p class="lq-res ${ok ? "ok" : "bad"}">${ok ? `✔ बरोबर! +${num.format(my[1])} गुण` : my ? "✘ चूक" : "⏱ वेळ संपली"}</p>${board(s, 5)}`;
       } else if (s.st === "end") {
         const mine = s.players.find((x) => x.me);
@@ -7142,7 +7267,7 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
         stopPoll(); LS.set("vd-lq", null);
         box.innerHTML = head + `<h3 class="sec">🏁 क्विझ संपली! अंतिम क्रमवारी</h3>${mine ? `<p class="lq-res ok">तुमचा क्रमांक: ${num.format(mine.rank)} / ${num.format(s.count)} · गुण ${num.format(mine.sc)}</p>` : ""}${board(s, 60)}
           <p class="mk-row"><button class="btn primary" type="button" id="lq-again">➕ नवीन क्विझ</button></p>
-          <details class="art-sec"><summary>सर्व प्रश्न व उत्तरे पाहा</summary><div class="quiz">${(s.review || []).map((q, i) => `<div class="qcard"><h3><b>${num.format(i + 1)}.</b>${esc(q.q)}</h3><p style="margin:0">${q.my >= 0 && q.my !== q.a ? `तुमचे उत्तर: <span style="color:var(--warn)">${esc(q.o[q.my])}</span><br>` : ""}बरोबर उत्तर: <b style="color:var(--ok)">${esc(q.o[q.a])}</b></p>${q.e ? `<p class="exp">${esc(q.e)}</p>` : ""}</div>`).join("")}</div></details>
+          <details class="art-sec"><summary>सर्व प्रश्न व उत्तरे पाहा</summary><div class="quiz">${(s.review || []).map((q, i) => `<div class="qcard"><h3><b>${num.format(i + 1)}.</b>${MQ(q.q, (x) => esc(x).replace(/\n/g, '<br>'))}</h3><p style="margin:0">${q.my >= 0 && q.my !== q.a ? `तुमचे उत्तर: <span style="color:var(--warn)">${esc(q.o[q.my])}</span><br>` : ""}बरोबर उत्तर: <b style="color:var(--ok)">${esc(q.o[q.a])}</b></p>${q.e ? `<p class="exp">${esc(q.e)}</p>` : ""}</div>`).join("")}</div></details>
           <p class="sub">चुकलेले प्रश्न ‘चुकलेले प्रश्न’ व ‘माझी उजळणी’ मध्ये जोडले आहेत.</p>`;
         $("lq-again").onclick = lqLeave;
       }
@@ -7249,7 +7374,7 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
       const el = $("fc-card"), d = FC.cur; if (!el || !d) return; const K = (fcKnown()[d.id] || []).length;
       if (FC.i >= FC.q.length) { el.innerHTML = `<div class="fc"><p class="fq">🎉 हा संच पूर्ण! ${num.format(d.c.length)} पैकी ${num.format(K)} कार्ड तुम्हाला माहीत आहेत.</p><div class="fbtn"><button class="btn" type="button" data-fca="re">↻ पुन्हा सुरू करा (माहीत असलेली कार्डही)</button></div></div>`; return; }
       const x = FC.q[FC.i], sid = "fc:" + hsh(x.q), inS = !!SRS[sid];
-      el.innerHTML = `<div class="fc fc-flip${FC.show ? " on" : ""}" data-fca="flip"><span class="k">${esc(d.n)} · ${num.format(FC.i + 1)} / ${num.format(FC.q.length)} · माहीत: ${num.format(K)}</span><p class="fq">${esc(x.q)}</p>${FC.show ? `<p class="fa">${esc(x.a)}</p>${x.e ? `<span class="c">${esc(x.e)}</span>` : ""}` : `<span class="c">👆 उत्तर पाहण्यासाठी कार्डवर टॅप करा</span>`}</div>
+      el.innerHTML = `<div class="fc fc-flip${FC.show ? " on" : ""}" data-fca="flip"><span class="k">${esc(d.n)} · ${num.format(FC.i + 1)} / ${num.format(FC.q.length)} · माहीत: ${num.format(K)}</span><p class="fq">${MQ(x.q, esc)}</p>${FC.show ? `<p class="fa">${esc(x.a)}</p>${x.e ? `<span class="c">${esc(x.e)}</span>` : ""}` : `<span class="c">👆 उत्तर पाहण्यासाठी कार्डवर टॅप करा</span>`}</div>
         <div class="fbtn">${FC.show ? `<button class="btn" type="button" data-fca="know">✔ माहीत आहे</button><button class="btn ghost" type="button" data-fca="again">↻ पुन्हा विचारा</button>` : `<button class="btn" type="button" data-fca="flip">उत्तर पाहा</button><button class="btn ghost" type="button" data-fca="skip">पुढे →</button>`}<button class="btn ghost" type="button" data-fca="star" aria-pressed="${inS}">${inS ? "⭐ उजळणीत आहे" : "☆ उजळणीत जोडा"}</button></div>`;
     }
     document.addEventListener("click", (e) => {
