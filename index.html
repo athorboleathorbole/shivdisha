@@ -5218,7 +5218,7 @@ html.vg-nologin .lg-only{display:none!important}
         $("gq-count").textContent = `${num.format(ps.length)} प्रश्नपत्रिका · ${num.format(ps.reduce((a, p) => a + p.c, 0))} प्रश्न`;
         const yrs = [...new Set(ps.map((p) => p.y))];
         $("gq-list").innerHTML = ps.length ? yrs.map((y) => `<h3 class="sec">${ny.format(y)}</h3><div class="rs-yr">${ps.filter((p) => p.y === y).map((p) => {
-          const h = H[p.id]; return `<button class="item" type="button" data-gqp="${p.id}"><strong>${esc(p.n)}</strong><span>${esc(IDX.D[p.s])} · ${esc(IDX.K[p.k])}</span><span>${num.format(p.c)} प्रश्न${p.e ? ` · ${num.format(p.e)} स्पष्टीकरणे` : ""}</span>${h ? `<small>मागील गुण: ${num.format(h.r)} / ${num.format(h.t)} (${esc(h.d)})</small>` : ""}</button>`; }).join("")}</div>`).join("") : `<p class="empty">या निवडीसाठी प्रश्नपत्रिका नाही.</p>`;
+          const h = H[p.id]; return `<button class="item" type="button" data-gqp="${p.id}"><strong>${esc(p.n)}</strong><span>${esc(IDX.D[p.s])} · ${esc(IDX.K[p.k])}</span><span>${num.format(p.c)} प्रश्न${p.e ? ` · ${num.format(p.e)} स्पष्टीकरणे` : ""}</span>${p.nk ? "<span>आयोगाची अधिकृत उत्तरतालिका नाही</span>" : ""}${h ? `<small>मागील गुण: ${num.format(h.r)} / ${num.format(h.t)} (${esc(h.d)})</small>` : ""}</button>`; }).join("")}</div>`).join("") : `<p class="empty">या निवडीसाठी प्रश्नपत्रिका नाही.</p>`;
       };
       const on = (id, k) => { $(id).oninput = (e) => { F[k] = e.target.value; draw(); }; };
       on("gq-d", "d"); on("gq-k", "k"); on("gq-y", "y"); on("gq-s", "s"); draw();
@@ -5230,7 +5230,7 @@ html.vg-nologin .lg-only{display:none!important}
         const mins = P.min || 60;
         box.innerHTML = `<p><button class="chip" type="button" id="gq-back">← सर्व प्रश्नपत्रिका</button></p>
           <h3 class="sec">${esc(P.n)}</h3>
-          <p class="sub">${esc(P.d)} · ${esc(IDX.K[P.k] || "")} · ${num.format(P.qs.length)} प्रश्न${P.total > P.qs.length ? ` (मूळ ${num.format(P.total)} पैकी; आयोगाने रद्द केलेले प्रश्न वगळले)` : ""}.</p>
+          <p class="sub">${esc(P.d)} · ${esc(IDX.K[P.k] || "")} · ${num.format(P.qs.length)} प्रश्न${P.total > P.qs.length ? ` (मूळ ${num.format(P.total)} पैकी; ${P.note ? "काही" : "आयोगाने रद्द केलेले"} प्रश्न वगळले)` : ""}.</p>${P.note ? `<p class="sub" style="border-left:3px solid var(--warn);padding-left:.6rem">ℹ️ ${esc(P.note)}</p>` : ""}
           <div class="mk-row"><button class="btn" type="button" id="gq-prac">📘 सराव करा (उत्तर लगेच)</button> <button class="btn" type="button" id="gq-exam">⏱ परीक्षा द्या (${num.format(mins)} मिनिटे)</button></div>
           <label class="mk-row" style="font-weight:400"><input type="checkbox" id="gq-neg" checked> चुकीच्या उत्तरासाठी ¼ गुण वजा करा (MPSC पद्धत)</label>`;
         $("gq-back").onclick = list;
@@ -5313,7 +5313,7 @@ html.vg-nologin .lg-only{display:none!important}
         $("gb-count").textContent = `${num.format(ps.length)} प्रश्नपत्रिका · ${num.format(ps.reduce((a, p) => a + p.c, 0))} प्रश्न`;
         const yrs = [...new Set(ps.map((p) => p.y))];
         $("gb-list").innerHTML = ps.length ? yrs.map((y) => `<h3 class="sec">${ny.format(y)}</h3><div class="rs-yr">${ps.filter((p) => p.y === y).map((p) => {
-          const h = H[p.id]; return `<button class="item" type="button" data-gbp="${p.id}"><strong>${esc(p.n)}</strong><span>${esc(IDX.D[p.s])} · ${esc(IDX.K[p.k])}</span><span>${num.format(p.c)} प्रश्न${p.e ? ` · ${num.format(p.e)} स्पष्टीकरणे` : ""}</span>${h ? `<small>मागील गुण: ${num.format(h.r)} / ${num.format(h.t)} (${esc(h.d)})</small>` : ""}</button>`; }).join("")}</div>`).join("") : `<p class="empty">या निवडीसाठी प्रश्नपत्रिका नाही.</p>`;
+          const h = H[p.id]; return `<button class="item" type="button" data-gbp="${p.id}"><strong>${esc(p.n)}</strong><span>${esc(IDX.D[p.s])} · ${esc(IDX.K[p.k])}</span><span>${num.format(p.c)} प्रश्न${p.e ? ` · ${num.format(p.e)} स्पष्टीकरणे` : ""}</span>${p.nk ? "<span>आयोगाची अधिकृत उत्तरतालिका नाही</span>" : ""}${h ? `<small>मागील गुण: ${num.format(h.r)} / ${num.format(h.t)} (${esc(h.d)})</small>` : ""}</button>`; }).join("")}</div>`).join("") : `<p class="empty">या निवडीसाठी प्रश्नपत्रिका नाही.</p>`;
       };
       const on = (id, k) => { $(id).oninput = (e) => { F[k] = e.target.value; draw(); }; };
       on("gb-d", "d"); on("gb-k", "k"); on("gb-y", "y"); on("gb-s", "s"); draw();
@@ -5326,7 +5326,7 @@ html.vg-nologin .lg-only{display:none!important}
         const mins = P.min || 60;
         box.innerHTML = `<p><button class="chip" type="button" id="gb-back">← सर्व प्रश्नपत्रिका</button></p>
           <h3 class="sec">${esc(P.n)}</h3>
-          <p class="sub">${esc(P.d)} · ${esc(IDX.K[P.k] || "")} · ${num.format(P.qs.length)} प्रश्न${P.total > P.qs.length ? ` (मूळ ${num.format(P.total)} पैकी; आयोगाने रद्द केलेले प्रश्न वगळले)` : ""}.</p>
+          <p class="sub">${esc(P.d)} · ${esc(IDX.K[P.k] || "")} · ${num.format(P.qs.length)} प्रश्न${P.total > P.qs.length ? ` (मूळ ${num.format(P.total)} पैकी; ${P.note ? "काही" : "आयोगाने रद्द केलेले"} प्रश्न वगळले)` : ""}.</p>${P.note ? `<p class="sub" style="border-left:3px solid var(--warn);padding-left:.6rem">ℹ️ ${esc(P.note)}</p>` : ""}
           <div class="mk-row"><button class="btn" type="button" id="gb-prac">📘 सराव करा (उत्तर लगेच)</button> <button class="btn" type="button" id="gb-exam">⏱ परीक्षा द्या (${num.format(mins)} मिनिटे)</button></div>
           <label class="mk-row" style="font-weight:400"><input type="checkbox" id="gb-neg" checked> चुकीच्या उत्तरासाठी ¼ गुण वजा करा (MPSC पद्धत)</label>`;
         $("gb-back").onclick = list;
