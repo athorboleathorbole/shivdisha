@@ -2673,7 +2673,7 @@ html.vg-nologin .lg-only{display:none!important}
   /* ---------- shared renderers ---------- */
   function table(id, head, rows, linkIdx) {
     $(id).innerHTML = `<thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>` +
-      rows.map((r) => `<tr>${r.map((c, i) => `<td>${i === linkIdx ? link(c) : esc(c)}</td>`).join("")}</tr>`).join("") + "</tbody>";
+      rows.map((r) => `<tr>${r.map((c, i) => `<td>${Array.isArray(c) ? (c.map((x) => `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join("<br>") || "–") : i === linkIdx ? link(c) : esc(c)}</td>`).join("")}</tr>`).join("") + "</tbody>";
   }
   const bullets = (id, items) => { $(id).innerHTML = items.map((x) => `<li>${esc(x)}</li>`).join(""); };
 
@@ -2837,7 +2837,7 @@ html.vg-nologin .lg-only{display:none!important}
     renderAdmissions(g.openAdmissions);
     bullets("mpsc-updates", g.mpscUpdates);
 
-    const ent = (k) => table("entrance", ["परीक्षा", "पात्रता", "अभ्यासक्रम", "अर्ज / परीक्षा कालावधी", "संकेतस्थळ"], g.entrance[k], 4);
+    const ent = (k) => table("entrance", ["परीक्षा", "पात्रता", "अभ्यासक्रम", "अर्ज / परीक्षा कालावधी", "संकेतस्थळ", "NDLI सराव साहित्य"], g.entrance[k], 4);
     ent("12th"); chipTabs("entrance-tabs", "ent", ent);
 
     const qual = (k) => table("byqual", ["भरती", "किमान पात्रता", "वय", "जाहिरात साधारण", "संकेतस्थळ"], g.govtByQual[k], 4);

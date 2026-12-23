@@ -42,105 +42,172 @@
     "12 वी विज्ञान",
     "B.E./B.Tech, B.Pharm, कृषी",
     "2027: PCB 8-13 एप्रिल, PCM 16-26 एप्रिल (पहिली संधी, अनिवार्य); दुसरी संधी मे",
-    "https://cetcell.mahacet.org"
+    "https://cetcell.mahacet.org",
+    []
    ],
    [
     "MAH B.Design / BBA-BCA-BMS / B.HMCT / LL.B. 5 वर्षे / AAC / Nursing CET",
     "12 वी",
     "डिझाइन, व्यवस्थापन, हॉटेल, कायदा, कला, नर्सिंग",
     "अर्ज जाने-मार्च; परीक्षा एप्रिल-मे",
-    "https://cetcell.mahacet.org"
+    "https://cetcell.mahacet.org",
+    []
    ],
    [
     "JEE Main",
     "12 वी विज्ञान",
     "NIT, IIIT मधील B.E./B.Tech, B.Arch",
     "सत्र 1 जाने, सत्र 2 एप्रिल",
-    "https://jeemain.nta.nic.in"
+    "https://jeemain.nta.nic.in",
+    [
+     [
+      "12 सराव संच",
+      "https://ndl.iitkgp.ac.in/se_document/iitjeemain_practice_se/iitjeemain_practice_se/root"
+     ],
+     [
+      "विषयवार प्रश्नसंग्रह",
+      "https://ndl.iitkgp.ac.in/se_document/jee_ace_it_se/jee_ace_it_se/JEE_Main_AceIt_2026_root"
+     ],
+     [
+      "सोडवलेले पेपर 2014-2025",
+      "https://ndl.iitkgp.ac.in/cd_document/ndli_tutor_jee_main_cd/iitjeemain_career/3841"
+     ]
+    ]
    ],
    [
     "JEE Advanced",
     "JEE Main मधील पात्र",
     "IIT मधील B.Tech, BS",
     "मे-जून",
-    "https://jeeadv.ac.in"
+    "https://jeeadv.ac.in",
+    [
+     [
+      "सोडवलेले पेपर 2007-2025",
+      "https://ndl.iitkgp.ac.in/cd_document/ndli_tutor_jee_advanced_cd/iitjeeadv_career/3838"
+     ]
+    ]
    ],
    [
     "NEET-UG",
     "12 वी PCB व इंग्रजी",
     "MBBS, BDS, AYUSH",
     "अर्ज फेब्रु-मार्च; परीक्षा मे-जून",
-    "https://neet.nta.nic.in"
+    "https://neet.nta.nic.in",
+    [
+     [
+      "4 सराव संच",
+      "https://ndl.iitkgp.ac.in/se_document/neet_practice_se/neet_ug_practice_se/root"
+     ],
+     [
+      "सोडवलेले पेपर 2019-2025",
+      "https://ndl.iitkgp.ac.in/cd_document/ndli_tutor_neet_cd/neet_career/root_neet"
+     ]
+    ]
    ],
    [
     "CUET-UG",
     "12 वी",
     "केंद्रीय विद्यापीठांतील BA, B.Sc., B.Com; ICAR कृषी पदवी",
     "अर्ज फेब्रु-मार्च; परीक्षा मे-जून",
-    "https://exams.nta.ac.in/CUET-UG/"
+    "https://exams.nta.ac.in/CUET-UG/",
+    [
+     [
+      "मागील पेपर व अभ्यासक्रम",
+      "https://ndl.iitkgp.ac.in/cd_document/cuet_ug/cuetug/00_root"
+     ]
+    ]
    ],
    [
     "NDA & NA",
     "12 वी (Navy/AF साठी PCM)",
     "सैन्य, नौदल, हवाई दल अधिकारी",
     "NDA-I एप्रिल; NDA-II सप्टेंबर",
-    "https://upsc.gov.in"
+    "https://upsc.gov.in",
+    [
+     [
+      "मागील पेपर 2009-2025",
+      "https://ndl.iitkgp.ac.in/cd_document/upsc_nda_na/upsc-nda-na/root"
+     ]
+    ]
    ],
    [
     "CLAT-UG",
     "12 वी",
     "National Law Universities मधील 5 वर्षांचा कायदा",
     "अर्ज जुलै-नोव्हें; परीक्षा डिसेंबर",
-    "https://consortiumofnlus.ac.in"
+    "https://consortiumofnlus.ac.in",
+    []
    ],
    [
     "NATA",
     "12 वी / 10+3 डिप्लोमा",
     "B.Arch",
     "मार्च-जून",
-    "https://www.nata.in"
+    "https://www.nata.in",
+    []
    ],
    [
     "UCEED / NID DAT / NIFT",
     "12 वी",
     "B.Des, फॅशन",
     "अर्ज सप्टें-जाने; परीक्षा डिसें-फेब्रु",
-    "https://uceed.iitb.ac.in"
+    "https://uceed.iitb.ac.in",
+    [
+     [
+      "UCEED मागील पेपर",
+      "https://ndl.iitkgp.ac.in/cd_document/uceed/uceed/00_root"
+     ]
+    ]
    ],
    [
     "NCHM JEE",
     "12 वी (इंग्रजीसह)",
     "B.Sc. Hospitality & Hotel Administration",
     "अर्ज फेब्रु-एप्रिल; परीक्षा एप्रिल-मे",
-    "https://exams.nta.ac.in/NCHM/"
+    "https://exams.nta.ac.in/NCHM/",
+    [
+     [
+      "मागील पेपर 2019-2025",
+      "https://ndl.iitkgp.ac.in/cd_document/nchm_jee/nchm/00_root"
+     ]
+    ]
    ],
    [
     "IPMAT / JIPMAT",
     "12 वी",
     "IIM मधील 5 वर्षांचा व्यवस्थापन अभ्यासक्रम",
     "अर्ज फेब्रु-एप्रिल; परीक्षा एप्रिल-मे",
-    "https://exams.nta.ac.in/JIPMAT/"
+    "https://exams.nta.ac.in/JIPMAT/",
+    []
    ],
    [
     "NCET",
     "12 वी",
     "ITEP (BA/B.Sc./B.Com. + B.Ed.)",
     "अर्ज एप्रिल-मे; परीक्षा जून-जुलै",
-    "https://exams.nta.ac.in/NCET/"
+    "https://exams.nta.ac.in/NCET/",
+    []
    ],
    [
     "IISER IAT / NEST",
     "12 वी विज्ञान",
     "IISER BS-MS, NISER Integrated M.Sc.",
     "अर्ज फेब्रु-एप्रिल; परीक्षा मे-जून",
-    "https://www.iiseradmission.in"
+    "https://www.iiseradmission.in",
+    [
+     [
+      "IISER IAT मागील पेपर",
+      "https://ndl.iitkgp.ac.in/cd_document/iat/iat_iiser/iat_root"
+     ]
+    ]
    ],
    [
     "पॉलिटेक्निक प्रवेश",
     "10 वी",
     "पदविका (डिप्लोमा)",
     "DTE ची केंद्रीय प्रवेश प्रक्रिया",
-    "https://dte.maharashtra.gov.in"
+    "https://dte.maharashtra.gov.in",
+    []
    ]
   ],
   "graduate": [
@@ -149,84 +216,121 @@
     "कोणतीही पदवी",
     "MBA / MMS",
     "2027: 28-30 जाने (पहिली), 1-3 एप्रिल (दुसरी)",
-    "https://cetcell.mahacet.org"
+    "https://cetcell.mahacet.org",
+    []
    ],
    [
     "MAH-MCA CET",
     "पदवी (गणिताची अट)",
     "MCA",
     "अर्ज डिसें-फेब्रु; परीक्षा मार्च-एप्रिल",
-    "https://cetcell.mahacet.org"
+    "https://cetcell.mahacet.org",
+    []
    ],
    [
     "MAH LL.B. 3 वर्षे CET",
     "पदवी",
     "LL.B.",
     "अर्ज जाने-फेब्रु; परीक्षा मार्च-एप्रिल",
-    "https://cetcell.mahacet.org"
+    "https://cetcell.mahacet.org",
+    []
    ],
    [
     "MAH B.Ed. / B.P.Ed. / M.Ed. CET",
     "पदवी / पदव्युत्तर",
     "B.Ed., B.P.Ed., M.Ed.",
     "अर्ज जाने-फेब्रु; B.Ed. 2027 तात्पुरते 8-10 जून",
-    "https://cetcell.mahacet.org"
+    "https://cetcell.mahacet.org",
+    []
    ],
    [
     "CUET-PG",
     "पदवी",
     "MA, M.Sc., M.Com, MCA",
     "2027: 2 ते 31 मार्च दरम्यान",
-    "https://exams.nta.ac.in/CUET-PG/"
+    "https://exams.nta.ac.in/CUET-PG/",
+    [
+     [
+      "मागील पेपर व अभ्यासक्रम",
+      "https://ndl.iitkgp.ac.in/cd_document/cuet_pg/cuetpg/00_root"
+     ]
+    ]
    ],
    [
     "CAT",
     "पदवी",
     "IIM MBA / PGDM",
     "अर्ज ऑगस्ट-सप्टें; परीक्षा नोव्हेंबर",
-    "https://iimcat.ac.in"
+    "https://iimcat.ac.in",
+    []
    ],
    [
     "XAT / CMAT / MAT / NMAT / ATMA",
     "पदवी",
     "MBA / PGDM",
     "वर्षभर विविध सत्रे",
-    "https://xatonline.in"
+    "https://xatonline.in",
+    [
+     [
+      "CMAT मागील पेपर",
+      "https://ndl.iitkgp.ac.in/cd_document/cmat/cmat/00_CMAT"
+     ]
+    ]
    ],
    [
     "GATE",
     "अभियांत्रिकी / विज्ञान पदवी",
     "M.Tech, Ph.D., PSU भरती",
     "2027 परीक्षा 6-7, 13-14, 20-21 फेब्रु; निकाल 19 मार्च",
-    "https://gate2027.iitm.ac.in"
+    "https://gate2027.iitm.ac.in",
+    [
+     [
+      "मागील पेपर व उत्तरतालिका 2007-2025",
+      "https://ndl.iitkgp.ac.in/cd_document/gate/gate/root"
+     ]
+    ]
    ],
    [
     "IIT JAM",
     "विज्ञान पदवी",
     "IIT मधील M.Sc.",
     "अर्ज सप्टें-ऑक्टो; परीक्षा फेब्रुवारी",
-    "https://jam.iitb.ac.in"
+    "https://jam.iitb.ac.in",
+    [
+     [
+      "मागील पेपर 2005-2025",
+      "https://ndl.iitkgp.ac.in/cd_document/joint_msc/jam/root"
+     ]
+    ]
    ],
    [
     "NEET-PG / NEET-MDS / INI-CET",
     "MBBS / BDS",
     "MD, MS, MDS",
     "NBEMS वेळापत्रकानुसार",
-    "https://natboard.edu.in"
+    "https://natboard.edu.in",
+    []
    ],
    [
     "GPAT",
     "B.Pharm",
     "M.Pharm",
     "NBEMS अधिसूचनेनुसार",
-    "https://natboard.edu.in"
+    "https://natboard.edu.in",
+    [
+     [
+      "मागील पेपर",
+      "https://ndl.iitkgp.ac.in/cd_document/gpat/gpat/00_root"
+     ]
+    ]
    ],
    [
     "CEED / NIFT PG",
     "पदवी",
     "M.Des, M.F.Tech",
     "अर्ज ऑक्टो-नोव्हें; परीक्षा जानेवारी",
-    "https://ceed.iitb.ac.in"
+    "https://ceed.iitb.ac.in",
+    []
    ]
   ],
   "pg": [
@@ -235,35 +339,55 @@
     "पदव्युत्तर (55%)",
     "महाराष्ट्र-गोवा सहायक प्राध्यापक पात्रता",
     "अधिसूचनेनुसार",
-    "https://setexam.unipune.ac.in"
+    "https://setexam.unipune.ac.in",
+    [
+     [
+      "मागील पेपर",
+      "https://ndl.iitkgp.ac.in/cd_document/mhset/mhset/root"
+     ]
+    ]
    ],
    [
     "UGC-NET",
     "पदव्युत्तर",
     "सहायक प्राध्यापक, JRF, Ph.D. प्रवेश",
     "वर्षातून दोनदा (जून, डिसेंबर)",
-    "https://ugcnet.nta.ac.in"
+    "https://ugcnet.nta.ac.in",
+    [
+     [
+      "मागील पेपर 2009-2025",
+      "https://ndl.iitkgp.ac.in/cd_document/ugc_net/ugc_net/root"
+     ]
+    ]
    ],
    [
     "CSIR-UGC NET",
     "विज्ञान पदव्युत्तर",
     "JRF, सहायक प्राध्यापक",
     "वर्षातून दोनदा",
-    "https://csirnet.nta.ac.in"
+    "https://csirnet.nta.ac.in",
+    [
+     [
+      "मागील पेपर 2011-2025",
+      "https://ndl.iitkgp.ac.in/cd_document/csir_net/csirnet/root"
+     ]
+    ]
    ],
    [
     "विद्यापीठ PET",
     "पदव्युत्तर",
     "Ph.D. प्रवेश",
     "प्रत्येक विद्यापीठाची स्वतंत्र अधिसूचना",
-    ""
+    "",
+    []
    ],
    [
     "NEET-SS / INI-SS",
     "MD / MS / DNB",
     "DM, M.Ch.",
     "NBEMS / AIIMS वेळापत्रकानुसार",
-    "https://natboard.edu.in"
+    "https://natboard.edu.in",
+    []
    ]
   ]
  },

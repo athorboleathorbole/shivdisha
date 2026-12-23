@@ -1169,11 +1169,23 @@
    "official": "https://neet.nta.nic.in",
    "papers": [
     {
+     "name": "NDLI (IIT खरगपूर): NEET UG Practice Sets",
+     "what": "इंग्रजीत 4 सराव संच: Physics, Chemistry, Biology",
+     "url": "https://ndl.iitkgp.ac.in/se_document/neet_practice_se/neet_ug_practice_se/root",
+     "kind": "official"
+    },
+    {
      "name": "Careers360: NEET प्रश्नपत्रिका",
      "what": "2024 व 2025 चे कोडनिहाय पेपर उत्तरतालिकेसह",
      "url": "https://medicine.careers360.com/articles/neet-solve-previous-years-question-papers-crack-exam",
      "kind": "private",
      "years": "2024–2025"
+    },
+    {
+     "name": "NDLI: NEET UG सोडवलेले पेपर",
+     "what": "2019 ते 2025 चे पेपर, इंग्रजीत",
+     "url": "https://ndl.iitkgp.ac.in/cd_document/ndli_tutor_neet_cd/neet_career/root_neet",
+     "kind": "official"
     }
    ]
   },
@@ -1220,6 +1232,24 @@
      "name": "JEE Advanced अधिकृत संकेतस्थळ",
      "what": "मागील वर्षांच्या प्रश्नपत्रिका व उत्तरतालिका (Archive)",
      "url": "https://jeeadv.ac.in",
+     "kind": "official"
+    },
+    {
+     "name": "NDLI: JEE Main Practice Sets",
+     "what": "इंग्रजीत 12 सराव संच",
+     "url": "https://ndl.iitkgp.ac.in/se_document/iitjeemain_practice_se/iitjeemain_practice_se/root",
+     "kind": "official"
+    },
+    {
+     "name": "NDLI: JEE Main विषयवार प्रश्नसंग्रह",
+     "what": "Physics, Chemistry, Mathematics; इंग्रजीत",
+     "url": "https://ndl.iitkgp.ac.in/se_document/jee_ace_it_se/jee_ace_it_se/JEE_Main_AceIt_2026_root",
+     "kind": "official"
+    },
+    {
+     "name": "NDLI: JEE Main सोडवलेले पेपर",
+     "what": "2014 ते 2025 चे पेपर, इंग्रजीत",
+     "url": "https://ndl.iitkgp.ac.in/cd_document/ndli_tutor_jee_main_cd/iitjeemain_career/3841",
      "kind": "official"
     }
    ]
