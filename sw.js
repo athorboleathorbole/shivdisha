@@ -1,6 +1,6 @@
 // शिवदिशा पोर्टल: ऑफलाइन वापरासाठी service worker.
 // पेज व चित्रे: आधी cache मधून; data/*.json: आधी इंटरनेटवरून, नसल्यास शेवटची सेव्ह केलेली प्रत.
-const CACHE = "vidyarthi-disha-v226";
+const CACHE = "vidyarthi-disha-v227";
 // "अभ्यास साहित्य ऑफलाइनसाठी जतन करा" (डिजिटल अभ्यासिका) चा cache; इंटरनेट नसताना fallback
 const OFFLINE = "shivdisha-offline";
 // data/*.json: आवृत्ती बदलली तरी न पुसला जाणारा cache (कमी इंटरनेटवर पुन्हा पूर्ण डाउनलोड नको)
