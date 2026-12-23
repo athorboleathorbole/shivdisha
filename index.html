@@ -435,6 +435,7 @@ h3.sec { font-family: var(--f-display); font-weight: 400; font-size: 1.3rem; mar
 .toc-g button { font: inherit; font-size: .85rem; border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 8px; padding: 4px 9px; cursor: pointer; text-align: left; }
 .opt.sel { outline: 3px solid var(--sub); background: var(--sub-soft); }
 .mk-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+/*sarav50*/.sp-g{margin:16px 0 6px;color:var(--accent)}.sp-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}.sp-e{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.sp-p{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.sp-p .chip{text-align:left;white-space:normal;height:auto}.sp-sel{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);max-width:100%}.sp-big{margin:10px 0}#sp-box .qcard .exp{margin-top:8px}/*sarav50-end*/
 .mk-bar { position: sticky; bottom: 0; z-index: 4; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-top: 12px; box-shadow: 0 -2px 10px rgba(0,0,0,.06); }
 .mk-time { font-size: 1.15rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
 .mk-time.low { color: var(--warn); }
@@ -2059,12 +2060,16 @@ html.vg-nologin .lg-only{display:none!important}
 
   <section id="sarav" hidden>
     <h2>आजची सराव चाचणी</h2>
+    <div class="filters" id="sv-tabs"><button class="chip" type="button" data-sv="ex" aria-pressed="true">🎯 परीक्षेनुसार चाचणी</button><button class="chip" type="button" data-sv="tp" aria-pressed="false">📚 विषयवार चाचणी</button></div>
+    <div id="sp-box"><p class="sub">चाचण्या लोड होत आहेत…</p></div>
+    <div id="sv-topic" hidden>
     <p class="sub" id="quiz-note"></p>
     <div class="filters" id="quiz-tabs"></div>
     <div class="filters" id="quiz-dwrap" hidden><select id="quiz-date" aria-label="चाचणीची तारीख निवडा"></select></div>
     <div class="quiz" id="quiz"></div>
     <p class="score" id="quiz-score"></p>
     <div class="share" id="quiz-share" style="margin-top:10px"></div>
+    </div>
   </section>
 
   <section id="pariksha" hidden>
@@ -2156,7 +2161,7 @@ html.vg-nologin .lg-only{display:none!important}
       <details class="home-fold"><summary><span class="mini-mr">सर्व अभ्यास विभाग</span><span class="mini-en" lang="en">Browse study topics</span></summary><div class="tiles" id="tiles"></div></details>
       <h3 class="htitle" id="home-news-h">आजच्या चालू घडामोडी</h3>
       <div class="hcards" id="home-news"></div>
-      <p><a href="#sarav">आजच्या चालू घडामोडींवरील चाचणी सोडवा →</a> &nbsp; <a href="#dainik">सर्व दैनंदिन चालू घडामोडी पाहा →</a></p>
+      <p><a href="#sarav/ca">आजच्या चालू घडामोडींवरील चाचणी सोडवा →</a> &nbsp; <a href="#dainik">सर्व दैनंदिन चालू घडामोडी पाहा →</a></p>
       <h3 class="htitle">महत्त्वाच्या नोकरी जाहिराती (अर्ज सुरू)</h3>
       <div class="hcards" id="home-jobs"></div>
       <p><a href="#bharti">सर्व भरती जाहिराती पाहा →</a></p>
@@ -4059,6 +4064,131 @@ html.vg-nologin .lg-only{display:none!important}
     }
     get("data/pjt/index.json").then((x) => { IDX = x; shell(); }).catch(() => { box.innerHTML = `<p class="empty">माहिती लोड झाली नाही.</p>`; });
   })();
+  /*SARAV50>*/
+  /* ---------- परीक्षेनुसार आजची सराव चाचणी (sarav50) ---------- */
+  (function sarav50() {
+    const box = $("sp-box"); if (!box) return;
+    const HK = "vd-sp50", HP = "vd-sp50-sel"; let IX = null, DQ = null, CA = null, cur = "", curDate = "", timer = 0, tok = 0;
+    const isoD = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const fD = new Intl.DateTimeFormat("mr-IN", { day: "numeric", month: "long", year: "numeric" }), fDS = new Intl.DateTimeFormat("mr-IN", { day: "numeric", month: "short" });
+    const nice = (iso, f = fD) => f.format(new Date(iso + "T12:00:00"));
+    const shift = (iso, n) => { const d = new Date(iso + "T12:00:00"); d.setDate(d.getDate() + n); return isoD(d); };
+    const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822519); return (h ^ (h >>> 13)) >>> 0; };
+    const mark = (x) => num.format(Math.round(x * 100) / 100);
+    const MHR = /महाराष्ट्र|मुंबई|पुणे|पुण्या|नागपूर|नाशिक|विदर्भ|मराठवाड|कोकण|जिल्ह|तालुक|मराठी|कोल्हापूर|सातार|सांगली|सोलापूर|अहिल्यानगर|संभाजीनगर/;
+    const tbl = (h) => h.replace(/(?:^\|.*\|[ ]*(?:\n|$))+/gm, (m) => `<div class="tw" style="overflow-x:auto"><table>${m.trim().split("\n").map((l, i) => `<tr>${l.trim().slice(1, -1).split("|").map((c) => i ? `<td>${c.trim()}</td>` : `<th>${c.trim()}</th>`).join("")}</tr>`).join("")}</table></div>`);
+    const rich0 = (t) => tbl(esc(String(t))).replace(/\n/g, "<br>").replace(/\u27e6i:([\w.\/-]+)\u27e7/g, (m, f) => `<img class="rs-img" src="data/${f}" alt="आकृती" loading="lazy">`), rich = (t) => MQ(String(t), rich0);
+    const parts = () => { const v = LS.get("vd-parts", []); return Array.isArray(v) ? v : []; };
+    const mine = () => { const p = parts(), L = IX.T.filter((t) => t.x.some((k) => p.includes(k))); return L.length ? L : IX.T; };
+    const total = (t) => t.S.reduce((s, x) => s + x[2], 0);
+
+    /* चालू घडामोडी: चाचणीच्या तारखेच्या आधीचे 365 दिवस */
+    function caPool(t, date) {
+      const lo = shift(date, -365), ok = (d) => d > lo && d < date;
+      const A = CA.filter((x) => ok(x.d) && !(t.c && x.m)).map((x) => ({ q: x.q, o: x.o, a: x.a, e: x.e }));
+      const D = []; ((DQ && DQ.days) || []).forEach((y) => { if (ok(y.date)) y.qs.forEach((q) => { if (q.o && q.o.length === 4 && !(t.c && MHR.test(q.q + q.o.join(" ")))) D.push(q); }); });
+      return [A, D];
+    }
+    function caPick(t, date, n) {
+      const [A, D] = caPool(t, date);
+      const top = (L, k, d, skip) => L.map((q) => [hash(d + "|" + t.id + "|" + q.q), q]).sort((a, b) => a[0] - b[0]).map((x) => x[1]).filter((q) => !skip.has(q.q)).slice(0, k);
+      const nA = Math.min(t.ca || (t.c ? 0 : 1), n), go = (L, k) => { const skip = new Set(); for (let i = 5; i > 0; i--) top(L, k, shift(date, -i), new Set()).forEach((q) => skip.add(q.q)); const r = top(L, k, date, skip); return r.length < k ? top(L, k, date, new Set()) : r; };
+      let r = go(A, nA); r = r.concat(go(D, n - r.length)); if (r.length < n) r = r.concat(A.filter((q) => !r.includes(q)).slice(0, n - r.length));
+      return r.map((q) => [hash("o" + date + q.q), q]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+    }
+    function load(t, date) {
+      const K = IX.K, n = dayN(new Date(date + "T12:00:00")), k = ((n % K) + K) % K, c = Math.max(0, Math.floor(n / K) - 693), k2 = (k + 1 + 7 * c) % K;
+      return Promise.all([get(`data/sarav50/${t.id}/s${k}.json`), c ? get(`data/sarav50/${t.id}/s${k2}.json`) : null, CA || get("data/sarav50/ca.json"), DQ || get("data/dainik_quiz.json").catch(() => null)]).then(([X, Y, ca, dq]) => {
+        CA = ca; DQ = dq; const QS = [];
+        t.S.forEach(([s, , cnt], i) => {
+          /* 30 दिवसांनंतर विषयांची नवीन जुळणी: एकाआड विषय दुसऱ्या संचातून */
+          const src = Y && i % 2 ? Y : X; let L = s === "chalu" ? caPick(t, date, cnt) : src.S[i];
+          L.forEach((q) => QS.push(Object.assign({}, q, { s, ps: q.p === undefined ? "" : src.P[q.p] })));
+        });
+        return QS;
+      });
+    }
+
+    function chips() {
+      const L = mine(), G = []; L.forEach((t) => { let g = G.find((x) => x[0] === t.g); if (!g) G.push((g = [t.g, []])); let e = g[1].find((x) => x[0] === t.n); if (!e) g[1].push((e = [t.n, []])); e[1].push(t); });
+      return G.map(([g, E]) => `<h4 class="sp-g">${esc(g)}</h4><div class="sp-l">${E.map(([n, T]) => `<div class="sp-e"><b>${esc(n)}</b><div class="sp-p">${T.map((t) => `<button class="chip" type="button" data-spt="${t.id}">${esc(t.p)} · ${num.format(total(t))} प्रश्न</button>`).join("")}</div></div>`).join("")}</div>`).join("");
+    }
+    function list() {
+      tok++; clearInterval(timer); cur = "";
+      const H = LS.get(HK, []), last = LS.get(HP, ""), lt = IX.T.find((t) => t.id === last), all = mine();
+      box.innerHTML = `<p class="sub">तुमची परीक्षा निवडा. प्रत्येक परीक्षेची वेगळी चाचणी रोज नवीन असते: मूळ प्रश्नपत्रिकेच्या निम्मे प्रश्न, तेच विषय व त्याच प्रमाणात. चालू घडामोडी फक्त मागील 1 वर्षातील.</p>
+        ${lt && all.includes(lt) ? `<p class="mk-row"><button class="btn primary" type="button" data-spt="${lt.id}">▶ ${esc(lt.n)}: ${esc(lt.p)}</button></p>` : ""}
+        ${chips()}
+        ${all.length < IX.T.length ? `<p class="sub" style="margin-top:10px">तुम्ही निवडलेल्या विभागांच्या परीक्षा दिसत आहेत. इतर परीक्षांसाठी वर ‘बदला’ दाबून विभाग निवडा.</p>` : ""}
+        ${H.length ? `<h3 class="sec">माझे मागील गुण</h3><div class="tablebox"><table class="dtable"><thead><tr><th>दिनांक</th><th>परीक्षा</th><th>गुण</th><th>बरोबर / चूक</th></tr></thead><tbody>${H.slice(0, 15).map((h) => { const t = IX.T.find((x) => x.id === h.t); return t ? `<tr><td>${esc(nice(h.date, fDS))}</td><td>${esc(t.n)}: ${esc(t.p)}</td><td><b>${mark(h.m)}</b> / ${mark(h.mm)}</td><td>${num.format(h.r)} / ${num.format(h.w)}</td></tr>` : ""; }).join("")}</tbody></table></div>` : ""}`;
+    }
+    function open(id, push) {
+      const t = IX.T.find((x) => x.id === id); if (!t) { list(); return; }
+      tok++; clearInterval(timer); cur = id; LS.set(HP, id); const today = isoD(new Date()); if (!curDate) curDate = today;
+      if (push && location.hash !== "#sarav/" + id) history.replaceState(null, "", "#sarav/" + id);
+      const H = LS.get(HK, []), D = [...Array(7).keys()].map((i) => shift(today, -i)), n = total(t), mm = n * t.mk; if (!D.includes(curDate)) curDate = today;
+      const done = () => H.find((h) => h.t === id && h.date === curDate);
+      box.innerHTML = `<p><button class="chip" type="button" id="sp-back">← सर्व परीक्षा</button></p>
+        <h3 class="sec">${esc(t.n)}<br><span class="sub">${esc(t.p)}</span></h3>
+        <div class="mk-row" style="flex-wrap:wrap;gap:8px"><label>चाचणी <select id="sp-d" class="sp-sel">${D.map((d, i) => `<option value="${d}"${d === curDate ? " selected" : ""}>${i === 0 ? "आजची: " : i === 1 ? "कालची: " : ""}${esc(nice(d))}</option>`).join("")}</select></label><button class="btn primary" type="button" id="sp-go"></button></div>
+        <p class="sub" id="sp-done" style="margin:6px 0"></p>
+        <div class="mk-big sp-big"><div><b>${num.format(n)}</b><span>प्रश्न</span></div><div><b>${num.format(t.m)}</b><span>मिनिटे</span></div><div><b>${mark(mm)}</b><span>गुण</span></div><div><b>${t.neg ? "–" + mark(t.neg * t.mk) : "नाहीत"}</b><span>ऋण गुण${t.neg ? " (प्रत्येक चुकीला)" : ""}</span></div></div>
+        <div class="tablebox"><table class="dtable"><thead><tr><th>विषय</th><th>मूळ परीक्षेत</th><th>या चाचणीत</th></tr></thead><tbody>${t.S.map(([s, a, b]) => `<tr><td>${esc(IX.N[s])}</td><td>${num.format(a)}</td><td><b>${num.format(b)}</b></td></tr>`).join("")}<tr><td><b>एकूण</b></td><td><b>${num.format(t.on)}</b></td><td><b>${num.format(n)}</b></td></tr></tbody></table></div>
+        ${t.note ? `<p class="callout">${esc(t.note)}</p>` : ""}
+        <p class="sub">विषयांचे प्रमाण मागील 5 वर्षांच्या प्रश्नपत्रिकांच्या अभ्यासावरून (उपलब्ध पेपर) व सध्याच्या परीक्षा पद्धतीनुसार आहे.</p>`;
+      const upd = () => { const h = done(); $("sp-go").textContent = h ? "पुन्हा सोडवा" : "चाचणी सुरू करा"; $("sp-done").innerHTML = h ? `ही चाचणी तुम्ही सोडवली आहे: <b>${mark(h.m)} / ${mark(h.mm)}</b> गुण.` : ""; }; upd();
+      $("sp-d").onchange = () => { curDate = $("sp-d").value; upd(); };
+      $("sp-back").onclick = () => { history.replaceState(null, "", "#sarav"); list(); top(); };
+      $("sp-go").onclick = () => { const my = ++tok; $("sp-go").disabled = true; $("sp-done").textContent = "प्रश्नपत्रिका तयार होत आहे…"; load(t, curDate).then((QS) => { if (my === tok) run(t, QS, curDate); }).catch(() => { if (my !== tok) return; $("sp-go").disabled = false; $("sp-done").textContent = "प्रश्नपत्रिका लोड झाली नाही. इंटरनेट तपासून पुन्हा प्रयत्न करा."; }); };
+    }
+    const top = () => $("sarav").scrollIntoView({ block: "start", behavior: "instant" });
+    function run(t, QS, date) {
+      const N = QS.length, ans = QS.map(() => -1), M = t.m * 60; let done = false, last = "", lp = "", sure = 0;
+      const cnt = {}; QS.forEach((q) => (cnt[q.s] = (cnt[q.s] || 0) + 1));
+      box.innerHTML = `<h3 class="sec">${esc(t.n)}: ${esc(t.p)}</h3><p class="sub">${esc(nice(date))}</p><div id="sp-res"></div>
+        <div class="quiz" id="sp-q">${QS.map((q, i) => { let h = ""; if (q.s !== last) { h += `<h4 class="sp-g">${esc(IX.N[q.s])} (प्रश्न ${num.format(i + 1)}${cnt[q.s] > 1 ? "–" + num.format(i + cnt[q.s]) : ""})</h4>`; last = q.s; lp = ""; }
+          if (q.ps && q.ps !== lp) h += `<details class="rs-pass" open><summary>📖 माहिती वाचा</summary><div>${rich(q.ps)}</div></details>`; lp = q.ps;
+          return h + `<div class="qcard rs-q" data-i="${i}"><h3><b>${num.format(i + 1)}.</b>${rich(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${rich0(o)}</button>`).join("")}</div></div>`; }).join("")}</div>
+        <div class="mk-bar" id="sp-bar"><b id="sp-tm"></b><span id="sp-cnt"></span><button class="btn primary" type="button" id="sp-sub">जमा करा</button></div>`;
+      top();
+      const cn = () => { $("sp-cnt").textContent = `${num.format(ans.filter((x) => x >= 0).length)} / ${num.format(N)} सोडवले`; }; cn();
+      $("sp-q").onclick = (e) => { if (done) return; const b = e.target.closest(".opt"); if (!b) return; const card = b.closest(".qcard"), i = +card.dataset.i, k = +b.dataset.k; ans[i] = ans[i] === k ? -1 : k; card.querySelectorAll(".opt").forEach((x) => x.classList.toggle("sel", +x.dataset.k === ans[i])); sure = 0; $("sp-sub").textContent = "जमा करा"; cn(); };
+      const t0 = Date.now(), tk = () => { const el = $("sp-tm"); if (!el) { clearInterval(timer); return; } const s = Math.max(0, M - Math.round((Date.now() - t0) / 1000)); el.textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; if (s <= 0) submit(); };
+      clearInterval(timer); tk(); timer = setInterval(tk, 1000);
+      $("sp-sub").onclick = () => { if (ans.some((x) => x < 0) && !sure) { sure = 1; $("sp-sub").textContent = "खात्री? पुन्हा दाबा"; return; } submit(); };
+      function submit() {
+        if (done) return; done = true; clearInterval(timer); const by = {}; let r = 0, w = 0, nw = 0;
+        box.querySelectorAll("#sp-q .qcard").forEach((card) => { const i = +card.dataset.i, q = QS[i], ok = ans[i] === q.a, b = (by[q.s] = by[q.s] || [0, 0, 0]); b[2]++;
+          card.querySelectorAll(".opt").forEach((x) => { x.disabled = true; x.classList.remove("sel"); if (+x.dataset.k === q.a) x.classList.add("right"); });
+          if (ok) { r++; b[0]++; } else { if (ans[i] >= 0) { w++; b[1]++; if (q.s !== "dec") nw++; card.querySelector(`.opt[data-k="${ans[i]}"]`).classList.add("wrong"); } if (!q.ps && !/\u27e6i:/.test(q.q + q.o.join(""))) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e }); }
+          card.insertAdjacentHTML("beforeend", `<div class="exp">${ok ? "✔ बरोबर. " : ans[i] < 0 ? "– सोडवला नाही. " : "✘ चूक. "}उत्तर: <b>${rich0(q.o[q.a])}</b>${q.e ? "<br>" + rich0(q.e) : ""}</div>`); });
+        const sec = Math.min(M, Math.round((Date.now() - t0) / 1000)), m = r * t.mk - nw * t.neg * t.mk, mm = N * t.mk;
+        window.__ansLog && window.__ansLog("sarav", r, w);
+        const H = LS.get(HK, []).filter((h) => !(h.t === t.id && h.date === date)); H.unshift({ t: t.id, date, r, w, n: N, m: Math.round(m * 100) / 100, mm: Math.round(mm * 100) / 100, sec, s: by, at: Date.now() }); LS.set(HK, H.slice(0, 80));
+        const weak = Object.entries(by).filter(([, b]) => b[2] >= 2 && b[0] / b[2] < 0.5).map(([k]) => IX.N[k]);
+        const msg = `मी शिवदिशा पोर्टलवरील ${t.n} (${t.p}) दैनिक सराव चाचणीत ${mark(m)}/${mark(mm)} गुण मिळवले! तुम्हीही सोडवा.` + (PORTAL_URL ? " " + PORTAL_URL + "#sarav/" + t.id : "");
+        $("sp-res").innerHTML = `<div class="mk-big"><div><b>${mark(m)} / ${mark(mm)}</b><span>गुण</span></div><div><b>${num.format(r)}</b><span>बरोबर</span></div><div><b>${num.format(w)}</b><span>चूक</span></div><div><b>${num.format(N - r - w)}</b><span>सोडवले नाहीत</span></div><div><b>${num.format(Math.max(1, Math.round(sec / 60)))}</b><span>मिनिटे</span></div></div>
+          ${t.neg ? `<p class="sub">${num.format(r)} बरोबर × ${mark(t.mk)} = ${mark(r * t.mk)} गुण; ऋण गुण ${mark(nw * t.neg * t.mk)}.${t.id === "csat" ? " निर्णयक्षमतेच्या प्रश्नांना ऋण गुण नाहीत." : ""}</p>` : ""}
+          <div class="tablebox"><table class="dtable"><thead><tr><th>विषय</th><th>बरोबर</th><th>चूक</th><th>एकूण</th></tr></thead><tbody>${t.S.filter(([s]) => by[s]).map(([s]) => `<tr><td>${esc(IX.N[s])}</td><td>${num.format(by[s][0])}</td><td>${num.format(by[s][1])}</td><td>${num.format(by[s][2])}</td></tr>`).join("")}</tbody></table></div>
+          ${weak.length ? `<p class="callout">या विषयांचा आणखी सराव करा: <b>${weak.map(esc).join(", ")}</b>.</p>` : `<p class="callout">छान! प्रत्येक विषयात 50% किंवा जास्त उत्तरे बरोबर.</p>`}
+          <p class="sub">खाली प्रत्येक प्रश्नाचे उत्तर व स्पष्टीकरण पाहा. चुकलेले प्रश्न ‘चुकलेले प्रश्न’ विभागात उजळणीसाठी जमा झाले आहेत.</p>
+          <p class="mk-row"><a class="btn wa" href="${esc(waLink(msg))}" target="_blank" rel="noopener">गुण WhatsApp वर शेअर करा</a><button class="btn" type="button" data-spb>← सर्व परीक्षा</button></p>`;
+        $("sp-bar").remove(); box.insertAdjacentHTML("beforeend", `<p class="mk-row"><button class="btn" type="button" data-spb>← सर्व परीक्षा</button></p>`); top();
+      }
+    }
+    box.addEventListener("click", (e) => { const b = e.target.closest("[data-spt]"); if (b) { open(b.dataset.spt, true); top(); return; } if (e.target.closest("[data-spb]")) { history.replaceState(null, "", "#sarav"); list(); top(); } });
+    const tab = (v) => { $("sv-tabs").querySelectorAll("[data-sv]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.sv === v)); box.hidden = v !== "ex"; $("sv-topic").hidden = v === "ex"; };
+    $("sv-tabs").onclick = (e) => { const b = e.target.closest("[data-sv]"); if (b) tab(b.dataset.sv); };
+    const running = () => !!$("sp-bar");
+    function go() {
+      const [v, sub] = location.hash.slice(1).split("/"); if (v !== "sarav") return;
+      if (sub === "ca" || sub === "vishay") { tab("tp"); return; }
+      if (running() && (!sub || sub === cur)) { tab("ex"); return; }
+      tab("ex"); (IX ? Promise.resolve() : get("data/sarav50/index.json").then((x) => { IX = x; })).then(() => { if (sub && IX.T.some((t) => t.id === sub)) { if (sub !== cur) open(sub); } else { list(); const p = parts(); if (!sub && p.length && !IX.T.some((t) => t.x.some((k) => p.includes(k)))) tab("tp"); } }).catch(() => { box.innerHTML = `<p class="empty">चाचण्या लोड झाल्या नाहीत. इंटरनेट तपासून पुन्हा प्रयत्न करा.</p>`; });
+    }
+    window.addEventListener("hashchange", go); setTimeout(go, 0);
+  })();
+  /*<SARAV50*/
   /* ---------- पोलीस भरती: दैनिक 100 प्रश्नांची सराव चाचणी ---------- */
   (function pbDaily() {
     const box = $("pbd-box"); if (!box) return;
