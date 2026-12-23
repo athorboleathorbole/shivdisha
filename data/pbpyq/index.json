@@ -37,7 +37,7 @@
    "n": "नाशिक ग्रामीण पोलीस भरती 2026",
    "c": 97,
    "total": 100,
-   "e": 82
+   "e": 83
   },
   {
    "id": "raigad-police-bharti-2024-25-set-a",
@@ -537,7 +537,7 @@
    "n": "पोलीस आयुक्तालय छत्रपती संभाजीनगर का. पोलीस शिपाई भरती 2019",
    "c": 100,
    "total": 100,
-   "e": 96
+   "e": 97
   },
   {
    "id": "jalgoan-kusadgaon-police-bharti-2019",
@@ -627,7 +627,7 @@
    "n": "धाराशिव जिल्हा चालक पोलीस भरती 2019",
    "c": 100,
    "total": 100,
-   "e": 68
+   "e": 69
   },
   {
    "id": "dhule-district-police-shipai-2019",
@@ -687,7 +687,7 @@
    "n": "नागपूर जिल्हा पोलीस शिपाई भरती 2019",
    "c": 100,
    "total": 100,
-   "e": 83
+   "e": 84
   },
   {
    "id": "nagpur-city-commissionerate-police-driver-bharti-2019",
@@ -707,7 +707,7 @@
    "n": "पालघर जिल्हा पोलीस शिपाई भरती 2019",
    "c": 100,
    "total": 100,
-   "e": 91
+   "e": 92
   },
   {
    "id": "srpf-pune-group-2-police-bharti-2019",
@@ -1127,7 +1127,7 @@
    "n": "SRPF छत्रपती संभाजीनगर पोलीस भरती 2017",
    "c": 100,
    "total": 100,
-   "e": 91
+   "e": 92
   },
   {
    "id": "aurangabad-police-bharati-2017-question-paper",
@@ -1257,7 +1257,7 @@
    "n": "SRPF नागपूर पोलीस भरती 2017",
    "c": 99,
    "total": 100,
-   "e": 86
+   "e": 87
   },
   {
    "id": "nagpur-railway-police-bharti-paper-2017-question-papaer",
@@ -1407,7 +1407,7 @@
    "n": "मुंबई रेल्वे पोलीस भरती 2017",
    "c": 98,
    "total": 100,
-   "e": 0
+   "e": 1
   },
   {
    "id": "mumbai-city-police-recruitment-paper-2017-question-paper",
@@ -1537,7 +1537,7 @@
    "n": "अहिल्यानगर जिल्हा पोलीस भरती 2016",
    "c": 100,
    "total": 100,
-   "e": 0
+   "e": 2
   }
  ]
 }
