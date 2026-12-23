@@ -50,8 +50,8 @@
    "area": 4214,
    "pop2011": 8070032,
    "talukas": 7,
-   "literacy": 84.53,
-   "sexRatio": 858,
+   "literacy": 87.2,
+   "sexRatio": 868,
    "university": "मुंबई विद्यापीठ",
    "facts": [
     "देशातील पहिली रेल्वे 1853 मध्ये मुंबई ते ठाणे धावली",
@@ -70,8 +70,8 @@
    "area": 5344,
    "pop2011": 2990116,
    "talukas": 8,
-   "literacy": null,
-   "sexRatio": 900,
+   "literacy": 77.0,
+   "sexRatio": 934,
    "university": "मुंबई विद्यापीठ",
    "facts": [
     "1 ऑगस्ट 2014 रोजी ठाण्यातून वेगळा झालेला सर्वात नवा जिल्हा",
@@ -350,7 +350,7 @@
    "area": 10138,
    "pop2011": 3701282,
    "talukas": 9,
-   "literacy": 79.08,
+   "literacy": 79.02,
    "sexRatio": 923,
    "university": "डॉ. बाबासाहेब आंबेडकर मराठवाडा विद्यापीठ",
    "facts": [
