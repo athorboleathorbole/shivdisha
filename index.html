@@ -4240,7 +4240,7 @@ html.vg-nologin .lg-only{display:none!important}
         return Q("टक्केवारी", 1, `${y} चे ${p}% किती?`, v, near(v, Math.max(1, Math.round(v / 10))), `${y} × ${p} / 100 = ${fmt(v)}.`); },
       percentOf() { const p = pk([10, 20, 25, 40, 50, 75]), whole = 20 * ri(3, 40), part = (whole * p) / 100;
         return Q("टक्केवारी", 1, `${part} ही संख्या ${whole} च्या किती टक्के आहे?`, p, [p + 5, p - 5, p * 2, p + 10, p / 2].filter((z) => z > 0), `(${part} / ${whole}) × 100 = ${p}%.`, "%"); },
-      succ() { const a = pk([10, 20, 25, 30]), b = pk([10, 20, 25, 30]); const net = a - b - (a * b) / 100; const word = net >= 0 ? "वाढ" : "घट";
+      succ() { const a = pk([10, 20, 25, 30]), b = pk([10, 20, 25, 30]); const net = a - b - (a * b) / 100; if (net === 0) return AR.succ(); const word = net >= 0 ? "वाढ" : "घट";
         const ans = `${fmt(Math.abs(net))}% ${word}`; const c = [`${fmt(Math.abs(a - b))}% ${a >= b ? "वाढ" : "घट"}`, `${fmt(Math.abs(net))}% ${net >= 0 ? "घट" : "वाढ"}`, `${fmt((a * b) / 100)}% वाढ`, "बदल नाही", `${fmt(Math.abs(net) + 2)}% ${word}`];
         return Q("टक्केवारी: क्रमिक बदल", 2, `एका वस्तूची किंमत आधी ${a}% वाढवली आणि नंतर ${b}% कमी केली. तर मूळ किमतीत एकूण किती टक्के बदल झाला?`, ans, c, `एकूण बदल = a − b − (a×b)/100 = ${a} − ${b} − ${(a * b) / 100} = ${fmt(net)}% म्हणजे ${ans}.`); },
       pl() { const cp = 50 * ri(4, 40), p = pk([10, 12, 15, 20, 25, 30]); const loss = R() < 0.35; const sp = cp + ((loss ? -1 : 1) * cp * p) / 100; const w = loss ? "तोटा" : "नफा";
