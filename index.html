@@ -5764,15 +5764,19 @@ html.vg-nologin .lg-only{display:none!important}
     const sets = (n) => Math.ceil(n / PER);
     const size = (n, s) => Math.min(PER, n - s * PER);
     const stat = (t, H) => { let d = 0; for (let s = 0; s < sets(t.n); s++) if (H[t.id + "-" + (s + 1)]) d++; return d; };
+    const all = () => IDX.T.concat(IDX.N || []);
     const load = (id) => C[id] ? Promise.resolve(C[id]) : get(`data/ankpyq/${id}.json`).then((P) => (C[id] = P));
     const fail = () => { box.innerHTML = `<p class="empty">प्रश्न लोड झाले नाहीत. <button class="chip" type="button" id="ag-back">← परत</button></p>`; $("ag-back").onclick = home; };
     function home() {
       clearInterval(timer); const H = hist();
-      box.innerHTML = `<p class="sub" style="margin:0 0 .5rem">${num.format(IDX.T.length)} टॉपिक · ${num.format(IDX.n)} प्रश्न</p><div class="rs-yr">${IDX.T.map((t, i) => { const d = stat(t, H), n = sets(t.n); return `<button class="item" type="button" data-agt="${t.id}"><strong>${num.format(i + 1)}. ${esc(t.t)}</strong><span>${num.format(t.n)} प्रश्न · ${num.format(n)} संच</span>${d ? `<small>पूर्ण केलेले संच: ${num.format(d)} / ${num.format(n)}</small>` : ""}</button>`; }).join("")}</div>`;
-      box.onclick = (e) => { const b = e.target.closest("[data-agt]"); if (b) topic(b.dataset.agt); };
+      const cards = (l) => `<div class="rs-yr">${l.map((t, i) => { const d = stat(t, H), n = sets(t.n); return `<button class="item" type="button" data-agt="${t.id}"><strong>${num.format(i + 1)}. ${esc(t.t)}</strong><span>${num.format(t.n)} प्रश्न · ${num.format(n)} संच</span>${d ? `<small>पूर्ण केलेले संच: ${num.format(d)} / ${num.format(n)}</small>` : ""}</button>`; }).join("")}</div>`;
+      const N = IDX.N || [], sum = N.reduce((a, t) => a + t.n, 0);
+      box.innerHTML = (N.length ? `<p class="mk-row"><button class="chip" type="button" data-agj="ag-g1">📄 मागील प्रश्न (${num.format(IDX.n)})</button> <button class="chip" type="button" data-agj="ag-g2">✨ नवीन सराव प्रश्न (${num.format(sum)})</button></p><h3 class="sec" id="ag-g1">📄 मागील प्रश्नपत्रिकांतील प्रश्न</h3>` : "") + `<p class="sub" style="margin:0 0 .5rem">${num.format(IDX.T.length)} टॉपिक · ${num.format(IDX.n)} प्रश्न</p>${cards(IDX.T)}`
+        + (N.length ? `<h3 class="sec" id="ag-g2">✨ नवीन सराव प्रश्न: संकल्पनेनुसार</h3><p class="sub" style="margin:0 0 .5rem">${num.format(N.length)} टॉपिक · ${num.format(sum)} प्रश्न. गणिताच्या मूलभूत संकल्पनांवर नव्याने तयार केलेले प्रश्न.</p>${cards(N)}` : "");
+      box.onclick = (e) => { const j = e.target.closest("[data-agj]"); if (j) { $(j.dataset.agj).scrollIntoView({ block: "start" }); return; } const b = e.target.closest("[data-agt]"); if (b) topic(b.dataset.agt); };
     }
     function topic(id) {
-      clearInterval(timer); box.onclick = null; const t = IDX.T.find((x) => x.id === id), H = hist(), n = sets(t.n);
+      clearInterval(timer); box.onclick = null; const t = all().find((x) => x.id === id), H = hist(), n = sets(t.n);
       const nx = [...Array(n).keys()].find((s) => !H[id + "-" + (s + 1)]);
       box.innerHTML = `<p><button class="chip" type="button" id="ag-back">← सर्व टॉपिक</button></p><h3 class="sec">${esc(t.t)}</h3>
         <p class="sub">${num.format(t.n)} प्रश्न सोप्याकडून कठीणकडे लावले आहेत. संच १ पासून क्रमाने सोडवा.</p>
@@ -5782,7 +5786,7 @@ html.vg-nologin .lg-only{display:none!important}
       box.scrollIntoView({ block: "start" });
     }
     function open(id, s) {
-      clearInterval(timer); box.onclick = null; box.innerHTML = `<p class="sub">लोड होत आहे…</p>`; const t = IDX.T.find((x) => x.id === id);
+      clearInterval(timer); box.onclick = null; box.innerHTML = `<p class="sub">लोड होत आहे…</p>`; const t = all().find((x) => x.id === id);
       load(id).then((D) => {
         const S = { id: id + "-" + (s + 1), t: id, s, n: `${t.t}: संच ${num.format(s + 1)}`, P: D.P, qs: D.Q.slice(s * PER, s * PER + PER), last: s + 1 >= sets(t.n) };
         box.innerHTML = `<p><button class="chip" type="button" id="ag-back">← ${esc(t.t)}</button></p><h3 class="sec">${esc(S.n)}</h3>
