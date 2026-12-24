@@ -1335,19 +1335,24 @@ function PB(q) { if (!q || !q.b || !q.b.length) return ""; const e = (t) => Stri
 .bi-en { display: block; margin-top: .3em; color: var(--muted, #6e5643); }
 h3 .bi-en { font-weight: 600; }
 .rs-pass .bi-en { margin-top: .8em; padding-top: .8em; border-top: 1px dashed currentColor; }
+p .bi-o { display: inline; margin: 0; }
+p .bi-o::before { content: " ("; }
+p .bi-o::after { content: ")"; }
 </style>
 <script id="bi-js">
 /* पेपर मराठी + English (Ajit, 2026-12-24): एकाच प्रश्नात आधी मराठी, खाली English; भाषेची बटणे/टॅब नकोत.
    English मजकूर data/en/<folder>/<pid>.json मध्ये; मराठी फाईल्स तशाच. */
 window.BI = (() => {
   let IX = null;
-  const two = (m, e) => m === e || !e ? m : `${m}<span class="bi-en" lang="en">${e}</span>`;
+  const two = (m, e, c = "") => !e ? m : `${m}<span class="bi-en${c}" lang="en">${e}</span>`;
+  // फक्त जागा, स्वल्पविराम किंवा वजा चिन्हाचा फरक असेल तर तोच मजकूर पुन्हा दाखवू नये
+  const same = (a, b) => { const n = (t) => t.replace(/[\s,]/g, "").replace(/[−–]/g, "-"); return n(a) === n(b); };
   return {
     // मराठी पेपर + (असल्यास) English; English न मिळाल्यास फक्त मराठी
     get: (get, dir, id) => Promise.all([get(`data/${dir}/${id}.json`), (IX || (IX = get("data/en/index.json").catch(() => { IX = null; return {}; }))).then((x) => x[dir] && x[dir][id] ? get(`data/en/${dir}/${id}.json`) : null).catch(() => null)])
       .then(([P, E]) => { if (E) P.qs.forEach((q) => { const x = E.q[q.n]; if (x && x.o.length === q.o.length) q.en = x; if (q.p !== undefined && E.P[q.p]) q.enp = E.P[q.p]; }); return P; }),
-    q: (q, f) => two(f(q.q), q.en && q.en.q !== q.q ? f(q.en.q) : ""),
-    o: (q, k, l, f) => two(f(l + q.o[k]), q.en && q.en.o[k] !== q.o[k] ? f(q.en.o[k]) : ""),
+    q: (q, f) => two(f(q.q), q.en && !same(q.en.q, q.q) ? f(q.en.q) : ""),
+    o: (q, k, l, f) => two(f(l + q.o[k]), q.en && !same(q.en.o[k], q.o[k]) ? f(q.en.o[k]) : "", " bi-o"),
     p: (q, t, f) => two(f(t), q.enp && q.enp !== t ? f(q.enp) : ""),
     e: (q, f) => two(f(q.e), q.en && q.en.e ? f(q.en.e) : "")
   };
