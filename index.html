@@ -1389,11 +1389,11 @@ html.vg-nologin .lg-only{display:none!important}
     { id: "mpsc", g: 0, i: "🏛️", n: ["MPSC", "MPSC"], d: ["राज्यसेवा, गट-ब (PSI/STI/ASO), गट-क", "Rajyaseva, Group B (PSI/STI/ASO), Group C"], sec: EXAM.concat("abhyaskram", "uttar", "pyqan"), pp: ["rs", "gc", "gb", "mx", "ag", "bu", "cu"], ex: ["rajyaseva", "combined"], go: ["rajyaseva", "combined"], pat: ["mpsc", "rajya"], re: /MPSC|राज्यसेवा|गट[- ]?[बक]|महाराष्ट्र लोकसेवा/ },
     { id: "police", g: 0, i: "👮", n: ["पोलीस भरती", "Police Bharti"], d: ["शिपाई, चालक, SRPF, कारागृह; मैदानी व लेखी", "Constable, driver, SRPF, prison; physical & written"], sec: EXAM.concat("abhyaskram", "policebharti", "pyqan"), pp: ["pb", "ag", "bu"], ex: ["police"], go: ["police"], pat: ["police"], re: /पोलीस (शिपाई|भरती|चालक)|SRPF|कारागृह/, bb: ["policebharti", "👮", "पोलीस"] },
     { id: "talathi", g: 0, i: "🏡", n: ["तलाठी, ग्रामसेवक, जिल्हा परिषद व नगरपरिषद", "Talathi, Gramsevak, ZP & Nagar Parishad"], d: ["महसूल व पंचायत राज, गट-क पद्धतीच्या प्रश्नपत्रिका", "Revenue & panchayat raj, Group C papers"], sec: EXAM.concat("abhyaskram", "talathi", "pyqan"), pp: ["gc", "nv", "ag", "bu"], ex: ["talathi", "zp", "nagar"], go: ["talathi", "zp", "nagar"], pat: ["mpsc"], re: /तलाठी|ग्रामसेवक|जिल्हा परिषद|ग्राम महसूल|नगर ?परिषद|नगर ?पंचायत/, bb: ["talathi", "🏡", "तलाठी"] },
-    { id: "upsc", g: 0, i: "🇮🇳", n: ["UPSC", "UPSC"], d: ["नागरी सेवा (IAS, IPS), CDS, EPFO व NDA", "Civil Services (IAS, IPS), CDS, EPFO & NDA"], sec: EXAM.concat("abhyaskram", "uttar"), pp: ["up", "cd", "ep", "nv", "ag", "bu", "cu"], ex: ["upsc", "nda"], go: ["upsc", "nda"], pat: ["upsc"], re: /UPSC|संघ लोकसेवा|नागरी सेवा|\bCDS\b|\bNDA\b|\bEPFO\b/ },
+    { id: "upsc", g: 0, i: "🇮🇳", n: ["UPSC", "UPSC"], d: ["नागरी सेवा (IAS, IPS), CDS, CAPF, EPFO व NDA", "Civil Services (IAS, IPS), CDS, CAPF, EPFO & NDA"], sec: EXAM.concat("abhyaskram", "uttar"), pp: ["up", "cd", "cf", "ep", "nv", "ag", "bu", "cu"], ex: ["upsc", "nda"], go: ["upsc", "nda"], pat: ["upsc"], re: /UPSC|संघ लोकसेवा|नागरी सेवा|\bCDS\b|\bNDA\b|\bEPFO\b|\bCAPF\b/ },
     { id: "bank", g: 0, i: "🏦", n: ["बँकिंग", "Banking"], d: ["IBPS PO / Clerk, SBI", "IBPS PO / Clerk, SBI"], sec: EXAM.concat("abhyaskram"), pp: ["bk", "ag", "bu"], ex: ["ibps"], go: ["bank"], re: /बँक|IBPS|SBI|RBI|NABARD|नाबार्ड/ },
     { id: "rail", g: 0, i: "🚆", n: ["रेल्वे", "Railway"], d: ["RRB NTPC, गट-ड, ALP, तंत्रज्ञ", "RRB NTPC, Group D, ALP, Technician"], sec: EXAM.concat("abhyaskram"), pp: ["rr", "ag", "bu"], ex: ["rrb"], go: ["rrb"], re: /रेल्वे|RRB|RRC/ },
     { id: "ssc", g: 0, i: "📋", n: ["SSC", "SSC"], d: ["CGL, CHSL, MTS, GD", "CGL, CHSL, MTS, GD"], sec: EXAM.concat("abhyaskram"), pp: ["sc", "nv", "ag", "bu"], ex: ["ssc", "sscgd", "chsl", "mts"], go: ["ssc", "sscgd", "chsl", "mts"], re: /SSC|कर्मचारी निवड आयोग/ },
-    { id: "sena", g: 0, i: "🎖️", n: ["अग्निवीर व सैन्य भरती", "Agniveer & Defence"], d: ["भूदल, नौदल, हवाईदल, CDS, NDA; पात्रता व मैदानी गुण", "Army, Navy, Air Force, CDS, NDA; eligibility & physical"], sec: EXAM.concat("abhyaskram", "agniveer", "policebharti"), pp: ["cd", "nv", "ag", "bu"], ex: ["nda"], go: ["agniveer", "nda"], re: /अग्निवीर|सैन्य|लष्कर|भूदल|नौदल|हवाई ?दल|Agniveer|\bCDS\b|\bNDA\b|AFCAT/i, bb: ["agniveer", "🎖️", "अग्निवीर"] },
+    { id: "sena", g: 0, i: "🎖️", n: ["अग्निवीर व सैन्य भरती", "Agniveer & Defence"], d: ["भूदल, नौदल, हवाईदल, CDS, NDA; पात्रता व मैदानी गुण", "Army, Navy, Air Force, CDS, NDA; eligibility & physical"], sec: EXAM.concat("abhyaskram", "agniveer", "policebharti"), pp: ["cd", "cf", "nv", "ag", "bu"], ex: ["nda"], go: ["agniveer", "nda"], re: /अग्निवीर|सैन्य|लष्कर|भूदल|नौदल|हवाई ?दल|Agniveer|\bCDS\b|\bNDA\b|\bCAPF\b|AFCAT/i, bb: ["agniveer", "🎖️", "अग्निवीर"] },
     { id: "teach", g: 0, i: "👩‍🏫", n: ["शिक्षक भरती", "Teacher recruitment"], d: ["MAHA TET, TAIT, CTET", "MAHA TET, TAIT, CTET"], sec: EXAM.concat("abhyaskram"), pp: ["nv", "ag", "bu"], ex: ["tet", "tait", "ctet"], go: ["tet", "tait", "ctet"], re: /TET|TAIT|शिक्षक/ },
     { id: "health", g: 0, i: "🏥", n: ["आरोग्य विभाग भरती", "Health department"], d: ["आरोग्य सेवक, परिचारिका व इतर पदे", "Health worker, nurse and other posts"], sec: EXAM.concat("abhyaskram"), pp: ["nv", "ag", "bu"], ex: ["arogya"], go: ["arogya"], re: /आरोग्य (सेवक|सेविका|विभाग)|परिचारिका/ },
     { id: "forest", g: 0, i: "🌳", n: ["वनरक्षक भरती", "Forest guard"], d: ["वन विभाग: लेखी व मैदानी चाचणी", "Forest department: written & physical"], sec: EXAM.concat("abhyaskram"), pp: ["nv", "ag", "bu"], ex: ["van"], go: ["van"], re: /वनरक्षक|वन विभाग/ },
@@ -1405,7 +1405,7 @@ html.vg-nologin .lg-only{display:none!important}
     { id: "docs", g: 1, i: "📑", n: ["दाखले व प्रमाणपत्रे", "Certificates & documents"], d: ["लागणारी कागदपत्रे व अर्ज कुठे करायचा", "Documents needed and where to apply"], sec: ["dakhle"], pp: [], ex: [], go: [], bb: ["dakhle", "📑", "दाखले"] }
   ];
   var GRP = [["परीक्षेची तयारी", "Exam preparation"], ["करिअर, नोकरी व योजना", "Career, jobs & schemes"]];
-  var PPA = { rs: "rspyq", ag: "ankpyq", bu: "budpyq", cu: "csatutr", pb: "pbpyq", gc: "gcpyq", gb: "gbpyq", mx: "mxpyq", up: "uppyq", cd: "cdpyq", bk: "bkpyq", sc: "sscpyq", rr: "rrpyq", nv: "nvpyq" };
+  var PPA = { rs: "rspyq", ag: "ankpyq", bu: "budpyq", cu: "csatutr", pb: "pbpyq", gc: "gcpyq", gb: "gbpyq", mx: "mxpyq", up: "uppyq", cd: "cdpyq", cf: "cfpyq", ep: "eppyq", bk: "bkpyq", sc: "sscpyq", rr: "rrpyq", nv: "nvpyq" };
   var uniq = function (a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); };
   var all = function (k, list) { return uniq([].concat.apply([], list.map(function (p) { return p[k] || []; }))); };
   var minus = function (a, b) { return a.filter(function (x) { return b.indexOf(x) < 0; }); };
@@ -1948,7 +1948,7 @@ html.vg-nologin .lg-only{display:none!important}
 
   <section id="prashnapatrika" hidden>
     <h2>मागील प्रश्नपत्रिका</h2>
-    <div class="filters" id="pp-tabs"><button class="chip" type="button" data-ppt="rs" aria-pressed="true">🏛️ राज्यसेवा पूर्वपरीक्षा 2009–2026 (सोडवा)</button><button class="chip" type="button" data-ppt="pb" aria-pressed="false">👮 पोलीस भरती प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="gc" aria-pressed="false">📝 MPSC गट-क प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="gb" aria-pressed="false">🏢 MPSC गट-ब (PSI/STI/ASO) प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="mx" aria-pressed="false">🎯 MPSC राज्यसेवा मुख्य, वनसेवा, तांत्रिक, कृषी व इतर (सोडवा)</button><button class="chip" type="button" data-ppt="up" aria-pressed="false">🇮🇳 UPSC पूर्वपरीक्षा: GS 2010–2026 व जुने ऑप्शनल पेपर (सोडवा)</button><button class="chip" type="button" data-ppt="cd" aria-pressed="false">🎖️ UPSC CDS 2022–2026 मराठीत (सोडवा)</button><button class="chip" type="button" data-ppt="nv" aria-pressed="false">🆕 शिक्षक, आरोग्य, ZP, वनरक्षक, SSC GD/CHSL/MTS, NDA (सोडवा)</button><button class="chip" type="button" data-ppt="bk" aria-pressed="false">🏦 बँकिंग: IBPS / SBI पूर्वपरीक्षा मराठीत (सोडवा)</button><button class="chip" type="button" data-ppt="sc" aria-pressed="false">📋 SSC CGL Tier 1 मागील 10 वर्षे मराठीत (सोडवा)</button><button class="chip" type="button" data-ppt="rr" aria-pressed="false">🚆 रेल्वे भरती (RRB) प्रश्नपत्रिका मराठीत (सोडवा)</button><button class="chip" type="button" data-ppt="ag" aria-pressed="false">🧮 अंकगणित: टॉपिकनिहाय मागील प्रश्न (सोडवा)</button><button class="chip" type="button" data-ppt="bu" aria-pressed="false">🧠 बुद्धिमत्ता: टॉपिकनिहाय मागील प्रश्न (सोडवा)</button><button class="chip" type="button" data-ppt="cu" aria-pressed="false">📖 CSAT: 100 सराव उतारे (सोडवा)</button><button class="chip" type="button" data-ppt="papers" aria-pressed="false">प्रश्नपत्रिका</button></div>
+    <div class="filters" id="pp-tabs"><button class="chip" type="button" data-ppt="rs" aria-pressed="true">🏛️ राज्यसेवा पूर्वपरीक्षा 2009–2026 (सोडवा)</button><button class="chip" type="button" data-ppt="pb" aria-pressed="false">👮 पोलीस भरती प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="gc" aria-pressed="false">📝 MPSC गट-क प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="gb" aria-pressed="false">🏢 MPSC गट-ब (PSI/STI/ASO) प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="mx" aria-pressed="false">🎯 MPSC राज्यसेवा मुख्य, वनसेवा, तांत्रिक, कृषी व इतर (सोडवा)</button><button class="chip" type="button" data-ppt="up" aria-pressed="false">🇮🇳 UPSC पूर्वपरीक्षा: GS 2010–2026 व जुने ऑप्शनल पेपर (सोडवा)</button><button class="chip" type="button" data-ppt="cd" aria-pressed="false">🎖️ UPSC CDS 2022–2026 मराठीत (सोडवा)</button><button class="chip" type="button" data-ppt="cf" aria-pressed="false">🛡️ UPSC CAPF (AC) 2017–2026 मराठीत (सोडवा)</button><button class="chip" type="button" data-ppt="ep" aria-pressed="false">💼 UPSC EPFO: EO/AO व APFC 2016–2026 मराठीत (सोडवा)</button><button class="chip" type="button" data-ppt="nv" aria-pressed="false">🆕 शिक्षक, आरोग्य, ZP, वनरक्षक, SSC GD/CHSL/MTS, NDA (सोडवा)</button><button class="chip" type="button" data-ppt="bk" aria-pressed="false">🏦 बँकिंग: IBPS / SBI पूर्वपरीक्षा मराठीत (सोडवा)</button><button class="chip" type="button" data-ppt="sc" aria-pressed="false">📋 SSC CGL Tier 1 मागील 10 वर्षे मराठीत (सोडवा)</button><button class="chip" type="button" data-ppt="rr" aria-pressed="false">🚆 रेल्वे भरती (RRB) प्रश्नपत्रिका मराठीत (सोडवा)</button><button class="chip" type="button" data-ppt="ag" aria-pressed="false">🧮 अंकगणित: टॉपिकनिहाय मागील प्रश्न (सोडवा)</button><button class="chip" type="button" data-ppt="bu" aria-pressed="false">🧠 बुद्धिमत्ता: टॉपिकनिहाय मागील प्रश्न (सोडवा)</button><button class="chip" type="button" data-ppt="cu" aria-pressed="false">📖 CSAT: 100 सराव उतारे (सोडवा)</button><button class="chip" type="button" data-ppt="papers" aria-pressed="false">प्रश्नपत्रिका</button></div>
     <div id="pp-pol" class="lvl4" hidden>
       <p class="sub" id="po-note"></p>
       <div class="filters" id="po-tabs"></div>
@@ -2023,6 +2023,16 @@ html.vg-nologin .lg-only{display:none!important}
       <p class="sub">UPSC CDS (कम्बाइन्ड डिफेन्स सर्व्हिसेस) लेखी परीक्षा: 2022 ते 2026 या पाच वर्षांतील प्रश्न, योग्य उत्तर व मराठी स्पष्टीकरणासह. ‘सराव’ मध्ये उत्तर निवडताच बरोबर/चूक व स्पष्टीकरण दिसते; ‘परीक्षा’ मध्ये खऱ्या परीक्षेसारखी २ तासांची वेळ व ⅓ निगेटिव्ह मार्किंग.</p>
       <div id="cd-box"><p class="sub">प्रश्नपत्रिका लोड होत आहेत…</p></div>
       <p class="sub" id="cd-src" style="margin-top:12px"></p>
+    </div>
+    <div id="pp-cf" hidden>
+      <p class="sub">UPSC CAPF असिस्टंट कमांडंट (BSF, CRPF, CISF, ITBP, SSB) लेखी परीक्षा, पेपर 1 सामान्य क्षमता व बुद्धिमत्ता: 2017 ते 2026 या दहा वर्षांतील प्रश्न, योग्य उत्तर व मराठी स्पष्टीकरणासह. इतिहास, भूगोल, राज्यघटना, अर्थव्यवस्था, विज्ञान, चालू घडामोडी, गणित व बुद्धिमत्ता हे विषय यात येतात. चालू घडामोडींचे प्रश्न त्या त्या वर्षाचे आहेत. ‘सराव’ मध्ये उत्तर निवडताच बरोबर/चूक व स्पष्टीकरण दिसते; ‘परीक्षा’ मध्ये खऱ्या परीक्षेसारखी २ तासांची वेळ व ⅓ निगेटिव्ह मार्किंग.</p>
+      <div id="cf-box"><p class="sub">प्रश्नपत्रिका लोड होत आहेत…</p></div>
+      <p class="sub" id="cf-src" style="margin-top:12px"></p>
+    </div>
+    <div id="pp-ep" hidden>
+      <p class="sub">UPSC EPFO भरती परीक्षा (अंमलबजावणी/लेखा अधिकारी EO/AO व सहायक भविष्य निधी आयुक्त APFC): 2016 ते 2026 मधील सात प्रश्नपत्रिका, योग्य उत्तर व मराठी स्पष्टीकरणासह. इंग्रजी, इतिहास, राज्यघटना, अर्थव्यवस्था, कामगार कायदे, लेखांकन, विज्ञान, संगणक व गणित हे विषय यात येतात. ‘सराव’ मध्ये उत्तर निवडताच बरोबर/चूक व स्पष्टीकरण दिसते; ‘परीक्षा’ मध्ये खऱ्या परीक्षेसारखी २ तासांची वेळ व ⅓ निगेटिव्ह मार्किंग.</p>
+      <div id="ep-box"><p class="sub">प्रश्नपत्रिका लोड होत आहेत…</p></div>
+      <p class="sub" id="ep-src" style="margin-top:12px"></p>
     </div>
     <div id="pp-nv" hidden>
       <p class="sub">मागील प्रश्नपत्रिका मराठीत, योग्य उत्तर व स्पष्टीकरणासह. ‘सराव’ मध्ये उत्तर निवडताच बरोबर/चूक व स्पष्टीकरण दिसते; ‘परीक्षा’ मध्ये त्या परीक्षेप्रमाणे वेळ व निगेटिव्ह मार्किंग.</p>
@@ -3509,7 +3519,7 @@ html.vg-nologin .lg-only{display:none!important}
     });
     organize();
   }).catch(() => {}));
-  chipTabs("pp-tabs", "ppt", (id) => { $("pp-bol").hidden = id !== "bol"; $("pp-rol").hidden = id !== "rol"; $("pp-pol").hidden = id !== "pol"; $("pp-vg").hidden = id !== "vg"; $("pp-rs").hidden = id !== "rs"; $("pp-pb").hidden = id !== "pb"; $("pp-gc").hidden = id !== "gc"; $("pp-gb").hidden = id !== "gb"; $("pp-mx").hidden = id !== "mx"; $("pp-up").hidden = id !== "up"; $("pp-cd").hidden = id !== "cd"; $("pp-nv").hidden = id !== "nv"; $("pp-bk").hidden = id !== "bk"; $("pp-cu").hidden = id !== "cu"; $("pp-bu").hidden = id !== "bu"; $("pp-ag").hidden = id !== "ag"; $("pp-sc").hidden = id !== "sc"; $("pp-rr").hidden = id !== "rr"; $("pp-papers").hidden = id !== "papers"; });
+  chipTabs("pp-tabs", "ppt", (id) => { $("pp-bol").hidden = id !== "bol"; $("pp-rol").hidden = id !== "rol"; $("pp-pol").hidden = id !== "pol"; $("pp-vg").hidden = id !== "vg"; $("pp-rs").hidden = id !== "rs"; $("pp-pb").hidden = id !== "pb"; $("pp-gc").hidden = id !== "gc"; $("pp-gb").hidden = id !== "gb"; $("pp-mx").hidden = id !== "mx"; $("pp-up").hidden = id !== "up"; $("pp-cd").hidden = id !== "cd"; $("pp-cf").hidden = id !== "cf"; $("pp-ep").hidden = id !== "ep"; $("pp-nv").hidden = id !== "nv"; $("pp-bk").hidden = id !== "bk"; $("pp-cu").hidden = id !== "cu"; $("pp-bu").hidden = id !== "bu"; $("pp-ag").hidden = id !== "ag"; $("pp-sc").hidden = id !== "sc"; $("pp-rr").hidden = id !== "rr"; $("pp-papers").hidden = id !== "papers"; });
   const distOL = (file, p) => get(file).then((g) => {
     $(`${p}-note`).textContent = g.note;
     const dists = [...new Set(g.items.map((x) => x.j))];
@@ -5672,6 +5682,195 @@ html.vg-nologin .lg-only{display:none!important}
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.cdpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="cd"]'); if (b) b.click(); };
     if (/\/cdpyq$/.test(location.hash)) ALIAS.cdpyq();
+  })();
+  (function cfpyq() {
+    const box = $("cf-box"); if (!box) return; let IDX = null, timer = null; const ny = new Intl.NumberFormat("mr-IN", { useGrouping: false });
+    const L = ["A", "B", "C", "D", "E"]; const F = { y: "", k: "", d: "", s: "" };
+    const mmss = (s) => num.format(Math.floor(s / 3600)) + ":" + num.format(Math.floor(s % 3600 / 60)).padStart(2, "०") + ":" + num.format(s % 60).padStart(2, "०");
+    const hist = () => LS.get("vd-cf-hist", {});
+    let IMG = "capfpyq"; const rich0 = (t) => esc(t).replace(/\n/g, "<br>").replace(/\u27e6i:([\w.]+)\u27e7/g, (m, f) => `<img class="rs-img" src="data/${IMG}/img/${f}" alt="आकृती" loading="lazy">`); const rich = (t) => MQ(t, rich0);
+    const hasImg = (P, q) => /\u27e6i:/.test(q.q + q.o.join("") + (q.p !== undefined ? P[q.p] || "" : ""));
+    const pass = (P, q) => q.p !== undefined && P[q.p] ? `<details class="rs-pass"${/\u27e6i:/.test(P[q.p]) || MQ.parse(P[q.p]) ? " open" : ""}><summary>📖 उतारा / सूचना वाचा</summary><div>${rich(P[q.p])}</div></details>` : "";
+    const optHtml = (q, k) => rich(`${L[k]}. ${q.o[k]}`);
+    function list() {
+      clearInterval(timer);
+      const ys = [...new Set(IDX.papers.map((p) => p.y))], ds = Object.keys(IDX.D).filter((d) => IDX.papers.some((p) => p.s === d));
+      const ks = Object.keys(IDX.K).filter((k) => IDX.papers.some((p) => p.k === k));
+      box.innerHTML = `<div class="filters"><select id="cf-y" aria-label="वर्ष निवडा"><option value="">सर्व वर्षे</option>${ys.map((y) => `<option value="${y}"${String(F.y) === String(y) ? " selected" : ""}>${ny.format(y)}</option>`).join("")}</select>
+        <input id="cf-s" type="search" placeholder="शोधा: उदा. 2024" aria-label="प्रश्नपत्रिका शोधा" value="${esc(F.s)}"></div>
+        <p class="sub" id="cf-count" style="margin:0 0 .5rem"></p><div id="cf-list"></div>`;
+      const draw = () => {
+        const H = hist(), s = F.s.trim();
+        const ps = IDX.papers.filter((p) => (!F.d || p.s === F.d) && (!F.k || p.k === F.k) && (!F.y || String(p.y) === String(F.y)) && (!s || (p.n + " " + IDX.D[p.s] + " " + IDX.K[p.k] + " " + p.y).includes(s)));
+        $("cf-count").textContent = `${num.format(ps.length)} प्रश्नपत्रिका · ${num.format(ps.reduce((a, p) => a + p.c, 0))} प्रश्न`;
+        const yrs = [...new Set(ps.map((p) => p.y))];
+        $("cf-list").innerHTML = ps.length ? yrs.map((y) => `<h3 class="sec">${ny.format(y)}</h3><div class="rs-yr">${ps.filter((p) => p.y === y).map((p) => {
+          const h = H[p.id]; return `<button class="item" type="button" data-cfp="${p.id}"><strong>${esc(p.n)}</strong><span>${esc(IDX.D[p.s])} · ${esc(IDX.K[p.k])}</span><span>${num.format(p.c)} प्रश्न${p.e ? ` · ${num.format(p.e)} स्पष्टीकरणे` : ""}</span>${h ? `<small>मागील गुण: ${num.format(h.r)} / ${num.format(h.t)} (${esc(h.d)})</small>` : ""}</button>`; }).join("")}</div>`).join("") : `<p class="empty">या निवडीसाठी प्रश्नपत्रिका नाही.</p>`;
+      };
+      const on = (id, k) => { $(id).oninput = (e) => { F[k] = e.target.value; draw(); }; };
+      on("cf-y", "y"); on("cf-s", "s"); draw();
+      $("cf-list").onclick = (e) => { const b = e.target.closest("[data-cfp]"); if (b) open(b.dataset.cfp); };
+    }
+    function open(id) {
+      box.innerHTML = `<p class="sub">लोड होत आहे…</p>`;
+      const meta = IDX.papers.find((x) => x.id === id) || {}; IMG = meta.f || "capfpyq";
+      get(`data/${IMG}/${id}.json`).then((P) => {
+        const mins = P.min || 60;
+        box.innerHTML = `<p><button class="chip" type="button" id="cf-back">← सर्व प्रश्नपत्रिका</button></p>
+          <h3 class="sec">${esc(P.n)}</h3>
+          <p class="sub">${esc(P.d)} · ${esc(IDX.K[P.k] || "")} · ${num.format(P.qs.length)} प्रश्न${P.total > P.qs.length ? ` (मूळ ${num.format(P.total)} पैकी)` : ""}.</p>
+          <div class="mk-row"><button class="btn" type="button" id="cf-prac">📘 सराव करा (उत्तर लगेच)</button> <button class="btn" type="button" id="cf-exam">⏱ परीक्षा द्या (${num.format(mins)} मिनिटे)</button></div>
+          <label class="mk-row" style="font-weight:400"><input type="checkbox" id="cf-neg" checked> चुकीच्या उत्तरासाठी ⅓ गुण वजा करा (UPSC पद्धत)</label>`;
+        $("cf-back").onclick = list;
+        $("cf-prac").onclick = () => practice(P);
+        $("cf-exam").onclick = () => exam(P, mins, $("cf-neg").checked);
+        box.scrollIntoView({ block: "start" });
+      }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="cf-back">← परत</button></p>`; $("cf-back").onclick = list; });
+    }
+    function practice(P) {
+      const qs = P.qs; let done = 0, right = 0; const per = 25; let shown = 0;
+      box.innerHTML = `<p><button class="chip" type="button" id="cf-back">← परत</button> <b>${esc(P.n)}</b>: उत्तर निवडताच बरोबर/चूक दिसेल.</p><div class="quiz rs-q" id="cf-pq"></div><p><button class="chip" type="button" id="cf-more">आणखी प्रश्न दाखवा ↓</button></p><p class="score" id="cf-ps"></p>`;
+      $("cf-back").onclick = () => open(P.id);
+      const more = () => { const part = qs.slice(shown, shown + per); $("cf-pq").insertAdjacentHTML("beforeend", part.map((q, j) => { const i = shown + j; return `<div class="qcard" data-i="${i}">${pass(P.P, q)}<h3><b>${num.format(q.n)}.</b>${rich(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`; }).join("")); shown += part.length; $("cf-more").hidden = shown >= qs.length; };
+      $("cf-more").onclick = more; more();
+      $("cf-pq").onclick = (e) => {
+        const b = e.target.closest(".opt"); if (!b || b.disabled) return;
+        const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
+        card.querySelectorAll(".opt").forEach((x) => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add("right"); });
+        if (k === q.a) right++; else { b.classList.add("wrong"); if (q.p === undefined && !hasImg(P.P, q)) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e || "" }); }
+        card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर." : `✘ चूक. बरोबर उत्तर: ${optHtml(q, q.a)}.`}${q.e ? " " + esc(q.e) : ""}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>${PB(q)}`);
+        done++; $("cf-ps").textContent = `आतापर्यंत: ${num.format(right)} / ${num.format(done)} बरोबर (${num.format(Math.round(right * 100 / done))}%)`;
+      };
+    }
+    function exam(P, mins, neg) {
+      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const t0 = Date.now();
+      box.innerHTML = `<div id="cf-q" class="rs-q"></div><div class="mk-row"><button class="chip" type="button" id="cf-prev">← मागील</button><button class="chip" type="button" id="cf-mark">नंतर पाहा</button><button class="chip" type="button" id="cf-clr">उत्तर पुसा</button><button class="chip" type="button" id="cf-next">पुढील →</button></div>
+        <div class="mk-pal" id="cf-pal"></div><p class="sub" style="margin:0">हिरवा = उत्तर दिले · केशरी = नंतर पाहा</p>
+        <div class="mk-bar"><span class="mk-time" id="cf-t"></span><span id="cf-cnt" class="sub" style="margin:0"></span><button class="btn" type="button" id="cf-done">उत्तरपत्रिका जमा करा</button></div>`;
+      const pal = () => { $("cf-pal").innerHTML = qs.map((_, i) => `<button type="button" data-qi="${i}" class="${ans[i] >= 0 ? "ans" : ""}${mark[i] ? " mark" : ""}${i === cur ? " cur" : ""}">${num.format(i + 1)}</button>`).join(""); $("cf-cnt").textContent = `${num.format(ans.filter((a) => a >= 0).length)} / ${num.format(qs.length)} सोडवले`; };
+      const show = () => { const q = qs[cur]; $("cf-q").innerHTML = `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(cur + 1)}.</b>${rich(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt${ans[cur] === k ? " sel" : ""}" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`; $("cf-mark").setAttribute("aria-pressed", mark[cur]); pal(); };
+      const go = (i) => { cur = Math.max(0, Math.min(qs.length - 1, i)); show(); };
+      $("cf-q").onclick = (e) => { const b = e.target.closest(".opt"); if (!b) return; ans[cur] = +b.dataset.k; show(); };
+      $("cf-pal").onclick = (e) => { const b = e.target.closest("[data-qi]"); if (b) go(+b.dataset.qi); };
+      $("cf-prev").onclick = () => go(cur - 1); $("cf-next").onclick = () => go(cur + 1);
+      $("cf-mark").onclick = () => { mark[cur] = !mark[cur]; show(); }; $("cf-clr").onclick = () => { ans[cur] = -1; show(); };
+      $("cf-done").onclick = (e) => { if (!armed) { armed = true; const un = ans.filter((a) => a < 0).length; e.currentTarget.textContent = un ? `${num.format(un)} प्रश्न बाकी. खात्री असल्यास पुन्हा दाबा` : "खात्री असल्यास पुन्हा दाबा"; setTimeout(() => { armed = false; const b = $("cf-done"); if (b) b.textContent = "उत्तरपत्रिका जमा करा"; }, 5000); return; } finish(); };
+      const TOT = left; const tick = () => { left = Math.max(0, TOT - Math.floor((Date.now() - t0) / 1000)); const t = $("cf-t"); if (!t) { clearInterval(timer); return; } t.textContent = "⏱ " + mmss(left); t.classList.toggle("low", left <= 600); if (left <= 0) { clearInterval(timer); finish(); } };
+      const finish = () => {
+        clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
+        const R = qs.filter((q, i) => ans[i] === q.a).length, W = qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a).length, U = qs.length - R - W;
+        const sc = Math.round((R - (neg ? W / 3 : 0)) * 100) / 100;
+        const H = hist(); H[P.id] = { r: sc, t: qs.length, d: fmt.format(new Date()) }; LS.set("vd-cf-hist", H);
+        qs.forEach((q, i) => { if (ans[i] >= 0 && ans[i] !== q.a && q.p === undefined && !hasImg(P.P, q)) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e || "" }); });
+        const wrong = qs.map((q, i) => ({ q, i })).filter(({ q, i }) => ans[i] >= 0 && ans[i] !== q.a);
+        box.innerHTML = `<h3 class="sec">निकाल: ${esc(P.n)}</h3>
+          <div class="mk-big"><div><b>${num.format(sc)} / ${num.format(qs.length)}</b><span>गुण${neg ? " (⅓ निगेटिव्हसह)" : ""}</span></div><div><b>${num.format(R)}</b><span>बरोबर</span></div><div><b>${num.format(W)}</b><span>चूक</span></div><div><b>${num.format(U)}</b><span>सोडवले नाहीत</span></div><div><b>${mmss(Math.min(used, mins * 60))}</b><span>लागलेला वेळ</span></div></div>
+          <p class="sub">चुकलेले प्रश्न (आकृती/उतारा नसलेले) आपोआप ‘माझी उजळणी’मध्ये जोडले आहेत.</p>
+          <p class="mk-row"><button class="btn" type="button" id="cf-again">🔁 पुन्हा द्या</button> <button class="chip" type="button" id="cf-back">← सर्व प्रश्नपत्रिका</button></p>
+          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz rs-q">${wrong.map(({ q, i }) => `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(i + 1)}.</b>${rich(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${optHtml(q, ans[i])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${optHtml(q, q.a)}</b></p>${q.e ? `<p class="exp">${esc(q.e)}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>` : ""}${PB(q)}</div>`).join("")}</div>` : ""}`;
+        $("cf-again").onclick = () => open(P.id); $("cf-back").onclick = list; box.scrollIntoView({ block: "start" });
+      };
+      show(); tick(); timer = setInterval(tick, 1000);
+    }
+    get("data/capfpyq/index.json").then((ix) => { IDX = ix; $("cf-src").textContent = ix.src; list(); })
+      .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
+    ALIAS.cfpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="cf"]'); if (b) b.click(); };
+    if (/\/cfpyq$/.test(location.hash)) ALIAS.cfpyq();
+  })();
+  (function eppyq() {
+    const box = $("ep-box"); if (!box) return; let IDX = null, timer = null; const ny = new Intl.NumberFormat("mr-IN", { useGrouping: false });
+    const L = ["A", "B", "C", "D", "E"]; const F = { y: "", k: "", d: "", s: "" };
+    const mmss = (s) => num.format(Math.floor(s / 3600)) + ":" + num.format(Math.floor(s % 3600 / 60)).padStart(2, "०") + ":" + num.format(s % 60).padStart(2, "०");
+    const hist = () => LS.get("vd-ep-hist", {});
+    let IMG = "epfopyq"; const rich0 = (t) => esc(t).replace(/\n/g, "<br>").replace(/\u27e6i:([\w.]+)\u27e7/g, (m, f) => `<img class="rs-img" src="data/${IMG}/img/${f}" alt="आकृती" loading="lazy">`); const rich = (t) => MQ(t, rich0);
+    const hasImg = (P, q) => /\u27e6i:/.test(q.q + q.o.join("") + (q.p !== undefined ? P[q.p] || "" : ""));
+    const pass = (P, q) => q.p !== undefined && P[q.p] ? `<details class="rs-pass"${/\u27e6i:/.test(P[q.p]) || MQ.parse(P[q.p]) ? " open" : ""}><summary>📖 उतारा / सूचना वाचा</summary><div>${rich(P[q.p])}</div></details>` : "";
+    const optHtml = (q, k) => rich(`${L[k]}. ${q.o[k]}`);
+    function list() {
+      clearInterval(timer);
+      const ys = [...new Set(IDX.papers.map((p) => p.y))], ds = Object.keys(IDX.D).filter((d) => IDX.papers.some((p) => p.s === d));
+      const ks = Object.keys(IDX.K).filter((k) => IDX.papers.some((p) => p.k === k));
+      box.innerHTML = `<div class="filters"><select id="ep-d" aria-label="पद निवडा"><option value="">सर्व पदे (EO/AO, APFC)</option>${ds.map((d) => `<option value="${d}"${F.d === d ? " selected" : ""}>${esc(IDX.D[d])}</option>`).join("")}</select>
+        <select id="ep-y" aria-label="वर्ष निवडा"><option value="">सर्व वर्षे</option>${ys.map((y) => `<option value="${y}"${String(F.y) === String(y) ? " selected" : ""}>${ny.format(y)}</option>`).join("")}</select>
+        <input id="ep-s" type="search" placeholder="शोधा: उदा. APFC 2023" aria-label="प्रश्नपत्रिका शोधा" value="${esc(F.s)}"></div>
+        <p class="sub" id="ep-count" style="margin:0 0 .5rem"></p><div id="ep-list"></div>`;
+      const draw = () => {
+        const H = hist(), s = F.s.trim();
+        const ps = IDX.papers.filter((p) => (!F.d || p.s === F.d) && (!F.k || p.k === F.k) && (!F.y || String(p.y) === String(F.y)) && (!s || (p.n + " " + IDX.D[p.s] + " " + IDX.K[p.k] + " " + p.y).includes(s)));
+        $("ep-count").textContent = `${num.format(ps.length)} प्रश्नपत्रिका · ${num.format(ps.reduce((a, p) => a + p.c, 0))} प्रश्न`;
+        const yrs = [...new Set(ps.map((p) => p.y))];
+        $("ep-list").innerHTML = ps.length ? yrs.map((y) => `<h3 class="sec">${ny.format(y)}</h3><div class="rs-yr">${ps.filter((p) => p.y === y).map((p) => {
+          const h = H[p.id]; return `<button class="item" type="button" data-epp="${p.id}"><strong>${esc(p.n)}</strong><span>${esc(IDX.D[p.s])} · ${esc(IDX.K[p.k])}</span><span>${num.format(p.c)} प्रश्न${p.e ? ` · ${num.format(p.e)} स्पष्टीकरणे` : ""}</span>${h ? `<small>मागील गुण: ${num.format(h.r)} / ${num.format(h.t)} (${esc(h.d)})</small>` : ""}</button>`; }).join("")}</div>`).join("") : `<p class="empty">या निवडीसाठी प्रश्नपत्रिका नाही.</p>`;
+      };
+      const on = (id, k) => { $(id).oninput = (e) => { F[k] = e.target.value; draw(); }; };
+      on("ep-d", "d"); on("ep-y", "y"); on("ep-s", "s"); draw();
+      $("ep-list").onclick = (e) => { const b = e.target.closest("[data-epp]"); if (b) open(b.dataset.epp); };
+    }
+    function open(id) {
+      box.innerHTML = `<p class="sub">लोड होत आहे…</p>`;
+      const meta = IDX.papers.find((x) => x.id === id) || {}; IMG = meta.f || "epfopyq";
+      get(`data/${IMG}/${id}.json`).then((P) => {
+        const mins = P.min || 60;
+        box.innerHTML = `<p><button class="chip" type="button" id="ep-back">← सर्व प्रश्नपत्रिका</button></p>
+          <h3 class="sec">${esc(P.n)}</h3>
+          <p class="sub">${esc(P.d)} · ${esc(IDX.K[P.k] || "")} · ${num.format(P.qs.length)} प्रश्न${P.total > P.qs.length ? ` (मूळ ${num.format(P.total)} पैकी)` : ""}.</p>
+          <div class="mk-row"><button class="btn" type="button" id="ep-prac">📘 सराव करा (उत्तर लगेच)</button> <button class="btn" type="button" id="ep-exam">⏱ परीक्षा द्या (${num.format(mins)} मिनिटे)</button></div>
+          <label class="mk-row" style="font-weight:400"><input type="checkbox" id="ep-neg" checked> चुकीच्या उत्तरासाठी ⅓ गुण वजा करा (UPSC पद्धत)</label>`;
+        $("ep-back").onclick = list;
+        $("ep-prac").onclick = () => practice(P);
+        $("ep-exam").onclick = () => exam(P, mins, $("ep-neg").checked);
+        box.scrollIntoView({ block: "start" });
+      }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="ep-back">← परत</button></p>`; $("ep-back").onclick = list; });
+    }
+    function practice(P) {
+      const qs = P.qs; let done = 0, right = 0; const per = 25; let shown = 0;
+      box.innerHTML = `<p><button class="chip" type="button" id="ep-back">← परत</button> <b>${esc(P.n)}</b>: उत्तर निवडताच बरोबर/चूक दिसेल.</p><div class="quiz rs-q" id="ep-pq"></div><p><button class="chip" type="button" id="ep-more">आणखी प्रश्न दाखवा ↓</button></p><p class="score" id="ep-ps"></p>`;
+      $("ep-back").onclick = () => open(P.id);
+      const more = () => { const part = qs.slice(shown, shown + per); $("ep-pq").insertAdjacentHTML("beforeend", part.map((q, j) => { const i = shown + j; return `<div class="qcard" data-i="${i}">${pass(P.P, q)}<h3><b>${num.format(q.n)}.</b>${rich(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`; }).join("")); shown += part.length; $("ep-more").hidden = shown >= qs.length; };
+      $("ep-more").onclick = more; more();
+      $("ep-pq").onclick = (e) => {
+        const b = e.target.closest(".opt"); if (!b || b.disabled) return;
+        const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
+        card.querySelectorAll(".opt").forEach((x) => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add("right"); });
+        if (k === q.a) right++; else { b.classList.add("wrong"); if (q.p === undefined && !hasImg(P.P, q)) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e || "" }); }
+        card.insertAdjacentHTML("beforeend", `<p class="exp">${k === q.a ? "✔ बरोबर." : `✘ चूक. बरोबर उत्तर: ${optHtml(q, q.a)}.`}${q.e ? " " + esc(q.e) : ""}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>${PB(q)}`);
+        done++; $("ep-ps").textContent = `आतापर्यंत: ${num.format(right)} / ${num.format(done)} बरोबर (${num.format(Math.round(right * 100 / done))}%)`;
+      };
+    }
+    function exam(P, mins, neg) {
+      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const t0 = Date.now();
+      box.innerHTML = `<div id="ep-q" class="rs-q"></div><div class="mk-row"><button class="chip" type="button" id="ep-prev">← मागील</button><button class="chip" type="button" id="ep-mark">नंतर पाहा</button><button class="chip" type="button" id="ep-clr">उत्तर पुसा</button><button class="chip" type="button" id="ep-next">पुढील →</button></div>
+        <div class="mk-pal" id="ep-pal"></div><p class="sub" style="margin:0">हिरवा = उत्तर दिले · केशरी = नंतर पाहा</p>
+        <div class="mk-bar"><span class="mk-time" id="ep-t"></span><span id="ep-cnt" class="sub" style="margin:0"></span><button class="btn" type="button" id="ep-done">उत्तरपत्रिका जमा करा</button></div>`;
+      const pal = () => { $("ep-pal").innerHTML = qs.map((_, i) => `<button type="button" data-qi="${i}" class="${ans[i] >= 0 ? "ans" : ""}${mark[i] ? " mark" : ""}${i === cur ? " cur" : ""}">${num.format(i + 1)}</button>`).join(""); $("ep-cnt").textContent = `${num.format(ans.filter((a) => a >= 0).length)} / ${num.format(qs.length)} सोडवले`; };
+      const show = () => { const q = qs[cur]; $("ep-q").innerHTML = `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(cur + 1)}.</b>${rich(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt${ans[cur] === k ? " sel" : ""}" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`; $("ep-mark").setAttribute("aria-pressed", mark[cur]); pal(); };
+      const go = (i) => { cur = Math.max(0, Math.min(qs.length - 1, i)); show(); };
+      $("ep-q").onclick = (e) => { const b = e.target.closest(".opt"); if (!b) return; ans[cur] = +b.dataset.k; show(); };
+      $("ep-pal").onclick = (e) => { const b = e.target.closest("[data-qi]"); if (b) go(+b.dataset.qi); };
+      $("ep-prev").onclick = () => go(cur - 1); $("ep-next").onclick = () => go(cur + 1);
+      $("ep-mark").onclick = () => { mark[cur] = !mark[cur]; show(); }; $("ep-clr").onclick = () => { ans[cur] = -1; show(); };
+      $("ep-done").onclick = (e) => { if (!armed) { armed = true; const un = ans.filter((a) => a < 0).length; e.currentTarget.textContent = un ? `${num.format(un)} प्रश्न बाकी. खात्री असल्यास पुन्हा दाबा` : "खात्री असल्यास पुन्हा दाबा"; setTimeout(() => { armed = false; const b = $("ep-done"); if (b) b.textContent = "उत्तरपत्रिका जमा करा"; }, 5000); return; } finish(); };
+      const TOT = left; const tick = () => { left = Math.max(0, TOT - Math.floor((Date.now() - t0) / 1000)); const t = $("ep-t"); if (!t) { clearInterval(timer); return; } t.textContent = "⏱ " + mmss(left); t.classList.toggle("low", left <= 600); if (left <= 0) { clearInterval(timer); finish(); } };
+      const finish = () => {
+        clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
+        const R = qs.filter((q, i) => ans[i] === q.a).length, W = qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a).length, U = qs.length - R - W;
+        const sc = Math.round((R - (neg ? W / 3 : 0)) * 100) / 100;
+        const H = hist(); H[P.id] = { r: sc, t: qs.length, d: fmt.format(new Date()) }; LS.set("vd-ep-hist", H);
+        qs.forEach((q, i) => { if (ans[i] >= 0 && ans[i] !== q.a && q.p === undefined && !hasImg(P.P, q)) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e || "" }); });
+        const wrong = qs.map((q, i) => ({ q, i })).filter(({ q, i }) => ans[i] >= 0 && ans[i] !== q.a);
+        box.innerHTML = `<h3 class="sec">निकाल: ${esc(P.n)}</h3>
+          <div class="mk-big"><div><b>${num.format(sc)} / ${num.format(qs.length)}</b><span>गुण${neg ? " (⅓ निगेटिव्हसह)" : ""}</span></div><div><b>${num.format(R)}</b><span>बरोबर</span></div><div><b>${num.format(W)}</b><span>चूक</span></div><div><b>${num.format(U)}</b><span>सोडवले नाहीत</span></div><div><b>${mmss(Math.min(used, mins * 60))}</b><span>लागलेला वेळ</span></div></div>
+          <p class="sub">चुकलेले प्रश्न (आकृती/उतारा नसलेले) आपोआप ‘माझी उजळणी’मध्ये जोडले आहेत.</p>
+          <p class="mk-row"><button class="btn" type="button" id="ep-again">🔁 पुन्हा द्या</button> <button class="chip" type="button" id="ep-back">← सर्व प्रश्नपत्रिका</button></p>
+          ${wrong.length ? `<h3 class="sec">चुकलेले प्रश्न (${num.format(wrong.length)})</h3><div class="quiz rs-q">${wrong.map(({ q, i }) => `<div class="qcard">${pass(P.P, q)}<h3><b>${num.format(i + 1)}.</b>${rich(q.q)}</h3><p style="margin:0">तुमचे उत्तर: <span style="color:var(--warn)">${optHtml(q, ans[i])}</span><br>बरोबर उत्तर: <b style="color:var(--ok)">${optHtml(q, q.a)}</b></p>${q.e ? `<p class="exp">${esc(q.e)}${q.c ? `<br>📰 <b>चालू घडामोडी:</b> ${esc(q.c)}` : ""}</p>` : ""}${PB(q)}</div>`).join("")}</div>` : ""}`;
+        $("ep-again").onclick = () => open(P.id); $("ep-back").onclick = list; box.scrollIntoView({ block: "start" });
+      };
+      show(); tick(); timer = setInterval(tick, 1000);
+    }
+    get("data/epfopyq/index.json").then((ix) => { IDX = ix; $("ep-src").textContent = ix.src; list(); })
+      .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
+    ALIAS.eppyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="ep"]'); if (b) b.click(); };
+    if (/\/eppyq$/.test(location.hash)) ALIAS.eppyq();
   })();
   (function nvpyq() {
     const box = $("nv-box"); if (!box) return; let IDX = null, timer = null;
