@@ -1329,7 +1329,7 @@ html.en .mini-mr,html:not(.en) .mini-en{display:none!important}
 .pb-x li + li { margin-top: 4px; }
 </style>
 <script id="pb-js">
-function PB(q) { if (!q || !q.b || !q.b.length) return ""; const e = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); return `<div class="pb-x"><b>📚 पुस्तकांतील जादा माहिती (NCERT व राज्य मंडळ)</b><ul>${q.b.map((t) => `<li>${e(t)}</li>`).join("")}</ul></div>`; }
+function PB(q) { if (!q || !q.b || !q.b.length) return ""; const e = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); return `<div class="pb-x"><b>📚 जादा माहिती</b><ul>${q.b.map((t) => `<li>${e(t)}</li>`).join("")}</ul></div>`; }
 </script>
 <style id="bi-css">
 .bi-en { display: block; margin-top: .3em; color: var(--muted, #6e5643); }
@@ -3540,7 +3540,7 @@ var GKX = (function () {
         <div class="dstats"><div><b>${esc(x.hq)}</b><span>मुख्यालय</span></div><div><b>${x.talukas ? n2(x.talukas) : "—"}</b><span>तालुके</span></div><div><b>${n2(x.area)} चौ.किमी</b><span>क्षेत्रफळ</span></div><div><b>${n2(Math.round(x.pop2011 / 1e3) / 100)} लाख</b><span>लोकसंख्या (2011)</span></div><div><b>${x.literacy == null ? "—" : n2(x.literacy) + "%"}</b><span>साक्षरता (2011)</span></div><div><b>${n2(x.sexRatio)}</b><span>स्त्रिया / 1000 पुरुष</span></div></div>
         <div class="dfacts"><div><h4>भौगोलिक</h4><p>${esc(x.geo)}</p></div><div><h4>ऐतिहासिक</h4><p>${esc(x.history)}</p></div><div><h4>सांस्कृतिक</h4><p>${esc(x.culture)}</p></div><div><h4>वैशिष्ट्ये व उद्योग</h4><ul>${x.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></div><div><h4>विद्यापीठ</h4><p>${esc(x.university)}</p></div></div>
         <div id="d-ofc"></div>
-        <p class="src">${esc(dd.profileSource)} ${link(dd.profileUrl, "स्रोत")}</p></div>`;
+        </div>`;
       const sec = (title, id, items) => `<h3 class="sec">${title}</h3><div class="list" id="${id}"></div>`;
       $("dist-out").innerHTML = prof + `<h3 class="sec">${esc(x.mr)} जिल्हा: उपविषयवार नोट्स</h3><div id="dl-box"></div>` + sec("अधिकृत संकेतस्थळे", "d-off") + sec("जिल्ह्यातील भरती", "d-jobs") + sec("प्रशिक्षण केंद्रे व सेतू केंद्रे", "d-cen") + sec("मोफत प्रशिक्षण संस्था (संपूर्ण राज्यासाठी)", "d-inst") +
         `<h3 class="sec">राज्यभर लागू असलेल्या सुरू भरती</h3><div class="jobs" id="d-state"></div>`;
@@ -8486,7 +8486,7 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
     function drawAbh() {
       const box = $("ab-box"); if (!box || box.dataset.done) return; box.dataset.done = "1";
       box.innerHTML = `<div class="filters" id="ab-jump">${[["ab-notes", "📚 विषयनिहाय नोट्स"], ["ab-books", "📖 ई-पुस्तके"], ["ab-audio", "🔊 ऑडिओ नोट्स"], ["ab-fc", "🃏 Flashcards"], ["ab-off", "📴 इंटरनेटशिवाय अभ्यास"], ["ab-my", "✍️ माझ्या नोट्स"], ["ab-focus", "⏲️ Focus Timer"]].map(([id, t]) => `<button class="chip" type="button" data-abj="${id}">${t}</button>`).join("")}</div>
-        <h3 class="sec" id="ab-notes">📚 विषयनिहाय नोट्स</h3><p class="sub">बालभारती व अधिकृत स्रोतांवर आधारित संपूर्ण नोट्स, पोर्टलवरच वाचा. विषयावर टॅप करा.</p>
+        <h3 class="sec" id="ab-notes">📚 विषयनिहाय नोट्स</h3><p class="sub">संपूर्ण नोट्स, पोर्टलवरच वाचा. विषयावर टॅप करा.</p>
         <div class="ab-grid">${NOTES.map(([ic, t, d, h, g]) => `<a class="ab-tile" href="#${h}"${g ? ` data-gko="${esc(g)}"` : ""}><span class="ic">${ic}</span><b>${esc(t)}</b><small>${esc(d)}</small></a>`).join("")}</div>
         <h3 class="sec" id="ab-books">📖 ई-पुस्तके (अधिकृत, मोफत)</h3><p class="sub">शासनाच्या अधिकृत संकेतस्थळांवरील मोफत ई-पुस्तके. लिंक नवीन टॅबमध्ये उघडतात.</p>
         <div class="ab-grid">${BOOKS.map(([u, t, d]) => `<a class="ab-tile" href="${u}" target="_blank" rel="noopener"><span class="ic">📘</span><b>${esc(t)} ↗</b><small>${esc(d)}</small></a>`).join("")}</div>
