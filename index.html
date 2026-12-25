@@ -3320,6 +3320,7 @@ html.vg-nologin .lg-only{display:none!important}
       ["भूगोल व पर्यावरण", "🌍", [], [], "notes"],
       ["राज्यघटना व राज्यशास्त्र", "⚖️", ["polity", "polity-gc"], [["ghatna", "📜 भारतीय राज्यघटना"], ["adhikar", "⚖️ माहिती अधिकार व सेवा हक्क"]], "notes"],
       ["अर्थव्यवस्था", "💰", [], [], "notes"],
+      ["भारतीय आर्थिक सर्वेक्षण", "📊", [], [], "notes"],
       ["महाराष्ट्र विशेष", "🚩", ["es-fin", "es-def", "es-mh", "es-pop", "es-eco", "es-agri", "es-ind", "es-infra", "es-soc", "es-dist", "es-hist"], [["mahagk", "🚩 महाराष्ट्र विशेष"], ["jilha", "📍 माझा जिल्हा"]]],
       ["विज्ञान व तंत्रज्ञान", "🔬", ["science", "sci-phy", "sci-chem", "sci-bio", "sci-misc", "computer"], [], "notes"],
       ["मराठी साहित्य व संस्कृती", "📚", ["marathi"]],
@@ -3332,7 +3333,7 @@ html.vg-nologin .lg-only{display:none!important}
     if (GKG) {
       g.categories.filter((c) => c.grp2).forEach((c) => { const x = GKG.find((y) => y[0] === (c.grp || "भूगोल व पर्यावरण")) || GKG[1]; x[2].push(c.id); });
       const known = new Set(GKG.flatMap((x) => x[2])), rest = g.categories.filter((c) => !known.has(c.id)).map((c) => c.id);
-      if (rest.length) GKG[7][2].push(...rest);
+      if (rest.length) GKG.find((x) => x[0] === "प्रकीर्ण व चालू")[2].push(...rest);
       const byId = Object.fromEntries(g.categories.map((c) => [c.id, c]));
       GKG.forEach((x) => { x[2] = x[2].filter((id) => byId[id]); x.n = x[2].reduce((s, id) => s + byId[id].items.length, 0); });
       GKG.forEach((x) => { if (x[4] === "notes") x[2].forEach((id) => HID.add(id)); });
@@ -8306,6 +8307,7 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
       ["🌍", "भूगोल व पर्यावरण", "प्राकृतिक, भारत, महाराष्ट्र, जग, नकाशा", "gk", "भूगोल व पर्यावरण"],
       ["⚖️", "राज्यघटना व राज्यशास्त्र", "संविधान, संसद, न्यायव्यवस्था, पंचायत राज", "gk", "राज्यघटना व राज्यशास्त्र"],
       ["💰", "अर्थव्यवस्था", "सूक्ष्म-स्थूल, बँकिंग, अर्थसंकल्प, योजना", "gk", "अर्थव्यवस्था"],
+      ["📊", "भारतीय आर्थिक सर्वेक्षण", "२०२५-२६ सविस्तर, २००० पासूनचा आढावा, संकल्पना", "gk", "भारतीय आर्थिक सर्वेक्षण"],
       ["🔬", "सामान्य विज्ञान", "भौतिक, रसायन, जीवशास्त्र, तंत्रज्ञान", "gk", "विज्ञान व तंत्रज्ञान"],
       ["👮", "पोलीस प्रशासन", "रचना, पदे, नवे फौजदारी कायदे", "gk", "पोलीस प्रशासन"],
       ["🔤", "मराठी व्याकरण", "२५ प्रकरणे: नियम, उदाहरणे, तक्ते", "gk", "मराठी"],
