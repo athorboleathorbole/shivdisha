@@ -1611,9 +1611,119 @@ html.vg-nologin .lg-only{display:none!important}
     need: NEED, loginOn: LOGIN, draw: draw, menus: menus,
     login: function (on) { logged = !NEED || !!on; if (!on && NEED) shown = shown === "login" ? shown : ""; compute(); draw(); },
     secOk: function (id, chip) { var c = chip && document.querySelector(chip); return hashOk(id) && !isOff(c); },
-    elOk: function (el) { return !inOff(el); },
+    elOk: function (el) { return !inOff(el) && !(window.GKX && !GKX.seen(el)); },
     calOk: function (t) { return job || !res.length || res.some(function (r) { return r.test(t); }); }
   };
+})();
+</script>
+<style id="gkx-css">
+.gx { display: none !important; }
+#gkx { border: 1px solid var(--line); background: var(--card); border-radius: 14px; padding: 10px 12px; margin: 0 0 12px; }
+#gkx b.t { display: block; margin: 0 0 6px; font-size: 1rem; }
+#gkx .filters { margin: 0 0 8px; }
+#gkx p { margin: 0; font-size: .92rem; }
+#gkx-lv:empty { display: none; }
+#gk details.ghot > summary::after { content: " 🔥 जास्त विचारले जाते"; font-size: .8em; font-weight: 700; color: #b45309; }
+html[data-theme="dark"] #gk details.ghot > summary::after, html.dark #gk details.ghot > summary::after { color: #fbbf24; }
+</style>
+<script id="gkx-js">
+/* परीक्षेनुसार सामान्य ज्ञान (Ajit, 2026-12-26): सोप्या परीक्षेला फक्त सोपे, मध्यम परीक्षेला सोपे + मध्यम, अवघड परीक्षेला सर्व.
+   परीक्षेची पातळी बदलायची असेल तर खालील lv बदला (1 सोपी, 2 मध्यम, 3 अवघड). नोट्समधील खुणा notes/gk-pariksha/apply.py घालते.
+   part = vg.js मधील विभाग; go = ध्येय; x = 'c' SSC/रेल्वे/CDS, 'u' UPSC (फक्त महाराष्ट्राचे भाग लपतात); hot = कोणाच्या प्रश्नपत्रिकांवरून "जास्त विचारले जाते". */
+var GKX = (function () {
+  var EX = [
+    { id: "raj", n: "राज्यसेवा", lv: 3, part: ["mpsc"], go: ["rajyaseva"], hot: "raj" },
+    { id: "gb", n: "MPSC गट-ब", lv: 3, part: ["mpsc"], go: ["combined"], hot: "gb" },
+    { id: "gc", n: "MPSC गट-क व तलाठी", lv: 2, part: ["mpsc", "talathi"], go: ["talathi"], hot: "gc" },
+    { id: "pol", n: "पोलीस भरती", lv: 1, part: ["police"], go: ["police"], hot: "pol" },
+    { id: "zp", n: "जिल्हा परिषद व नगरपरिषद", lv: 1, part: ["talathi"], go: ["zp", "nagar"], hot: "pol" },
+    { id: "upsc", n: "UPSC नागरी सेवा", lv: 3, part: ["upsc"], go: ["upsc"], x: "u", hot: "upsc" },
+    { id: "cds", n: "CDS, NDA, CAPF, EPFO", lv: 2, part: ["upsc", "sena"], go: ["nda"], x: "c", hot: "cds" },
+    { id: "agni", n: "अग्निवीर", lv: 1, part: ["sena"], go: ["agniveer"], x: "c", hot: "ssc" },
+    { id: "ssc", n: "SSC", lv: 1, part: ["ssc"], go: ["ssc", "sscgd", "chsl", "mts"], x: "c", hot: "ssc" },
+    { id: "rail", n: "रेल्वे", lv: 1, part: ["rail"], go: ["rrb"], x: "c", hot: "ssc" },
+    { id: "bank", n: "बँकिंग", lv: 2, part: ["bank"], go: ["bank"], x: "c", only: /अर्थव्यवस्था|आर्थिक सर्वेक्षण|प्रकीर्ण|इंग्रजी|अंकगणित|बुद्धिमत्ता/ },
+    { id: "tet", n: "TET व TAIT", lv: 1, part: ["teach"], go: ["tet", "tait"], hot: "pol" },
+    { id: "ctet", n: "CTET", lv: 2, part: ["teach"], go: ["ctet"], x: "c", hot: "ssc" },
+    { id: "arogya", n: "आरोग्य विभाग", lv: 1, part: ["health"], go: ["arogya"], hot: "pol" },
+    { id: "van", n: "वनरक्षक", lv: 1, part: ["forest"], go: ["van"], hot: "pol" }
+  ], ALL = { id: "all", n: "सर्व परीक्षा", lv: 3 };
+  var LN = ["", "सोपे", "मध्यम", "अवघड"], C2 = { "es-mh": 1, "es-pop": 1 };   // महाराष्ट्र आर्थिक पाहणीचे इतर वन-लायनर मध्यम
+  var ls = window.localStorage, get = function (k) { try { return JSON.parse(ls.getItem(k)); } catch (e) { return null; } };
+  var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); }, num = new Intl.NumberFormat("mr-IN");
+  var lv = 0, K = {};
+  function list() {
+    var p = get("vd-parts"); p = Array.isArray(p) ? p : [];
+    var L = EX.filter(function (e) { return e.part.some(function (x) { return p.indexOf(x) >= 0; }); });
+    return L.length ? L : [ALL].concat(EX);
+  }
+  function cur() {
+    var L = list(), s = ls.getItem("vd-gkex"), g = get("vd-goal");
+    return L.filter(function (e) { return e.id === s; })[0] || L.filter(function (e) { return (e.go || []).indexOf(g) >= 0; })[0] || L[0];
+  }
+  var okL = function (l) { l = +l || 1; return lv ? l === lv : l <= cur().lv; };
+  var okX = function (x) { return !(x && cur().x && x.indexOf(cur().x) >= 0); };
+  function group(n) {   // कोणते मुख्य गट
+    var e = cur(); if (e.id === "all") return true; if (e.only) return e.only.test(n);
+    if (/पोलीस प्रशासन/.test(n)) return e.id === "pol";
+    if (/आर्थिक सर्वेक्षण/.test(n)) return e.lv > 1 && e.x !== "c" && e.id !== "ctet";
+    if (/महाराष्ट्र विशेष|मराठी/.test(n)) return !e.x;
+    return true;
+  }
+  var cat = function (id) { return id.indexOf("es-") === 0 ? okL(C2[id] || 2) && group("महाराष्ट्र विशेष") : id === "marathi" ? okL(1) && group("मराठी") : okL(1); };
+  var hide = function (el, h) { el.classList.toggle("gx", h); };
+  function notes() {
+    var e = cur();
+    $$("#gk .nn-notes").forEach(function (root) {
+      $$(".gs", root).forEach(function (s) { hide(s, !okL(s.dataset.l) || !okX(s.dataset.x)); });
+      $$(".pyq-box", root).forEach(function (b) {
+        var n = 0; $$("li[data-l]", b).forEach(function (l) { var h = !okL(l.dataset.l); hide(l, h); if (!h) n++; });
+        if (!b.querySelector("li[data-l]")) return;
+        hide(b, !n); var s = b.querySelector("summary"); s.textContent = s.textContent.replace(/\([^)]*\)\s*$/, "(" + num.format(n) + ")");
+      });
+      var tot = 0;
+      $$("details[data-gt]", root).forEach(function (t) {
+        // ज्या उपभागात मजकूर लपला पण त्याखालील ⭐ मुद्दे चालतात असे होत नाही: मुद्दे उपभागासोबतच राहतात
+        var g = $$(".gs", t), h = !okX(t.dataset.x) || (g.length && g.every(function (x) { return x.classList.contains("gx") || !x.textContent.trim(); }));
+        hide(t, !!h); if (!h) tot++;
+        t.classList.toggle("ghot", !!e.hot && (t.dataset.hot || "").split(" ").indexOf(e.hot) >= 0);
+      });
+      $$("details", root).forEach(function (p) {
+        var t = $$("details[data-gt]", p); if (!t.length) return;
+        var n = t.filter(function (x) { return !x.classList.contains("gx"); }).length; hide(p, !n); count(p.querySelector("summary"), n);
+      });
+      var h3 = root.previousElementSibling; if (h3 && h3.tagName === "H3" && root.querySelector("[data-gt]")) count(h3, tot);
+      if (K.num) { $$(".nn", root).forEach(function (x) { x.remove(); }); delete root.dataset.nnd; K.num(root); }
+    });
+  }
+  function count(el, n) {   // "(१० टॉपिक)" / "४१ टॉपिक)" मधील संख्या
+    if (!el) return; var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), t;
+    while ((t = w.nextNode())) if (/[०-९]+(?= (टॉपिक|प्रकरणे))/.test(t.nodeValue)) { t.nodeValue = t.nodeValue.replace(/[०-९]+(?= (टॉपिक|प्रकरणे))/, num.format(n)); return; }
+  }
+  function bar() {
+    var b = document.getElementById("gkx"), g = document.getElementById("gk-grp"); if (!g) return;
+    if (!b) {
+      b = document.createElement("div"); b.id = "gkx"; g.before(b);
+      b.addEventListener("click", function (ev) {
+        var x = ev.target.closest("[data-gkex],[data-gklv]"); if (!x) return;
+        if (x.dataset.gkex) { ls.setItem("vd-gkex", x.dataset.gkex); lv = 0; } else lv = +x.dataset.gklv;
+        apply();
+      });
+    }
+    var e = cur(), L = list(), chip = function (a, v, t, on) { return '<button type="button" class="chip" data-' + a + '="' + v + '" aria-pressed="' + on + '">' + t + "</button>"; };
+    b.innerHTML = (L.length > 1 ? '<b class="t">कोणत्या परीक्षेसाठी?</b><div class="filters">' + L.map(function (x) { return chip("gkex", x.id, x.n, x === e); }).join("") + "</div>" : "") +
+      '<div class="filters" id="gkx-lv">' + (e.lv > 1 ? [0, 1, 2, 3].slice(0, e.lv + 1).map(function (i) { return chip("gklv", i, i ? LN[i] : e.lv === 2 ? "सोपे + मध्यम" : "सर्व पातळ्या", i === lv); }).join("") : "") + "</div>" +
+      "<p><b>" + e.n + ":</b> " + (lv ? "फक्त " + LN[lv] + " मुद्दे" : ["", "फक्त सोपे मुद्दे", "सोपे व मध्यम मुद्दे", "सोपे, मध्यम व अवघड असे सर्व मुद्दे"][e.lv]) + " दिसत आहेत.</p>";
+  }
+  function apply() {
+    if (lv > cur().lv) lv = 0;
+    bar(); notes();
+    $$("#gk-grp [data-gkg]").forEach(function (b) { if (b.dataset.gkg !== "") hide(b, !group(b.textContent)); });
+    if (K.labels) K.labels();   // शून्य मुद्दे असलेले वन-लायनर गट लपतात
+    var p = document.querySelector('#gk-grp [aria-pressed="true"]');
+    if (p) (p.classList.contains("gx") ? document.querySelector("#gk-grp [data-gkg]:not(.gx)") || p : p).click();
+  }
+  return { cat: cat, group: group, apply: apply, notes: notes, set: function (o) { for (var k in o) K[k] = o[k]; }, seen: function (el) { return !el || !el.closest || !el.closest(".gx"); }, cur: cur };
 })();
 </script>
 </head>
@@ -2634,7 +2744,7 @@ html.vg-nologin .lg-only{display:none!important}
   }
   function nnHeads(top, pre) {
     const st = [], c = [];
-    [...top.querySelectorAll("h3,h4,h5,h6")].filter((h) => h.closest("details") === top).forEach((h) => {
+    [...top.querySelectorAll("h3,h4,h5,h6")].filter((h) => h.closest("details") === top && GKX.seen(h)).forEach((h) => {
       const r = +h.tagName[1]; while (st.length && st[st.length - 1] >= r) st.pop(); st.push(r);
       c.length = st.length; c[st.length - 1] = (c[st.length - 1] || 0) + 1;
       nnSet(h, pre + "." + c.map((x) => DV(x || 1)).join("."));
@@ -2644,12 +2754,12 @@ html.vg-nologin .lg-only{display:none!important}
     if (!root || root.dataset.nnd) return; root.dataset.nnd = "1";
     const up = (e) => { const d = e.parentElement && e.parentElement.closest("details"); return d && root.contains(d) ? d : null; };
     let p = 0, g = 0, k = 0, c = 0;
-    [...root.querySelectorAll("details, h3")].filter((e) => !up(e)).forEach((e) => {
+    [...root.querySelectorAll("details, h3")].filter((e) => !up(e) && GKX.seen(e)).forEach((e) => {
       if (e.tagName === "H3") { g++; k = 0; nnSet(e, DV(g) + "."); return; }
       const sm = e.querySelector(":scope > summary"); if (!sm) return;
       if (/^\s*(भाग|विभाग)\s*[0-9०-९]+/.test(sm.textContent)) {
         p++; let t = 0;
-        [...e.querySelectorAll("details")].filter((d) => up(d) === e).forEach((d) => { const pre = DV(p) + "." + DV(++t); nnSet(d.querySelector(":scope > summary"), pre); nnHeads(d, pre); });
+        [...e.querySelectorAll("details")].filter((d) => up(d) === e && GKX.seen(d)).forEach((d) => { const pre = DV(p) + "." + DV(++t); nnSet(d.querySelector(":scope > summary"), pre); nnHeads(d, pre); });
         nnHeads(e, DV(p));
       } else if (g) { const pre = DV(g) + "." + DV(++k); nnSet(sm, pre); nnHeads(e, pre); }
       else { const pre = DV(++c); nnSet(sm, pre + "."); nnHeads(e, pre); }
@@ -2682,7 +2792,20 @@ html.vg-nologin .lg-only{display:none!important}
   /* ---------- merged tabs (guest section shown as a chip inside host) ---------- */
   const MERGE = [
     { h: "prashnapatrika", g: "pyqan", gl: "PYQ विश्लेषण", bar: "pp-tabs", attr: "ppt", hide: 1 },
-    { h: "abhyas", g: "yojana", hl: "अभ्यास मार्गदर्शन व लेक्चर्स", gl: "माझा अभ्यास आराखडा" }
+    { h: "abhyas", g: "yojana", hl: "अभ्यास मार्गदर्शन व लेक्चर्स", gl: "माझा अभ्यास आराखडा" },
+    /*navin*/
+    { id: "tet", t: "MAHA TET", ex: "tet", re: /\bTET\b|शिक्षक पात्रता/ },
+    { id: "tait", t: "TAIT", ex: "tait", re: /TAIT|शिक्षक अभियोग्यता|शिक्षक भरती/ },
+    { id: "ctet", t: "CTET", ex: "ctet", re: /CTET/ },
+    { id: "arogya", t: "आरोग्य विभाग भरती", ex: "arogya", re: /आरोग्य (सेवक|सेविका|विभाग)|परिचारिका|औषध निर्माता/ },
+    { id: "zp", t: "जिल्हा परिषद भरती", ex: "zp", re: /जिल्हा परिषद|ग्रामपंचायत अधिकारी/ },
+    { id: "nagar", t: "नगरपरिषद भरती", ex: "nagar", re: /नगर ?परिषद|नगर ?पंचायत/ },
+    { id: "sscgd", t: "SSC GD Constable", ex: "sscgd", re: /SSC GD|GD (कॉन्स्टेबल|Constable)/ },
+    { id: "chsl", t: "SSC CHSL", ex: "chsl", re: /CHSL/ },
+    { id: "mts", t: "SSC MTS", ex: "mts", re: /\bMTS\b|मल्टी टास्किंग/ },
+    { id: "nda", t: "NDA", ex: "nda", re: /\bNDA\b|राष्ट्रीय संरक्षण प्रबोधिनी/ },
+    { id: "van", t: "वनरक्षक भरती", ex: "van", re: /वनरक्षक|वन विभाग/ }
+    /*/navin*/
   ];
   const ALIAS = {};
   MERGE.forEach((m) => {
@@ -3091,7 +3214,7 @@ html.vg-nologin .lg-only{display:none!important}
         return h + `<div class="list" id="${id}"></div>`;
       }
       const yt = el.querySelector(".yt"), gl = sec === "gk" && $("gk-count"); gl ? gl.before(box) : yt ? el.insertBefore(box, yt) : el.appendChild(box);
-      box.querySelectorAll(".nn-notes").forEach(numNotes); box.querySelectorAll(".kwbox").forEach(kwNodes);
+      if (sec === "gk") { GKX.set({ num: numNotes }); GKX.notes(); } else box.querySelectorAll(".nn-notes").forEach(numNotes); box.querySelectorAll(".kwbox").forEach(kwNodes);
       let k = 0; blocks.forEach((b) => { if (b.type === "links") { renderList(box.querySelectorAll(".list")[k++].id, b.items); } });
     });
   }
@@ -3337,7 +3460,7 @@ html.vg-nologin .lg-only{display:none!important}
       const byId = Object.fromEntries(g.categories.map((c) => [c.id, c]));
       GKG.forEach((x) => { x[2] = x[2].filter((id) => byId[id]); x.n = x[2].reduce((s, id) => s + byId[id].items.length, 0); });
       GKG.forEach((x) => { if (x[4] === "notes") x[2].forEach((id) => HID.add(id)); });
-      $(p + "-tabs").outerHTML = `<div class="filters gk-grp" id="${p}-grp"><button class="chip" data-gkg="" aria-pressed="true">सर्व (${num.format(all.filter((x) => !HID.has(x.c)).length)})</button>${GKG.map((x, i) => `<button class="chip" data-gkg="${i}" aria-pressed="false">${x[1]} ${esc(x[0])}${x[4] ? "" : ` (${num.format(x.n)})`}</button>`).join("")}</div><div class="filters gk-sub" id="${p}-tabs" hidden></div><div class="filters gk-sub gk-sub2" id="${p}-tabs2" hidden></div>`;
+      $(p + "-tabs").outerHTML = `<div class="filters gk-grp" id="${p}-grp"><button class="chip" data-gkg="" aria-pressed="true">सर्व (${num.format(all.filter((x) => !HID.has(x.c) && GKX.cat(x.c)).length)})</button>${GKG.map((x, i) => `<button class="chip" data-gkg="${i}" aria-pressed="false">${x[1]} ${esc(x[0])}${x[4] ? "" : ` (${num.format(x.n)})`}</button>`).join("")}</div><div class="filters gk-sub" id="${p}-tabs" hidden></div><div class="filters gk-sub gk-sub2" id="${p}-tabs2" hidden></div>`;
       chipTabs(p + "-grp", "gkg", (gi) => {
         gCur = gi === "" ? "" : GKG[+gi][0];
         const box = $(p + "-tabs"), xb = GKG[+gi] && gi !== "" ? GKG[+gi][4] : null;
@@ -3346,7 +3469,7 @@ html.vg-nologin .lg-only{display:none!important}
         ["gk-q", "gk-count", "gk-list"].forEach((id) => { const e = $(id); if (e) (id === "gk-q" ? e.parentElement : e).style.display = xb ? "none" : ""; });
         if (xb) { grpSet = new Set(); cat = ""; box.innerHTML = (GKG[+gi][3] || []).map(([h, t]) => `<a class="chip gk-link" href="#${h}">${t} →</a>`).join(""); box.hidden = !box.innerHTML; xg(); return; }
         if (gi === "") { grpSet = null; cat = ""; box.hidden = true; box.innerHTML = ""; draw(); return; }
-        const x = GKG[+gi]; grpSet = new Set(x[2]); cat = "";
+        const x = GKG[+gi].slice(); x[2] = x[2].filter(GKX.cat); x.n = x[2].reduce((s, id) => s + byId[id].items.length, 0); grpSet = new Set(x[2]); cat = "";
         box.innerHTML = `<button class="chip" data-${p}c="" aria-pressed="true">सर्व ${esc(x[0])} (${num.format(x.n)})</button>` +
           x[2].filter((id) => !byId[id].grp2).map((id) => `<button class="chip" data-${p}c="${id}" aria-pressed="false">${esc(byId[id].name)} (${num.format(byId[id].items.length)})</button>`).join("") +
           [...new Set(x[2].filter((id) => byId[id].grp2).map((id) => byId[id].grp2))].map((t) => `<button class="chip gk-t" data-${p}c="t:${esc(t)}" aria-pressed="false">📂 ${esc(t)} (${num.format(x[2].filter((id) => byId[id].grp2 === t).reduce((s, id) => s + byId[id].items.length, 0))})</button>`).join("") +
@@ -3358,7 +3481,7 @@ html.vg-nologin .lg-only{display:none!important}
     const draw = () => {
       xg();
       const t = $(p + "-q").value.trim().toLowerCase(), tm = BIL.make(t);
-      const list = all.filter((x) => !HID.has(x.c) && (cat ? x.c === cat : tSet ? tSet.has(x.c) : !grpSet || grpSet.has(x.c)) && (!t || tm(x.q + " " + x.a + " " + x.cn)));
+      const list = all.filter((x) => !HID.has(x.c) && (p !== "gk" || GKX.cat(x.c)) && (cat ? x.c === cat : tSet ? tSet.has(x.c) : !grpSet || grpSet.has(x.c)) && (!t || tm(x.q + " " + x.a + " " + x.cn)));
       $(p + "-count").textContent = `${num.format(list.length)} वन-लायनर दिसत आहेत.` + (t ? BIL.note(BIL.parse(t).used) : "");
       const li = (x) => `<li><b>${num.format(x.n)}.</b><span>${kw(x.q)}${x.a ? ` – <span class="a">${esc(x.a)}</span>` : ""}${cat || p === "dn" ? "" : `<span class="c">${esc(x.cn)}</span>`}${x.dd ? `<details class="cad"><summary>सविस्तर माहिती</summary><ul>${x.dd.map((y) => `<li>${esc(y)}</li>`).join("")}</ul></details>` : ""}</span>${star(x.id)}</li>`;
       if (p === "dn" && list.length) {
@@ -3380,6 +3503,7 @@ html.vg-nologin .lg-only{display:none!important}
     $(p + "-hide").onclick = (e) => { const on = e.currentTarget.getAttribute("aria-pressed") !== "true"; e.currentTarget.setAttribute("aria-pressed", on); $(p + "-list").classList.toggle("hide", on); };
     $(p + "-list").onclick = (e) => { const a = e.target.closest(".a"); if (a) a.classList.toggle("show"); };
     draw();
+    if (GKG) { const bn = (b, n) => { if (!n) b.classList.add("gx"); else if (b.dataset.gkg === "") b.classList.remove("gx"); b.textContent = b.textContent.replace(/\([^)]*\)\s*$/, `(${num.format(n)})`); }; GKX.set({ labels: () => document.querySelectorAll("#gk-grp [data-gkg]").forEach((b) => { const i = b.dataset.gkg; if (i === "") bn(b, all.filter((x) => !HID.has(x.c) && GKX.cat(x.c)).length); else if (!GKG[+i][4]) bn(b, all.filter((x) => GKG[+i][2].includes(x.c) && GKX.cat(x.c)).length); }) }); GKX.apply(); }
   }
 
   /* ---------- district ---------- */
