@@ -573,6 +573,8 @@
   });
 
   /* ---------- syllabus + papers ---------- */
+  // Ajit (2026-12-26): ज्या परीक्षेची एकही प्रश्नपत्रिका पोर्टलवर नाही तिथे तसे लिहायचे; पेपर जोडल्यावर इथून id काढा
+  const NOPP = { nagar: "🏙️ नगरपरिषद व नगरपंचायत" }, NOPPT = '<p class="empty">प्रश्नपत्रिका नाही.</p>';
   const PKIND = { official: "अधिकृत", private: "खाजगी", search: "शोध" };
   function renderExams(ex) {
     $("exam-note").textContent = ex.note;
@@ -580,14 +582,14 @@
     const mk = (tabs, list, key, arr) => {
     $(tabs).innerHTML = `<button class="chip" data-${key}="all" aria-pressed="true">सर्व</button>` + arr.map((e) => `<button class="chip" data-${key}="${e.id}" aria-pressed="false">${esc(e.name.split(" (")[0])}</button>`).join("");
     const show = (id) => {
-      $(list).innerHTML = arr.filter((e) => id === "all" || e.id === id).map((e) => `<article class="exam" data-ex="${e.id}"><h3>${esc(e.name)}</h3><p class="by">${esc(e.body)} · पात्रता: ${esc(e.level)} · ${link(e.official, "अधिकृत संकेतस्थळ")} · <a href="#prashnapatrika" data-pp="${e.id}">मागील प्रश्नपत्रिका</a></p>
+      $(list).innerHTML = arr.filter((e) => id === "all" || e.id === id).map((e) => `<article class="exam" data-ex="${e.id}"><h3>${esc(e.name)}</h3><p class="by">${esc(e.body)} · पात्रता: ${esc(e.level)} · ${link(e.official, "अधिकृत संकेतस्थळ")} · ${NOPP[e.id] ? "प्रश्नपत्रिका नाही" : `<a href="#prashnapatrika" data-pp="${e.id}">मागील प्रश्नपत्रिका</a>`}</p>
         <div class="tablebox"><table class="dtable"><thead><tr><th>टप्पा / विषय</th><th>प्रश्न</th><th>गुण</th><th>वेळ</th></tr></thead><tbody>${e.pattern.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
         <h4 style="margin:6px 0 4px">अभ्यासक्रम</h4><ul class="bullets">${e.topics.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><p class="note">${esc(e.notes)}</p></article>`).join("");
     };
     show("all"); chipTabs(tabs, key, show); };
     mk("exam-tabs", "exam-list", "exam", ex.exams.filter((e) => !ENT.includes(e.id)));
     if ($("ent-exam-list")) mk("ent-exam-tabs", "ent-exam-list", "entx", ex.exams.filter((e) => ENT.includes(e.id)));
-    $("paper-list").innerHTML = ex.exams.map((e) => `<div class="ppr" id="pp-${e.id}"><h3>${esc(e.name)}</h3>${e.papers.length ? "" : `<p class="sub">मागील प्रश्नांसाठी वरचा ‘पोलीस प्रशासन’ टॅब आणि <a href="#policebharti">पोलीस भरती → जिल्हानिहाय सराव परीक्षा</a> पाहा.</p>`}<div class="list">${e.papers.map((p) => `<a class="item" href="${esc(p.url)}" target="_blank" rel="noopener"><em class="k-${p.kind}">${PKIND[p.kind]}${p.years ? " · " + esc(p.years) : ""}</em><strong>${esc(p.name)}</strong><span>${esc(p.what)}</span></a>`).join("")}</div></div>`).join("");
+    $("paper-list").innerHTML = ex.exams.map((e) => `<div class="ppr" id="pp-${e.id}"><h3>${esc(e.name)}</h3>${NOPP[e.id] ? NOPPT : ""}${e.papers.length || NOPP[e.id] ? "" : `<p class="sub">मागील प्रश्नांसाठी वरचा ‘पोलीस प्रशासन’ टॅब आणि <a href="#policebharti">पोलीस भरती → जिल्हानिहाय सराव परीक्षा</a> पाहा.</p>`}<div class="list">${e.papers.map((p) => `<a class="item" href="${esc(p.url)}" target="_blank" rel="noopener"><em class="k-${p.kind}">${PKIND[p.kind]}${p.years ? " · " + esc(p.years) : ""}</em><strong>${esc(p.name)}</strong><span>${esc(p.what)}</span></a>`).join("")}</div></div>`).join("");
     document.addEventListener("click", (ev) => { const a = ev.target.closest("[data-pp]"); if (!a) return; setTimeout(() => { const t = $("pp-" + a.dataset.pp); if (t) t.scrollIntoView({ block: "start" }); }, 50); });
   }
 
@@ -3033,8 +3035,8 @@
         const ps = IDX.papers.filter((p) => (!F.d || p.s === F.d) && (!F.k || p.k === F.k) && (!F.y || String(p.y) === String(F.y)) && (!s || (p.n + " " + IDX.D[p.s] + " " + IDX.K[p.k] + " " + p.y).includes(s)));
         $("mx-count").textContent = `${num.format(ps.length)} प्रश्नपत्रिका · ${num.format(ps.reduce((a, p) => a + p.c, 0))} प्रश्न`;
         const yrs = [...new Set(ps.map((p) => p.y))];
-        $("mx-list").innerHTML = ps.length ? yrs.map((y) => `<h3 class="sec">${ny.format(y)}</h3><div class="rs-yr">${ps.filter((p) => p.y === y).map((p) => {
-          const h = H[p.id]; return `<button class="item" type="button" data-mxp="${p.id}"><strong>${esc(p.n)}</strong><span>${esc(IDX.D[p.s])} · ${esc(IDX.K[p.k])}</span><span>${num.format(p.c)} प्रश्न${p.e ? ` · ${num.format(p.e)} स्पष्टीकरणे` : ""}</span>${h ? `<small>मागील गुण: ${num.format(h.r)} / ${num.format(h.t)} (${esc(h.d)})</small>` : ""}</button>`; }).join("")}</div>`).join("") : `<p class="empty">या निवडीसाठी प्रश्नपत्रिका नाही.</p>`;
+        $("mx-list").innerHTML = (ps.length ? yrs.map((y) => `<h3 class="sec">${ny.format(y)}</h3><div class="rs-yr">${ps.filter((p) => p.y === y).map((p) => {
+          const h = H[p.id]; return `<button class="item" type="button" data-mxp="${p.id}"><strong>${esc(p.n)}</strong><span>${esc(IDX.D[p.s])} · ${esc(IDX.K[p.k])}</span><span>${num.format(p.c)} प्रश्न${p.e ? ` · ${num.format(p.e)} स्पष्टीकरणे` : ""}</span>${h ? `<small>मागील गुण: ${num.format(h.r)} / ${num.format(h.t)} (${esc(h.d)})</small>` : ""}</button>`; }).join("")}</div>`).join("") : `<p class="empty">या निवडीसाठी प्रश्नपत्रिका नाही.</p>`) + (!ks.includes("van") && !F.d && !F.k && !F.y && !s ? `<h3 class="sec">महाराष्ट्र वनसेवा</h3>${NOPPT}` : "");
       };
       const on = (id, k) => { $(id).oninput = (e) => { F[k] = e.target.value; draw(); }; };
       on("mx-d", "d"); on("mx-k", "k"); on("mx-y", "y"); on("mx-s", "s"); draw();
@@ -3129,8 +3131,8 @@
         const ps = IDX.papers.filter((p) => (!F.d || p.s === F.d) && (!F.k || p.k === F.k) && (!F.y || String(p.y) === String(F.y)) && (!s || (p.n + " " + IDX.D[p.s] + " " + IDX.K[p.k] + " " + p.y).includes(s)));
         $("up-count").textContent = `${num.format(ps.length)} प्रश्नपत्रिका · ${num.format(ps.reduce((a, p) => a + p.c, 0))} प्रश्न`;
         const yrs = [...new Set(ps.map((p) => p.y))];
-        $("up-list").innerHTML = ps.length ? yrs.map((y) => `<h3 class="sec">${ny.format(y)}</h3><div class="rs-yr">${ps.filter((p) => p.y === y).map((p) => {
-          const h = H[p.id]; return `<button class="item" type="button" data-upp="${p.id}"><strong>${esc(p.n)}</strong><span>${esc(IDX.D[p.s])} · ${esc(IDX.K[p.k])}</span><span>${num.format(p.c)} प्रश्न${p.e ? ` · ${num.format(p.e)} स्पष्टीकरणे` : ""}</span>${h ? `<small>मागील गुण: ${num.format(h.r)} / ${num.format(h.t)} (${esc(h.d)})</small>` : ""}</button>`; }).join("")}</div>`).join("") : `<p class="empty">या निवडीसाठी प्रश्नपत्रिका नाही.</p>`;
+        $("up-list").innerHTML = (ps.length ? yrs.map((y) => `<h3 class="sec">${ny.format(y)}</h3><div class="rs-yr">${ps.filter((p) => p.y === y).map((p) => {
+          const h = H[p.id]; return `<button class="item" type="button" data-upp="${p.id}"><strong>${esc(p.n)}</strong><span>${esc(IDX.D[p.s])} · ${esc(IDX.K[p.k])}</span><span>${num.format(p.c)} प्रश्न${p.e ? ` · ${num.format(p.e)} स्पष्टीकरणे` : ""}</span>${h ? `<small>मागील गुण: ${num.format(h.r)} / ${num.format(h.t)} (${esc(h.d)})</small>` : ""}</button>`; }).join("")}</div>`).join("") : `<p class="empty">या निवडीसाठी प्रश्नपत्रिका नाही.</p>`) + (!ks.some((k) => !["gs1", "csat"].includes(k)) && !F.d && !F.k && !F.y && !s ? `<h3 class="sec">UPSC ऑप्शनल विषय</h3>${NOPPT}` : "");
       };
       const on = (id, k) => { $(id).oninput = (e) => { F[k] = e.target.value; draw(); }; };
       on("up-d", "d"); on("up-k", "k"); on("up-y", "y"); on("up-s", "s"); draw();
@@ -3500,7 +3502,7 @@
       clearInterval(timer);
       const H = hist();
       box.innerHTML = Object.keys(IDX.K).map((k) => `<h3 class="sec" data-ex="${k}">${esc(IDX.K[k])}</h3><div class="rs-yr" data-ex="${k}">${IDX.papers.filter((p) => p.k === k).map((p) => {
-        const h = H[p.id]; return `<button class="item" type="button" data-ex="${k}" data-nvp="${p.id}"><strong>${esc(p.n)}</strong><span>${num.format(p.c)} प्रश्न · ${num.format(p.min)} मिनिटे</span>${h ? `<small>मागील गुण: ${num.format(h.r)} / ${num.format(h.t)} (${esc(h.d)})</small>` : ""}</button>`; }).join("")}</div>`).join("");
+        const h = H[p.id]; return `<button class="item" type="button" data-ex="${k}" data-nvp="${p.id}"><strong>${esc(p.n)}</strong><span>${num.format(p.c)} प्रश्न · ${num.format(p.min)} मिनिटे</span>${h ? `<small>मागील गुण: ${num.format(h.r)} / ${num.format(h.t)} (${esc(h.d)})</small>` : ""}</button>`; }).join("")}</div>`).join("") + Object.keys(NOPP).filter((k) => !IDX.K[k]).map((k) => `<h3 class="sec" data-ex="${k}">${NOPP[k]}</h3><div data-ex="${k}">${NOPPT}</div>`).join("");
       box.onclick = (e) => { const b = e.target.closest("[data-nvp]"); if (b) open(b.dataset.nvp); };
     }
     function open(id) {
