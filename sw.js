@@ -8,7 +8,10 @@ const DATA = "shivdisha-data";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "data/portal.json", "data/districts.json", "data/exams.json", "data/dainik_recent.json", "data/uttar.json", "data/smart_bharti.json"];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(async (c) => {
+    await c.addAll(SHELL);
+    const r = await c.match("./"); if (r) await c.addAll([...new Set((await r.text()).match(/app\/[0-9a-f]{12}\.js/g) || [])]);
+  }).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== OFFLINE && k !== DATA).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
@@ -22,6 +25,10 @@ self.addEventListener("fetch", (e) => {
   const isFont = /fonts\.(googleapis|gstatic)\.com$/.test(url.host);
   if (!sameOrigin && !isFont) return;
   if (sameOrigin && url.pathname.startsWith("/api/")) return;
+  if (isData && url.pathname.startsWith("/data/ex/") && /\/[0-9a-f]{12}\.json$/.test(url.pathname)) {
+    e.respondWith(caches.match(url.origin + url.pathname).then((m) => m || fetch(req).then((r) => { if (r.ok) { const copy = r.clone(); caches.open(DATA).then((c) => c.put(url.origin + url.pathname, copy)); } return r; })));
+    return;
+  }
   if (isData || req.mode === "navigate") {
     const key = isData ? url.origin + url.pathname : req;
     e.respondWith(fetch(isData ? new Request(req, { cache: "no-cache" }) : req).then((r) => { if (r.ok) { const copy = r.clone(); caches.open(isData ? DATA : CACHE).then((c) => c.put(key, copy)); } return r; })
