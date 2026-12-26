@@ -1722,6 +1722,43 @@ var GKX = (function () {
   return { cat: cat, group: group, apply: apply, notes: notes, set: function (o) { for (var k in o) K[k] = o[k]; }, seen: function (el) { return !el || !el.closest || !el.closest(".gx"); }, cur: cur };
 })();
 </script>
+<style id="aaj-css">
+/* होमपेज "आज काय करायचे" (Ajit, 2026-12-26): परीक्षा निवडलेल्या विद्यार्थ्यांना आधी फक्त आजची तीन कामे */
+html:not(.aaj) #aaj { display: none; }
+html.aaj #home .hm-pills, html.aaj #home .hm-stat[href="#dainik"] { display: none; }
+/* स्क्रिप्टने घडीत हलवण्याआधी क्षणभरही दिसू नयेत (हलवल्यावर हे नियम लागू होत नाहीत) */
+html.aaj #home > .dsh-home, html.aaj #home-tiles > :is(#home-goal, #home-cd, #home-pr, #home-ct, .dosebar, #home-news-h, #home-news, #home-news + p, #home-jobs, #home-jobs + p, h3.htitle) { display: none; }
+#home:has(#home-tiles[hidden]) #aaj { display: none; }
+#aaj { margin: 0 0 14px; }
+#aaj .aj-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin: 0 0 10px; }
+#aaj .aj-top p { margin: 0; color: var(--muted); font-size: .95rem; }
+#aaj .aj-top b { color: var(--ink); font-size: 1.05rem; }
+#aaj ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+#aaj li.aj { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px 16px; min-width: 0; }
+#aaj .aj h4 { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 1.1rem; line-height: 1.45; }
+#aaj .aj-n { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 1rem; background: var(--accent-soft); color: var(--accent); }
+#aaj .aj.ok .aj-n { background: var(--ok); color: var(--card); }
+#aaj .aj p { margin: 0 0 8px; color: var(--muted); font-size: .95rem; line-height: 1.6; }
+#aaj .aj p.aj-ok { color: var(--ok); font-weight: 700; }
+#aaj .aj ul { margin: 0 0 8px; padding: 0 0 0 18px; font-size: .95rem; line-height: 1.6; }
+#aaj .aj ul li { margin: 0 0 4px; }
+#aaj .aj ul li span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+#aaj .aj-go { margin-top: auto; padding-top: 4px; display: grid; gap: 8px; }
+#aaj .aj-go a { display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 8px 14px; box-sizing: border-box; border-radius: 12px; font-weight: 700; text-decoration: none; text-align: center; background: var(--accent); color: var(--on-accent); }
+#aaj .aj-go a.b2 { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+@media (max-width: 860px) {
+  #aaj ol { grid-template-columns: 1fr; gap: 10px; }
+  #aaj li.aj { padding: 12px 14px 14px; }
+  #aaj .aj ul.d { display: none; }
+}
+#home .home-fold > .aj-more { display: grid; }
+#chuk.aj-kal > :not(h2):not(#aaj-ck) { display: none; }
+#chuk:not(.aj-kal) > #aaj-ck { display: none; }
+</style>
+<script id="aaj-boot">
+/* परीक्षा निवडली असेल तरच "आजचा अभ्यास" होमपेज; फक्त नोकरी/करिअर/प्रवेश निवडणाऱ्यांना आधीचेच */
+(function () { try { var v = JSON.parse(localStorage.getItem("vd-parts")); if (Array.isArray(v) && v.some(function (x) { return ["ent", "career", "job", "schol", "docs"].indexOf(x) < 0; })) document.documentElement.classList.add("aaj"); } catch (e) {} })();
+</script>
 </head>
 <body>
 <div id="vg"></div><script>VG.draw()</script>
@@ -2081,7 +2118,7 @@ var GKX = (function () {
 
   <section id="prashnapatrika" hidden>
     <h2>मागील प्रश्नपत्रिका</h2>
-    <div class="filters" id="pp-tabs"><button class="chip" type="button" data-ppt="rs" aria-pressed="true">🏛️ राज्यसेवा पूर्वपरीक्षा 2021–2026 (सोडवा)</button><button class="chip" type="button" data-ppt="pb" aria-pressed="false">👮 पोलीस भरती प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="gc" aria-pressed="false">📝 MPSC गट-क प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="gb" aria-pressed="false">🏢 MPSC गट-ब (PSI/STI/ASO) प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="mx" aria-pressed="false">🎯 MPSC राज्यसेवा मुख्य, तांत्रिक सेवा व उद्योग निरीक्षक (सोडवा)</button><button class="chip" type="button" data-ppt="up" aria-pressed="false">🇮🇳 UPSC पूर्वपरीक्षा: GS व CSAT 2021–2026 मराठी + English (सोडवा)</button><button class="chip" type="button" data-ppt="cd" aria-pressed="false">🎖️ UPSC CDS 2022–2026 मराठी + English (सोडवा)</button><button class="chip" type="button" data-ppt="cf" aria-pressed="false">🛡️ UPSC CAPF (AC) 2021–2026 मराठी + English (सोडवा)</button><button class="chip" type="button" data-ppt="ep" aria-pressed="false">💼 UPSC EPFO: EO/AO व APFC 2021–2026 मराठी + English (सोडवा)</button><button class="chip" type="button" data-ppt="nv" aria-pressed="false">🆕 शिक्षक, आरोग्य, SSC GD/CHSL/MTS, NDA (सोडवा)</button><button class="chip" type="button" data-ppt="bk" aria-pressed="false">🏦 बँकिंग: IBPS / SBI पूर्वपरीक्षा मराठी + English (सोडवा)</button><button class="chip" type="button" data-ppt="sc" aria-pressed="false">📋 SSC CGL Tier 1: 2021–2026 मराठी + English (सोडवा)</button><button class="chip" type="button" data-ppt="rr" aria-pressed="false">🚆 रेल्वे भरती (RRB) प्रश्नपत्रिका मराठीत (सोडवा)</button><button class="chip" type="button" data-ppt="ag" aria-pressed="false">🧮 अंकगणित: टॉपिकनिहाय मागील प्रश्न (सोडवा)</button><button class="chip" type="button" data-ppt="bu" aria-pressed="false">🧠 बुद्धिमत्ता: टॉपिकनिहाय मागील प्रश्न (सोडवा)</button><button class="chip" type="button" data-ppt="cu" aria-pressed="false">📖 CSAT: 100 सराव उतारे (सोडवा)</button><button class="chip" type="button" data-ppt="papers" aria-pressed="false">प्रश्नपत्रिका</button></div>
+    <div class="filters" id="pp-tabs"><button class="chip" type="button" data-ppt="rs" aria-pressed="true">🏛️ राज्यसेवा पूर्वपरीक्षा 2021–2026 (सोडवा)</button><button class="chip" type="button" data-ppt="pb" aria-pressed="false">👮 पोलीस भरती प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="gc" aria-pressed="false">📝 MPSC गट-क प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="gb" aria-pressed="false">🏢 MPSC गट-ब (PSI/STI/ASO) प्रश्नपत्रिका (सोडवा)</button><button class="chip" type="button" data-ppt="mx" aria-pressed="false">🎯 MPSC राज्यसेवा मुख्य, तांत्रिक, कृषी, अभियांत्रिकी व इतर (सोडवा)</button><button class="chip" type="button" data-ppt="up" aria-pressed="false">🇮🇳 UPSC पूर्वपरीक्षा: GS व CSAT 2021–2026 मराठी + English (सोडवा)</button><button class="chip" type="button" data-ppt="cd" aria-pressed="false">🎖️ UPSC CDS 2022–2026 मराठी + English (सोडवा)</button><button class="chip" type="button" data-ppt="cf" aria-pressed="false">🛡️ UPSC CAPF (AC) 2021–2026 मराठी + English (सोडवा)</button><button class="chip" type="button" data-ppt="ep" aria-pressed="false">💼 UPSC EPFO: EO/AO व APFC 2021–2026 मराठी + English (सोडवा)</button><button class="chip" type="button" data-ppt="nv" aria-pressed="false">🆕 शिक्षक, आरोग्य, SSC GD/CHSL/MTS, NDA (सोडवा)</button><button class="chip" type="button" data-ppt="bk" aria-pressed="false">🏦 बँकिंग: IBPS / SBI पूर्वपरीक्षा मराठी + English (सोडवा)</button><button class="chip" type="button" data-ppt="sc" aria-pressed="false">📋 SSC CGL Tier 1: 2021–2026 मराठी + English (सोडवा)</button><button class="chip" type="button" data-ppt="rr" aria-pressed="false">🚆 रेल्वे भरती (RRB) प्रश्नपत्रिका मराठीत (सोडवा)</button><button class="chip" type="button" data-ppt="ag" aria-pressed="false">🧮 अंकगणित: टॉपिकनिहाय मागील प्रश्न (सोडवा)</button><button class="chip" type="button" data-ppt="bu" aria-pressed="false">🧠 बुद्धिमत्ता: टॉपिकनिहाय मागील प्रश्न (सोडवा)</button><button class="chip" type="button" data-ppt="cu" aria-pressed="false">📖 CSAT: 100 सराव उतारे (सोडवा)</button><button class="chip" type="button" data-ppt="papers" aria-pressed="false">प्रश्नपत्रिका</button></div>
     <div id="pp-pol" class="lvl4" hidden>
       <p class="sub" id="po-note"></p>
       <div class="filters" id="po-tabs"></div>
@@ -2143,7 +2180,7 @@ var GKX = (function () {
       <p class="sub" id="gb-src" style="margin-top:12px"></p>
     </div>
     <div id="pp-mx" hidden>
-      <p class="sub">MPSC च्या इतर परीक्षा: राज्यसेवा मुख्य परीक्षा (जुना पॅटर्न: सामान्य अध्ययन 1–4, मराठी व इंग्रजी), राजपत्रित तांत्रिक सेवा पूर्व, उद्योग निरीक्षक व तांत्रिक सहायक मुख्य परीक्षा: मागील प्रश्नपत्रिका वर्ष व परीक्षानिहाय. ‘सराव’ मध्ये उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण आणि संबंधित चालू घडामोडी दिसतात; ‘परीक्षा’ मध्ये खऱ्या परीक्षेसारखी वेळ व ¼ निगेटिव्ह मार्किंग.</p>
+      <p class="sub">MPSC च्या इतर परीक्षा: राज्यसेवा मुख्य परीक्षा (जुना पॅटर्न: सामान्य अध्ययन 1–4, मराठी व इंग्रजी), राजपत्रित तांत्रिक सेवा पूर्व, कृषी सेवा मुख्य, अभियांत्रिकी सेवा (MES) मुख्य, उद्योग निरीक्षक व तांत्रिक सहायक मुख्य परीक्षा: मागील प्रश्नपत्रिका वर्ष व परीक्षानिहाय. ‘सराव’ मध्ये उत्तर निवडताच बरोबर/चूक, स्पष्टीकरण आणि संबंधित चालू घडामोडी दिसतात; ‘परीक्षा’ मध्ये खऱ्या परीक्षेसारखी वेळ व ¼ निगेटिव्ह मार्किंग.</p>
       <div id="mx-box"><p class="sub">प्रश्नपत्रिका लोड होत आहेत…</p></div>
       <p class="sub" id="mx-src" style="margin-top:12px"></p>
     </div>
@@ -5598,7 +5635,7 @@ var GKX = (function () {
       box.innerHTML = `<div class="filters"><select id="mx-d" aria-label="परीक्षा टप्पा निवडा"><option value="">पूर्व व मुख्य (सर्व)</option>${ds.map((d) => `<option value="${d}"${F.d === d ? " selected" : ""}>${esc(IDX.D[d])}</option>`).join("")}</select>
         <select id="mx-k" aria-label="परीक्षा निवडा"><option value="">सर्व परीक्षा</option>${ks.map((k) => `<option value="${k}"${F.k === k ? " selected" : ""}>${esc(IDX.K[k])}</option>`).join("")}</select>
         <select id="mx-y" aria-label="वर्ष निवडा"><option value="">सर्व वर्षे</option>${ys.map((y) => `<option value="${y}"${String(F.y) === String(y) ? " selected" : ""}>${ny.format(y)}</option>`).join("")}</select>
-        <input id="mx-s" type="search" placeholder="शोधा: उदा. वनसेवा, 2018" aria-label="प्रश्नपत्रिका शोधा" value="${esc(F.s)}"></div>
+        <input id="mx-s" type="search" placeholder="शोधा: उदा. कृषी सेवा, 2022" aria-label="प्रश्नपत्रिका शोधा" value="${esc(F.s)}"></div>
         <p class="sub" id="mx-count" style="margin:0 0 .5rem"></p><div id="mx-list"></div>`;
       const draw = () => {
         const H = hist(), s = F.s.trim();
@@ -9038,6 +9075,114 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
   Promise.all([get("data/portal.json").catch(function () { return { jobs: [] }; }), get("data/smart_bharti.json").catch(function () { return null; }), get("data/districts.json").catch(function () { return { districts: [] }; }), get("data/exams.json").catch(function () { return { exams: [] }; })])
     .then(function (r) { D.jobs = r[0].jobs || []; D.sb = r[1]; D.dist = r[2].districts || []; D.exams = r[3].exams || []; loaded = true; show(); });
   show();
+})();
+</script>
+<script id="aaj-js">
+(function () {
+  /* ===== होमपेज: आज काय करायचे (Ajit, 2026-12-26). 1) आजची चाचणी 2) चालू घडामोडी 3) कालच्या चुका.
+     बाकी सर्व विभाग मेनूत व खालच्या घडींत तसेच. नोंद: vd-aaj { d: दिवस, ca: घडामोडी पाहिल्या, kd: चुकांचा दिवस, k0: त्या दिवशीच्या चुका } ===== */
+  const root = document.documentElement, $ = (id) => document.getElementById(id);
+  const home = $("home"), tiles = $("home-tiles"); if (!root.classList.contains("aaj") || !home || !tiles) return;
+  const get = (k, f) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? f : v; } catch (e) { return f; } };
+  const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const en = () => root.classList.contains("en"), T = (mr, e) => (en() ? e : mr);
+  const nf = (n) => new Intl.NumberFormat(en() ? "en-IN" : "mr-IN", { maximumFractionDigits: 2 }).format(n);
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const at = (s) => new Date(s + "T12:00:00"), today = () => iso(new Date());
+  const yest = () => { const d = new Date(); d.setDate(d.getDate() - 1); return iso(d); };
+  const dm = (s) => new Intl.DateTimeFormat(en() ? "en-IN" : "mr-IN", { day: "numeric", month: "long" }).format(at(s));
+  const MAX = 20;
+
+  /* ---------- चुका: आजच्या आधीच्या सर्वांत अलीकडच्या दिवसाच्या ---------- */
+  const wrongs = () => { const W = get("vd-wrong", {}); return Object.keys(W).map((id) => Object.assign({ id }, W[id])).filter((x) => x.q && Array.isArray(x.o) && x.o.length > 1 && x.t); };
+  const ofDay = (d) => wrongs().filter((x) => iso(new Date(x.t)) === d).sort((a, b) => (b.n || 1) - (a.n || 1) || a.t - b.t);
+  function state() {
+    const t = today(); let S = get("vd-aaj", null);
+    if (!S || S.d !== t) S = { d: t, ca: 0, kd: "", k0: 0 };
+    if (!S.kd) { const d = wrongs().map((x) => iso(new Date(x.t))).filter((x) => x < t).sort().pop(); if (d) { S.kd = d; S.k0 = ofDay(d).length; } }
+    set("vd-aaj", S); return S;
+  }
+  /* सोडवलेला प्रश्न बरोबर असल्यास संग्रहातून जातो, चूक असल्यास आजच्या तारखेला जातो; म्हणून उरलेले = त्या दिवशीचे अजून न सोडवलेले */
+  const kal = (S) => { const left = S.kd ? ofDay(S.kd).length : 0, goal = Math.min(MAX, S.k0), done = Math.max(0, S.k0 - left); return { left, goal, done, ok: S.k0 > 0 && (left === 0 || done >= goal) }; };
+
+  /* परीक्षेनुसार मोठी चाचणी: 1 तारखेला पूर्ण, पहिल्या व तिसऱ्या रविवारी 50% (sarav50 मधील नियमच) */
+  const big = () => { const d = new Date(), k = d.getDate(); return k === 1 ? "full" : d.getDay() === 0 && (k <= 7 || (k >= 15 && k <= 21)) ? "half" : ""; };
+
+  let NEWS = null, NERR = false;
+  fetch("data/dainik_recent.json?v=" + Math.floor(Date.now() / 18e5)).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((g) => {
+    const all = g.categories.flatMap((c) => c.items).filter((x) => x[2]), d = all.map((x) => x[2]).sort().pop();
+    NEWS = { d, L: all.filter((x) => x[2] === d).map((x) => x[0].replace(/^\([^)]*\)\s*/, "")) }; draw();
+  }).catch(() => { NERR = true; draw(); });
+
+  /* ---------- तीन कामे ---------- */
+  const box = document.createElement("div"); box.id = "aaj";
+  function card(n, ok, title, body, go) {
+    return `<li class="aj${ok ? " ok" : ""}"><h4><span class="aj-n" aria-hidden="true">${ok ? "✓" : nf(n)}</span>${title}</h4>${body}<div class="aj-go">${go.map(([h, t, b2]) => `<a href="${h}"${b2 ? ' class="b2"' : ""}>${t}</a>`).join("")}</div></li>`;
+  }
+  function draw() {
+    const S = state(), t = S.d, H = get("vd-sp50", []), r = Array.isArray(H) && H.find((h) => h.t === "roj" && h.date === t), k = kal(S), bg = big();
+    const exam = get("vd-myexam", null) || (() => { const p = get("vd-plan", {}); return p && p.exam && p.date ? { n: p.exam, d: p.date } : null; })();
+    const left = exam && exam.d ? Math.round((at(exam.d) - at(t)) / 864e5) : -1;
+    const c1 = card(1, !!r, T("आजची चाचणी", "Today's test"),
+      r ? `<p class="aj-ok">${T("आज सोडवली. गुण", "Done today. Score")}: ${nf(r.m)} / ${nf(r.mm)}</p>` : `<p>${T(`${nf(20)} प्रश्न, ${nf(20)} मिनिटे`, "20 questions, 20 minutes")}</p><ul><li>${T(`बुद्धिमत्ता व अंकगणित: ${nf(10)}`, "Reasoning and maths: 10")}</li><li>${T(`चालू घडामोडी: ${nf(10)}`, "Current affairs: 10")}</li></ul>`,
+      [["#sarav/roj", r ? T("पुन्हा सोडवा", "Try again") : T("चाचणी सोडवा", "Start the test"), !!r]].concat(bg ? [["#sarav", bg === "full" ? T("आज परीक्षेची पूर्ण चाचणीही आहे", "Full exam test is also open today") : T("आज परीक्षेची 50% चाचणीही आहे", "50% exam test is also open today"), true]] : []));
+    const c2 = card(2, !!S.ca, T("चालू घडामोडी", "Current affairs"),
+      NEWS ? `<p${S.ca ? ' class="aj-ok"' : ""}>${S.ca ? T("आज पाहिल्या.", "Opened today.") + " " : ""}${T(`${dm(NEWS.d)}: ${nf(NEWS.L.length)} नवीन`, `${dm(NEWS.d)}: ${nf(NEWS.L.length)} new`)}</p><ul>${NEWS.L.slice(0, 2).map((x) => `<li><span>${esc(x)}</span></li>`).join("")}</ul>`
+        : `<p>${NERR ? T("आत्ता लोड झाल्या नाहीत. इंटरनेट तपासा.", "Could not load now. Check the internet.") : T("लोड होत आहे…", "Loading…")}</p>`,
+      [["#dainik", S.ca ? T("पुन्हा वाचा", "Read again") : T("घडामोडी वाचा", "Read"), !!S.ca]]);
+    const isY = !S.kd || S.kd === yest();
+    const c3 = card(3, k.ok, isY ? T("कालच्या चुका", "Yesterday's mistakes") : T(`${dm(S.kd)} च्या चुका`, `Mistakes from ${dm(S.kd)}`),
+      !S.k0 ? `<p>${T("अजून चुकलेला प्रश्न नाही. आजच्या चाचणीत जे प्रश्न चुकतील ते उद्या इथे दिसतील.", "No mistakes yet. Questions you miss in today's test will appear here tomorrow.")}</p>`
+        : k.ok ? `<p class="aj-ok">${T(`${nf(k.done)} प्रश्न पुन्हा सोडवले.`, `${nf(k.done)} questions solved again.`)}</p>`
+        : `<p>${T(`${nf(S.k0)} प्रश्न चुकले होते. ${k.done ? `${nf(k.done)} पुन्हा सोडवले.` : "ते पुन्हा सोडवा."}`, `You missed ${nf(S.k0)}. ${k.done ? nf(k.done) + " solved again." : "Solve them again."}`)}</p><ul class="d">${ofDay(S.kd).slice(0, 2).map((x) => `<li><span>${esc(x.q)}</span></li>`).join("")}</ul>`,
+      !S.k0 ? [] : k.left ? [["#chuk/kal", k.ok ? T("आणखी सोडवा", "Solve more") : T(`${nf(Math.min(k.left, k.goal - k.done))} प्रश्न सोडवा`, `Solve ${nf(Math.min(k.left, k.goal - k.done))}`), k.ok]] : [["#chuk", T("सर्व चुका पाहा", "See all mistakes"), true]]);
+    const tot = S.k0 ? 3 : 2, dn = (r ? 1 : 0) + (S.ca ? 1 : 0) + (k.ok ? 1 : 0);
+    const h = `<div class="aj-top"><p><b>${dn === tot ? T("आजचा अभ्यास पूर्ण झाला!", "Today's study is complete!") : T(`आजची कामे: ${nf(tot)} पैकी ${nf(dn)} पूर्ण`, `${nf(dn)} of ${nf(tot)} tasks done`)}</b></p>${left > 0 ? `<p>${esc(exam.n)}: ${T(`${nf(left)} दिवस बाकी`, `${nf(left)} days left`)}</p>` : ""}</div><ol>${c1}${c2}${c3}</ol>`;
+    if (box.__h !== h) { box.__h = h; box.innerHTML = h; }
+  }
+
+  /* ---------- बाकीचे सर्व घडीत ---------- */
+  const fold = (mr, e) => { const d = document.createElement("details"); d.className = "home-fold"; d.innerHTML = `<summary><span class="mini-mr">${mr}</span><span class="mini-en" lang="en">${e}</span></summary><div class="aj-more"></div>`; return d; };
+  function arrange() {
+    const hero = $("hm-hero"); if (hero) hero.after(box); else home.prepend(box);
+    const more = fold("माझे लक्ष्य, प्रगती व रोजचा डोस", "My goal, progress and daily dose"), m = more.lastChild;
+    [home.querySelector(".dsh-home"), $("home-goal"), $("home-cd"), $("home-pr"), $("home-ct"), tiles.querySelector(":scope > .dosebar")].forEach((x) => x && m.append(x));
+    const all = $("tiles") && $("tiles").closest("details"); if (all) all.after(more); else tiles.prepend(more);
+    const J = $("home-jobs"), parts = get("vd-parts", []);
+    if (J && parts.includes("job")) { const j = fold("महत्त्वाच्या नोकरी जाहिराती", "Important job openings"), p = J.nextElementSibling; more.after(j); j.lastChild.append(J); if (p && p.tagName === "P") j.lastChild.append(p); }
+    const tools = $("hm-tools") && $("hm-tools").closest("details"); if (tools) tiles.append(tools);
+  }
+
+  /* ---------- #chuk/kal: फक्त त्या दिवशीच्या चुका ---------- */
+  const sec = $("chuk"), ck = document.createElement("div"); ck.id = "aaj-ck"; if (sec) sec.append(ck);
+  const nl = (x) => esc(x).replace(/\n/g, "<br>"), mq = (q) => (typeof MQ === "function" ? MQ(q, nl) : nl(q));
+  function quiz() {
+    const S = state(), Q = S.kd ? ofDay(S.kd).slice(0, MAX) : []; let n = 0, right = 0;
+    const back = `<p class="mk-row"><a class="btn primary" href="#home">${T("← आजचा अभ्यास", "← Today's study")}</a> <a class="btn" href="#chuk">${T("सर्व चुकलेले प्रश्न", "All mistakes")}</a></p>`;
+    if (!Q.length) { ck.innerHTML = `<p class="callout">${T("या दिवशीचे सर्व चुकलेले प्रश्न सोडवून झाले.", "All questions missed that day are solved.")}</p>${back}`; return; }
+    ck.innerHTML = `<h3 class="sec">${S.kd === yest() ? T("कालच्या चुका", "Yesterday's mistakes") : T(`${dm(S.kd)} च्या चुका`, `Mistakes from ${dm(S.kd)}`)}: ${T(`${nf(Q.length)} प्रश्न`, `${nf(Q.length)} questions`)}</h3><div class="quiz">${Q.map((q, i) => `<div class="qcard" data-i="${i}"><h3><b>${nf(i + 1)}.</b>${mq(q.q)}</h3><div class="opts">${q.o.map((o, j) => `<button class="opt" type="button" data-k="${j}">${nl(o)}</button>`).join("")}</div></div>`).join("")}</div><div class="aj-res" role="status"></div>${back}`;
+    ck.querySelector(".quiz").onclick = (e) => {
+      const b = e.target.closest(".opt"); if (!b || b.disabled) return; const c = b.closest(".qcard"), q = Q[+c.dataset.i], ok = +b.dataset.k === q.a;
+      c.querySelectorAll(".opt").forEach((x) => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add("right"); });
+      const W = get("vd-wrong", {}); if (ok) { right++; delete W[q.id]; } else { b.classList.add("wrong"); if (W[q.id]) { W[q.id].n = (W[q.id].n || 1) + 1; W[q.id].t = Date.now(); } } set("vd-wrong", W);
+      c.insertAdjacentHTML("beforeend", `<p class="exp">${ok ? T("✔ बरोबर! ", "✔ Correct! ") : T("✘ पुन्हा चूक; हा प्रश्न उद्या पुन्हा दिसेल. ", "✘ Wrong again; you will see it tomorrow. ")}${nl(q.e || "")}</p>`);
+      if (++n === Q.length) ck.querySelector(".aj-res").innerHTML = `<p class="score">${T("गुण", "Score")}: ${nf(right)} / ${nf(Q.length)}</p>`;
+    };
+  }
+
+  function onHash() {
+    const [v, s] = location.hash.slice(1).split("/");
+    if (sec) { const on = v === "chuk" && s === "kal"; sec.classList.toggle("aj-kal", on); if (on) quiz(); else ck.innerHTML = ""; }
+    if (v === "dainik") { const S = state(); if (!S.ca) { S.ca = 1; set("vd-aaj", S); } }
+    if (!v || v === "home") draw();
+  }
+  /* design10 ची वरची पट्टी या स्क्रिप्टनंतर तयार होते, म्हणून मांडणी पान पूर्ण वाचून झाल्यावर */
+  const start = () => { arrange(); draw(); onHash(); };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+  window.addEventListener("hashchange", onHash);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) draw(); });
+  new MutationObserver(draw).observe(root, { attributes: true, attributeFilter: ["class"] });
 })();
 </script>
 <script id="nocopy-guard">(function(){
