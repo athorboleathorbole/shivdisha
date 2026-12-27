@@ -684,7 +684,7 @@
   const saveSRS = () => LS.set("vd-srs", SRS);
   function srsAdd(id, x, due) { if (SRS[id]) return; SRS[id] = { s: x.s, q: x.q, a: x.a || "", c: x.c || "", b: 0, due: due == null ? dayN() + 1 : due }; saveSRS(); }
   function wrongAdd(q) { try { if (!q || !q.o || q.a == null) return; const W = LS.get("vd-wrong", {}), id = hsh(q.q); if (W[id]) { W[id].n = (W[id].n || 1) + 1; W[id].t = Date.now(); } else W[id] = { q: q.q, o: q.o.slice(0, 4), a: q.a, e: q.e || "", t: Date.now(), n: 1 }; const ks = Object.keys(W); if (ks.length > 400) ks.sort((a, b) => W[a].t - W[b].t).slice(0, ks.length - 400).forEach((k) => delete W[k]); LS.set("vd-wrong", W); } catch (e) {} }
-  function srsWrong(q) { wrongAdd(q); const id = "qz:" + hsh(q.q); if (SRS[id]) { SRS[id].b = 0; SRS[id].due = dayN() + 1; saveSRS(); } else srsAdd(id, { s: "qz", q: q.q, a: q.o[q.a], c: q.e }); }
+  function srsWrong(q) { if (RZ.rp) return; wrongAdd(q); const id = "qz:" + hsh(q.q); if (SRS[id]) { SRS[id].b = 0; SRS[id].due = dayN() + 1; saveSRS(); } else srsAdd(id, { s: "qz", q: q.q, a: q.o[q.a], c: q.e }); }
   Object.keys(BM).forEach((id) => srsAdd(id, BM[id], dayN()));
   const star = (id) => `<button class="bm" type="button" data-bm="${id}" aria-pressed="${!!BM[id]}" title="उजळणीसाठी जतन करा" aria-label="उजळणीसाठी जतन करा">${BM[id] ? "★" : "☆"}</button>`;
   document.addEventListener("click", (e) => {
@@ -829,13 +829,13 @@
       xg();
       const t = $(p + "-q").value.trim().toLowerCase(), tm = BIL.make(t);
       const list = all.filter((x) => !HID.has(x.c) && (p !== "gk" || GKX.cat(x.c)) && (cat ? x.c === cat : tSet ? tSet.has(x.c) : !grpSet || grpSet.has(x.c)) && (!t || tm(x.q + " " + x.a + " " + x.cn)));
-      $(p + "-count").textContent = `${num.format(list.length)} वन-लायनर दिसत आहेत.` + (t ? BIL.note(BIL.parse(t).used) : "");
+      $(p + "-count").textContent = `एकूण ${num.format(list.length)} वन-लायनर.` + (t ? BIL.note(BIL.parse(t).used) : "");
       const li = (x) => `<li><b>${num.format(x.n)}.</b><span>${kw(x.q)}${x.a ? ` – <span class="a">${esc(x.a)}</span>` : ""}${cat || p === "dn" ? "" : `<span class="c">${esc(x.cn)}</span>`}${x.dd ? `<details class="cad"><summary>सविस्तर माहिती</summary><ul>${x.dd.map((y) => `<li>${esc(y)}</li>`).join("")}</ul></details>` : ""}</span>${star(x.id)}</li>`;
       if (p === "dn" && list.length) {
         const G = new Map(); list.forEach((x) => { const k = x.dt || ""; if (!G.has(k)) G.set(k, []); G.get(k).push(x); });
         const fD = new Intl.DateTimeFormat("mr-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
         $(p + "-list").innerHTML = [...G.keys()].sort().reverse().map((k, i) => `<details class="art-sec dday"${i === 0 || t ? " open" : ""}><summary>${k ? esc(fD.format(new Date(k + "T00:00:00"))) : "इतर"} (${num.format(G.get(k).length)})</summary><ol class="gk">${G.get(k).map(li).join("")}</ol></details>`).join("");
-      } else $(p + "-list").innerHTML = list.length ? list.map(li).join("") : (p === "dn" ? `<p class="sub">काहीही सापडले नाही.</p>` : `<li>काहीही सापडले नाही.</li>`);
+      } else if (list.length) RZ.more($(p + "-list"), list, li); else $(p + "-list").innerHTML = (p === "dn" ? `<p class="sub">काहीही सापडले नाही.</p>` : `<li>काहीही सापडले नाही.</li>`);
     };
     chipTabs(p + "-tabs", p + "c", (id) => {
       const b2 = $(p + "-tabs2");
@@ -1105,7 +1105,7 @@
     const draw = () => {
       const t = $(`${p}-q`).value.trim().toLowerCase(), j = $(`${p}-dist`).value, tm = BIL.make(t);
       const list = g.items.filter((x) => (dv === "" || String(x.d) === dv) && (!j || x.j === j) && (!t || tm(x.t + " " + x.e + " " + x.j)));
-      $(`${p}-count`).textContent = `${num.format(list.length)} वन-लायनर दिसत आहेत.`;
+      $(`${p}-count`).textContent = `एकूण ${num.format(list.length)} वन-लायनर.`;
       $(`${p}-list`).innerHTML = list.length ? list.map((x, i) => `<li><b>${num.format(i + 1)}.</b><span>${kw(x.t)}<span class="c">${esc(x.j)} · ${esc(x.e)}</span></span>${star(x.id)}</li>`).join("") : `<li>काहीही सापडले नाही.</li>`;
     };
     chipTabs(`${p}-tabs`, `${p}c`, (id) => { dv = id; fillDist(); draw(); });
@@ -1528,10 +1528,10 @@
     const DESC = { d: "जानेवारी 2026 पासूनच्या घडामोडींवर 30 प्रश्न; प्रश्नसंच रोज बदलतो.", w: "मागील 7 दिवसांतील दैनिक प्रश्न आणि 2026 मधील घडामोडींवर 50 प्रश्न; प्रश्नसंच दर आठवड्याला बदलतो.", m: "या महिन्यातील दैनिक प्रश्न आणि 2026 मधील घडामोडींवर 100 प्रश्न; प्रश्नसंच दर महिन्याला बदलतो.", y: "जानेवारी 2026 पासूनच्या सर्व घडामोडींवर 200 प्रश्नांची वार्षिक टेस्ट." };
     function render() {
       const M = MODES[mode], per = M.per(), h = H(mode), today = h[0] && hp(h[0]) === per ? h[0] : null, N = QS.length, mm = Math.round(M.s / 60);
-      clearInterval(timer); done = false; ans = QS.map(() => -1);
+      clearInterval(timer); done = false; ans = QS.map(() => -1); let rz;
       const dl = new Intl.DateTimeFormat("mr-IN", { day: "numeric", month: "short" });
       box.innerHTML = `<div class="filters" id="ct-modes">${Object.entries(MODES).map(([k, x]) => `<button class="chip" type="button" data-ctm="${k}" aria-pressed="${k === mode}">${x.t}: ${num.format(x.n)} प्रश्न</button>`).join("")}</div>
-        <p class="sub">${DESC[mode]} वेळ: ${num.format(mm)} मिनिटे.</p>
+        <p class="sub">${DESC[mode]} वेळ: ${num.format(mm)} मिनिटे; पहिले उत्तर निवडल्यावर वेळ सुरू होते.</p>
         ${today ? `<p class="callout">${M.c} ही टेस्ट तुम्ही दिली आहे: <b>${num.format(today.r)} / ${num.format(today.n || M.n)}</b>. पुन्हा सराव म्हणून सोडवू शकता; पुढच्या वेळी नवीन प्रश्नसंच येईल.</p>` : ""}
         <div class="mk-row" style="position:sticky;top:0;z-index:2;background:var(--paper);padding:6px 0"><b id="ct-tm">⏱ ${mm}:00</b><span class="sub" id="ct-cnt" style="margin:0">0 / ${num.format(N)} सोडवले</span><button class="btn primary" type="button" id="ct-sub">टेस्ट सबमिट करा</button></div>
         <div class="quiz" id="ct-q">${QS.map((q, i) => `<div class="qcard" data-i="${i}"><h3><b>${num.format(i + 1)}.</b>${MQ(q.q, (x) => esc(x).replace(/\n/g, '<br>'))}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div></div>`).join("")}</div>
@@ -1539,14 +1539,14 @@
         ${h.length ? `<h3 class="sec">माझे मागील गुण (${M.t} टेस्ट)</h3><div class="tablebox"><table class="dtable"><thead><tr><th>दिनांक</th><th>गुण</th></tr></thead><tbody>${h.slice(0, 10).map((x) => `<tr><td>${esc(dl.format(fromDayN(x.day)))}</td><td>${num.format(x.r)} / ${num.format(x.n || M.n)}</td></tr>`).join("")}</tbody></table></div>` : ""}`;
       $("ct-modes").onclick = (e) => { const b = e.target.closest("[data-ctm]"); if (!b || b.dataset.ctm === mode) return; mode = b.dataset.ctm; QS = select(POOL, mode); box.dataset.per = MODES[mode].per();
         try { history.replaceState(null, "", "#catest" + (mode === "d" ? "" : "/" + mode)); } catch (err) {} render(); box.scrollIntoView({ block: "start" }); };
-      $("ct-q").onclick = (e) => { if (done) return; const b = e.target.closest(".opt"); if (!b) return; const card = b.closest(".qcard"), i = +card.dataset.i; ans[i] = +b.dataset.k;
+      $("ct-q").onclick = (e) => { if (done) return; const b = e.target.closest(".opt"); if (!b) return; if (!t0) rz.t0 = t0 = Date.now(); const card = b.closest(".qcard"), i = +card.dataset.i; ans[i] = +b.dataset.k;
         card.querySelectorAll(".opt").forEach((x) => x.classList.toggle("sel", x === b)); $("ct-cnt").textContent = `${num.format(ans.filter((x) => x >= 0).length)} / ${num.format(N)} सोडवले`; };
       $("ct-sub").onclick = $("ct-sub2").onclick = submit;
-      t0 = Date.now(); const tk = () => { const s = Math.max(0, M.s - Math.round((Date.now() - t0) / 1000)); $("ct-tm").textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; if (s <= 0) submit(); };
+      rz = RZ.on("ct", { el: "ct-q", n: "चालू घडामोडी टेस्ट: " + M.t, h: "catest" + (mode === "d" ? "" : "/" + mode), T: M.s, x: { m: mode }, qs: QS }, ans); if (!rz.n) rz.t0 = 0; t0 = rz.t0; RZ.paint("ct-q", ans, "ct-cnt"); const tk = () => { const s = Math.max(0, M.s - Math.round((t0 ? Date.now() - t0 : 0) / 1000)); $("ct-tm").textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; if (s <= 0) submit(); };
       tk(); timer = setInterval(tk, 1000);
     }
     function submit() {
-      if (done) return; done = true; clearInterval(timer);
+      if (done) return; done = true; RZ.end("ct"); clearInterval(timer);
       const M = MODES[mode], N = QS.length; let r = 0, w = 0;
       document.querySelectorAll("#ct-q .qcard").forEach((card) => { const i = +card.dataset.i, q = QS[i];
         card.querySelectorAll(".opt").forEach((x) => { x.disabled = true; x.classList.remove("sel"); if (+x.dataset.k === q.a) x.classList.add("right"); });
@@ -1566,6 +1566,7 @@
         if (want !== mode || !box.querySelector("#ct-q") || (done && box.dataset.per != MODES[mode].per())) { mode = want; QS = select(POOL, mode); box.dataset.per = MODES[mode].per(); render(); } };
       window.addEventListener("hashchange", go); go();
     }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नसंच लोड झाला नाही.</p>`; });
+    RZ.reg("ct", (r, go) => RZ.wait(() => POOL && box.querySelector("#ct-q")).then(() => { mode = r.x.m; QS = r.qs; box.dataset.per = MODES[mode].per(); go(); render(); }));
   })();
   /* ---------- पोलीस भरती: जिल्हानिहाय सराव परीक्षा ---------- */
   (function pjt() {
@@ -1632,12 +1633,12 @@
       $("pjt-q").onclick = (e) => { if (done) return; const b = e.target.closest(".opt"); if (!b) return; const card = b.closest(".qcard"), i = +card.dataset.i; ans[i] = +b.dataset.k;
         card.querySelectorAll(".opt").forEach((x) => x.classList.toggle("sel", x === b)); $("pjt-cnt").textContent = `${num.format(ans.filter((x) => x >= 0).length)} / ${num.format(N)} सोडवले`; };
       $("pjt-sub").onclick = $("pjt-sub2").onclick = () => submit(dn);
-      t0 = Date.now(); const tk = () => { const el = $("pjt-tm"); if (!el) { clearInterval(timer); return; } const s = Math.max(0, M.s - Math.round((Date.now() - t0) / 1000)); el.textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; if (s <= 0) submit(dn); };
+      t0 = RZ.on("pjt", { el: "pjt-q", n: dn + " जिल्हा: " + M.t, h: "policebharti", T: M.s, x: { d: st.d, m: st.m, dn }, qs: QS }, ans).t0; RZ.paint("pjt-q", ans, "pjt-cnt"); const tk = () => { const el = $("pjt-tm"); if (!el) { clearInterval(timer); return; } const s = Math.max(0, M.s - Math.round((Date.now() - t0) / 1000)); el.textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; if (s <= 0) submit(dn); };
       tk(); timer = setInterval(tk, 1000);
       $("pjt-t").scrollIntoView({ block: "start" });
     }
     function submit(dn) {
-      if (done) return; done = true; clearInterval(timer);
+      if (done) return; done = true; RZ.end("pjt"); clearInterval(timer);
       const N = QS.length, by = {}, seen = SEEN(); let r = 0, w = 0;
       document.querySelectorAll("#pjt-q .qcard").forEach((card) => { const i = +card.dataset.i, q = QS[i], b = by[q.s] = by[q.s] || { r: 0, n: 0 }; b.n++; seen[hsh(q.q)] = 1;
         card.querySelectorAll(".opt").forEach((x) => { x.disabled = true; x.classList.remove("sel"); if (+x.dataset.k === q.a) x.classList.add("right"); });
@@ -1656,6 +1657,7 @@
       $("pjt-res").scrollIntoView({ block: "center" });
     }
     get("data/pjt/index.json").then((x) => { IDX = x; shell(); }).catch(() => { box.innerHTML = `<p class="empty">माहिती लोड झाली नाही.</p>`; });
+    RZ.reg("pjt", (r, go) => RZ.wait(() => IDX && $("pjt-t")).then(() => { document.querySelector('#pb-tabs [data-pbt="jt"]').click(); st.d = r.x.d; st.m = r.x.m; shell(); QS = r.qs; go(); run(r.x.dn); }));
   })();
   /*SARAV50>*/
   /* ---------- सराव चाचणी (sarav50): रोज 20 प्रश्न; परीक्षेनुसार 50% चाचणी पहिल्या व तिसऱ्या रविवारी; पूर्ण चाचणी दर महिन्याच्या 1 तारखेला ---------- */
@@ -1785,11 +1787,11 @@
       top();
       const cn = () => { $("sp-cnt").textContent = `${num.format(ans.filter((x) => x >= 0).length)} / ${num.format(N)} सोडवले`; }; cn();
       $("sp-q").onclick = (e) => { if (done) return; const b = e.target.closest(".opt"); if (!b) return; const card = b.closest(".qcard"), i = +card.dataset.i, k = +b.dataset.k; ans[i] = ans[i] === k ? -1 : k; card.querySelectorAll(".opt").forEach((x) => x.classList.toggle("sel", +x.dataset.k === ans[i])); sure = 0; $("sp-sub").textContent = "जमा करा"; cn(); };
-      const t0 = Date.now(), tk = () => { const el = $("sp-tm"); if (!el) { clearInterval(timer); return; } const s = Math.max(0, M - Math.round((Date.now() - t0) / 1000)); el.textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; if (s <= 0) submit(); };
+      const t0 = RZ.on("sp", { el: "sp-q", n: t.n + (t.full ? " (पूर्ण)" : ""), h: "sarav/" + t.id, T: M, x: { id: t.id, f: t.full ? 1 : 0, date }, qs: QS }, ans).t0; RZ.paint("sp-q", ans, "sp-cnt"); const tk = () => { const el = $("sp-tm"); if (!el) { clearInterval(timer); return; } const s = Math.max(0, M - Math.round((Date.now() - t0) / 1000)); el.textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; if (s <= 0) submit(); };
       clearInterval(timer); tk(); timer = setInterval(tk, 1000);
       $("sp-sub").onclick = () => { if (ans.some((x) => x < 0) && !sure) { sure = 1; $("sp-sub").textContent = "खात्री? पुन्हा दाबा"; return; } submit(); };
       function submit() {
-        if (done) return; done = true; clearInterval(timer); const by = {}; let r = 0, w = 0, nw = 0;
+        if (done) return; done = true; RZ.end("sp"); clearInterval(timer); const by = {}; let r = 0, w = 0, nw = 0;
         box.querySelectorAll("#sp-q .qcard").forEach((card) => { const i = +card.dataset.i, q = QS[i], ok = ans[i] === q.a, b = (by[q.s] = by[q.s] || [0, 0, 0]); b[2]++;
           card.querySelectorAll(".opt").forEach((x) => { x.disabled = true; x.classList.remove("sel"); if (+x.dataset.k === q.a) x.classList.add("right"); });
           if (ok) { r++; b[0]++; } else { if (ans[i] >= 0) { w++; b[1]++; if (q.s !== "dec") nw++; card.querySelector(`.opt[data-k="${ans[i]}"]`).classList.add("wrong"); } if (!q.ps && !/\u27e6i:/.test(q.q + q.o.join(""))) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e }); }
@@ -1819,6 +1821,7 @@
       tab("ex"); (IX ? Promise.resolve() : get("data/sarav50/index.json").then((x) => { IX = x; })).then(() => { if (sub && find(sub)) { if (sub !== cur) open(sub); } else list(); }).catch(() => { box.innerHTML = `<p class="empty">चाचण्या लोड झाल्या नाहीत. इंटरनेट तपासून पुन्हा प्रयत्न करा.</p>`; });
     }
     window.addEventListener("hashchange", go); setTimeout(go, 0);
+    RZ.reg("sp", (r, go) => RZ.wait(() => IX).then(() => { const t = find(r.x.id); if (!t) return; tok++; clearInterval(timer); cur = r.x.id; curDate = r.x.date; tab("ex"); go(); run(r.x.f ? fullOf(t) : t, r.qs, r.x.date); }));
   })();
   /*<SARAV50*/
   /* ---------- पोलीस भरती: दैनिक 100 प्रश्नांची सराव चाचणी ---------- */
@@ -2087,12 +2090,12 @@
       $("pbd-q").onclick = (e) => { if (done) return; const b = e.target.closest(".opt"); if (!b) return; const card = b.closest(".qcard"), i = +card.dataset.i; ans[i] = +b.dataset.k;
         card.querySelectorAll(".opt").forEach((x) => x.classList.toggle("sel", x === b)); $("pbd-cnt").textContent = `${num.format(ans.filter((x) => x >= 0).length)} / ${num.format(N)} सोडवले`; };
       $("pbd-sub").onclick = $("pbd-sub2").onclick = () => { if (ans.filter((x) => x < 0).length > 10 && !done) { const b = $("pbd-sub"); if (b.dataset.c !== "1") { b.dataset.c = "1"; b.textContent = "खात्री? पुन्हा दाबा"; $("pbd-sub2").textContent = "खात्री? पुन्हा दाबा"; return; } } submit(); };
-      t0 = Date.now(); const tk = () => { const el = $("pbd-tm"); if (!el) { clearInterval(timer); return; } const s = Math.max(0, M - Math.round((Date.now() - t0) / 1000)); el.textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; if (s <= 0) submit(); };
+      t0 = RZ.on("pbd", { el: "pbd-q", n: "पोलीस भरती: दैनिक 100 प्रश्न", h: "policebharti/dainik", T: M, x: { date: curDate }, qs: QS }, ans).t0; RZ.paint("pbd-q", ans, "pbd-cnt"); const tk = () => { const el = $("pbd-tm"); if (!el) { clearInterval(timer); return; } const s = Math.max(0, M - Math.round((Date.now() - t0) / 1000)); el.textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; if (s <= 0) submit(); };
       tk(); timer = setInterval(tk, 1000);
       $("pbd-t").scrollIntoView({ block: "start" });
     }
     function submit() {
-      if (done) return; done = true; clearInterval(timer);
+      if (done) return; done = true; RZ.end("pbd"); clearInterval(timer);
       const N = QS.length, by = {}, byD = {}, byT = {}; let r = 0, w = 0;
       document.querySelectorAll("#pbd-q .qcard").forEach((card) => { const i = +card.dataset.i, q = QS[i]; const ok = ans[i] === q.a;
         [[by, q.sec], [byD, q.d || 2], [byT, q.sec + "|" + (q.t || "")]].forEach(([o, k]) => { const b = (o[k] = o[k] || [0, 0]); b[1]++; if (ok) b[0]++; });
@@ -2115,6 +2118,7 @@
     const openDaily = () => { if (location.hash === "#policebharti/dainik") { const c = document.querySelector('#pb-tabs [data-pbt="daily"]'); if (c) c.click(); } };
     window.addEventListener("hashchange", openDaily); setTimeout(openDaily, 50);
     get("data/pbdaily/index.json").then((x) => { IX = x; shell(); }).catch(() => { box.innerHTML = `<p class="empty">माहिती लोड झाली नाही.</p>`; });
+    RZ.reg("pbd", (r, go) => RZ.wait(() => IX && $("pbd-t")).then(() => { document.querySelector('#pb-tabs [data-pbt="daily"]').click(); curDate = r.x.date; shell(); QS = r.qs; go(); run(); }));
   })();
   /* ---------- विशेष पोलीस व सैन्य भरती विभाग (#policebharti/vishesh) ---------- */
   (function pbVishesh() {
@@ -2591,11 +2595,11 @@
         if (++done === qs.length) $("mk-ps").textContent = `गुण: ${num.format(right)} / ${num.format(qs.length)} (${num.format(Math.round(right * 100 / qs.length))}%)`;
       };
     }
-    function exam(mode, neg, pat, fs) {
-      const P0 = PAT.find((p) => p.id === pat) || PAT[0], M = { ...MODES[mode] }; if (P0.min) { M.min = Math.round(P0.min * M.per * SUBJ.length / 100); M.n += " · " + P0.s; } const qs = SUBJ.flatMap((s) => pick(s.id, M.per)); markSeen(qs);
-      const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = M.min * 60, armed = false; const t0 = Date.now();
-      let away = 0; const onVis = () => { if (document.hidden) away++; }, onUnload = (e) => { e.preventDefault(); e.returnValue = ""; };
-      document.addEventListener("visibilitychange", onVis); window.addEventListener("beforeunload", onUnload);
+    function exam(mode, neg, pat, fs, old) {
+      const P0 = PAT.find((p) => p.id === pat) || PAT[0], M = { ...MODES[mode] }; if (P0.min) { M.min = Math.round(P0.min * M.per * SUBJ.length / 100); M.n += " · " + P0.s; } const qs = old || SUBJ.flatMap((s) => pick(s.id, M.per)); markSeen(qs);
+      const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = M.min * 60, armed = false; const rz = RZ.on("mk", { el: "mk-q", n: M.n, h: "pariksha", T: left, x: { mode, neg, pat, fs }, qs }, ans, mark), t0 = rz.t0; cur = rz.c; rz.f = () => cur;
+      let away = 0; const onVis = () => { if (document.hidden) away++; };
+      document.addEventListener("visibilitychange", onVis);
       if (fs) { try { const r = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
       box.innerHTML = `<div id="mk-q"></div><div class="mk-row"><button class="chip" type="button" id="mk-prev">← मागील</button><button class="chip" type="button" id="mk-mark">नंतर पाहा</button><button class="chip" type="button" id="mk-clr">उत्तर पुसा</button><button class="chip" type="button" id="mk-next">पुढील →</button></div>
         <div class="mk-pal" id="mk-pal"></div><p class="sub" style="margin:0">हिरवा = उत्तर दिले · केशरी = नंतर पाहा</p>
@@ -2610,8 +2614,8 @@
       $("mk-done").onclick = (e) => { if (!armed) { armed = true; const un = ans.filter((a) => a < 0).length; e.currentTarget.textContent = un ? `${num.format(un)} प्रश्न बाकी. खात्री असल्यास पुन्हा दाबा` : "खात्री असल्यास पुन्हा दाबा"; setTimeout(() => { armed = false; const b = $("mk-done"); if (b) b.textContent = "उत्तरपत्रिका जमा करा"; }, 5000); return; } finish(); };
       const TOT = left; const tick = () => { left = Math.max(0, TOT - Math.floor((Date.now() - t0) / 1000)); $("mk-t").textContent = "⏱ " + mmss(left); $("mk-t").classList.toggle("low", left <= 300); if (left <= 0) { clearInterval(timer); finish(); } };
       const finish = () => {
-        clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
-        document.removeEventListener("visibilitychange", onVis); window.removeEventListener("beforeunload", onUnload); try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {}
+        RZ.end("mk"); clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
+        document.removeEventListener("visibilitychange", onVis); try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {}
         const by = {}; SUBJ.forEach((s) => (by[s.id] = { r: 0, w: 0, u: 0 }));
         qs.forEach((q, i) => { const b = by[q.s]; if (ans[i] < 0) b.u++; else if (ans[i] === q.a) b.r++; else { b.w++; srsWrong(q); } });
         const R = qs.filter((q, i) => ans[i] === q.a).length, W = qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a).length, U = qs.length - R - W;
@@ -2638,6 +2642,7 @@
         POOL[s.id] = src.filter((q) => ok(q) && !seenQ.has(q.q) && seenQ.add(q.q)); });
       setup(); window.__mkPractice = (sid) => { clearInterval(timer); practice(sid); box.scrollIntoView({ block: "start" }); }; window.__mkSubj = SUBJ.map((x) => ({ id: x.id, n: x.n }));
     }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नसंच लोड झाला नाही.</p>`; });
+    RZ.reg("mk", (r, go) => RZ.wait(() => POOL && $("mk-go")).then(() => { go(); exam(r.x.mode, r.x.neg, r.x.pat, r.x.fs, r.qs); }));
   })();
 
 
@@ -2659,7 +2664,7 @@
         const h = H[p.id]; return `<button class="item" type="button" data-rsp="${p.id}"><strong>${esc(p.n.replace(/^राज्यसेवा पूर्वपरीक्षा \d+ · /, ""))}</strong><span>${num.format(p.c)} प्रश्न${p.e ? ` · ${num.format(p.e)} स्पष्टीकरणे` : ""}</span>${h ? `<small>मागील गुण: ${num.format(h.r)} / ${num.format(h.t)} (${esc(h.d)})</small>` : ""}</button>`; }).join("")}</div>`).join("");
       box.onclick = (e) => { const b = e.target.closest("[data-rsp]"); if (b) open(b.dataset.rsp); };
     }
-    function open(id) {
+    function open(id, go) {
       const meta = IDX.papers.find((p) => p.id === id);
       box.onclick = null; box.innerHTML = `<p class="sub">लोड होत आहे…</p>`;
       get(`data/rspyq/${id}.json`).then((P) => {
@@ -2672,7 +2677,7 @@
         $("rs-back").onclick = list;
         $("rs-prac").onclick = () => practice(P);
         $("rs-exam").onclick = () => exam(P, mins, $("rs-neg").checked);
-        box.scrollIntoView({ block: "start" });
+        box.scrollIntoView({ block: "start" }); if (go) go(P);
       }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="rs-back">← परत</button></p>`; $("rs-back").onclick = list; });
     }
     function practice(P) {
@@ -2681,6 +2686,7 @@
       $("rs-back").onclick = () => open(P.id);
       const more = () => { const part = qs.slice(shown, shown + per); $("rs-pq").insertAdjacentHTML("beforeend", part.map((q, j) => { const i = shown + j; return `<div class="qcard" data-i="${i}">${pass(P.P, q)}<h3><b>${num.format(q.n)}.</b>${BI.q(q, rich)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`; }).join("")); shown += part.length; $("rs-more").hidden = shown >= qs.length; };
       $("rs-more").onclick = more; more();
+      RZ.prac("rs", P.id, P.n, "prashnapatrika/rspyq", { id: P.id, N: qs.length }, () => practice(P));
       $("rs-pq").onclick = (e) => {
         const b = e.target.closest(".opt"); if (!b || b.disabled) return;
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
@@ -2691,7 +2697,7 @@
       };
     }
     function exam(P, mins, neg) {
-      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const t0 = Date.now();
+      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const rz = RZ.on("rs", { el: "rs-q", n: P.n, h: "prashnapatrika/rspyq", T: left, x: { id: P.id, m: mins, g: neg } }, ans, mark), t0 = rz.t0; cur = rz.c; rz.f = () => cur;
       box.innerHTML = `<div id="rs-q" class="rs-q"></div><div class="mk-row"><button class="chip" type="button" id="rs-prev">← मागील</button><button class="chip" type="button" id="rs-mark">नंतर पाहा</button><button class="chip" type="button" id="rs-clr">उत्तर पुसा</button><button class="chip" type="button" id="rs-next">पुढील →</button></div>
         <div class="mk-pal" id="rs-pal"></div><p class="sub" style="margin:0">हिरवा = उत्तर दिले · केशरी = नंतर पाहा</p>
         <div class="mk-bar"><span class="mk-time" id="rs-t"></span><span id="rs-cnt" class="sub" style="margin:0"></span><button class="btn" type="button" id="rs-done">उत्तरपत्रिका जमा करा</button></div>`;
@@ -2705,7 +2711,7 @@
       $("rs-done").onclick = (e) => { if (!armed) { armed = true; const un = ans.filter((a) => a < 0).length; e.currentTarget.textContent = un ? `${num.format(un)} प्रश्न बाकी. खात्री असल्यास पुन्हा दाबा` : "खात्री असल्यास पुन्हा दाबा"; setTimeout(() => { armed = false; const b = $("rs-done"); if (b) b.textContent = "उत्तरपत्रिका जमा करा"; }, 5000); return; } finish(); };
       const TOT = left; const tick = () => { left = Math.max(0, TOT - Math.floor((Date.now() - t0) / 1000)); $("rs-t").textContent = "⏱ " + mmss(left); $("rs-t").classList.toggle("low", left <= 600); if (left <= 0) { clearInterval(timer); finish(); } };
       const finish = () => {
-        clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
+        RZ.end("rs"); clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
         const R = qs.filter((q, i) => ans[i] === q.a).length, W = qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a).length, U = qs.length - R - W;
         const sc = Math.round((R - (neg ? W / 4 : 0)) * 100) / 100;
         const H = hist(); H[P.id] = { r: sc, t: qs.length, d: fmt.format(new Date()) }; LS.set("vd-rs-hist", H);
@@ -2723,6 +2729,7 @@
     get("data/rspyq/index.json").then((ix) => { IDX = ix; $("rs-src").textContent = ix.src; list(); })
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.rspyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="rs"]'); if (b) b.click(); };
+    RZ.reg("rs", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
   })();
 
   /* ---------- पोलीस भरती मागील प्रश्नपत्रिका (सराव व परीक्षा) ---------- */
@@ -2756,7 +2763,7 @@
       on("pq-d", "d"); on("pq-k", "k"); on("pq-y", "y"); on("pq-s", "s"); draw();
       $("pq-list").onclick = (e) => { const b = e.target.closest("[data-pqp]"); if (b) open(b.dataset.pqp); };
     }
-    function open(id) {
+    function open(id, go) {
       box.innerHTML = `<p class="sub">लोड होत आहे…</p>`;
       get(`data/pbpyq/${id}.json`).then((P) => {
         const mins = P.min || 90;
@@ -2768,7 +2775,7 @@
         $("pq-back").onclick = list;
         $("pq-prac").onclick = () => practice(P);
         $("pq-exam").onclick = () => exam(P, mins, $("pq-neg").checked);
-        box.scrollIntoView({ block: "start" });
+        box.scrollIntoView({ block: "start" }); if (go) go(P);
       }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="pq-back">← परत</button></p>`; $("pq-back").onclick = list; });
     }
     function practice(P) {
@@ -2777,6 +2784,7 @@
       $("pq-back").onclick = () => open(P.id);
       const more = () => { const part = qs.slice(shown, shown + per); $("pq-pq").insertAdjacentHTML("beforeend", part.map((q, j) => { const i = shown + j; return `<div class="qcard" data-i="${i}">${pass(P.P, q)}<h3><b>${num.format(q.n)}.</b>${BI.q(q, rich)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`; }).join("")); shown += part.length; $("pq-more").hidden = shown >= qs.length; };
       $("pq-more").onclick = more; more();
+      RZ.prac("pq", P.id, P.n, "prashnapatrika/pbpyq", { id: P.id, N: qs.length }, () => practice(P));
       $("pq-pq").onclick = (e) => {
         const b = e.target.closest(".opt"); if (!b || b.disabled) return;
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
@@ -2787,7 +2795,7 @@
       };
     }
     function exam(P, mins, neg) {
-      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const t0 = Date.now();
+      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const rz = RZ.on("pq", { el: "pq-q", n: P.n, h: "prashnapatrika/pbpyq", T: left, x: { id: P.id, m: mins, g: neg } }, ans, mark), t0 = rz.t0; cur = rz.c; rz.f = () => cur;
       box.innerHTML = `<div id="pq-q" class="rs-q"></div><div class="mk-row"><button class="chip" type="button" id="pq-prev">← मागील</button><button class="chip" type="button" id="pq-mark">नंतर पाहा</button><button class="chip" type="button" id="pq-clr">उत्तर पुसा</button><button class="chip" type="button" id="pq-next">पुढील →</button></div>
         <div class="mk-pal" id="pq-pal"></div><p class="sub" style="margin:0">हिरवा = उत्तर दिले · केशरी = नंतर पाहा</p>
         <div class="mk-bar"><span class="mk-time" id="pq-t"></span><span id="pq-cnt" class="sub" style="margin:0"></span><button class="btn" type="button" id="pq-done">उत्तरपत्रिका जमा करा</button></div>`;
@@ -2801,7 +2809,7 @@
       $("pq-done").onclick = (e) => { if (!armed) { armed = true; const un = ans.filter((a) => a < 0).length; e.currentTarget.textContent = un ? `${num.format(un)} प्रश्न बाकी. खात्री असल्यास पुन्हा दाबा` : "खात्री असल्यास पुन्हा दाबा"; setTimeout(() => { armed = false; const b = $("pq-done"); if (b) b.textContent = "उत्तरपत्रिका जमा करा"; }, 5000); return; } finish(); };
       const TOT = left; const tick = () => { left = Math.max(0, TOT - Math.floor((Date.now() - t0) / 1000)); const t = $("pq-t"); if (!t) { clearInterval(timer); return; } t.textContent = "⏱ " + mmss(left); t.classList.toggle("low", left <= 600); if (left <= 0) { clearInterval(timer); finish(); } };
       const finish = () => {
-        clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
+        RZ.end("pq"); clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
         const R = qs.filter((q, i) => ans[i] === q.a).length, W = qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a).length, U = qs.length - R - W;
         const sc = Math.round((R - (neg ? W / 4 : 0)) * 100) / 100;
         const H = hist(); H[P.id] = { r: sc, t: qs.length, d: fmt.format(new Date()) }; LS.set("vd-pq-hist", H);
@@ -2820,6 +2828,7 @@
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.pbpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="pb"]'); if (b) b.click(); };
     if (/\/pbpyq$/.test(location.hash)) ALIAS.pbpyq();
+    RZ.reg("pq", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
   })();
   (function gcpyq() {
     const box = $("gq-box"); if (!box) return; let IDX = null, timer = null; const ny = new Intl.NumberFormat("mr-IN", { useGrouping: false });
@@ -2851,7 +2860,7 @@
       on("gq-d", "d"); on("gq-k", "k"); on("gq-y", "y"); on("gq-s", "s"); draw();
       $("gq-list").onclick = (e) => { const b = e.target.closest("[data-gqp]"); if (b) open(b.dataset.gqp); };
     }
-    function open(id) {
+    function open(id, go) {
       box.innerHTML = `<p class="sub">लोड होत आहे…</p>`;
       get(`data/gcpyq/${id}.json`).then((P) => {
         const mins = P.min || 60;
@@ -2863,7 +2872,7 @@
         $("gq-back").onclick = list;
         $("gq-prac").onclick = () => practice(P);
         $("gq-exam").onclick = () => exam(P, mins, $("gq-neg").checked);
-        box.scrollIntoView({ block: "start" });
+        box.scrollIntoView({ block: "start" }); if (go) go(P);
       }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="gq-back">← परत</button></p>`; $("gq-back").onclick = list; });
     }
     function practice(P) {
@@ -2872,6 +2881,7 @@
       $("gq-back").onclick = () => open(P.id);
       const more = () => { const part = qs.slice(shown, shown + per); $("gq-pq").insertAdjacentHTML("beforeend", part.map((q, j) => { const i = shown + j; return `<div class="qcard" data-i="${i}">${pass(P.P, q)}<h3><b>${num.format(q.n)}.</b>${BI.q(q, rich)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`; }).join("")); shown += part.length; $("gq-more").hidden = shown >= qs.length; };
       $("gq-more").onclick = more; more();
+      RZ.prac("gq", P.id, P.n, "prashnapatrika/gcpyq", { id: P.id, N: qs.length }, () => practice(P));
       $("gq-pq").onclick = (e) => {
         const b = e.target.closest(".opt"); if (!b || b.disabled) return;
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
@@ -2882,7 +2892,7 @@
       };
     }
     function exam(P, mins, neg) {
-      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const t0 = Date.now();
+      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const rz = RZ.on("gq", { el: "gq-q", n: P.n, h: "prashnapatrika/gcpyq", T: left, x: { id: P.id, m: mins, g: neg } }, ans, mark), t0 = rz.t0; cur = rz.c; rz.f = () => cur;
       box.innerHTML = `<div id="gq-q" class="rs-q"></div><div class="mk-row"><button class="chip" type="button" id="gq-prev">← मागील</button><button class="chip" type="button" id="gq-mark">नंतर पाहा</button><button class="chip" type="button" id="gq-clr">उत्तर पुसा</button><button class="chip" type="button" id="gq-next">पुढील →</button></div>
         <div class="mk-pal" id="gq-pal"></div><p class="sub" style="margin:0">हिरवा = उत्तर दिले · केशरी = नंतर पाहा</p>
         <div class="mk-bar"><span class="mk-time" id="gq-t"></span><span id="gq-cnt" class="sub" style="margin:0"></span><button class="btn" type="button" id="gq-done">उत्तरपत्रिका जमा करा</button></div>`;
@@ -2896,7 +2906,7 @@
       $("gq-done").onclick = (e) => { if (!armed) { armed = true; const un = ans.filter((a) => a < 0).length; e.currentTarget.textContent = un ? `${num.format(un)} प्रश्न बाकी. खात्री असल्यास पुन्हा दाबा` : "खात्री असल्यास पुन्हा दाबा"; setTimeout(() => { armed = false; const b = $("gq-done"); if (b) b.textContent = "उत्तरपत्रिका जमा करा"; }, 5000); return; } finish(); };
       const TOT = left; const tick = () => { left = Math.max(0, TOT - Math.floor((Date.now() - t0) / 1000)); const t = $("gq-t"); if (!t) { clearInterval(timer); return; } t.textContent = "⏱ " + mmss(left); t.classList.toggle("low", left <= 600); if (left <= 0) { clearInterval(timer); finish(); } };
       const finish = () => {
-        clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
+        RZ.end("gq"); clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
         const R = qs.filter((q, i) => ans[i] === q.a).length, W = qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a).length, U = qs.length - R - W;
         const sc = Math.round((R - (neg ? W / 4 : 0)) * 100) / 100;
         const H = hist(); H[P.id] = { r: sc, t: qs.length, d: fmt.format(new Date()) }; LS.set("vd-gq-hist", H);
@@ -2915,6 +2925,7 @@
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.gcpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="gc"]'); if (b) b.click(); };
     if (/\/gcpyq$/.test(location.hash)) ALIAS.gcpyq();
+    RZ.reg("gq", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
   })();
   (function gbpyq() {
     const box = $("gb-box"); if (!box) return; let IDX = null, timer = null; const ny = new Intl.NumberFormat("mr-IN", { useGrouping: false });
@@ -2946,7 +2957,7 @@
       on("gb-d", "d"); on("gb-k", "k"); on("gb-y", "y"); on("gb-s", "s"); draw();
       $("gb-list").onclick = (e) => { const b = e.target.closest("[data-gbp]"); if (b) open(b.dataset.gbp); };
     }
-    function open(id) {
+    function open(id, go) {
       box.innerHTML = `<p class="sub">लोड होत आहे…</p>`;
       const meta = IDX.papers.find((x) => x.id === id) || {}; IMG = meta.f || "gbpyq";
       BI.get(get, IMG, id).then((P) => {
@@ -2959,7 +2970,7 @@
         $("gb-back").onclick = list;
         $("gb-prac").onclick = () => practice(P);
         $("gb-exam").onclick = () => exam(P, mins, $("gb-neg").checked);
-        box.scrollIntoView({ block: "start" });
+        box.scrollIntoView({ block: "start" }); if (go) go(P);
       }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="gb-back">← परत</button></p>`; $("gb-back").onclick = list; });
     }
     function practice(P) {
@@ -2968,6 +2979,7 @@
       $("gb-back").onclick = () => open(P.id);
       const more = () => { const part = qs.slice(shown, shown + per); $("gb-pq").insertAdjacentHTML("beforeend", part.map((q, j) => { const i = shown + j; return `<div class="qcard" data-i="${i}">${pass(P.P, q)}<h3><b>${num.format(q.n)}.</b>${BI.q(q, rich)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`; }).join("")); shown += part.length; $("gb-more").hidden = shown >= qs.length; };
       $("gb-more").onclick = more; more();
+      RZ.prac("gb", P.id, P.n, "prashnapatrika/gbpyq", { id: P.id, N: qs.length }, () => practice(P));
       $("gb-pq").onclick = (e) => {
         const b = e.target.closest(".opt"); if (!b || b.disabled) return;
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
@@ -2978,7 +2990,7 @@
       };
     }
     function exam(P, mins, neg) {
-      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const t0 = Date.now();
+      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const rz = RZ.on("gb", { el: "gb-q", n: P.n, h: "prashnapatrika/gbpyq", T: left, x: { id: P.id, m: mins, g: neg } }, ans, mark), t0 = rz.t0; cur = rz.c; rz.f = () => cur;
       box.innerHTML = `<div id="gb-q" class="rs-q"></div><div class="mk-row"><button class="chip" type="button" id="gb-prev">← मागील</button><button class="chip" type="button" id="gb-mark">नंतर पाहा</button><button class="chip" type="button" id="gb-clr">उत्तर पुसा</button><button class="chip" type="button" id="gb-next">पुढील →</button></div>
         <div class="mk-pal" id="gb-pal"></div><p class="sub" style="margin:0">हिरवा = उत्तर दिले · केशरी = नंतर पाहा</p>
         <div class="mk-bar"><span class="mk-time" id="gb-t"></span><span id="gb-cnt" class="sub" style="margin:0"></span><button class="btn" type="button" id="gb-done">उत्तरपत्रिका जमा करा</button></div>`;
@@ -2992,7 +3004,7 @@
       $("gb-done").onclick = (e) => { if (!armed) { armed = true; const un = ans.filter((a) => a < 0).length; e.currentTarget.textContent = un ? `${num.format(un)} प्रश्न बाकी. खात्री असल्यास पुन्हा दाबा` : "खात्री असल्यास पुन्हा दाबा"; setTimeout(() => { armed = false; const b = $("gb-done"); if (b) b.textContent = "उत्तरपत्रिका जमा करा"; }, 5000); return; } finish(); };
       const TOT = left; const tick = () => { left = Math.max(0, TOT - Math.floor((Date.now() - t0) / 1000)); const t = $("gb-t"); if (!t) { clearInterval(timer); return; } t.textContent = "⏱ " + mmss(left); t.classList.toggle("low", left <= 600); if (left <= 0) { clearInterval(timer); finish(); } };
       const finish = () => {
-        clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
+        RZ.end("gb"); clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
         const R = qs.filter((q, i) => ans[i] === q.a).length, W = qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a).length, U = qs.length - R - W;
         const sc = Math.round((R - (neg ? W / 4 : 0)) * 100) / 100;
         const H = hist(); H[P.id] = { r: sc, t: qs.length, d: fmt.format(new Date()) }; LS.set("vd-gb-hist", H);
@@ -3011,6 +3023,7 @@
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.gbpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="gb"]'); if (b) b.click(); };
     if (/\/gbpyq$/.test(location.hash)) ALIAS.gbpyq();
+    RZ.reg("gb", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
   })();
   (function mxpyq() {
     const box = $("mx-box"); if (!box) return; let IDX = null, timer = null; const ny = new Intl.NumberFormat("mr-IN", { useGrouping: false });
@@ -3042,7 +3055,7 @@
       on("mx-d", "d"); on("mx-k", "k"); on("mx-y", "y"); on("mx-s", "s"); draw();
       $("mx-list").onclick = (e) => { const b = e.target.closest("[data-mxp]"); if (b) open(b.dataset.mxp); };
     }
-    function open(id) {
+    function open(id, go) {
       box.innerHTML = `<p class="sub">लोड होत आहे…</p>`;
       const meta = IDX.papers.find((x) => x.id === id) || {}; IMG = meta.f || "mxpyq";
       BI.get(get, IMG, id).then((P) => {
@@ -3055,7 +3068,7 @@
         $("mx-back").onclick = list;
         $("mx-prac").onclick = () => practice(P);
         $("mx-exam").onclick = () => exam(P, mins, $("mx-neg").checked);
-        box.scrollIntoView({ block: "start" });
+        box.scrollIntoView({ block: "start" }); if (go) go(P);
       }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="mx-back">← परत</button></p>`; $("mx-back").onclick = list; });
     }
     function practice(P) {
@@ -3064,6 +3077,7 @@
       $("mx-back").onclick = () => open(P.id);
       const more = () => { const part = qs.slice(shown, shown + per); $("mx-pq").insertAdjacentHTML("beforeend", part.map((q, j) => { const i = shown + j; return `<div class="qcard" data-i="${i}">${pass(P.P, q)}<h3><b>${num.format(q.n)}.</b>${BI.q(q, rich)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`; }).join("")); shown += part.length; $("mx-more").hidden = shown >= qs.length; };
       $("mx-more").onclick = more; more();
+      RZ.prac("mx", P.id, P.n, "prashnapatrika/mxpyq", { id: P.id, N: qs.length }, () => practice(P));
       $("mx-pq").onclick = (e) => {
         const b = e.target.closest(".opt"); if (!b || b.disabled) return;
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
@@ -3074,7 +3088,7 @@
       };
     }
     function exam(P, mins, neg) {
-      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const t0 = Date.now();
+      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const rz = RZ.on("mx", { el: "mx-q", n: P.n, h: "prashnapatrika/mxpyq", T: left, x: { id: P.id, m: mins, g: neg } }, ans, mark), t0 = rz.t0; cur = rz.c; rz.f = () => cur;
       box.innerHTML = `<div id="mx-q" class="rs-q"></div><div class="mk-row"><button class="chip" type="button" id="mx-prev">← मागील</button><button class="chip" type="button" id="mx-mark">नंतर पाहा</button><button class="chip" type="button" id="mx-clr">उत्तर पुसा</button><button class="chip" type="button" id="mx-next">पुढील →</button></div>
         <div class="mk-pal" id="mx-pal"></div><p class="sub" style="margin:0">हिरवा = उत्तर दिले · केशरी = नंतर पाहा</p>
         <div class="mk-bar"><span class="mk-time" id="mx-t"></span><span id="mx-cnt" class="sub" style="margin:0"></span><button class="btn" type="button" id="mx-done">उत्तरपत्रिका जमा करा</button></div>`;
@@ -3088,7 +3102,7 @@
       $("mx-done").onclick = (e) => { if (!armed) { armed = true; const un = ans.filter((a) => a < 0).length; e.currentTarget.textContent = un ? `${num.format(un)} प्रश्न बाकी. खात्री असल्यास पुन्हा दाबा` : "खात्री असल्यास पुन्हा दाबा"; setTimeout(() => { armed = false; const b = $("mx-done"); if (b) b.textContent = "उत्तरपत्रिका जमा करा"; }, 5000); return; } finish(); };
       const TOT = left; const tick = () => { left = Math.max(0, TOT - Math.floor((Date.now() - t0) / 1000)); const t = $("mx-t"); if (!t) { clearInterval(timer); return; } t.textContent = "⏱ " + mmss(left); t.classList.toggle("low", left <= 600); if (left <= 0) { clearInterval(timer); finish(); } };
       const finish = () => {
-        clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
+        RZ.end("mx"); clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
         const R = qs.filter((q, i) => ans[i] === q.a).length, W = qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a).length, U = qs.length - R - W;
         const sc = Math.round((R - (neg ? W / 4 : 0)) * 100) / 100;
         const H = hist(); H[P.id] = { r: sc, t: qs.length, d: fmt.format(new Date()) }; LS.set("vd-mx-hist", H);
@@ -3107,6 +3121,7 @@
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.mxpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="mx"]'); if (b) b.click(); };
     if (/\/mxpyq$/.test(location.hash)) ALIAS.mxpyq();
+    RZ.reg("mx", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
   })();
   (function uppyq() {
     const box = $("up-box"); if (!box) return; let IDX = null, timer = null; const ny = new Intl.NumberFormat("mr-IN", { useGrouping: false });
@@ -3138,7 +3153,7 @@
       on("up-d", "d"); on("up-k", "k"); on("up-y", "y"); on("up-s", "s"); draw();
       $("up-list").onclick = (e) => { const b = e.target.closest("[data-upp]"); if (b) open(b.dataset.upp); };
     }
-    function open(id) {
+    function open(id, go) {
       box.innerHTML = `<p class="sub">लोड होत आहे…</p>`;
       const meta = IDX.papers.find((x) => x.id === id) || {}; IMG = meta.f || "upscpyq";
       BI.get(get, IMG, id).then((P) => {
@@ -3151,7 +3166,7 @@
         $("up-back").onclick = list;
         $("up-prac").onclick = () => practice(P);
         $("up-exam").onclick = () => exam(P, mins, $("up-neg").checked);
-        box.scrollIntoView({ block: "start" });
+        box.scrollIntoView({ block: "start" }); if (go) go(P);
       }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="up-back">← परत</button></p>`; $("up-back").onclick = list; });
     }
     function practice(P) {
@@ -3160,6 +3175,7 @@
       $("up-back").onclick = () => open(P.id);
       const more = () => { const part = qs.slice(shown, shown + per); $("up-pq").insertAdjacentHTML("beforeend", part.map((q, j) => { const i = shown + j; return `<div class="qcard" data-i="${i}">${pass(P.P, q)}<h3><b>${num.format(q.n)}.</b>${BI.q(q, rich)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`; }).join("")); shown += part.length; $("up-more").hidden = shown >= qs.length; };
       $("up-more").onclick = more; more();
+      RZ.prac("up", P.id, P.n, "prashnapatrika/uppyq", { id: P.id, N: qs.length }, () => practice(P));
       $("up-pq").onclick = (e) => {
         const b = e.target.closest(".opt"); if (!b || b.disabled) return;
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
@@ -3170,7 +3186,7 @@
       };
     }
     function exam(P, mins, neg) {
-      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const t0 = Date.now();
+      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const rz = RZ.on("up", { el: "up-q", n: P.n, h: "prashnapatrika/uppyq", T: left, x: { id: P.id, m: mins, g: neg } }, ans, mark), t0 = rz.t0; cur = rz.c; rz.f = () => cur;
       box.innerHTML = `<div id="up-q" class="rs-q"></div><div class="mk-row"><button class="chip" type="button" id="up-prev">← मागील</button><button class="chip" type="button" id="up-mark">नंतर पाहा</button><button class="chip" type="button" id="up-clr">उत्तर पुसा</button><button class="chip" type="button" id="up-next">पुढील →</button></div>
         <div class="mk-pal" id="up-pal"></div><p class="sub" style="margin:0">हिरवा = उत्तर दिले · केशरी = नंतर पाहा</p>
         <div class="mk-bar"><span class="mk-time" id="up-t"></span><span id="up-cnt" class="sub" style="margin:0"></span><button class="btn" type="button" id="up-done">उत्तरपत्रिका जमा करा</button></div>`;
@@ -3184,7 +3200,7 @@
       $("up-done").onclick = (e) => { if (!armed) { armed = true; const un = ans.filter((a) => a < 0).length; e.currentTarget.textContent = un ? `${num.format(un)} प्रश्न बाकी. खात्री असल्यास पुन्हा दाबा` : "खात्री असल्यास पुन्हा दाबा"; setTimeout(() => { armed = false; const b = $("up-done"); if (b) b.textContent = "उत्तरपत्रिका जमा करा"; }, 5000); return; } finish(); };
       const TOT = left; const tick = () => { left = Math.max(0, TOT - Math.floor((Date.now() - t0) / 1000)); const t = $("up-t"); if (!t) { clearInterval(timer); return; } t.textContent = "⏱ " + mmss(left); t.classList.toggle("low", left <= 600); if (left <= 0) { clearInterval(timer); finish(); } };
       const finish = () => {
-        clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
+        RZ.end("up"); clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
         const R = qs.filter((q, i) => ans[i] === q.a).length, W = qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a).length, U = qs.length - R - W;
         const sc = Math.round((R - (neg ? W / 3 : 0)) * 100) / 100;
         const H = hist(); H[P.id] = { r: sc, t: qs.length, d: fmt.format(new Date()) }; LS.set("vd-up-hist", H);
@@ -3203,6 +3219,7 @@
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.uppyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="up"]'); if (b) b.click(); };
     if (/\/uppyq$/.test(location.hash)) ALIAS.uppyq();
+    RZ.reg("up", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
   })();
   (function cdpyq() {
     const box = $("cd-box"); if (!box) return; let IDX = null, timer = null; const ny = new Intl.NumberFormat("mr-IN", { useGrouping: false });
@@ -3234,7 +3251,7 @@
       on("cd-d", "d"); on("cd-k", "k"); on("cd-y", "y"); on("cd-s", "s"); draw();
       $("cd-list").onclick = (e) => { const b = e.target.closest("[data-cdp]"); if (b) open(b.dataset.cdp); };
     }
-    function open(id) {
+    function open(id, go) {
       box.innerHTML = `<p class="sub">लोड होत आहे…</p>`;
       const meta = IDX.papers.find((x) => x.id === id) || {}; IMG = meta.f || "cdspyq";
       BI.get(get, IMG, id).then((P) => {
@@ -3247,7 +3264,7 @@
         $("cd-back").onclick = list;
         $("cd-prac").onclick = () => practice(P);
         $("cd-exam").onclick = () => exam(P, mins, $("cd-neg").checked);
-        box.scrollIntoView({ block: "start" });
+        box.scrollIntoView({ block: "start" }); if (go) go(P);
       }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="cd-back">← परत</button></p>`; $("cd-back").onclick = list; });
     }
     function practice(P) {
@@ -3256,6 +3273,7 @@
       $("cd-back").onclick = () => open(P.id);
       const more = () => { const part = qs.slice(shown, shown + per); $("cd-pq").insertAdjacentHTML("beforeend", part.map((q, j) => { const i = shown + j; return `<div class="qcard" data-i="${i}">${pass(P.P, q)}<h3><b>${num.format(q.n)}.</b>${BI.q(q, rich)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`; }).join("")); shown += part.length; $("cd-more").hidden = shown >= qs.length; };
       $("cd-more").onclick = more; more();
+      RZ.prac("cd", P.id, P.n, "prashnapatrika/cdpyq", { id: P.id, N: qs.length }, () => practice(P));
       $("cd-pq").onclick = (e) => {
         const b = e.target.closest(".opt"); if (!b || b.disabled) return;
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
@@ -3266,7 +3284,7 @@
       };
     }
     function exam(P, mins, neg) {
-      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const t0 = Date.now();
+      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const rz = RZ.on("cd", { el: "cd-q", n: P.n, h: "prashnapatrika/cdpyq", T: left, x: { id: P.id, m: mins, g: neg } }, ans, mark), t0 = rz.t0; cur = rz.c; rz.f = () => cur;
       box.innerHTML = `<div id="cd-q" class="rs-q"></div><div class="mk-row"><button class="chip" type="button" id="cd-prev">← मागील</button><button class="chip" type="button" id="cd-mark">नंतर पाहा</button><button class="chip" type="button" id="cd-clr">उत्तर पुसा</button><button class="chip" type="button" id="cd-next">पुढील →</button></div>
         <div class="mk-pal" id="cd-pal"></div><p class="sub" style="margin:0">हिरवा = उत्तर दिले · केशरी = नंतर पाहा</p>
         <div class="mk-bar"><span class="mk-time" id="cd-t"></span><span id="cd-cnt" class="sub" style="margin:0"></span><button class="btn" type="button" id="cd-done">उत्तरपत्रिका जमा करा</button></div>`;
@@ -3280,7 +3298,7 @@
       $("cd-done").onclick = (e) => { if (!armed) { armed = true; const un = ans.filter((a) => a < 0).length; e.currentTarget.textContent = un ? `${num.format(un)} प्रश्न बाकी. खात्री असल्यास पुन्हा दाबा` : "खात्री असल्यास पुन्हा दाबा"; setTimeout(() => { armed = false; const b = $("cd-done"); if (b) b.textContent = "उत्तरपत्रिका जमा करा"; }, 5000); return; } finish(); };
       const TOT = left; const tick = () => { left = Math.max(0, TOT - Math.floor((Date.now() - t0) / 1000)); const t = $("cd-t"); if (!t) { clearInterval(timer); return; } t.textContent = "⏱ " + mmss(left); t.classList.toggle("low", left <= 600); if (left <= 0) { clearInterval(timer); finish(); } };
       const finish = () => {
-        clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
+        RZ.end("cd"); clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
         const R = qs.filter((q, i) => ans[i] === q.a).length, W = qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a).length, U = qs.length - R - W;
         const sc = Math.round((R - (neg ? W / 3 : 0)) * 100) / 100;
         const H = hist(); H[P.id] = { r: sc, t: qs.length, d: fmt.format(new Date()) }; LS.set("vd-cd-hist", H);
@@ -3299,6 +3317,7 @@
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.cdpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="cd"]'); if (b) b.click(); };
     if (/\/cdpyq$/.test(location.hash)) ALIAS.cdpyq();
+    RZ.reg("cd", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
   })();
   (function cfpyq() {
     const box = $("cf-box"); if (!box) return; let IDX = null, timer = null; const ny = new Intl.NumberFormat("mr-IN", { useGrouping: false });
@@ -3328,7 +3347,7 @@
       on("cf-y", "y"); on("cf-s", "s"); draw();
       $("cf-list").onclick = (e) => { const b = e.target.closest("[data-cfp]"); if (b) open(b.dataset.cfp); };
     }
-    function open(id) {
+    function open(id, go) {
       box.innerHTML = `<p class="sub">लोड होत आहे…</p>`;
       const meta = IDX.papers.find((x) => x.id === id) || {}; IMG = meta.f || "capfpyq";
       BI.get(get, IMG, id).then((P) => {
@@ -3341,7 +3360,7 @@
         $("cf-back").onclick = list;
         $("cf-prac").onclick = () => practice(P);
         $("cf-exam").onclick = () => exam(P, mins, $("cf-neg").checked);
-        box.scrollIntoView({ block: "start" });
+        box.scrollIntoView({ block: "start" }); if (go) go(P);
       }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="cf-back">← परत</button></p>`; $("cf-back").onclick = list; });
     }
     function practice(P) {
@@ -3350,6 +3369,7 @@
       $("cf-back").onclick = () => open(P.id);
       const more = () => { const part = qs.slice(shown, shown + per); $("cf-pq").insertAdjacentHTML("beforeend", part.map((q, j) => { const i = shown + j; return `<div class="qcard" data-i="${i}">${pass(P.P, q)}<h3><b>${num.format(q.n)}.</b>${BI.q(q, rich)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`; }).join("")); shown += part.length; $("cf-more").hidden = shown >= qs.length; };
       $("cf-more").onclick = more; more();
+      RZ.prac("cf", P.id, P.n, "prashnapatrika/cfpyq", { id: P.id, N: qs.length }, () => practice(P));
       $("cf-pq").onclick = (e) => {
         const b = e.target.closest(".opt"); if (!b || b.disabled) return;
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
@@ -3360,7 +3380,7 @@
       };
     }
     function exam(P, mins, neg) {
-      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const t0 = Date.now();
+      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const rz = RZ.on("cf", { el: "cf-q", n: P.n, h: "prashnapatrika/cfpyq", T: left, x: { id: P.id, m: mins, g: neg } }, ans, mark), t0 = rz.t0; cur = rz.c; rz.f = () => cur;
       box.innerHTML = `<div id="cf-q" class="rs-q"></div><div class="mk-row"><button class="chip" type="button" id="cf-prev">← मागील</button><button class="chip" type="button" id="cf-mark">नंतर पाहा</button><button class="chip" type="button" id="cf-clr">उत्तर पुसा</button><button class="chip" type="button" id="cf-next">पुढील →</button></div>
         <div class="mk-pal" id="cf-pal"></div><p class="sub" style="margin:0">हिरवा = उत्तर दिले · केशरी = नंतर पाहा</p>
         <div class="mk-bar"><span class="mk-time" id="cf-t"></span><span id="cf-cnt" class="sub" style="margin:0"></span><button class="btn" type="button" id="cf-done">उत्तरपत्रिका जमा करा</button></div>`;
@@ -3374,7 +3394,7 @@
       $("cf-done").onclick = (e) => { if (!armed) { armed = true; const un = ans.filter((a) => a < 0).length; e.currentTarget.textContent = un ? `${num.format(un)} प्रश्न बाकी. खात्री असल्यास पुन्हा दाबा` : "खात्री असल्यास पुन्हा दाबा"; setTimeout(() => { armed = false; const b = $("cf-done"); if (b) b.textContent = "उत्तरपत्रिका जमा करा"; }, 5000); return; } finish(); };
       const TOT = left; const tick = () => { left = Math.max(0, TOT - Math.floor((Date.now() - t0) / 1000)); const t = $("cf-t"); if (!t) { clearInterval(timer); return; } t.textContent = "⏱ " + mmss(left); t.classList.toggle("low", left <= 600); if (left <= 0) { clearInterval(timer); finish(); } };
       const finish = () => {
-        clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
+        RZ.end("cf"); clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
         const R = qs.filter((q, i) => ans[i] === q.a).length, W = qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a).length, U = qs.length - R - W;
         const sc = Math.round((R - (neg ? W / 3 : 0)) * 100) / 100;
         const H = hist(); H[P.id] = { r: sc, t: qs.length, d: fmt.format(new Date()) }; LS.set("vd-cf-hist", H);
@@ -3393,6 +3413,7 @@
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.cfpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="cf"]'); if (b) b.click(); };
     if (/\/cfpyq$/.test(location.hash)) ALIAS.cfpyq();
+    RZ.reg("cf", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
   })();
   (function eppyq() {
     const box = $("ep-box"); if (!box) return; let IDX = null, timer = null; const ny = new Intl.NumberFormat("mr-IN", { useGrouping: false });
@@ -3423,7 +3444,7 @@
       on("ep-d", "d"); on("ep-y", "y"); on("ep-s", "s"); draw();
       $("ep-list").onclick = (e) => { const b = e.target.closest("[data-epp]"); if (b) open(b.dataset.epp); };
     }
-    function open(id) {
+    function open(id, go) {
       box.innerHTML = `<p class="sub">लोड होत आहे…</p>`;
       const meta = IDX.papers.find((x) => x.id === id) || {}; IMG = meta.f || "epfopyq";
       BI.get(get, IMG, id).then((P) => {
@@ -3436,7 +3457,7 @@
         $("ep-back").onclick = list;
         $("ep-prac").onclick = () => practice(P);
         $("ep-exam").onclick = () => exam(P, mins, $("ep-neg").checked);
-        box.scrollIntoView({ block: "start" });
+        box.scrollIntoView({ block: "start" }); if (go) go(P);
       }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="ep-back">← परत</button></p>`; $("ep-back").onclick = list; });
     }
     function practice(P) {
@@ -3445,6 +3466,7 @@
       $("ep-back").onclick = () => open(P.id);
       const more = () => { const part = qs.slice(shown, shown + per); $("ep-pq").insertAdjacentHTML("beforeend", part.map((q, j) => { const i = shown + j; return `<div class="qcard" data-i="${i}">${pass(P.P, q)}<h3><b>${num.format(q.n)}.</b>${BI.q(q, rich)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`; }).join("")); shown += part.length; $("ep-more").hidden = shown >= qs.length; };
       $("ep-more").onclick = more; more();
+      RZ.prac("ep", P.id, P.n, "prashnapatrika/eppyq", { id: P.id, N: qs.length }, () => practice(P));
       $("ep-pq").onclick = (e) => {
         const b = e.target.closest(".opt"); if (!b || b.disabled) return;
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
@@ -3455,7 +3477,7 @@
       };
     }
     function exam(P, mins, neg) {
-      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const t0 = Date.now();
+      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const rz = RZ.on("ep", { el: "ep-q", n: P.n, h: "prashnapatrika/eppyq", T: left, x: { id: P.id, m: mins, g: neg } }, ans, mark), t0 = rz.t0; cur = rz.c; rz.f = () => cur;
       box.innerHTML = `<div id="ep-q" class="rs-q"></div><div class="mk-row"><button class="chip" type="button" id="ep-prev">← मागील</button><button class="chip" type="button" id="ep-mark">नंतर पाहा</button><button class="chip" type="button" id="ep-clr">उत्तर पुसा</button><button class="chip" type="button" id="ep-next">पुढील →</button></div>
         <div class="mk-pal" id="ep-pal"></div><p class="sub" style="margin:0">हिरवा = उत्तर दिले · केशरी = नंतर पाहा</p>
         <div class="mk-bar"><span class="mk-time" id="ep-t"></span><span id="ep-cnt" class="sub" style="margin:0"></span><button class="btn" type="button" id="ep-done">उत्तरपत्रिका जमा करा</button></div>`;
@@ -3469,7 +3491,7 @@
       $("ep-done").onclick = (e) => { if (!armed) { armed = true; const un = ans.filter((a) => a < 0).length; e.currentTarget.textContent = un ? `${num.format(un)} प्रश्न बाकी. खात्री असल्यास पुन्हा दाबा` : "खात्री असल्यास पुन्हा दाबा"; setTimeout(() => { armed = false; const b = $("ep-done"); if (b) b.textContent = "उत्तरपत्रिका जमा करा"; }, 5000); return; } finish(); };
       const TOT = left; const tick = () => { left = Math.max(0, TOT - Math.floor((Date.now() - t0) / 1000)); const t = $("ep-t"); if (!t) { clearInterval(timer); return; } t.textContent = "⏱ " + mmss(left); t.classList.toggle("low", left <= 600); if (left <= 0) { clearInterval(timer); finish(); } };
       const finish = () => {
-        clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
+        RZ.end("ep"); clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
         const R = qs.filter((q, i) => ans[i] === q.a).length, W = qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a).length, U = qs.length - R - W;
         const sc = Math.round((R - (neg ? W / 3 : 0)) * 100) / 100;
         const H = hist(); H[P.id] = { r: sc, t: qs.length, d: fmt.format(new Date()) }; LS.set("vd-ep-hist", H);
@@ -3488,6 +3510,7 @@
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.eppyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="ep"]'); if (b) b.click(); };
     if (/\/eppyq$/.test(location.hash)) ALIAS.eppyq();
+    RZ.reg("ep", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
   })();
   (function nvpyq() {
     const box = $("nv-box"); if (!box) return; let IDX = null, timer = null;
@@ -3505,7 +3528,7 @@
         const h = H[p.id]; return `<button class="item" type="button" data-ex="${k}" data-nvp="${p.id}"><strong>${esc(p.n)}</strong><span>${num.format(p.c)} प्रश्न · ${num.format(p.min)} मिनिटे</span>${h ? `<small>मागील गुण: ${num.format(h.r)} / ${num.format(h.t)} (${esc(h.d)})</small>` : ""}</button>`; }).join("")}</div>`).join("") + Object.keys(NOPP).filter((k) => !IDX.K[k]).map((k) => `<h3 class="sec" data-ex="${k}">${NOPP[k]}</h3><div data-ex="${k}">${NOPPT}</div>`).join("");
       box.onclick = (e) => { const b = e.target.closest("[data-nvp]"); if (b) open(b.dataset.nvp); };
     }
-    function open(id) {
+    function open(id, go) {
       box.innerHTML = `<p class="sub">लोड होत आहे…</p>`;
       const meta = IDX.papers.find((x) => x.id === id) || {}; IMG = meta.f || "nvpyq";
       BI.get(get, IMG, id).then((P) => {
@@ -3518,7 +3541,7 @@
         $("nv-back").onclick = list;
         $("nv-prac").onclick = () => practice(P);
         $("nv-exam").onclick = () => exam(P, mins, !!P.neg && $("nv-neg").checked);
-        box.scrollIntoView({ block: "start" });
+        box.scrollIntoView({ block: "start" }); if (go) go(P);
       }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="nv-back">← परत</button></p>`; $("nv-back").onclick = list; });
     }
     function practice(P) {
@@ -3527,6 +3550,7 @@
       $("nv-back").onclick = () => open(P.id);
       const more = () => { const part = qs.slice(shown, shown + per); $("nv-pq").insertAdjacentHTML("beforeend", part.map((q, j) => { const i = shown + j; return `${q.s !== undefined && (!i || qs[i - 1].s !== q.s) ? `<h3 class="sec">${esc(P.S[q.s])}</h3>` : ""}<div class="qcard" data-i="${i}">${pass(P.P, q)}<h3><b>${num.format(q.n)}.</b>${BI.q(q, rich)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`; }).join("")); shown += part.length; $("nv-more").hidden = shown >= qs.length; };
       $("nv-more").onclick = more; more();
+      RZ.prac("nv", P.id, P.n, "prashnapatrika/nvpyq", { id: P.id, N: qs.length }, () => practice(P));
       $("nv-pq").onclick = (e) => {
         const b = e.target.closest(".opt"); if (!b || b.disabled) return;
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
@@ -3537,7 +3561,7 @@
       };
     }
     function exam(P, mins, neg) {
-      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const t0 = Date.now();
+      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const rz = RZ.on("nv", { el: "nv-q", n: P.n, h: "prashnapatrika/nvpyq", T: left, x: { id: P.id, m: mins, g: neg } }, ans, mark), t0 = rz.t0; cur = rz.c; rz.f = () => cur;
       box.innerHTML = `<div id="nv-q" class="rs-q"></div><div class="mk-row"><button class="chip" type="button" id="nv-prev">← मागील</button><button class="chip" type="button" id="nv-mark">नंतर पाहा</button><button class="chip" type="button" id="nv-clr">उत्तर पुसा</button><button class="chip" type="button" id="nv-next">पुढील →</button></div>
         <div class="mk-pal" id="nv-pal"></div><p class="sub" style="margin:0">हिरवा = उत्तर दिले · केशरी = नंतर पाहा</p>
         <div class="mk-bar"><span class="mk-time" id="nv-t"></span><span id="nv-cnt" class="sub" style="margin:0"></span><button class="btn" type="button" id="nv-done">उत्तरपत्रिका जमा करा</button></div>`;
@@ -3551,7 +3575,7 @@
       $("nv-done").onclick = (e) => { if (!armed) { armed = true; const un = ans.filter((a) => a < 0).length; e.currentTarget.textContent = un ? `${num.format(un)} प्रश्न बाकी. खात्री असल्यास पुन्हा दाबा` : "खात्री असल्यास पुन्हा दाबा"; setTimeout(() => { armed = false; const b = $("nv-done"); if (b) b.textContent = "उत्तरपत्रिका जमा करा"; }, 5000); return; } finish(); };
       const TOT = left; const tick = () => { left = Math.max(0, TOT - Math.floor((Date.now() - t0) / 1000)); const t = $("nv-t"); if (!t) { clearInterval(timer); return; } t.textContent = "⏱ " + mmss(left); t.classList.toggle("low", left <= 600); if (left <= 0) { clearInterval(timer); finish(); } };
       const finish = () => {
-        clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
+        RZ.end("nv"); clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
         const R = qs.filter((q, i) => ans[i] === q.a).length, W = qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a).length, U = qs.length - R - W;
         const sc = Math.round((R - (neg ? P.neg.f * qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a && q.n >= P.neg.n).length : 0)) * 100) / 100;
         const H = hist(); H[P.id] = { r: sc, t: qs.length, d: fmt.format(new Date()) }; LS.set("vd-nv-hist", H);
@@ -3570,6 +3594,7 @@
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.nvpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="nv"]'); if (b) b.click(); };
     if (/\/nvpyq$/.test(location.hash)) ALIAS.nvpyq();
+    RZ.reg("nv", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
   })();
   (function ankpyq() {
     const box = $("ag-box"); if (!box) return; let IDX = null, timer = null; const PER = 25, C = {};
@@ -3606,13 +3631,13 @@
       box.querySelector(".rs-yr").onclick = (e) => { const b = e.target.closest("[data-ags]"); if (b) open(id, +b.dataset.ags); };
       box.scrollIntoView({ block: "start" });
     }
-    function open(id, s) {
+    function open(id, s, go) {
       clearInterval(timer); box.onclick = null; box.innerHTML = `<p class="sub">लोड होत आहे…</p>`; const t = all().find((x) => x.id === id);
       load(id).then((D) => {
         const S = { id: id + "-" + (s + 1), t: id, s, n: `${t.t}: संच ${num.format(s + 1)}`, P: D.P, qs: D.Q.slice(s * PER, s * PER + PER), last: s + 1 >= sets(t.n) };
         box.innerHTML = `<p><button class="chip" type="button" id="ag-back">← ${esc(t.t)}</button></p><h3 class="sec">${esc(S.n)}</h3>
           <div class="mk-row"><button class="btn" type="button" id="ag-prac">📘 सराव करा (उत्तर लगेच)</button> <button class="btn" type="button" id="ag-exam">⏱ चाचणी द्या (${num.format(S.qs.length)} मिनिटे)</button></div>`;
-        $("ag-back").onclick = () => topic(id); $("ag-prac").onclick = () => practice(S); $("ag-exam").onclick = () => exam(S); box.scrollIntoView({ block: "start" });
+        $("ag-back").onclick = () => topic(id); $("ag-prac").onclick = () => practice(S); $("ag-exam").onclick = () => exam(S); box.scrollIntoView({ block: "start" }); if (go) go(S);
       }).catch(fail);
     }
     const nav = (S) => `<p class="mk-row">${S.last ? "" : `<button class="btn" type="button" id="ag-nx">पुढील संच →</button> `}<button class="chip" type="button" id="ag-up">← सर्व संच</button></p>`;
@@ -3621,6 +3646,7 @@
       const qs = S.qs; let done = 0, right = 0;
       box.innerHTML = `<p><button class="chip" type="button" id="ag-back">← परत</button> <b>${esc(S.n)}</b>: उत्तर निवडताच बरोबर/चूक दिसेल.</p><div class="quiz rs-q" id="ag-pq">${qs.map((q, i) => `<div class="qcard" data-i="${i}">${pass(S.P, q, qs[i - 1])}<h3><b>${num.format(q.n)}.</b> ${rich(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`).join("")}</div><p class="score" id="ag-ps"></p><div id="ag-end"></div>`;
       $("ag-back").onclick = () => topic(S.t); box.scrollIntoView({ block: "start" });
+      RZ.prac("ag", S.t + "-" + S.s, S.n, "prashnapatrika/ankpyq", { t: S.t, s: S.s, N: qs.length }, () => practice(S));
       $("ag-pq").onclick = (e) => {
         const b = e.target.closest(".opt"); if (!b || b.disabled) return;
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
@@ -3632,13 +3658,13 @@
       };
     }
     function exam(S) {
-      const qs = S.qs, TOT = qs.length * 60, t0 = Date.now(), ans = new Array(qs.length).fill(-1); let armed = false, over = false;
+      const qs = S.qs, TOT = qs.length * 60, ans = new Array(qs.length).fill(-1), t0 = RZ.on("ag", { el: "ag-eq", n: S.n, h: "prashnapatrika/ankpyq", T: TOT, x: { t: S.t, s: S.s } }, ans).t0; setTimeout(() => RZ.paint("ag-eq", ans, "ag-cnt"), 0); let armed = false, over = false;
       box.innerHTML = `<p><b>${esc(S.n)}</b></p><div class="quiz rs-q" id="ag-eq">${qs.map((q, i) => `<div class="qcard" data-i="${i}">${pass(S.P, q, qs[i - 1])}<h3><b>${num.format(q.n)}.</b> ${rich(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`).join("")}</div>
         <div class="mk-bar"><span class="mk-time" id="ag-t"></span><span id="ag-cnt" class="sub" style="margin:0"></span><button class="btn" type="button" id="ag-done">चाचणी जमा करा</button></div>`;
       const cnt = () => { $("ag-cnt").textContent = `${num.format(ans.filter((a) => a >= 0).length)} / ${num.format(qs.length)} सोडवले`; };
       $("ag-eq").onclick = (e) => { const b = e.target.closest(".opt"); if (!b) return; const c = b.closest(".qcard"), i = +c.dataset.i, k = +b.dataset.k; ans[i] = ans[i] === k ? -1 : k; c.querySelectorAll(".opt").forEach((x) => x.classList.toggle("sel", +x.dataset.k === ans[i])); cnt(); };
       const finish = () => {
-        if (over) return; over = true; clearInterval(timer); const used = Math.min(TOT, Math.round((Date.now() - t0) / 1000));
+        if (over) return; over = true; RZ.end("ag"); clearInterval(timer); const used = Math.min(TOT, Math.round((Date.now() - t0) / 1000));
         const R = qs.filter((q, i) => ans[i] === q.a).length, U = ans.filter((a) => a < 0).length, W = qs.length - R - U; save(S.id, R, qs.length);
         qs.forEach((q, i) => { if (ans[i] >= 0 && ans[i] !== q.a && solo(q)) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e || "" }); });
         const bad = qs.map((q, i) => ({ q, i })).filter(({ q, i }) => ans[i] !== q.a);
@@ -3653,6 +3679,7 @@
     get("data/ankpyq/index.json").then((ix) => { IDX = ix; home(); }).catch(() => { box.innerHTML = `<p class="empty">प्रश्न लोड झाले नाहीत.</p>`; });
     ALIAS.ankpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="ag"]'); if (b) b.click(); };
     if (/\/ankpyq$/.test(location.hash)) ALIAS.ankpyq();
+    RZ.reg("ag", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.t, r.x.s, (S) => { go(); r.p ? practice(S) : exam(S); })));
   })();
   (function budpyq() {
     const box = $("bu-box"); if (!box) return; let IDX = null, timer = null; const PER = 25, C = {};
@@ -3685,13 +3712,13 @@
       box.querySelector(".rs-yr").onclick = (e) => { const b = e.target.closest("[data-bus]"); if (b) open(id, +b.dataset.bus); };
       box.scrollIntoView({ block: "start" });
     }
-    function open(id, s) {
+    function open(id, s, go) {
       clearInterval(timer); box.onclick = null; box.innerHTML = `<p class="sub">लोड होत आहे…</p>`; const t = IDX.T.find((x) => x.id === id);
       load(id).then((D) => {
         const S = { id: id + "-" + (s + 1), t: id, s, n: `${t.t}: संच ${num.format(s + 1)}`, P: D.P, qs: D.Q.slice(s * PER, s * PER + PER), last: s + 1 >= sets(t.n) };
         box.innerHTML = `<p><button class="chip" type="button" id="bu-back">← ${esc(t.t)}</button></p><h3 class="sec">${esc(S.n)}</h3>
           <div class="mk-row"><button class="btn" type="button" id="bu-prac">📘 सराव करा (उत्तर लगेच)</button> <button class="btn" type="button" id="bu-exam">⏱ चाचणी द्या (${num.format(S.qs.length)} मिनिटे)</button></div>`;
-        $("bu-back").onclick = () => topic(id); $("bu-prac").onclick = () => practice(S); $("bu-exam").onclick = () => exam(S); box.scrollIntoView({ block: "start" });
+        $("bu-back").onclick = () => topic(id); $("bu-prac").onclick = () => practice(S); $("bu-exam").onclick = () => exam(S); box.scrollIntoView({ block: "start" }); if (go) go(S);
       }).catch(fail);
     }
     const nav = (S) => `<p class="mk-row">${S.last ? "" : `<button class="btn" type="button" id="bu-nx">पुढील संच →</button> `}<button class="chip" type="button" id="bu-up">← सर्व संच</button></p>`;
@@ -3700,6 +3727,7 @@
       const qs = S.qs; let done = 0, right = 0;
       box.innerHTML = `<p><button class="chip" type="button" id="bu-back">← परत</button> <b>${esc(S.n)}</b>: उत्तर निवडताच बरोबर/चूक दिसेल.</p><div class="quiz rs-q" id="bu-pq">${qs.map((q, i) => `<div class="qcard" data-i="${i}">${pass(S.P, q, qs[i - 1])}<h3><b>${num.format(q.n)}.</b> ${rich(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`).join("")}</div><p class="score" id="bu-ps"></p><div id="bu-end"></div>`;
       $("bu-back").onclick = () => topic(S.t); box.scrollIntoView({ block: "start" });
+      RZ.prac("bu", S.t + "-" + S.s, S.n, "prashnapatrika/budpyq", { t: S.t, s: S.s, N: qs.length }, () => practice(S));
       $("bu-pq").onclick = (e) => {
         const b = e.target.closest(".opt"); if (!b || b.disabled) return;
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
@@ -3711,13 +3739,13 @@
       };
     }
     function exam(S) {
-      const qs = S.qs, TOT = qs.length * 60, t0 = Date.now(), ans = new Array(qs.length).fill(-1); let armed = false, over = false;
+      const qs = S.qs, TOT = qs.length * 60, ans = new Array(qs.length).fill(-1), t0 = RZ.on("bu", { el: "bu-eq", n: S.n, h: "prashnapatrika/budpyq", T: TOT, x: { t: S.t, s: S.s } }, ans).t0; setTimeout(() => RZ.paint("bu-eq", ans, "bu-cnt"), 0); let armed = false, over = false;
       box.innerHTML = `<p><b>${esc(S.n)}</b></p><div class="quiz rs-q" id="bu-eq">${qs.map((q, i) => `<div class="qcard" data-i="${i}">${pass(S.P, q, qs[i - 1])}<h3><b>${num.format(q.n)}.</b> ${rich(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`).join("")}</div>
         <div class="mk-bar"><span class="mk-time" id="bu-t"></span><span id="bu-cnt" class="sub" style="margin:0"></span><button class="btn" type="button" id="bu-done">चाचणी जमा करा</button></div>`;
       const cnt = () => { $("bu-cnt").textContent = `${num.format(ans.filter((a) => a >= 0).length)} / ${num.format(qs.length)} सोडवले`; };
       $("bu-eq").onclick = (e) => { const b = e.target.closest(".opt"); if (!b) return; const c = b.closest(".qcard"), i = +c.dataset.i, k = +b.dataset.k; ans[i] = ans[i] === k ? -1 : k; c.querySelectorAll(".opt").forEach((x) => x.classList.toggle("sel", +x.dataset.k === ans[i])); cnt(); };
       const finish = () => {
-        if (over) return; over = true; clearInterval(timer); const used = Math.min(TOT, Math.round((Date.now() - t0) / 1000));
+        if (over) return; over = true; RZ.end("bu"); clearInterval(timer); const used = Math.min(TOT, Math.round((Date.now() - t0) / 1000));
         const R = qs.filter((q, i) => ans[i] === q.a).length, U = ans.filter((a) => a < 0).length, W = qs.length - R - U; save(S.id, R, qs.length);
         qs.forEach((q, i) => { if (ans[i] >= 0 && ans[i] !== q.a && solo(q)) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e || "" }); });
         const bad = qs.map((q, i) => ({ q, i })).filter(({ q, i }) => ans[i] !== q.a);
@@ -3732,6 +3760,7 @@
     get("data/budpyq/index.json").then((ix) => { IDX = ix; home(); }).catch(() => { box.innerHTML = `<p class="empty">प्रश्न लोड झाले नाहीत.</p>`; });
     ALIAS.budpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="bu"]'); if (b) b.click(); };
     if (/\/budpyq$/.test(location.hash)) ALIAS.budpyq();
+    RZ.reg("bu", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.t, r.x.s, (S) => { go(); r.p ? practice(S) : exam(S); })));
   })();
   (function csatutr() {
     const box = $("cu-box"); if (!box) return; let IDX = null, timer = null; const C = {};
@@ -3759,13 +3788,13 @@
       box.querySelector(".rs-yr").onclick = (e) => { const b = e.target.closest("[data-cus]"); if (b) open(id, +b.dataset.cus); };
       box.scrollIntoView({ block: "start" });
     }
-    function open(id, s) {
+    function open(id, s, go) {
       clearInterval(timer); box.onclick = null; box.innerHTML = `<p class="sub">लोड होत आहे…</p>`; const t = IDX.T.find((x) => x.id === id);
       load(id).then((D) => {
         const x = D[s], S = { id: x.n, t: id, s, n: `उतारा ${num.format(x.n)}: ${x.t}`, x, qs: x.q, last: s + 1 >= t.n };
         box.innerHTML = `<p><button class="chip" type="button" id="cu-back">← ${esc(t.t)}</button></p><h3 class="sec">${esc(S.n)}</h3>
           <div class="mk-row"><button class="btn" type="button" id="cu-prac">📘 सराव करा (उत्तर लगेच)</button> <button class="btn" type="button" id="cu-exam">⏱ चाचणी द्या (${num.format(MIN)} मिनिटे)</button></div>`;
-        $("cu-back").onclick = () => topic(id); $("cu-prac").onclick = () => practice(S); $("cu-exam").onclick = () => exam(S); box.scrollIntoView({ block: "start" });
+        $("cu-back").onclick = () => topic(id); $("cu-prac").onclick = () => practice(S); $("cu-exam").onclick = () => exam(S); box.scrollIntoView({ block: "start" }); if (go) go(S);
       }).catch(fail);
     }
     const nav = (S) => `<p class="mk-row">${S.last ? "" : `<button class="btn" type="button" id="cu-nx">पुढील उतारा →</button> `}<button class="chip" type="button" id="cu-up">← सर्व उतारे</button></p>`;
@@ -3774,6 +3803,7 @@
       const qs = S.qs; let done = 0, right = 0;
       box.innerHTML = `<p><button class="chip" type="button" id="cu-back">← परत</button> <b>${esc(S.n)}</b>: उत्तर निवडताच बरोबर/चूक दिसेल.</p>${pass(S)}<div class="quiz rs-q" id="cu-pq">${qs.map((q, i) => `<div class="qcard" data-i="${i}"><h3><b>${num.format(qs.indexOf(q) + 1)}.</b> ${rich(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`).join("")}</div><p class="score" id="cu-ps"></p><div id="cu-end"></div>`;
       $("cu-back").onclick = () => topic(S.t); box.scrollIntoView({ block: "start" });
+      RZ.prac("cu", S.t + "-" + S.s, S.n, "prashnapatrika/csatutr", { t: S.t, s: S.s, N: qs.length }, () => practice(S));
       $("cu-pq").onclick = (e) => {
         const b = e.target.closest(".opt"); if (!b || b.disabled) return;
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
@@ -3785,13 +3815,13 @@
       };
     }
     function exam(S) {
-      const qs = S.qs, TOT = MIN * 60, t0 = Date.now(), ans = new Array(qs.length).fill(-1); let armed = false, over = false;
+      const qs = S.qs, TOT = MIN * 60, ans = new Array(qs.length).fill(-1), t0 = RZ.on("cu", { el: "cu-eq", n: S.n, h: "prashnapatrika/csatutr", T: TOT, x: { t: S.t, s: S.s } }, ans).t0; setTimeout(() => RZ.paint("cu-eq", ans, "cu-cnt"), 0); let armed = false, over = false;
       box.innerHTML = `<p><b>${esc(S.n)}</b></p>${pass(S)}<div class="quiz rs-q" id="cu-eq">${qs.map((q, i) => `<div class="qcard" data-i="${i}"><h3><b>${num.format(qs.indexOf(q) + 1)}.</b> ${rich(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`).join("")}</div>
         <div class="mk-bar"><span class="mk-time" id="cu-t"></span><span id="cu-cnt" class="sub" style="margin:0"></span><button class="btn" type="button" id="cu-done">चाचणी जमा करा</button></div>`;
       const cnt = () => { $("cu-cnt").textContent = `${num.format(ans.filter((a) => a >= 0).length)} / ${num.format(qs.length)} सोडवले`; };
       $("cu-eq").onclick = (e) => { const b = e.target.closest(".opt"); if (!b) return; const c = b.closest(".qcard"), i = +c.dataset.i, k = +b.dataset.k; ans[i] = ans[i] === k ? -1 : k; c.querySelectorAll(".opt").forEach((x) => x.classList.toggle("sel", +x.dataset.k === ans[i])); cnt(); };
       const finish = () => {
-        if (over) return; over = true; clearInterval(timer); const used = Math.min(TOT, Math.round((Date.now() - t0) / 1000));
+        if (over) return; over = true; RZ.end("cu"); clearInterval(timer); const used = Math.min(TOT, Math.round((Date.now() - t0) / 1000));
         const R = qs.filter((q, i) => ans[i] === q.a).length, U = ans.filter((a) => a < 0).length, W = qs.length - R - U; save(S.id, R, qs.length);
         const bad = qs.map((q, i) => ({ q, i })).filter(({ q, i }) => ans[i] !== q.a);
         box.innerHTML = `<h3 class="sec">निकाल: ${esc(S.n)}</h3><div class="mk-big"><div><b>${num.format(R)} / ${num.format(qs.length)}</b><span>गुण</span></div><div><b>${num.format(W)}</b><span>चूक</span></div><div><b>${num.format(U)}</b><span>सोडवले नाहीत</span></div><div><b>${mmss(used)}</b><span>लागलेला वेळ</span></div></div>${nav(S)}
@@ -3805,6 +3835,7 @@
     get("data/csatutr/index.json").then((ix) => { IDX = ix; home(); }).catch(() => { box.innerHTML = `<p class="empty">प्रश्न लोड झाले नाहीत.</p>`; });
     ALIAS.csatutr = () => { const b = document.querySelector('#pp-tabs [data-ppt="cu"]'); if (b) b.click(); };
     if (/\/csatutr$/.test(location.hash)) ALIAS.csatutr();
+    RZ.reg("cu", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.t, r.x.s, (S) => { go(); r.p ? practice(S) : exam(S); })));
   })();
   (function bkpyq() {
     const box = $("bk-box"); if (!box) return; let IDX = null, timer = null; const ny = new Intl.NumberFormat("mr-IN", { useGrouping: false });
@@ -3837,7 +3868,7 @@
       on("bk-d", "d"); on("bk-k", "k"); on("bk-y", "y"); on("bk-s", "s"); draw();
       $("bk-list").onclick = (e) => { const b = e.target.closest("[data-bkp]"); if (b) open(b.dataset.bkp); };
     }
-    function open(id) {
+    function open(id, go) {
       box.innerHTML = `<p class="sub">लोड होत आहे…</p>`;
       const meta = IDX.papers.find((x) => x.id === id) || {}; IMG = meta.f || "bkpyq";
       BI.get(get, IMG, id).then((P) => {
@@ -3850,7 +3881,7 @@
         $("bk-back").onclick = list;
         $("bk-prac").onclick = () => practice(P);
         $("bk-exam").onclick = () => exam(P, mins, $("bk-neg").checked);
-        box.scrollIntoView({ block: "start" });
+        box.scrollIntoView({ block: "start" }); if (go) go(P);
       }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="bk-back">← परत</button></p>`; $("bk-back").onclick = list; });
     }
     function practice(P) {
@@ -3859,6 +3890,7 @@
       $("bk-back").onclick = () => open(P.id);
       const more = () => { const part = qs.slice(shown, shown + per); $("bk-pq").insertAdjacentHTML("beforeend", part.map((q, j) => { const i = shown + j; return `<div class="qcard" data-i="${i}">${pass(P.P, q)}<h3><b>${num.format(q.n)}.</b>${BI.q(q, rich)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`; }).join("")); shown += part.length; $("bk-more").hidden = shown >= qs.length; };
       $("bk-more").onclick = more; more();
+      RZ.prac("bk", P.id, P.n, "prashnapatrika/bkpyq", { id: P.id, N: qs.length }, () => practice(P));
       $("bk-pq").onclick = (e) => {
         const b = e.target.closest(".opt"); if (!b || b.disabled) return;
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
@@ -3869,7 +3901,7 @@
       };
     }
     function exam(P, mins, neg) {
-      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const t0 = Date.now();
+      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const rz = RZ.on("bk", { el: "bk-q", n: P.n, h: "prashnapatrika/bkpyq", T: left, x: { id: P.id, m: mins, g: neg } }, ans, mark), t0 = rz.t0; cur = rz.c; rz.f = () => cur;
       box.innerHTML = `<div id="bk-q" class="rs-q"></div><div class="mk-row"><button class="chip" type="button" id="bk-prev">← मागील</button><button class="chip" type="button" id="bk-mark">नंतर पाहा</button><button class="chip" type="button" id="bk-clr">उत्तर पुसा</button><button class="chip" type="button" id="bk-next">पुढील →</button></div>
         <div class="mk-pal" id="bk-pal"></div><p class="sub" style="margin:0">हिरवा = उत्तर दिले · केशरी = नंतर पाहा</p>
         <div class="mk-bar"><span class="mk-time" id="bk-t"></span><span id="bk-cnt" class="sub" style="margin:0"></span><button class="btn" type="button" id="bk-done">उत्तरपत्रिका जमा करा</button></div>`;
@@ -3883,7 +3915,7 @@
       $("bk-done").onclick = (e) => { if (!armed) { armed = true; const un = ans.filter((a) => a < 0).length; e.currentTarget.textContent = un ? `${num.format(un)} प्रश्न बाकी. खात्री असल्यास पुन्हा दाबा` : "खात्री असल्यास पुन्हा दाबा"; setTimeout(() => { armed = false; const b = $("bk-done"); if (b) b.textContent = "उत्तरपत्रिका जमा करा"; }, 5000); return; } finish(); };
       const TOT = left; const tick = () => { left = Math.max(0, TOT - Math.floor((Date.now() - t0) / 1000)); const t = $("bk-t"); if (!t) { clearInterval(timer); return; } t.textContent = "⏱ " + mmss(left); t.classList.toggle("low", left <= 600); if (left <= 0) { clearInterval(timer); finish(); } };
       const finish = () => {
-        clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
+        RZ.end("bk"); clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
         const R = qs.filter((q, i) => ans[i] === q.a).length, W = qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a).length, U = qs.length - R - W;
         const sc = Math.round((R - (neg ? W / 4 : 0)) * 100) / 100;
         const H = hist(); H[P.id] = { r: sc, t: qs.length, d: fmt.format(new Date()) }; LS.set("vd-bk-hist", H);
@@ -3902,6 +3934,7 @@
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.bkpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="bk"]'); if (b) b.click(); };
     if (/\/bkpyq$/.test(location.hash)) ALIAS.bkpyq();
+    RZ.reg("bk", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
   })();
   (function sscpyq() {
     const box = $("sc-box"); if (!box) return; let IDX = null, timer = null; const ny = new Intl.NumberFormat("mr-IN", { useGrouping: false });
@@ -3933,7 +3966,7 @@
       on("sc-d", "d"); on("sc-k", "k"); on("sc-y", "y"); on("sc-s", "s"); draw();
       $("sc-list").onclick = (e) => { const b = e.target.closest("[data-scp]"); if (b) open(b.dataset.scp); };
     }
-    function open(id) {
+    function open(id, go) {
       box.innerHTML = `<p class="sub">लोड होत आहे…</p>`;
       const meta = IDX.papers.find((x) => x.id === id) || {}; IMG = meta.f || "sscpyq";
       BI.get(get, IMG, id).then((P) => {
@@ -3946,7 +3979,7 @@
         $("sc-back").onclick = list;
         $("sc-prac").onclick = () => practice(P);
         $("sc-exam").onclick = () => exam(P, mins, $("sc-neg").checked);
-        box.scrollIntoView({ block: "start" });
+        box.scrollIntoView({ block: "start" }); if (go) go(P);
       }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="sc-back">← परत</button></p>`; $("sc-back").onclick = list; });
     }
     function practice(P) {
@@ -3955,6 +3988,7 @@
       $("sc-back").onclick = () => open(P.id);
       const more = () => { const part = qs.slice(shown, shown + per); $("sc-pq").insertAdjacentHTML("beforeend", part.map((q, j) => { const i = shown + j; return `<div class="qcard" data-i="${i}">${pass(P.P, q)}<h3><b>${num.format(q.n)}.</b>${BI.q(q, rich)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`; }).join("")); shown += part.length; $("sc-more").hidden = shown >= qs.length; };
       $("sc-more").onclick = more; more();
+      RZ.prac("sc", P.id, P.n, "prashnapatrika/sscpyq", { id: P.id, N: qs.length }, () => practice(P));
       $("sc-pq").onclick = (e) => {
         const b = e.target.closest(".opt"); if (!b || b.disabled) return;
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
@@ -3965,7 +3999,7 @@
       };
     }
     function exam(P, mins, neg) {
-      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const t0 = Date.now();
+      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const rz = RZ.on("sc", { el: "sc-q", n: P.n, h: "prashnapatrika/sscpyq", T: left, x: { id: P.id, m: mins, g: neg } }, ans, mark), t0 = rz.t0; cur = rz.c; rz.f = () => cur;
       box.innerHTML = `<div id="sc-q" class="rs-q"></div><div class="mk-row"><button class="chip" type="button" id="sc-prev">← मागील</button><button class="chip" type="button" id="sc-mark">नंतर पाहा</button><button class="chip" type="button" id="sc-clr">उत्तर पुसा</button><button class="chip" type="button" id="sc-next">पुढील →</button></div>
         <div class="mk-pal" id="sc-pal"></div><p class="sub" style="margin:0">हिरवा = उत्तर दिले · केशरी = नंतर पाहा</p>
         <div class="mk-bar"><span class="mk-time" id="sc-t"></span><span id="sc-cnt" class="sub" style="margin:0"></span><button class="btn" type="button" id="sc-done">उत्तरपत्रिका जमा करा</button></div>`;
@@ -3979,7 +4013,7 @@
       $("sc-done").onclick = (e) => { if (!armed) { armed = true; const un = ans.filter((a) => a < 0).length; e.currentTarget.textContent = un ? `${num.format(un)} प्रश्न बाकी. खात्री असल्यास पुन्हा दाबा` : "खात्री असल्यास पुन्हा दाबा"; setTimeout(() => { armed = false; const b = $("sc-done"); if (b) b.textContent = "उत्तरपत्रिका जमा करा"; }, 5000); return; } finish(); };
       const TOT = left; const tick = () => { left = Math.max(0, TOT - Math.floor((Date.now() - t0) / 1000)); const t = $("sc-t"); if (!t) { clearInterval(timer); return; } t.textContent = "⏱ " + mmss(left); t.classList.toggle("low", left <= 600); if (left <= 0) { clearInterval(timer); finish(); } };
       const finish = () => {
-        clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
+        RZ.end("sc"); clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
         const R = qs.filter((q, i) => ans[i] === q.a).length, W = qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a).length, U = qs.length - R - W;
         const sc = Math.round((R - (neg ? W / 4 : 0)) * 100) / 100;
         const H = hist(); H[P.id] = { r: sc, t: qs.length, d: fmt.format(new Date()) }; LS.set("vd-sc-hist", H);
@@ -3998,6 +4032,7 @@
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.sscpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="sc"]'); if (b) b.click(); };
     if (/\/sscpyq$/.test(location.hash)) ALIAS.sscpyq();
+    RZ.reg("sc", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
   })();
   (function rrpyq() {
     const box = $("rr-box"); if (!box) return; let IDX = null, timer = null; const ny = new Intl.NumberFormat("mr-IN", { useGrouping: false });
@@ -4029,7 +4064,7 @@
       on("rr-d", "d"); on("rr-k", "k"); on("rr-y", "y"); on("rr-s", "s"); draw();
       $("rr-list").onclick = (e) => { const b = e.target.closest("[data-rrp]"); if (b) open(b.dataset.rrp); };
     }
-    function open(id) {
+    function open(id, go) {
       box.innerHTML = `<p class="sub">लोड होत आहे…</p>`;
       const meta = IDX.papers.find((x) => x.id === id) || {}; IMG = meta.f || "rrbpyq";
       BI.get(get, IMG, id).then((P) => {
@@ -4042,7 +4077,7 @@
         $("rr-back").onclick = list;
         $("rr-prac").onclick = () => practice(P);
         $("rr-exam").onclick = () => exam(P, mins, $("rr-neg").checked);
-        box.scrollIntoView({ block: "start" });
+        box.scrollIntoView({ block: "start" }); if (go) go(P);
       }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="rr-back">← परत</button></p>`; $("rr-back").onclick = list; });
     }
     function practice(P) {
@@ -4051,6 +4086,7 @@
       $("rr-back").onclick = () => open(P.id);
       const more = () => { const part = qs.slice(shown, shown + per); $("rr-pq").insertAdjacentHTML("beforeend", part.map((q, j) => { const i = shown + j; return `<div class="qcard" data-i="${i}">${pass(P.P, q)}<h3><b>${num.format(q.n)}.</b>${BI.q(q, rich)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`; }).join("")); shown += part.length; $("rr-more").hidden = shown >= qs.length; };
       $("rr-more").onclick = more; more();
+      RZ.prac("rr", P.id, P.n, "prashnapatrika/rrpyq", { id: P.id, N: qs.length }, () => practice(P));
       $("rr-pq").onclick = (e) => {
         const b = e.target.closest(".opt"); if (!b || b.disabled) return;
         const card = b.closest(".qcard"), q = qs[+card.dataset.i], k = +b.dataset.k;
@@ -4061,7 +4097,7 @@
       };
     }
     function exam(P, mins, neg) {
-      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const t0 = Date.now();
+      const qs = P.qs; const ans = new Array(qs.length).fill(-1), mark = new Array(qs.length).fill(false); let cur = 0, left = mins * 60, armed = false; const rz = RZ.on("rr", { el: "rr-q", n: P.n, h: "prashnapatrika/rrpyq", T: left, x: { id: P.id, m: mins, g: neg } }, ans, mark), t0 = rz.t0; cur = rz.c; rz.f = () => cur;
       box.innerHTML = `<div id="rr-q" class="rs-q"></div><div class="mk-row"><button class="chip" type="button" id="rr-prev">← मागील</button><button class="chip" type="button" id="rr-mark">नंतर पाहा</button><button class="chip" type="button" id="rr-clr">उत्तर पुसा</button><button class="chip" type="button" id="rr-next">पुढील →</button></div>
         <div class="mk-pal" id="rr-pal"></div><p class="sub" style="margin:0">हिरवा = उत्तर दिले · केशरी = नंतर पाहा</p>
         <div class="mk-bar"><span class="mk-time" id="rr-t"></span><span id="rr-cnt" class="sub" style="margin:0"></span><button class="btn" type="button" id="rr-done">उत्तरपत्रिका जमा करा</button></div>`;
@@ -4075,7 +4111,7 @@
       $("rr-done").onclick = (e) => { if (!armed) { armed = true; const un = ans.filter((a) => a < 0).length; e.currentTarget.textContent = un ? `${num.format(un)} प्रश्न बाकी. खात्री असल्यास पुन्हा दाबा` : "खात्री असल्यास पुन्हा दाबा"; setTimeout(() => { armed = false; const b = $("rr-done"); if (b) b.textContent = "उत्तरपत्रिका जमा करा"; }, 5000); return; } finish(); };
       const TOT = left; const tick = () => { left = Math.max(0, TOT - Math.floor((Date.now() - t0) / 1000)); const t = $("rr-t"); if (!t) { clearInterval(timer); return; } t.textContent = "⏱ " + mmss(left); t.classList.toggle("low", left <= 600); if (left <= 0) { clearInterval(timer); finish(); } };
       const finish = () => {
-        clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
+        RZ.end("rr"); clearInterval(timer); const used = Math.round((Date.now() - t0) / 1000);
         const R = qs.filter((q, i) => ans[i] === q.a).length, W = qs.filter((q, i) => ans[i] >= 0 && ans[i] !== q.a).length, U = qs.length - R - W;
         const sc = Math.round((R - (neg ? W / 3 : 0)) * 100) / 100;
         const H = hist(); H[P.id] = { r: sc, t: qs.length, d: fmt.format(new Date()) }; LS.set("vd-rr-hist", H);
@@ -4094,6 +4130,7 @@
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.rrpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="rr"]'); if (b) b.click(); };
     if (/\/rrpyq$/.test(location.hash)) ALIAS.rrpyq();
+    RZ.reg("rr", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
   })();
 
   /* ---------- क्रांतिकारी सुविधा: सामायिक ---------- */
@@ -4345,7 +4382,7 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
       if (h[1] === "chuk" && h[2]) setTimeout(() => { const d = document.querySelector(`#sm-kout [data-kid="${CSS.escape(h[2])}"]`); if (d) { d.open = true; d.scrollIntoView({ block: "center" }); } }, 80);
     };
     window.addEventListener("hashchange", onHash);
-    document.body.insertAdjacentHTML("beforeend", `<a id="sm-fab" href="#shivmitra" title="शिवमित्रला विचारा">🤖 शिवमित्र</a>`);
+    document.body.insertAdjacentHTML("beforeend", `<a id="sm-fab" href="#shivmitra" title="शिवमित्रला विचारा"><span aria-hidden="true">🤖</span><span class="fb-t"> शिवमित्र</span></a>`);
 
     /* --- आवाज: बोलून प्रश्न (ब्राउझरमधील मोफत सुविधा) व उत्तर ऐका --- */
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;

@@ -360,8 +360,8 @@ try {
     const more = fold("माझे लक्ष्य, प्रगती व रोजचा डोस", "My goal, progress and daily dose"), m = more.lastChild;
     [home.querySelector(".dsh-home"), $("home-goal"), $("home-cd"), $("home-pr"), $("home-ct"), tiles.querySelector(":scope > .dosebar")].forEach((x) => x && m.append(x));
     const all = $("tiles") && $("tiles").closest("details"); if (all) all.after(more); else tiles.prepend(more);
-    const J = $("home-jobs"), parts = get("vd-parts", []);
-    if (J && parts.includes("job")) { const j = fold("महत्त्वाच्या नोकरी जाहिराती", "Important job openings"), p = J.nextElementSibling; more.after(j); j.lastChild.append(J); if (p && p.tagName === "P") j.lastChild.append(p); }
+    const J = $("home-jobs"), none = !!window.VG && !VG.exams();
+    if (J) { const j = fold("महत्त्वाच्या नोकरी जाहिराती", "Important job openings"), p = J.nextElementSibling; j.open = none; more.after(j); /* परीक्षा न निवडलेल्यांना भरती उघडीच */ j.lastChild.append(J); if (p && p.tagName === "P") j.lastChild.append(p); }
     const tools = $("hm-tools") && $("hm-tools").closest("details"); if (tools) tiles.append(tools);
   }
 
