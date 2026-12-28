@@ -5,7 +5,12 @@
 // 6) मित्रांसोबत लाइव्ह क्विझ (6 अंकी कोड, टोपणनाव व गुण फक्त 12 तास)
 // 3) Telegram चॅनेलवर रोजच्या घडामोडी + ५ प्रश्न (secrets: TG_TOKEN, TG_CHAT; नसल्यास काही करत नाही)
 // 5) शिवमित्र (/api/ai): Cloudflare Workers AI (binding AI, मोफत दैनिक कोटा). प्रति विद्यार्थी व एकूण दैनिक मर्यादा; कोटा संपल्यास पोर्टल स्वतःच्या माहितीवरून उत्तर देते.
-// सर्व माहिती एकाच SQLite Durable Object (Hub) मध्ये. VAPID key पहिल्यांदा इथेच तयार होते व बाहेर जात नाही.
+// माहिती कुठे (एकाच वेळी 50,000 विद्यार्थ्यांसाठी विभागणी; एका Durable Object ची मर्यादा सुमारे 1,000 requests/सेकंद):
+//   Hub ("main")  : लॉगिन, सूचना, लीडरबोर्ड, Admin, cron. VAPID key पहिल्यांदा इथेच तयार होते व बाहेर जात नाही.
+//   Student       : प्रत्येक विद्यार्थ्याची प्रगती स्वतंत्र object मध्ये (/api/me)
+//   Room          : प्रत्येक लाइव्ह क्विझ खोली स्वतंत्र object मध्ये (/api/lq/*)
+//   Tally (16)    : ping/ev नोंदी साठवून दर 20 सेकंदांनी Hub कडे एकत्र पाठवते
+//   popular, hidden व leaderboard Worker मध्ये थोडा वेळ cache होतात
 import { DurableObject } from "cloudflare:workers";
 
 const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
@@ -19,6 +24,10 @@ const sha = async (t) => [...new Uint8Array(await crypto.subtle.digest("SHA-256"
 const LQ_REV = 5000; // उत्तर दाखवण्याचा वेळ (ms)
 const jobKey = (j) => [j.org, j.post, j.last || j.lastText || ""].join("|");
 const ADMIN_CLAIM = "8ebef74605320009263bdc3c0f7dcc1aca1bac6b843a10db9b67b9043faba8ee"; // Admin Dashboard: एकदाच वापरायच्या कोडचा sha256
+const ipHash = async (req) => (await sha("ip|" + (req.headers.get("cf-connecting-ip") || ""))).slice(0, 20);
+const bearer = (req) => (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+const studentKey = async (sub) => (await sha("student|" + sub)).slice(0, 24);
+const tokenKey = (req) => (/^s2-([0-9a-f]{24})-[A-Za-z0-9_-]{43}$/.exec(bearer(req)) || [])[1] || null; // token मध्येच Student object ची ओळख
 
 export class Hub extends DurableObject {
   constructor(ctx, env) {
@@ -29,7 +38,6 @@ export class Hub extends DurableObject {
       CREATE TABLE IF NOT EXISTS lb (wk INTEGER, id TEXT, nick TEXT, dist INTEGER, r INTEGER, n INTEGER, ts INTEGER, PRIMARY KEY (wk, id));
       CREATE TABLE IF NOT EXISTS users (sub TEXT PRIMARY KEY, name TEXT, pic TEXT, data TEXT, dts INTEGER, created INTEGER, seen INTEGER);
       CREATE TABLE IF NOT EXISTS sess (tok TEXT PRIMARY KEY, sub TEXT, exp INTEGER);
-      CREATE TABLE IF NOT EXISTS lq (code TEXT PRIMARY KEY, data TEXT, ts INTEGER);
       CREATE TABLE IF NOT EXISTS aiuse (day TEXT, id TEXT, n INTEGER, PRIMARY KEY (day, id));
       CREATE TABLE IF NOT EXISTS dev (id TEXT PRIMARY KEY, first TEXT, last TEXT, days INTEGER, dist INTEGER, goal TEXT);
       CREATE TABLE IF NOT EXISTS act (day TEXT, id TEXT, PRIMARY KEY (day, id));
@@ -37,6 +45,7 @@ export class Hub extends DurableObject {
       CREATE TABLE IF NOT EXISTS ipd (day TEXT, ip TEXT, kind TEXT, n INTEGER, PRIMARY KEY (day, ip, kind));
       CREATE TABLE IF NOT EXISTS rep (qh TEXT PRIMARY KEY, q TEXT, o TEXT, sec TEXT, n INTEGER, why TEXT, notes TEXT, first INTEGER, last INTEGER, st TEXT);`);
     try { this.sql.exec("ALTER TABLE subs ADD COLUMN topics TEXT"); } catch (e) {} // j = नवीन भरती, d = रोजच्या चालू घडामोडी
+    try { this.sql.exec("ALTER TABLE users ADD COLUMN mv INTEGER"); } catch (e) {} // 1 = जुनी प्रगती Student object मध्ये हलवली
   }
   kget(k) { const r = this.sql.exec("SELECT v FROM kv WHERE k=?", k).toArray()[0]; return r ? r.v : null; }
   kset(k, v) { this.sql.exec("INSERT OR REPLACE INTO kv (k, v) VALUES (?, ?)", k, v); }
@@ -97,115 +106,51 @@ export class Hub extends DurableObject {
     const r = this.sql.exec("SELECT s.sub AS sub, u.name AS name, u.pic AS pic, u.dts AS dts FROM sess s JOIN users u ON u.sub = s.sub WHERE s.tok=? AND s.exp>?", await sha(t), Date.now()).toArray()[0];
     return r || null;
   }
-  // ---- मित्रांसोबत लाइव्ह क्विझ: खोली (6 अंकी कोड) 12 तास टिकते; फक्त टोपणनाव व गुण ----
-  lqGet(c) { const r = this.sql.exec("SELECT data FROM lq WHERE code=?", c).toArray()[0]; return r ? JSON.parse(r.data) : null; }
-  lqPut(c, d) { this.sql.exec("INSERT OR REPLACE INTO lq (code, data, ts) VALUES (?, ?, ?)", c, JSON.stringify(d), d.ts); }
-  lqPos(d, now) {
-    const per = d.per * 1000, slot = per + LQ_REV;
-    if (!d.start) return { st: "lobby" };
-    if (now < d.start) return { st: "run", ph: "wait", qi: -1, tl: d.start - now };
-    const i = Math.floor((now - d.start) / slot);
-    if (i >= d.qs.length) return { st: "end" };
-    const w = (now - d.start) % slot;
-    return w < per ? { st: "run", ph: "q", qi: i, tl: per - w } : { st: "run", ph: "rev", qi: i, tl: slot - w };
-  }
-  async lq(p, m, u, req) {
-    const now = Date.now(), nickOk = (s) => String(s || "").replace(/[<>&"'`\u0000-\u001f]/g, "").trim().slice(0, 20);
-    const rid = () => b64u(crypto.getRandomValues(new Uint8Array(12))).replace(/[^A-Za-z0-9]/g, "x");
-    if (p === "/api/lq/new" && m === "POST") {
-      const b = JSON.parse((await req.text()).slice(0, 120000)); const nick = nickOk(b.nick), per = Math.round(+b.per);
-      const qs = Array.isArray(b.qs) ? b.qs.slice(0, 30).map((q) => ({ q: String(q.q || "").slice(0, 500), o: (Array.isArray(q.o) ? q.o : []).slice(0, 5).map((x) => String(x).slice(0, 200)), a: Math.floor(+q.a), e: String(q.e || "").slice(0, 400) })) : [];
-      if (nick.length < 2 || !(per >= 10 && per <= 60) || qs.length < 3 || qs.some((q) => !q.q || q.o.length < 2 || !(q.a >= 0 && q.a < q.o.length))) return J({ ok: false, err: "bad" }, 400);
-      this.sql.exec("DELETE FROM lq WHERE ts<?", now - 12 * 3600e3);
-      if (this.sql.exec("SELECT COUNT(*) AS n FROM lq").toArray()[0].n > 2000) return J({ ok: false, err: "busy" }, 503);
-      let code; do { code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000)); } while (this.lqGet(code));
-      const pid = rid(), hk = rid();
-      this.lqPut(code, { title: String(b.title || "").replace(/[<>&"'`\u0000-\u001f]/g, "").slice(0, 80), per, qs, hk, host: pid, start: 0, ts: now, pl: { [pid]: { nick, sc: 0, a: {} } } });
-      return J({ ok: true, code, pid, hk });
-    }
-    const b = m === "POST" ? await req.json() : {};
-    const code = String(b.c || u.searchParams.get("c") || ""), pid = String(b.p || u.searchParams.get("p") || "");
-    if (!/^\d{6}$/.test(code)) return J({ ok: false, err: "code" }, 400);
-    const d = this.lqGet(code); if (!d) return J({ ok: false, err: "nf" }, 404);
-    const pos = this.lqPos(d, now);
-    if (p === "/api/lq/join" && m === "POST") {
-      if (pos.st === "end") return J({ ok: false, err: "ended" }, 409);
-      if (Object.keys(d.pl).length >= 60) return J({ ok: false, err: "full" }, 409);
-      let nick = nickOk(b.nick); if (nick.length < 2) return J({ ok: false, err: "nick" }, 400);
-      const names = new Set(Object.values(d.pl).map((x) => x.nick)); for (let i = 2; names.has(nick); i++) nick = nickOk(b.nick).slice(0, 17) + " " + i;
-      const np = rid(); d.pl[np] = { nick, sc: 0, a: {} }; d.ts = now; this.lqPut(code, d);
-      return J({ ok: true, pid: np, nick });
-    }
-    const me = d.pl[pid]; if (!me) return J({ ok: false, err: "player" }, 403);
-    if (p === "/api/lq/start" && m === "POST") {
-      if (b.hk !== d.hk) return J({ ok: false }, 403);
-      if (!d.start) { d.start = now + 4000; d.ts = now; this.lqPut(code, d); }
-      return J({ ok: true });
-    }
-    if (p === "/api/lq/a" && m === "POST") {
-      const qi = Math.floor(+b.qi), k = Math.floor(+b.k);
-      if (pos.ph !== "q" || pos.qi !== qi || me.a[qi] || !(k >= 0 && k < d.qs[qi].o.length)) return J({ ok: false, err: "late" }, 409);
-      const pts = k === d.qs[qi].a ? 500 + Math.round(500 * pos.tl / (d.per * 1000)) : 0;
-      me.a[qi] = [k, pts]; me.sc += pts; d.ts = now; this.lqPut(code, d);
-      return J({ ok: true });
-    }
-    if (p === "/api/lq/s") {
-      const L = Object.entries(d.pl).map(([id, x]) => ({ nick: x.nick, sc: x.sc, me: id === pid || undefined, host: id === d.host || undefined, ok: pos.ph ? (x.a[pos.qi] || [])[1] > 0 : undefined }))
-        .sort((a, b2) => b2.sc - a.sc).map((x, i) => ({ ...x, rank: i + 1 }));
-      const o = { ok: true, st: pos.st, ph: pos.ph, qi: pos.qi, tl: pos.tl, n: d.qs.length, per: d.per, title: d.title, code, host: pid === d.host, players: L.slice(0, 60), count: L.length };
-      if (pos.ph === "q") { const q = d.qs[pos.qi]; o.q = { q: q.q, o: q.o }; o.my = me.a[pos.qi] ? me.a[pos.qi][0] : -1; o.answered = Object.values(d.pl).filter((x) => x.a[pos.qi]).length; }
-      if (pos.ph === "rev") { const q = d.qs[pos.qi]; o.q = { q: q.q, o: q.o }; o.rev = { a: q.a, e: q.e, my: me.a[pos.qi] || null }; }
-      if (pos.st === "end") o.review = d.qs.map((q, i) => ({ q: q.q, o: q.o, a: q.a, e: q.e, my: me.a[i] ? me.a[i][0] : -1 }));
-      return J(o);
-    }
-    return J({ ok: false }, 404);
-  }
   // ---- Admin Dashboard (फक्त अजित यांचे Google खाते) ----
   // वापर नोंद अनामिक: डिव्हाइसचा random id, जिल्हा क्रमांक, लक्ष्य परीक्षा, टेस्ट प्रकार, उघडलेले विभाग. नाव/ईमेल/फोन/IP साठवले जात नाहीत (IP फक्त hash करून रोजच्या मर्यादेसाठी).
   admins() { return JSON.parse(this.kget("admins") || "[]"); }
   isAdmin(sub) { return !!sub && this.admins().includes(sub); }
   addAdmin(sub) { const a = this.admins(); if (!a.includes(sub)) { a.push(sub); this.kset("admins", JSON.stringify(a)); } }
   async ipOk(req, kind, lim) {
-    const h = (await sha("ip|" + (req.headers.get("cf-connecting-ip") || ""))).slice(0, 20), day = istDate();
+    return this.ipHit(await ipHash(req), kind, lim);
+  }
+  ipHit(h, kind, lim, day = istDate()) {
     this.sql.exec("INSERT INTO ipd (day, ip, kind, n) VALUES (?, ?, ?, 1) ON CONFLICT(day, ip, kind) DO UPDATE SET n=n+1", day, h, kind);
     return this.sql.exec("SELECT n FROM ipd WHERE day=? AND ip=? AND kind=?", day, h, kind).toArray()[0].n <= lim;
   }
   hidden() { const v = JSON.parse(this.kget("jobv") || "{}"); return { bad: Object.keys(v).filter((k) => v[k].st === "bad"), auto: this.kget("autoExpire") !== "0" }; }
-  async track(p, req) {
+  lqAllow(h) { return this.ipHit(h, "lq", 300); } // एका IP वरून दिवसाला कमाल 300 खोल्या
+  async report(req) {
     let b; try { b = await req.json(); } catch (e) { return J({ ok: false }, 400); }
-    const day = istDate();
-    if (p === "/api/rep") {
-      const q = clip(b.q, 700).trim(), o = (Array.isArray(b.o) ? b.o : []).slice(0, 6).map((x) => clip(x, 200).trim()), why = /^[a-z]{1,8}$/.test(b.r || "") ? b.r : "x";
-      if (q.length < 5) return J({ ok: false }, 400);
-      if (!(await this.ipOk(req, "rep", 40))) return J({ ok: false, err: "limit" }, 429);
-      const qh = (await sha(q + "|" + o.join("|"))).slice(0, 24), now = Date.now(), note = clip(b.t, 300).trim(), sec = clip(b.s, 40).replace(/[^a-z0-9/_-]/gi, "");
-      const old = this.sql.exec("SELECT why, notes FROM rep WHERE qh=?", qh).toArray()[0];
-      const W = old ? JSON.parse(old.why) : {}; W[why] = (W[why] || 0) + 1;
-      const N = old ? JSON.parse(old.notes) : []; if (note) N.push(note);
-      if (old) this.sql.exec("UPDATE rep SET n=n+1, why=?, notes=?, last=?, st=CASE WHEN st='fixed' THEN 'open' ELSE st END WHERE qh=?", JSON.stringify(W), JSON.stringify(N.slice(-8)), now, qh);
-      else this.sql.exec("INSERT INTO rep (qh, q, o, sec, n, why, notes, first, last, st) VALUES (?, ?, ?, ?, 1, ?, ?, ?, ?, 'open')", qh, q, JSON.stringify(o), sec, JSON.stringify(W), JSON.stringify(N), now, now);
-      return J({ ok: true });
-    }
-    const id = String(b.id || "");
-    if (!/^[a-z0-9]{16,32}$/.test(id)) return J({ ok: false }, 400);
-    if (p === "/api/ping") {
-      const dist = b.d === null || b.d === undefined || b.d === "" ? -1 : Math.floor(+b.d), d = dist >= 0 && dist < 40 ? dist : -1;
-      const goal = /^[a-z]{2,12}$/.test(b.g || "") ? b.g : "";
+    const q = clip(b.q, 700).trim(), o = (Array.isArray(b.o) ? b.o : []).slice(0, 6).map((x) => clip(x, 200).trim()), why = /^[a-z]{1,8}$/.test(b.r || "") ? b.r : "x";
+    if (q.length < 5) return J({ ok: false }, 400);
+    if (!(await this.ipOk(req, "rep", 40))) return J({ ok: false, err: "limit" }, 429);
+    const qh = (await sha(q + "|" + o.join("|"))).slice(0, 24), now = Date.now(), note = clip(b.t, 300).trim(), sec = clip(b.s, 40).replace(/[^a-z0-9/_-]/gi, "");
+    const old = this.sql.exec("SELECT why, notes FROM rep WHERE qh=?", qh).toArray()[0];
+    const W = old ? JSON.parse(old.why) : {}; W[why] = (W[why] || 0) + 1;
+    const N = old ? JSON.parse(old.notes) : []; if (note) N.push(note);
+    if (old) this.sql.exec("UPDATE rep SET n=n+1, why=?, notes=?, last=?, st=CASE WHEN st='fixed' THEN 'open' ELSE st END WHERE qh=?", JSON.stringify(W), JSON.stringify(N.slice(-8)), now, qh);
+    else this.sql.exec("INSERT INTO rep (qh, q, o, sec, n, why, notes, first, last, st) VALUES (?, ?, ?, ?, 1, ?, ?, ?, ?, 'open')", qh, q, JSON.stringify(o), sec, JSON.stringify(W), JSON.stringify(N), now, now);
+    return J({ ok: true });
+  }
+  // Tally कडून आलेल्या नोंदी (trackItem ने तपासलेल्या) एकाच transaction मध्ये
+  trackBatch(items) {
+    this.ctx.storage.transactionSync(() => { for (const x of items) this.trackOne(x); });
+    return items.length;
+  }
+  trackOne({ t, id, day, h, d, goal, k, x }) {
+    if (t === "ping") {
       const ex = this.sql.exec("SELECT last FROM dev WHERE id=?", id).toArray()[0];
       if (!ex) {
-        if (!(await this.ipOk(req, "new", 30))) return J({ ok: true });
+        if (!this.ipHit(h, "new", 30, day)) return;
         this.sql.exec("INSERT INTO dev (id, first, last, days, dist, goal) VALUES (?, ?, ?, 1, ?, ?)", id, day, day, d, goal);
       } else this.sql.exec("UPDATE dev SET days=days+(CASE WHEN last<? THEN 1 ELSE 0 END), last=?, dist=CASE WHEN ?>=0 THEN ? ELSE dist END, goal=CASE WHEN ?<>'' THEN ? ELSE goal END WHERE id=?", day, day, d, d, goal, goal, id);
       this.sql.exec("INSERT OR IGNORE INTO act (day, id) VALUES (?, ?)", day, id);
-      return J({ ok: true });
+      return;
     }
-    // /api/ev: k = t (टेस्ट पूर्ण) / s (विभाग उघडला)
-    const k = b.k === "t" || b.k === "s" ? b.k : "", x = String(b.x || "");
-    if (!k || !/^[a-z0-9-]{2,24}$/.test(x)) return J({ ok: false }, 400);
-    if (!this.sql.exec("SELECT 1 FROM dev WHERE id=?", id).toArray().length) return J({ ok: true });
-    if (this.sql.exec("SELECT COUNT(*) AS n FROM ev WHERE day=? AND id=?", day, id).toArray()[0].n >= 80) return J({ ok: true });
+    if (!this.sql.exec("SELECT 1 FROM dev WHERE id=?", id).toArray().length) return;
+    if (this.sql.exec("SELECT COUNT(*) AS n FROM ev WHERE day=? AND id=?", day, id).toArray()[0].n >= 80) return;
     this.sql.exec("INSERT INTO ev (day, id, k, x, n) VALUES (?, ?, ?, ?, 1) ON CONFLICT(day, id, k, x) DO UPDATE SET n=MIN(n+1, 50)", day, id, k, x);
-    return J({ ok: true });
   }
   async admin(p, m, u, req) {
     const w = await this.who(req);
@@ -289,10 +234,22 @@ export class Hub extends DurableObject {
   }
   async lbId(sub) { return (await sha("lb|" + sub)).replace(/[^a-z0-9]/g, "").slice(0, 20); }
 
+  // विद्यार्थ्याचा स्वतंत्र object. पहिल्या वेळी Hub मधील जुनी प्रगती तिकडे जाते; जुनी प्रत Hub मध्ये तशीच राहते.
+  async student(sub, extra) {
+    const row = this.sql.exec("SELECT name, pic, data, dts, mv FROM users WHERE sub=?", sub).toArray()[0];
+    const st = this.env.STUDENT.get(this.env.STUDENT.idFromName(await studentKey(sub)));
+    if (extra || !row.mv) {
+      const r = await st.open({ sub, name: row.name, pic: row.pic, lbid: await this.lbId(sub), legacy: !row.mv && row.data ? { data: row.data, dts: row.dts || 1 } : null, ...extra });
+      this.sql.exec("UPDATE users SET mv=1 WHERE sub=?", sub);
+      return { st, dts: r.dts };
+    }
+    return { st };
+  }
+  touch(sub, seen) { this.sql.exec("UPDATE users SET seen=MAX(COALESCE(seen, 0), ?) WHERE sub=?", seen, sub); }
+
   async fetch(req) {
     const u = new URL(req.url), p = u.pathname, m = req.method;
     try {
-      if (p.startsWith("/api/lq/")) return await this.lq(p, m, u, req);
       if (p === "/api/auth" && m === "POST") {
         const b = await req.json(); let pl;
         try { pl = await this.verifyGoogle(b.credential); } catch (e) { return J({ ok: false, err: "login" }, 401); }
@@ -300,49 +257,37 @@ export class Hub extends DurableObject {
         const pic = /^https:\/\/[a-z0-9.-]+\.googleusercontent\.com\//.test(pl.picture || "") ? String(pl.picture).slice(0, 400) : "";
         const now = Date.now();
         this.sql.exec("INSERT INTO users (sub, name, pic, data, dts, created, seen) VALUES (?, ?, ?, NULL, 0, ?, ?) ON CONFLICT(sub) DO UPDATE SET name=excluded.name, pic=excluded.pic, seen=excluded.seen", pl.sub, name, pic, now, now);
-        const tok = b64u(crypto.getRandomValues(new Uint8Array(32)));
-        this.sql.exec("INSERT INTO sess (tok, sub, exp) VALUES (?, ?, ?)", await sha(tok), pl.sub, now + 180 * 864e5);
+        const tok = "s2-" + (await studentKey(pl.sub)) + "-" + b64u(crypto.getRandomValues(new Uint8Array(32))), th = await sha(tok), exp = now + 180 * 864e5;
+        const { dts } = await this.student(pl.sub, { th, exp });
+        this.sql.exec("INSERT INTO sess (tok, sub, exp) VALUES (?, ?, ?)", th, pl.sub, exp);
         this.sql.exec("DELETE FROM sess WHERE exp<?", now);
-        const row = this.sql.exec("SELECT dts FROM users WHERE sub=?", pl.sub).toArray()[0];
         // Admin: Worker secret ADMIN_EMAIL (स्वल्पविरामाने अनेक) शी जुळल्यास फक्त sub admins यादीत; ईमेल साठवला जात नाही
         const ae = String(this.env.ADMIN_EMAIL || "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean);
         if (ae.length && pl.email_verified && ae.includes(String(pl.email || "").toLowerCase())) this.addAdmin(pl.sub);
-        return J({ ok: true, token: tok, name, pic, lbid: await this.lbId(pl.sub), dts: row.dts || 0, admin: this.isAdmin(pl.sub) || undefined });
+        return J({ ok: true, token: tok, name, pic, lbid: await this.lbId(pl.sub), dts: dts || 0, admin: this.isAdmin(pl.sub) || undefined });
       }
-      if (p === "/api/me") {
+      if (p === "/api/me") { // फक्त जुन्या (s2- नसलेल्या) token साठी; नवीन token थेट Student कडे जातात
         const w = await this.who(req); if (!w) return J({ ok: false }, 401);
-        if (m === "POST") {
-          const txt = await req.text();
-          if (txt.length > 900000) return J({ ok: false, err: "big" }, 413);
-          const b = JSON.parse(txt); if (!b.data || typeof b.data !== "object") return J({ ok: false }, 400);
-          const now = Date.now();
-          this.sql.exec("UPDATE users SET data=?, dts=?, seen=? WHERE sub=?", JSON.stringify(b.data), now, now, w.sub);
-          return J({ ok: true, dts: now });
-        }
-        const r = this.sql.exec("SELECT data, dts FROM users WHERE sub=?", w.sub).toArray()[0];
-        return J({ ok: true, name: w.name, pic: w.pic, lbid: await this.lbId(w.sub), dts: r.dts || 0, data: r.data ? JSON.parse(r.data) : null });
+        const { st } = await this.student(w.sub), r = m === "POST" ? await st.save(await req.text()) : await st.load();
+        return J(r.o, r.s);
       }
       if (p === "/api/logout" && m === "POST") {
         const t = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
-        if (t) this.sql.exec("DELETE FROM sess WHERE tok=?", await sha(t));
+        if (t) {
+          const th = await sha(t), k = tokenKey(req);
+          this.sql.exec("DELETE FROM sess WHERE tok=?", th);
+          if (k) await this.env.STUDENT.get(this.env.STUDENT.idFromName(k)).logout(th);
+        }
         return J({ ok: true });
       }
       if (p === "/api/me/delete" && m === "POST") {
         const w = await this.who(req); if (!w) return J({ ok: false }, 401);
+        await this.env.STUDENT.get(this.env.STUDENT.idFromName(await studentKey(w.sub))).wipe();
         this.sql.exec("DELETE FROM sess WHERE sub=?", w.sub); this.sql.exec("DELETE FROM users WHERE sub=?", w.sub);
         return J({ ok: true });
       }
-      if (p === "/api/popular") { // मागील ७ दिवसांत सर्वाधिक विद्यार्थ्यांनी उघडलेले विभाग (फक्त विभाग व संख्या; होमपेजवरील टाइल्सचा क्रम)
-        // Ajit: क्रम दिवसातून एकदाच, सकाळी ७ वाजता (IST) बदलतो
-        const per = istDate(Date.now() - 7 * 3600e3), c = JSON.parse(this.kget("popular") || "null");
-        if (c && c.per === per) return J(c.d);
-        const from = istDate(Date.now() - 7 * 3600e3 - 6 * 864e5);
-        let secs = []; try { secs = this.sql.exec("SELECT x, COUNT(DISTINCT id) AS s FROM ev WHERE k='s' AND day>=? GROUP BY x ORDER BY s DESC LIMIT 80", from).toArray(); } catch (e) {}
-        const d = { from, secs }; this.kset("popular", JSON.stringify({ per, d })); return J(d);
-      }
-      if (p === "/api/ping" || p === "/api/ev" || p === "/api/rep") return m === "POST" ? await this.track(p, req) : J({ ok: false }, 405);
+      if (p === "/api/rep") return m === "POST" ? await this.report(req) : J({ ok: false }, 405);
       if (p.startsWith("/api/admin/")) return await this.admin(p, m, u, req);
-      if (p === "/hidden") return J(this.hidden());
       if (p === "/api/vapid") return J({ key: (await this.vapid()).pub });
       if (p === "/api/sub" && m === "POST") {
         const b = await req.json(); const s = b.sub || {};
@@ -368,15 +313,6 @@ export class Hub extends DurableObject {
         this.sql.exec("INSERT OR REPLACE INTO lb (wk, id, nick, dist, r, n, ts) VALUES (?, ?, ?, ?, ?, ?, ?)", wk, id, nick, dist, r, n, Date.now());
         return J({ ok: true });
       }
-      if (p === "/api/lb") {
-        const wk = +u.searchParams.get("wk") || weekOf();
-        const top = this.sql.exec("SELECT id, nick, dist, r, n FROM lb WHERE wk=? ORDER BY r DESC, n ASC, ts ASC LIMIT 300", wk).toArray();
-        const dists = this.sql.exec("SELECT dist, COUNT(*) AS players, SUM(r) AS r, SUM(n) AS n FROM lb WHERE wk=? GROUP BY dist ORDER BY r DESC", wk).toArray();
-        // इतरांचे id दाखवायचे नाहीत: फक्त स्वतःचा क्रमांक शोधण्यासाठी hash
-        const me = u.searchParams.get("me") || "";
-        return J({ wk, now: weekOf(), top: top.map((x, i) => ({ rank: i + 1, nick: x.nick, dist: x.dist, r: x.r, n: x.n, me: x.id === me || undefined })), dists });
-      }
-      if (p === "/api/users") return J({ n: this.sql.exec("SELECT COUNT(*) AS n FROM users").toArray()[0].n });
       if (p === "/aiq" && m === "POST") { // फक्त Worker आतूनच (बाहेरून /aiq assets कडे जाते)
         const b = await req.json(), w = await this.who(req), day = istDate();
         const id = w ? "u:" + w.sub : "ip:" + (await sha("ip|" + (b.ip || ""))).slice(0, 24);
@@ -394,6 +330,20 @@ export class Hub extends DurableObject {
       return J({ ok: false }, 404);
     } catch (e) { return J({ ok: false, err: String(e && e.message || e) }, 500); }
   }
+
+  popular() { // मागील ७ दिवसांत सर्वाधिक विद्यार्थ्यांनी उघडलेले विभाग (फक्त विभाग व संख्या; होमपेजवरील टाइल्सचा क्रम)
+    // Ajit: क्रम दिवसातून एकदाच, सकाळी ७ वाजता (IST) बदलतो
+    const per = istDate(Date.now() - 7 * 3600e3), c = JSON.parse(this.kget("popular") || "null");
+    if (c && c.per === per) return c.d;
+    const from = istDate(Date.now() - 7 * 3600e3 - 6 * 864e5);
+    let secs = []; try { secs = this.sql.exec("SELECT x, COUNT(DISTINCT id) AS s FROM ev WHERE k='s' AND day>=? GROUP BY x ORDER BY s DESC LIMIT 80", from).toArray(); } catch (e) {}
+    const d = { from, secs }; this.kset("popular", JSON.stringify({ per, d })); return d;
+  }
+  board(wk) { // id फक्त Worker पर्यंत; बाहेर जात नाही
+    return { top: this.sql.exec("SELECT id, nick, dist, r, n FROM lb WHERE wk=? ORDER BY r DESC, n ASC, ts ASC LIMIT 300", wk).toArray(),
+      dists: this.sql.exec("SELECT dist, COUNT(*) AS players, SUM(r) AS r, SUM(n) AS n FROM lb WHERE wk=? GROUP BY dist ORDER BY r DESC", wk).toArray() };
+  }
+  userCount() { return this.sql.exec("SELECT COUNT(*) AS n FROM users").toArray()[0].n; }
 
   async asset(origin, path) {
     const r = await this.env.ASSETS.fetch(new Request(origin + path));
@@ -464,6 +414,153 @@ export class Hub extends DurableObject {
   }
 }
 
+/* ---------- विद्यार्थी: लॉगिन केलेल्या एका विद्यार्थ्याची प्रगती ---------- */
+export class Student extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.sql = ctx.storage.sql; // तक्ते फक्त open() मध्ये तयार होतात; खोट्या token ने काहीही साठवले जात नाही
+    this.ready = this.sql.exec("SELECT 1 FROM sqlite_master WHERE type='table' AND name='me'").toArray().length > 0;
+  }
+  row(data) { return this.ready ? this.sql.exec("SELECT sub, name, pic, lbid, dts, seen" + (data ? ", data" : "") + " FROM me WHERE id=1").toArray()[0] : null; }
+  open({ sub, name, pic, lbid, legacy, th, exp }) {
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS me (id INTEGER PRIMARY KEY, sub TEXT, name TEXT, pic TEXT, lbid TEXT, data TEXT, dts INTEGER, seen TEXT);
+      CREATE TABLE IF NOT EXISTS sess (th TEXT PRIMARY KEY, exp INTEGER);`);
+    this.ready = true;
+    this.sql.exec("INSERT INTO me (id, sub, name, pic, lbid, dts, seen) VALUES (1, ?, ?, ?, ?, 0, '') ON CONFLICT(id) DO UPDATE SET name=excluded.name, pic=excluded.pic", sub, name, pic, lbid);
+    if (legacy) this.sql.exec("UPDATE me SET data=?, dts=? WHERE id=1 AND dts=0", legacy.data, legacy.dts); // इथे आधीच नवीन प्रगती असल्यास जुनी वापरत नाही
+    this.sql.exec("DELETE FROM sess WHERE exp<?", Date.now());
+    if (th) this.sql.exec("INSERT OR REPLACE INTO sess (th, exp) VALUES (?, ?)", th, exp);
+    return { dts: this.row().dts };
+  }
+  async load() {
+    const r = this.row(true); if (!r) return { s: 401, o: { ok: false } };
+    await this.seen(r);
+    return { s: 200, o: { ok: true, name: r.name, pic: r.pic, lbid: r.lbid, dts: r.dts || 0, data: r.data ? JSON.parse(r.data) : null } };
+  }
+  async save(txt) {
+    const r = this.row(); if (!r) return { s: 401, o: { ok: false } };
+    if (txt.length > 900000) return { s: 413, o: { ok: false, err: "big" } };
+    let b; try { b = JSON.parse(txt); } catch (e) { b = null; }
+    if (!b || !b.data || typeof b.data !== "object") return { s: 400, o: { ok: false } };
+    const now = Date.now(); this.sql.exec("UPDATE me SET data=?, dts=? WHERE id=1", JSON.stringify(b.data), now);
+    await this.seen(r);
+    return { s: 200, o: { ok: true, dts: now } };
+  }
+  // Admin आकडेवारीसाठी "शेवटची भेट": दिवसातून एकदा, 30 मिनिटांत विखुरून (सर्व एकाच वेळी Hub कडे जाऊ नयेत)
+  async seen(r) {
+    const day = istDate(); if (r.seen === day) return;
+    this.sql.exec("UPDATE me SET seen=? WHERE id=1", day);
+    await this.ctx.storage.setAlarm(Date.now() + Math.floor(Math.random() * 30 * 60e3));
+  }
+  async alarm() { const r = this.row(); if (r) await this.env.HUB.get(this.env.HUB.idFromName("main")).touch(r.sub, Date.now()); }
+  logout(th) { if (this.ready) this.sql.exec("DELETE FROM sess WHERE th=?", th); }
+  async wipe() { this.ready = false; await this.ctx.storage.deleteAlarm(); await this.ctx.storage.deleteAll(); }
+  async fetch(req) { // फक्त /api/me
+    const th = await sha(bearer(req));
+    if (!this.ready || !this.sql.exec("SELECT 1 FROM sess WHERE th=? AND exp>?", th, Date.now()).toArray().length) return J({ ok: false }, 401);
+    const r = req.method === "POST" ? await this.save(await req.text()) : await this.load();
+    return J(r.o, r.s);
+  }
+}
+
+/* ---------- मित्रांसोबत लाइव्ह क्विझ: प्रत्येक खोली (6 अंकी कोड) स्वतंत्र; 12 तास टिकते; फक्त टोपणनाव व गुण ---------- */
+const LQ_TTL = 12 * 3600e3;
+const nickOk = (s) => String(s || "").replace(/[<>&"'`\u0000-\u001f]/g, "").trim().slice(0, 20);
+const rid = () => b64u(crypto.getRandomValues(new Uint8Array(12))).replace(/[^A-Za-z0-9]/g, "x");
+const R = (o, s = 200) => ({ o, s });
+export class Room extends DurableObject {
+  constructor(ctx, env) { super(ctx, env); ctx.blockConcurrencyWhile(async () => { this.d = (await ctx.storage.get("d")) || null; }); }
+  put() { return this.ctx.storage.put("d", this.d); }
+  async alarm() {
+    if (this.d && Date.now() - this.d.ts < LQ_TTL) return this.ctx.storage.setAlarm(this.d.ts + LQ_TTL);
+    this.d = null; await this.ctx.storage.deleteAll();
+  }
+  lqPos(d, now) {
+    const per = d.per * 1000, slot = per + LQ_REV;
+    if (!d.start) return { st: "lobby" };
+    if (now < d.start) return { st: "run", ph: "wait", qi: -1, tl: d.start - now };
+    const i = Math.floor((now - d.start) / slot);
+    if (i >= d.qs.length) return { st: "end" };
+    const w = (now - d.start) % slot;
+    return w < per ? { st: "run", ph: "q", qi: i, tl: per - w } : { st: "run", ph: "rev", qi: i, tl: slot - w };
+  }
+  async create(code, b) {
+    if (this.d) return R({ ok: false, err: "taken" }, 409);
+    const now = Date.now();
+    const nick = nickOk(b.nick), per = Math.round(+b.per);
+    const qs = Array.isArray(b.qs) ? b.qs.slice(0, 30).map((q) => ({ q: String(q.q || "").slice(0, 500), o: (Array.isArray(q.o) ? q.o : []).slice(0, 5).map((x) => String(x).slice(0, 200)), a: Math.floor(+q.a), e: String(q.e || "").slice(0, 400) })) : [];
+    if (nick.length < 2 || !(per >= 10 && per <= 60) || qs.length < 3 || qs.some((q) => !q.q || q.o.length < 2 || !(q.a >= 0 && q.a < q.o.length))) return R({ ok: false, err: "bad" }, 400);
+    const pid = rid(), hk = rid();
+    this.d = { title: String(b.title || "").replace(/[<>&"'`\u0000-\u001f]/g, "").slice(0, 80), per, qs, hk, host: pid, start: 0, ts: now, pl: { [pid]: { nick, sc: 0, a: {} } } };
+    await this.put(); await this.ctx.storage.setAlarm(now + LQ_TTL);
+    return R({ ok: true, code, pid, hk });
+  }
+  async act(p, m, code, pid, b) {
+    const d = this.d, now = Date.now(); if (!d) return R({ ok: false, err: "nf" }, 404);
+    const pos = this.lqPos(d, now);
+    if (p === "/api/lq/join" && m === "POST") {
+      if (pos.st === "end") return R({ ok: false, err: "ended" }, 409);
+      if (Object.keys(d.pl).length >= 60) return R({ ok: false, err: "full" }, 409);
+      let nick = nickOk(b.nick); if (nick.length < 2) return R({ ok: false, err: "nick" }, 400);
+      const names = new Set(Object.values(d.pl).map((x) => x.nick)); for (let i = 2; names.has(nick); i++) nick = nickOk(b.nick).slice(0, 17) + " " + i;
+      const np = rid(); d.pl[np] = { nick, sc: 0, a: {} }; d.ts = now; await this.put();
+      return R({ ok: true, pid: np, nick });
+    }
+    const me = d.pl[pid]; if (!me) return R({ ok: false, err: "player" }, 403);
+    if (p === "/api/lq/start" && m === "POST") {
+      if (b.hk !== d.hk) return R({ ok: false }, 403);
+      if (!d.start) { d.start = now + 4000; d.ts = now; await this.put(); }
+      return R({ ok: true });
+    }
+    if (p === "/api/lq/a" && m === "POST") {
+      const qi = Math.floor(+b.qi), k = Math.floor(+b.k);
+      if (pos.ph !== "q" || pos.qi !== qi || me.a[qi] || !(k >= 0 && k < d.qs[qi].o.length)) return R({ ok: false, err: "late" }, 409);
+      const pts = k === d.qs[qi].a ? 500 + Math.round(500 * pos.tl / (d.per * 1000)) : 0;
+      me.a[qi] = [k, pts]; me.sc += pts; d.ts = now; await this.put();
+      return R({ ok: true });
+    }
+    if (p === "/api/lq/s") {
+      const L = Object.entries(d.pl).map(([id, x]) => ({ nick: x.nick, sc: x.sc, me: id === pid || undefined, host: id === d.host || undefined, ok: pos.ph ? (x.a[pos.qi] || [])[1] > 0 : undefined }))
+        .sort((a, b2) => b2.sc - a.sc).map((x, i) => ({ ...x, rank: i + 1 }));
+      const o = { ok: true, st: pos.st, ph: pos.ph, qi: pos.qi, tl: pos.tl, n: d.qs.length, per: d.per, title: d.title, code, host: pid === d.host, players: L.slice(0, 60), count: L.length };
+      if (pos.ph === "q") { const q = d.qs[pos.qi]; o.q = { q: q.q, o: q.o }; o.my = me.a[pos.qi] ? me.a[pos.qi][0] : -1; o.answered = Object.values(d.pl).filter((x) => x.a[pos.qi]).length; }
+      if (pos.ph === "rev") { const q = d.qs[pos.qi]; o.q = { q: q.q, o: q.o }; o.rev = { a: q.a, e: q.e, my: me.a[pos.qi] || null }; }
+      if (pos.st === "end") o.review = d.qs.map((q, i) => ({ q: q.q, o: q.o, a: q.a, e: q.e, my: me.a[i] ? me.a[i][0] : -1 }));
+      return R(o);
+    }
+    return R({ ok: false }, 404);
+  }
+}
+
+/* ---------- वापर नोंदी: Hub वर एकाच वेळी भार येऊ नये म्हणून एकत्र करून पाठवणे ---------- */
+const TALLY_N = 16, TALLY_MS = 20000;
+export class Tally extends DurableObject {
+  constructor(ctx, env) { super(ctx, env); this.sql = ctx.storage.sql; this.sql.exec("CREATE TABLE IF NOT EXISTS q (i INTEGER PRIMARY KEY AUTOINCREMENT, j TEXT)"); this.armed = false; }
+  async add(x) {
+    this.sql.exec("INSERT INTO q (j) VALUES (?)", JSON.stringify(x));
+    if (!this.armed) { this.armed = true; await this.ctx.storage.setAlarm(Date.now() + TALLY_MS); }
+  }
+  async alarm() {
+    this.armed = false;
+    const rows = this.sql.exec("SELECT i, j FROM q ORDER BY i LIMIT 1000").toArray(); if (!rows.length) return;
+    await this.env.HUB.get(this.env.HUB.idFromName("main")).trackBatch(rows.map((r) => JSON.parse(r.j))); // अपयशी ठरल्यास alarm आपोआप पुन्हा चालतो
+    this.sql.exec("DELETE FROM q WHERE i<=?", rows[rows.length - 1].i);
+    if (this.sql.exec("SELECT 1 FROM q LIMIT 1").toArray().length) { this.armed = true; await this.ctx.storage.setAlarm(Date.now() + 1000); }
+  }
+}
+async function trackItem(p, req) {
+  let b; try { b = await req.json(); } catch (e) { return null; }
+  const id = String((b && b.id) || ""), day = istDate();
+  if (!/^[a-z0-9]{16,32}$/.test(id)) return null;
+  if (p === "/api/ping") {
+    const dist = b.d === null || b.d === undefined || b.d === "" ? -1 : Math.floor(+b.d);
+    return { t: "ping", id, day, h: await ipHash(req), d: dist >= 0 && dist < 40 ? dist : -1, goal: /^[a-z]{2,12}$/.test(b.g || "") ? b.g : "" };
+  }
+  // /api/ev: k = t (टेस्ट पूर्ण) / s (विभाग उघडला)
+  const k = b.k === "t" || b.k === "s" ? b.k : "", x = String(b.x || "");
+  return k && /^[a-z0-9-]{2,24}$/.test(x) ? { t: "ev", id, day, k, x } : null;
+}
+
 /* ---------- शिवमित्र: Workers AI ---------- */
 const AI_USER_ANON = 5, AI_USER_LOGGED = 15, AI_DAILY_CAP = 120; // मोफत 10,000 neurons/दिवस मध्ये बसेल इतके
 const AI_MODELS = ["@cf/google/gemma-4-26b-a4b-it", "@cf/meta/llama-4-scout-17b-16e-instruct", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"];
@@ -514,12 +611,68 @@ async function shivmitra(req, env, ctx) {
   return J({ ok: true, text, left: qr.left, login: qr.login, m: used.split("/").pop() });
 }
 
+// Hub मधील सर्वांसाठी समान उत्तरे थोडा वेळ जपून ठेवणे (या Worker च्या स्मृतीत, मग त्या शहरातील Cloudflare cache मध्ये). Hub बंद/व्यस्त असल्यास शेवटची प्रत.
+const hubOf = (env) => env.HUB.get(env.HUB.idFromName("main"));
+const MEM = new Map();
+async function cached(ctx, key, ttl, load) {
+  const now = Date.now(), old = MEM.get(key), fresh = (x) => x && now - x.t < ttl * 1000;
+  if (fresh(old)) return old.v;
+  if (old) old.t = now - ttl * 1000 + 5000; // मुदत संपल्यावर एकच request नवीन प्रत आणते; तोपर्यंत इतरांना जुनी प्रत मिळते
+  const url = "https://shivdisha.in/_cache/" + key; let c = null;
+  try { c = await caches.open("shivdisha"); const r = await c.match(url); if (r) { const x = await r.json(); if (fresh(x)) { MEM.set(key, x); return x.v; } } } catch (e) {}
+  let x; try { x = { t: now, v: await load() }; } catch (e) { if (old) return old.v; throw e; }
+  if (MEM.size > 50) MEM.clear();
+  MEM.set(key, x);
+  if (c) ctx.waitUntil(c.put(url, new Response(JSON.stringify(x), { headers: { "content-type": "application/json", "cache-control": "max-age=" + ttl } })).catch(() => {}));
+  return x.v;
+}
+async function lbView(u, env, ctx) {
+  const now = weekOf(), wk = +u.searchParams.get("wk") || now, me = u.searchParams.get("me") || "", load = () => hubOf(env).board(wk);
+  const d = Number.isInteger(wk) && wk <= now + 1 && wk > now - 60 ? await cached(ctx, "lb-" + wk, 20, load) : { top: [], dists: [] };
+  // इतरांचे id दाखवायचे नाहीत: फक्त स्वतःचा क्रमांक
+  return J({ wk, now, top: d.top.map((x, i) => ({ rank: i + 1, nick: x.nick, dist: x.dist, r: x.r, n: x.n, me: x.id === me || undefined })), dists: d.dists });
+}
+async function liveQuiz(p, m, u, req, env) {
+  const room = (c) => env.ROOM.get(env.ROOM.idFromName(c));
+  let b = {}; if (m === "POST") { try { b = JSON.parse((await req.text()).slice(0, 120000)) || {}; } catch (e) { return J({ ok: false, err: "bad" }, 400); } }
+  if (p === "/api/lq/new" && m === "POST") {
+    let ok = true; try { ok = await hubOf(env).lqAllow(await ipHash(req)); } catch (e) {} // Hub व्यस्त असला तरी क्विझ सुरू होऊ द्या
+    if (!ok) return J({ ok: false, err: "busy" }, 429);
+    for (let i = 0; i < 6; i++) {
+      const code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000)), r = await room(code).create(code, b);
+      if (r.o.err !== "taken") return J(r.o, r.s);
+    }
+    return J({ ok: false, err: "busy" }, 503);
+  }
+  const code = String(b.c || u.searchParams.get("c") || ""), pid = String(b.p || u.searchParams.get("p") || "");
+  if (!/^\d{6}$/.test(code)) return J({ ok: false, err: "code" }, 400);
+  const r = await room(code).act(p, m, code, pid, b);
+  return J(r.o, r.s);
+}
+async function api(p, u, req, env, ctx) {
+  const m = req.method;
+  if (p === "/api/popular") return J(await cached(ctx, "popular", 60, () => hubOf(env).popular()));
+  if (p === "/api/lb" && m !== "POST") return lbView(u, env, ctx);
+  if (p.startsWith("/api/lq/")) return liveQuiz(p, m, u, req, env);
+  if (p === "/api/ping" || p === "/api/ev") {
+    if (m !== "POST") return J({ ok: false }, 405);
+    const x = await trackItem(p, req); if (!x) return J({ ok: false }, 400);
+    let n = 0; for (const c of x.id) n = (n * 31 + c.charCodeAt(0)) >>> 0;
+    await env.TALLY.get(env.TALLY.idFromName("t" + (n % TALLY_N))).add(x);
+    return J({ ok: true });
+  }
+  if (p === "/api/me") { const k = tokenKey(req); if (k) return env.STUDENT.get(env.STUDENT.idFromName(k)).fetch(req); }
+  if (p === "/api/users") return J({ n: await cached(ctx, "users", 60, () => hubOf(env).userCount()) });
+  if (p === "/api/status") return J({ ok: true, telegram: !!(env.TG_TOKEN && env.TG_CHAT), ai: !!env.AI, players: (await hubOf(env).board(weekOf())).top.length, google_users: await hubOf(env).userCount() });
+  return hubOf(env).fetch(req);
+}
+
 // भरती माहिती: Admin ने "चुकीची" ठरवलेल्या आणि (स्वयंचलित व्यवस्थापन सुरू असल्यास) अंतिम तारीख उलटलेल्या जाहिराती विद्यार्थ्यांना दिसत नाहीत
-async function portalJson(req, env) {
+async function portalJson(req, env, ctx) {
   const raw = () => env.ASSETS.fetch(new Request(req.url));
   try {
     const r = await raw(); if (!r.ok) return r;
-    const p = await r.json(), h = await (await env.HUB.get(env.HUB.idFromName("main")).fetch(new Request("https://shivdisha.in/hidden"))).json();
+    const p = await r.json(), h = await cached(ctx, "hidden", 60, () => hubOf(env).hidden());
     const bad = new Set(h.bad || []), today = istDate();
     p.jobs = (p.jobs || []).filter((j) => !bad.has(jobKey(j)) && !(h.auto && j.last && j.last < today));
     if (h.auto && Array.isArray(p.industry)) p.industry = p.industry.filter((x) => !x.last || x.last >= today);
@@ -531,11 +684,8 @@ export default {
   async fetch(req, env, ctx) {
     const u = new URL(req.url);
     if (u.pathname === "/api/ai") return shivmitra(req, env, ctx);
-    if (u.pathname === "/data/portal.json") return portalJson(req, env);
-    if (u.pathname.startsWith("/api/")) {
-      if (u.pathname === "/api/status") { const st = env.HUB.get(env.HUB.idFromName("main")); const r = await st.fetch(new Request(u.origin + "/api/lb")); const lb = await r.json(); const us = await (await st.fetch(new Request(u.origin + "/api/users"))).json(); return J({ ok: true, telegram: !!(env.TG_TOKEN && env.TG_CHAT), ai: !!env.AI, players: lb.top.length, google_users: us.n }); }
-      return env.HUB.get(env.HUB.idFromName("main")).fetch(req);
-    }
+    if (u.pathname === "/data/portal.json") return portalJson(req, env, ctx);
+    if (u.pathname.startsWith("/api/")) { try { return await api(u.pathname, u, req, env, ctx); } catch (e) { return J({ ok: false, err: "busy" }, 503); } }
     return env.ASSETS.fetch(req);
   },
   async scheduled(ev, env, ctx) {
