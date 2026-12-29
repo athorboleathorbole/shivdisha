@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>शिवदिशा: स्पर्धा परीक्षा, सरकारी भरती व चालू घडामोडी (मराठी)</title>
-<script>document.addEventListener("DOMContentLoaded",function(){window.__dcl=1})</script><link rel="preload" as="script" href="app/0a4bcc4584ca.js">
+<script>document.addEventListener("DOMContentLoaded",function(){window.__dcl=1})</script><link rel="preload" as="script" href="app/e12041a2fd82.js">
 <meta name="description" content="शिवदिशा: MPSC, तलाठी, पोलीस भरती, सरळसेवा व सर्व स्पर्धा परीक्षांसाठी मराठीतून नवीन सरकारी भरती, अभ्यासक्रम, रोजच्या चालू घडामोडी, सराव टेस्ट व जिल्हानिहाय माहिती. पूर्णपणे मोफत.">
 <link rel="canonical" href="https://shivdisha.in/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="शिवदिशा"><meta property="og:title" content="शिवदिशा: विद्यार्थ्याच्या आयुष्याला योग्य दिशादर्शक पोर्टल"><meta property="og:description" content="नवीन सरकारी भरती, अभ्यासक्रम, रोजच्या चालू घडामोडी व सराव टेस्ट मराठीत."><meta property="og:url" content="https://shivdisha.in/"><meta property="og:image" content="https://shivdisha.in/assets/shivdisha-banner.jpg"><meta property="og:locale" content="mr_IN">
@@ -860,7 +860,8 @@ img { -webkit-user-drag: none; }
     clearTimeout(timer); timer = null; if (!user || busy) return;
     return call("/api/me", { data: snapshot() }, keep ? { keepalive: true } : null).then(function (r) { put(SK, r.dts); }).catch(function () {});
   };
-  var dirty = function () { if (user && !busy) { clearTimeout(timer); timer = setTimeout(save, 4000); } };
+  /* 45-90 सेकंदांतून एकदाच (प्रत्येक उत्तरानंतर नाही); पान लपले किंवा बंद झाले तर लगेच (visibilitychange) */
+  var dirty = function () { if (user && !busy && !timer) timer = setTimeout(save, 45000 + Math.random() * 45000); };
   Storage.prototype.setItem = function (k, v) { raw.apply(this, arguments); if (this === ls && mine(k)) dirty(); };
   Storage.prototype.removeItem = function (k) { rawDel.apply(this, arguments); if (this === ls && mine(k)) dirty(); };
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && timer) save(true); });
@@ -935,7 +936,7 @@ img { -webkit-user-drag: none; }
     }
     if (!m) return;
     if (e.target.id === "g-sync") { m.remove(); pull(false).then(function () { toast("सिंक झाले ✅"); }); return; }
-    if (e.target.id === "g-out") { m.remove(); var u = user; call("/api/logout", {}).catch(function () {}); signedOut(false); return; }
+    if (e.target.id === "g-out") { m.remove(); var u = user; ((timer && save()) || Promise.resolve()).then(function () { call("/api/logout", {}).catch(function () {}); signedOut(false); }); return; }
     if (e.target.id === "g-del") {
       if (!confirm("सर्व्हरवर साठवलेली तुमची प्रगती व खाते कायमचे हटवायचे? (या डिव्हाइसवरील प्रगती राहील)")) return;
       m.remove(); call("/api/me/delete", {}).then(function () { signedOut(true); toast("तुमची माहिती सर्व्हरवरून हटवली."); }).catch(function () { toast("हटवता आले नाही. पुन्हा प्रयत्न करा."); }); return;
@@ -970,11 +971,15 @@ img { -webkit-user-drag: none; }
     var g = gj("vd-goal"); g = typeof g === "string" && /^[a-z]{2,12}$/.test(g) ? g : "";
     var key = day() + "|" + (d == null ? "" : d) + "|" + g;
     if (ls.getItem("sd-ping") === key) { pinged = true; return Promise.resolve(); }
-    return post("/api/ping", { id: id, d: d === null || d === "" ? null : +d, g: g }).then(function () { pinged = true; try { ls.setItem("sd-ping", key); } catch (e) {} });
+    return post("/api/ping", { id: id, d: d === null || d === "" ? null : +d, g: g }).then(function (r) { if (!r || !r.ok) return; pinged = true; try { ls.setItem("sd-ping", key); } catch (e) {} });
   }
+  /* सर्वांची टेस्ट एकाच क्षणी संपली तरी नोंदी 40 सेकंदांत विखुरतात; पान लपले तर लगेच जातात */
+  var Q = [], tryPost = function (b, n) { (pinged ? Promise.resolve() : ping()).then(function () { if (!pinged) throw 0; return fetch("/api/ev", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b), keepalive: true }); }).then(function (r) { if (r.status >= 500) throw 0; }).catch(function () { if (n < 3) setTimeout(function () { tryPost(b, n + 1); }, (5 + Math.random() * 15) * 1000 * n); }); };
+  function sendEv(q) { if (q.done) return; q.done = 1; clearTimeout(q.tm); Q = Q.filter(function (y) { return y !== q; }); tryPost(q.b, 1); }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") Q.slice().forEach(sendEv); });
   function ev(k, x) {
     if (k === "s") { var sk = "sd-sec", s = gj(sk) || {}; if (s.d !== day()) s = { d: day(), x: [] }; if (s.x.indexOf(x) >= 0 || s.x.length > 60) return; s.x.push(x); try { ls.setItem(sk, JSON.stringify(s)); } catch (e) {} }
-    (pinged ? Promise.resolve() : ping()).then(function () { post("/api/ev", { id: id, k: k, x: x }); });
+    var q = { b: { id: id, k: k, x: x } }; Q.push(q); q.tm = setTimeout(function () { sendEv(q); }, Math.random() * (k === "t" ? 40000 : 15000));
   }
   /* टेस्ट पूर्ण झाल्यावर त्याचा इतिहास localStorage मध्ये लिहिला जातो: त्यावरून प्रकार ओळखतो */
   var HK = { "vd-ct-hist": "chalu", "vd-ct-hist-w": "chalu", "vd-ct-hist-m": "chalu", "vd-ct-hist-y": "chalu", "vd-pjt-hist": "police", "vd-pbd-hist": "police", "vd-pq-hist": "police",
@@ -2887,7 +2892,7 @@ window.RZ = (function () {
   return api;
 })();
 </script>
-<script defer src="app/0a4bcc4584ca.js"></script>
+<script defer src="app/e12041a2fd82.js"></script>
 <script defer src="app/ccea89ec6c22.js"></script>
 <style id="dsh-css">
 /* विद्यार्थी वैयक्तिक डॅशबोर्ड (Ajit, 2026-12-21) */

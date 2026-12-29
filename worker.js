@@ -5,7 +5,11 @@
 // 6) मित्रांसोबत लाइव्ह क्विझ (6 अंकी कोड, टोपणनाव व गुण फक्त 12 तास)
 // 3) Telegram चॅनेलवर रोजच्या घडामोडी + ५ प्रश्न (secrets: TG_TOKEN, TG_CHAT; नसल्यास काही करत नाही)
 // 5) शिवमित्र (/api/ai): Cloudflare Workers AI (binding AI, मोफत दैनिक कोटा). प्रति विद्यार्थी व एकूण दैनिक मर्यादा; कोटा संपल्यास पोर्टल स्वतःच्या माहितीवरून उत्तर देते.
-// सर्व माहिती एकाच SQLite Durable Object (Hub) मध्ये. VAPID key पहिल्यांदा इथेच तयार होते व बाहेर जात नाही.
+// Hub (SQLite Durable Object) ची तीन प्रकारची नावे, म्हणजे एकाच वेळी हजारो विद्यार्थी टेस्ट देताना एकाच घटकावर भार येत नाही (एका घटकाची मर्यादा ~1,000 विनंत्या/सेकंद):
+//   "main"        लॉगिन, सूचना, admin, AI मोजणी, चूक कळवा. VAPID key पहिल्यांदा इथेच तयार होते व बाहेर जात नाही.
+//   "s0".."s31"   वापर नोंद (ping/ev), लीडरबोर्डचे गुण (डिव्हाइसच्या id नुसार) आणि लाइव्ह क्विझच्या खोल्या (कोडनुसार)
+//   "agg"         सर्व s* मधील बेरीज: क्रमवारी (15 सेकंद जपलेली) व लोकप्रिय विभाग (रोज एकदा)
+// एक id नेहमी एकाच s* मध्ये जातो, त्यामुळे वेगवेगळ्या विद्यार्थ्यांची संख्या साध्या बेरजेने मिळते. SHARDS बदलल्यास जुन्या नोंदी हलवाव्या लागतील.
 import { DurableObject } from "cloudflare:workers";
 
 const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
@@ -17,6 +21,13 @@ const GCLIENT = "911138551278-m6aoj1r5l3u2sobp418i10ist2pqvsv5.apps.googleuserco
 const b64uDec = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
 const sha = async (t) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, "0")).join("");
 const LQ_REV = 5000; // उत्तर दाखवण्याचा वेळ (ms)
+const SHARDS = 32, LB_TTL = 15, PJ_TTL = 60, POP_TTL = 300; // सेकंद
+const shardOf = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0) % SHARDS; };
+const hubOf = (env, name) => env.HUB.get(env.HUB.idFromName(name));
+const IN = "https://hub.internal"; // घटकांमधील अंतर्गत विनंत्या; बाहेरून फक्त /api/* पोहोचते
+const lbHash = async (id) => (await sha("me|" + id)).slice(0, 16);
+// अनेक घटकांतील GROUP BY याद्या key नुसार एकत्र: बाकी सर्व आकडे बेरजेने
+const mergeBy = (lists, key) => { const m = new Map(); for (const l of lists) for (const x of l) { const o = m.get(x[key]); if (!o) m.set(x[key], { ...x }); else for (const f in x) if (f !== key) o[f] = (o[f] || 0) + (x[f] || 0); } return [...m.values()]; };
 const jobKey = (j) => [j.org, j.post, j.last || j.lastText || ""].join("|");
 const ADMIN_CLAIM = "8ebef74605320009263bdc3c0f7dcc1aca1bac6b843a10db9b67b9043faba8ee"; // Admin Dashboard: एकदाच वापरायच्या कोडचा sha256
 
@@ -118,7 +129,8 @@ export class Hub extends DurableObject {
       if (nick.length < 2 || !(per >= 10 && per <= 60) || qs.length < 3 || qs.some((q) => !q.q || q.o.length < 2 || !(q.a >= 0 && q.a < q.o.length))) return J({ ok: false, err: "bad" }, 400);
       this.sql.exec("DELETE FROM lq WHERE ts<?", now - 12 * 3600e3);
       if (this.sql.exec("SELECT COUNT(*) AS n FROM lq").toArray()[0].n > 2000) return J({ ok: false, err: "busy" }, 503);
-      let code; do { code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000)); } while (this.lqGet(code));
+      const sh = +req.headers.get("x-shard") || 0; // कोड % SHARDS = हाच घटक, म्हणजे पुढच्या विनंत्या इथेच येतात
+      let code; do { code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000)); } while (+code % SHARDS !== sh || this.lqGet(code));
       const pid = rid(), hk = rid();
       this.lqPut(code, { title: String(b.title || "").replace(/[<>&"'`\u0000-\u001f]/g, "").slice(0, 80), per, qs, hk, host: pid, start: 0, ts: now, pl: { [pid]: { nick, sc: 0, a: {} } } });
       return J({ ok: true, code, pid, hk });
@@ -222,25 +234,20 @@ export class Hub extends DurableObject {
     }
     if (!this.isAdmin(w.sub)) return J({ ok: false, err: "forbidden" }, 403);
     const one = (q, ...a) => this.sql.exec(q, ...a).toArray()[0] || {}, all = (q, ...a) => this.sql.exec(q, ...a).toArray();
-    const day = istDate(), d7 = istDate(Date.now() - 6 * 864e5), d30 = istDate(Date.now() - 29 * 864e5);
+    const day = istDate();
     if (p === "/api/admin/stats") {
+      await this.migrate();
+      const P = await this.parts("/part/stats"), sum = (f) => P.reduce((t, x) => t + (f(x) || 0), 0), by = (f, key, ord) => mergeBy(P.map((x) => x[f]), key).sort((x, y) => ord ? (y[ord] || 0) - (x[ord] || 0) : x[key] < y[key] ? -1 : 1);
+      const dev = {}; for (const f of ["total", "newToday", "new7", "a1", "a7", "a30", "ret"]) dev[f] = sum((x) => x.dev[f]);
       return J({
-        ok: true, today: day,
-        dev: { total: one("SELECT COUNT(*) AS n FROM dev").n, newToday: one("SELECT COUNT(*) AS n FROM dev WHERE first=?", day).n, new7: one("SELECT COUNT(*) AS n FROM dev WHERE first>=?", d7).n,
-          a1: one("SELECT COUNT(*) AS n FROM act WHERE day=?", day).n, a7: one("SELECT COUNT(DISTINCT id) AS n FROM act WHERE day>=?", d7).n, a30: one("SELECT COUNT(DISTINCT id) AS n FROM act WHERE day>=?", d30).n,
-          ret: one("SELECT COUNT(*) AS n FROM dev WHERE days>=3").n },
-        daily: all("SELECT day, COUNT(*) AS n FROM act WHERE day>=? GROUP BY day ORDER BY day", d30),
-        newDaily: all("SELECT first AS day, COUNT(*) AS n FROM dev WHERE first>=? GROUP BY first ORDER BY first", d30),
-        dists: all("SELECT dist, COUNT(*) AS n, SUM(CASE WHEN last>=? THEN 1 ELSE 0 END) AS a7, SUM(CASE WHEN last=? THEN 1 ELSE 0 END) AS a1 FROM dev GROUP BY dist ORDER BY n DESC", d7, day),
-        goals: all("SELECT goal, COUNT(*) AS n FROM dev WHERE goal<>'' AND last>=? GROUP BY goal ORDER BY n DESC", d30),
-        testsToday: all("SELECT x, COUNT(*) AS s, SUM(n) AS t FROM ev WHERE k='t' AND day=? GROUP BY x ORDER BY s DESC", day),
-        testTakers: { today: one("SELECT COUNT(DISTINCT id) AS n, SUM(n) AS t FROM ev WHERE k='t' AND day=?", day), d7: one("SELECT COUNT(DISTINCT id) AS n, SUM(n) AS t FROM ev WHERE k='t' AND day>=?", d7) },
-        tests7: all("SELECT x, COUNT(DISTINCT id) AS s, SUM(n) AS t FROM ev WHERE k='t' AND day>=? GROUP BY x ORDER BY s DESC", d7),
-        testDaily: all("SELECT day, COUNT(DISTINCT id) AS s, SUM(n) AS t FROM ev WHERE k='t' AND day>=? GROUP BY day ORDER BY day", istDate(Date.now() - 13 * 864e5)),
-        secs7: all("SELECT x, COUNT(DISTINCT id) AS s FROM ev WHERE k='s' AND day>=? GROUP BY x ORDER BY s DESC LIMIT 30", d7),
+        ok: true, today: day, dev,
+        daily: by("daily", "day"), newDaily: by("newDaily", "day"), dists: by("dists", "dist", "n"), goals: by("goals", "goal", "n"),
+        testsToday: by("testsToday", "x", "s"),
+        testTakers: { today: { n: sum((x) => x.testTakers.today.n), t: sum((x) => x.testTakers.today.t) }, d7: { n: sum((x) => x.testTakers.d7.n), t: sum((x) => x.testTakers.d7.t) } },
+        tests7: by("tests7", "x", "s"), testDaily: by("testDaily", "day"), secs7: by("secs7", "x", "s").slice(0, 30),
         google: one("SELECT COUNT(*) AS n, SUM(CASE WHEN seen>=? THEN 1 ELSE 0 END) AS a7 FROM users", Date.now() - 7 * 864e5),
         push: one("SELECT COUNT(*) AS n FROM subs").n,
-        lb: one("SELECT COUNT(*) AS n FROM lb WHERE wk=?", weekOf()).n,
+        lb: sum((x) => x.lb),
         ai: one("SELECT n FROM aiuse WHERE day=? AND id='*'", day).n || 0,
         repOpen: one("SELECT COUNT(*) AS n FROM rep WHERE st='open'").n,
         lastCron: JSON.parse(this.kget("lastCron") || "null"), auto: this.kget("autoExpire") !== "0"
@@ -287,6 +294,94 @@ export class Hub extends DurableObject {
     }
     return J({ ok: false }, 404);
   }
+  // ---- अनेक घटकांत विभागलेली माहिती ----
+  async parts(path) { // सर्व s* कडून; एकही चुकला तर त्रुटी (अर्धवट बेरीज दाखवू नये)
+    return Promise.all(Array.from({ length: SHARDS }, async (_, k) => { const r = await hubOf(this.env, "s" + k).fetch(IN + path); if (!r.ok) throw new Error("s" + k + " " + r.status); return r.json(); }));
+  }
+  // फक्त "main" मध्ये: विभागणीपूर्वीच्या नोंदी एकदाच s* मध्ये पाठवणे. पुन्हा चालले तरी दुप्पट होत नाही; जुन्या ओळी इथे तशाच राहतात.
+  migrate() {
+    if (this.kget("shardMig")) return Promise.resolve();
+    return this._mig || (this._mig = (async () => {
+      const T = { dev: "id, first, last, days, dist, goal", act: "day, id", ev: "day, id, k, x, n", lb: "wk, id, nick, dist, r, n, ts" };
+      for (const t in T) {
+        const G = {}; for (const x of this.sql.exec(`SELECT ${T[t]} FROM ${t}`)) (G[shardOf(x.id)] = G[shardOf(x.id)] || []).push(x);
+        for (const k in G) for (let i = 0; i < G[k].length; i += 2000) {
+          const r = await hubOf(this.env, "s" + k).fetch(IN + "/part/imp", { method: "POST", body: JSON.stringify({ t, rows: G[k].slice(i, i + 2000) }) });
+          if (!r.ok) throw new Error("mig " + t + " " + r.status);
+        }
+      }
+      this.kset("shardMig", String(Date.now()));
+    })().finally(() => { this._mig = null; }));
+  }
+  async part(p, u, req) { // फक्त s* मध्ये
+    const one = (q, ...a) => this.sql.exec(q, ...a).toArray()[0] || {}, all = (q, ...a) => this.sql.exec(q, ...a).toArray();
+    const day = istDate(), d7 = istDate(Date.now() - 6 * 864e5), d30 = istDate(Date.now() - 29 * 864e5);
+    if (p === "/part/lb") {
+      const wk = +u.searchParams.get("wk");
+      return J({ top: all("SELECT id, nick, dist, r, n, ts FROM lb WHERE wk=? ORDER BY r DESC, n ASC, ts ASC LIMIT 300", wk), dists: all("SELECT dist, COUNT(*) AS players, SUM(r) AS r, SUM(n) AS n FROM lb WHERE wk=? GROUP BY dist", wk) });
+    }
+    if (p === "/part/pop") return J(all("SELECT x, COUNT(DISTINCT id) AS s FROM ev WHERE k='s' AND day>=? GROUP BY x ORDER BY s DESC LIMIT 200", u.searchParams.get("from")));
+    if (p === "/part/stats") return J({
+      dev: { total: one("SELECT COUNT(*) AS n FROM dev").n, newToday: one("SELECT COUNT(*) AS n FROM dev WHERE first=?", day).n, new7: one("SELECT COUNT(*) AS n FROM dev WHERE first>=?", d7).n,
+        a1: one("SELECT COUNT(*) AS n FROM act WHERE day=?", day).n, a7: one("SELECT COUNT(DISTINCT id) AS n FROM act WHERE day>=?", d7).n, a30: one("SELECT COUNT(DISTINCT id) AS n FROM act WHERE day>=?", d30).n,
+        ret: one("SELECT COUNT(*) AS n FROM dev WHERE days>=3").n },
+      daily: all("SELECT day, COUNT(*) AS n FROM act WHERE day>=? GROUP BY day", d30),
+      newDaily: all("SELECT first AS day, COUNT(*) AS n FROM dev WHERE first>=? GROUP BY first", d30),
+      dists: all("SELECT dist, COUNT(*) AS n, SUM(CASE WHEN last>=? THEN 1 ELSE 0 END) AS a7, SUM(CASE WHEN last=? THEN 1 ELSE 0 END) AS a1 FROM dev GROUP BY dist", d7, day),
+      goals: all("SELECT goal, COUNT(*) AS n FROM dev WHERE goal<>'' AND last>=? GROUP BY goal", d30),
+      testsToday: all("SELECT x, COUNT(*) AS s, SUM(n) AS t FROM ev WHERE k='t' AND day=? GROUP BY x", day),
+      testTakers: { today: one("SELECT COUNT(DISTINCT id) AS n, SUM(n) AS t FROM ev WHERE k='t' AND day=?", day), d7: one("SELECT COUNT(DISTINCT id) AS n, SUM(n) AS t FROM ev WHERE k='t' AND day>=?", d7) },
+      tests7: all("SELECT x, COUNT(DISTINCT id) AS s, SUM(n) AS t FROM ev WHERE k='t' AND day>=? GROUP BY x", d7),
+      testDaily: all("SELECT day, COUNT(DISTINCT id) AS s, SUM(n) AS t FROM ev WHERE k='t' AND day>=? GROUP BY day", istDate(Date.now() - 13 * 864e5)),
+      secs7: all("SELECT x, COUNT(DISTINCT id) AS s FROM ev WHERE k='s' AND day>=? GROUP BY x", d7),
+      lb: one("SELECT COUNT(*) AS n FROM lb WHERE wk=?", weekOf()).n
+    });
+    if (p === "/part/clean") { this.clean(); return J({ ok: true }); }
+    if (p === "/part/imp") {
+      const { t, rows } = await req.json();
+      const Q = {
+        dev: ["INSERT INTO dev (id, first, last, days, dist, goal) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET first=MIN(first, excluded.first), last=MAX(last, excluded.last), days=MAX(days, excluded.days)", (x) => [x.id, x.first, x.last, x.days, x.dist, x.goal]],
+        act: ["INSERT OR IGNORE INTO act (day, id) VALUES (?, ?)", (x) => [x.day, x.id]],
+        ev: ["INSERT OR IGNORE INTO ev (day, id, k, x, n) VALUES (?, ?, ?, ?, ?)", (x) => [x.day, x.id, x.k, x.x, x.n]],
+        lb: ["INSERT INTO lb (wk, id, nick, dist, r, n, ts) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(wk, id) DO UPDATE SET r=excluded.r, n=excluded.n, ts=excluded.ts WHERE excluded.n>n", (x) => [x.wk, x.id, x.nick, x.dist, x.r, x.n, x.ts]]
+      }[t];
+      if (!Q) return J({ ok: false }, 400);
+      for (const x of rows) this.sql.exec(Q[0], ...Q[1](x));
+      return J({ ok: true });
+    }
+    return J({ ok: false }, 404);
+  }
+  clean() { const old = istDate(Date.now() - 120 * 864e5); this.sql.exec("DELETE FROM act WHERE day<?", old); this.sql.exec("DELETE FROM ev WHERE day<?", old); this.sql.exec("DELETE FROM ipd WHERE day<?", istDate(Date.now() - 3 * 864e5)); }
+  async mainMig() { if (this._migOk) return; const r = await hubOf(this.env, "main").fetch(IN + "/mig"); if (!r.ok) throw new Error("mig"); this._migOk = true; }
+  // फक्त "agg" मध्ये: एकाच वेळी कितीही विनंत्या आल्या तरी बेरीज एकदाच
+  once(key, ttl, fn) {
+    const C = this._c || (this._c = new Map()), c = C.get(key) || {}; C.set(key, c);
+    if (c.v && Date.now() - c.t < ttl * 1000) return c.v;
+    if (!c.run) c.run = fn().then((v) => { c.v = v; c.t = Date.now(); return v; }).catch((e) => { if (c.v) return c.v; throw e; }).finally(() => { c.run = null; });
+    return c.run;
+  }
+  aggLb(wk) {
+    return this.once("lb" + wk, LB_TTL, async () => {
+      await this.mainMig();
+      const P = await this.parts("/part/lb?wk=" + wk);
+      const top = P.flatMap((x) => x.top).sort((a, b) => b.r - a.r || a.n - b.n || a.ts - b.ts).slice(0, 300);
+      return { // id कुठेही जात नाही, फक्त त्याचा hash
+        top: await Promise.all(top.map(async (x, i) => ({ rank: i + 1, nick: x.nick, dist: x.dist, r: x.r, n: x.n, h: await lbHash(x.id) }))),
+        dists: mergeBy(P.map((x) => x.dists), "dist").sort((a, b) => b.r - a.r)
+      };
+    });
+  }
+  async aggPop() { // मागील ७ दिवसांत सर्वाधिक विद्यार्थ्यांनी उघडलेले विभाग (फक्त विभाग व संख्या; होमपेजवरील टाइल्सचा क्रम)
+    // Ajit: क्रम दिवसातून एकदाच, सकाळी ७ वाजता (IST) बदलतो
+    const per = istDate(Date.now() - 7 * 3600e3), c = JSON.parse(this.kget("popular") || "null");
+    if (c && c.per === per) return c.d;
+    return this.once("pop" + per, POP_TTL, async () => {
+      await this.mainMig();
+      const from = istDate(Date.now() - 7 * 3600e3 - 6 * 864e5);
+      const d = { from, secs: mergeBy(await this.parts("/part/pop?from=" + from), "x").sort((a, b) => b.s - a.s).slice(0, 80) };
+      this.kset("popular", JSON.stringify({ per, d })); return d;
+    });
+  }
   async lbId(sub) { return (await sha("lb|" + sub)).replace(/[^a-z0-9]/g, "").slice(0, 20); }
 
   async fetch(req) {
@@ -332,14 +427,10 @@ export class Hub extends DurableObject {
         this.sql.exec("DELETE FROM sess WHERE sub=?", w.sub); this.sql.exec("DELETE FROM users WHERE sub=?", w.sub);
         return J({ ok: true });
       }
-      if (p === "/api/popular") { // मागील ७ दिवसांत सर्वाधिक विद्यार्थ्यांनी उघडलेले विभाग (फक्त विभाग व संख्या; होमपेजवरील टाइल्सचा क्रम)
-        // Ajit: क्रम दिवसातून एकदाच, सकाळी ७ वाजता (IST) बदलतो
-        const per = istDate(Date.now() - 7 * 3600e3), c = JSON.parse(this.kget("popular") || "null");
-        if (c && c.per === per) return J(c.d);
-        const from = istDate(Date.now() - 7 * 3600e3 - 6 * 864e5);
-        let secs = []; try { secs = this.sql.exec("SELECT x, COUNT(DISTINCT id) AS s FROM ev WHERE k='s' AND day>=? GROUP BY x ORDER BY s DESC LIMIT 80", from).toArray(); } catch (e) {}
-        const d = { from, secs }; this.kset("popular", JSON.stringify({ per, d })); return J(d);
-      }
+      if (p.startsWith("/part/")) return await this.part(p, u, req);
+      if (p === "/agg/lb") return J(await this.aggLb(+u.searchParams.get("wk")));
+      if (p === "/agg/pop") return J(await this.aggPop());
+      if (p === "/mig") { await this.migrate(); return J({ ok: true }); }
       if (p === "/api/ping" || p === "/api/ev" || p === "/api/rep") return m === "POST" ? await this.track(p, req) : J({ ok: false }, 405);
       if (p.startsWith("/api/admin/")) return await this.admin(p, m, u, req);
       if (p === "/hidden") return J(this.hidden());
@@ -367,14 +458,6 @@ export class Hub extends DurableObject {
         if (old && n < old.n) return J({ ok: true });
         this.sql.exec("INSERT OR REPLACE INTO lb (wk, id, nick, dist, r, n, ts) VALUES (?, ?, ?, ?, ?, ?, ?)", wk, id, nick, dist, r, n, Date.now());
         return J({ ok: true });
-      }
-      if (p === "/api/lb") {
-        const wk = +u.searchParams.get("wk") || weekOf();
-        const top = this.sql.exec("SELECT id, nick, dist, r, n FROM lb WHERE wk=? ORDER BY r DESC, n ASC, ts ASC LIMIT 300", wk).toArray();
-        const dists = this.sql.exec("SELECT dist, COUNT(*) AS players, SUM(r) AS r, SUM(n) AS n FROM lb WHERE wk=? GROUP BY dist ORDER BY r DESC", wk).toArray();
-        // इतरांचे id दाखवायचे नाहीत: फक्त स्वतःचा क्रमांक शोधण्यासाठी hash
-        const me = u.searchParams.get("me") || "";
-        return J({ wk, now: weekOf(), top: top.map((x, i) => ({ rank: i + 1, nick: x.nick, dist: x.dist, r: x.r, n: x.n, me: x.id === me || undefined })), dists });
       }
       if (p === "/api/users") return J({ n: this.sql.exec("SELECT COUNT(*) AS n FROM users").toArray()[0].n });
       if (p === "/aiq" && m === "POST") { // फक्त Worker आतूनच (बाहेरून /aiq assets कडे जाते)
@@ -458,7 +541,7 @@ export class Hub extends DurableObject {
       } else out.telegram = "not configured";
     } catch (e) { out.tgErr = String(e.message || e); }
     // Admin Dashboard: जुन्या अनामिक नोंदी आपोआप हटवणे (वापर 120 दिवस, IP मर्यादा 3 दिवस)
-    try { const old = istDate(Date.now() - 120 * 864e5); this.sql.exec("DELETE FROM act WHERE day<?", old); this.sql.exec("DELETE FROM ev WHERE day<?", old); this.sql.exec("DELETE FROM ipd WHERE day<?", istDate(Date.now() - 3 * 864e5)); } catch (e) {}
+    try { const today = istDate(); if (this.kget("lastClean") !== today) { this.clean(); await this.migrate(); await this.parts("/part/clean"); this.kset("lastClean", today); } } catch (e) { out.cleanErr = String(e.message || e); }
     this.kset("lastCron", JSON.stringify({ at: new Date().toISOString(), ...out }));
     return out;
   }
@@ -514,16 +597,64 @@ async function shivmitra(req, env, ctx) {
   return J({ ok: true, text, left: qr.left, login: qr.login, m: used.split("/").pop() });
 }
 
+// ---- Worker: योग्य घटकाकडे पाठवणे आणि थोडा वेळ जपणे ----
+const MEM = new Map(); // या isolate पुरते; फक्त तयार उत्तरे (promise नाही)
+async function cached(key, ttl, fn) {
+  const m = MEM.get(key), now = Date.now();
+  if (m && now - m.t < ttl * 1000) return m.v;
+  const ck = new Request("https://cache.internal/" + key), C = caches.default;
+  let r = null; try { r = await C.match(ck); } catch (e) {}
+  let v, t = now;
+  if (r) { v = await r.json(); t = Math.min(now, +r.headers.get("x-t") || now); if (now - t >= ttl * 1000) r = null; }
+  if (!r) {
+    try { v = await fn(); } catch (e) { if (m) return m.v; throw e; }
+    t = Date.now();
+    try { await C.put(ck, new Response(JSON.stringify(v), { headers: { "cache-control": "max-age=" + ttl, "x-t": String(t) } })); } catch (e) {}
+  }
+  if (MEM.size > 50) MEM.clear();
+  MEM.set(key, { t, v }); return v;
+}
+const ask = async (env, name, path) => { const r = await hubOf(env, name).fetch(IN + path); if (!r.ok) throw new Error(name + path + " " + r.status); return r.json(); };
+async function lbRead(u, env) {
+  const now = weekOf(), q = Math.floor(+u.searchParams.get("wk")), wk = q >= now - 8 && q <= now ? q : now, me = u.searchParams.get("me") || "";
+  const d = await cached("lb" + wk, LB_TTL, () => ask(env, "agg", "/agg/lb?wk=" + wk)), h = me ? await lbHash(me) : "";
+  return { wk, now, top: d.top.map(({ h: x, ...o }) => (h && x === h ? { ...o, me: true } : o)), dists: d.dists };
+}
+async function api(req, env, u) {
+  const p = u.pathname, m = req.method;
+  if (p === "/api/lb" && m === "GET") return J(await lbRead(u, env));
+  if (p === "/api/popular") return J(await cached("pop" + istDate(Date.now() - 7 * 3600e3), POP_TTL, () => ask(env, "agg", "/agg/pop")));
+  if (p === "/api/vapid") return J(await cached("vapid", 3600, () => ask(env, "main", "/api/vapid")));
+  if (p === "/api/status") { const [lb, us, v] = await Promise.all([lbRead(u, env), ask(env, "main", "/api/users"), cached("vapid", 3600, () => ask(env, "main", "/api/vapid"))]); return J({ ok: true, telegram: !!(env.TG_TOKEN && env.TG_CHAT), ai: !!env.AI, players: lb.top.length, google_users: us.n, shards: SHARDS, vapid: !!v.key }); }
+  const fwd = (name, body, h) => { const H = new Headers(req.headers); H.delete("x-shard"); if (h) for (const k in h) H.set(k, h[k]); return hubOf(env, name).fetch(new Request(req.url, { method: m, headers: H, body: m === "GET" || m === "HEAD" ? undefined : body })); };
+  if (m === "POST" && (p === "/api/ping" || p === "/api/ev" || p === "/api/lb")) {
+    const t = await req.text(); let id = ""; try { id = String(JSON.parse(t).id || ""); } catch (e) {}
+    if (t.length > 2000 || !/^[a-z0-9]{12,40}$/.test(id)) return J({ ok: false }, 400);
+    return fwd("s" + shardOf(id), t);
+  }
+  if (p.startsWith("/api/lq/")) {
+    if (p === "/api/lq/new") { const k = crypto.getRandomValues(new Uint32Array(1))[0] % SHARDS; return fwd("s" + k, await req.text(), { "x-shard": String(k) }); }
+    const t = m === "GET" ? "" : await req.text(); let c = u.searchParams.get("c") || ""; if (t) try { c = String(JSON.parse(t).c || c); } catch (e) {}
+    if (!/^\d{6}$/.test(c)) return J({ ok: false, err: "code" }, 400);
+    return fwd("s" + (+c % SHARDS), t);
+  }
+  return hubOf(env, "main").fetch(req);
+}
+
 // भरती माहिती: Admin ने "चुकीची" ठरवलेल्या आणि (स्वयंचलित व्यवस्थापन सुरू असल्यास) अंतिम तारीख उलटलेल्या जाहिराती विद्यार्थ्यांना दिसत नाहीत
+let PJ = null; // तयार उत्तर 60 सेकंद जपतो: सर्वजण एकाच वेळी साईट उघडतात तेव्हा "main" वर भार येऊ नये
 async function portalJson(req, env) {
   const raw = () => env.ASSETS.fetch(new Request(req.url));
+  const out = (b) => new Response(b, { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-cache" } });
+  if (PJ && Date.now() - PJ.t < PJ_TTL * 1000) return out(PJ.b);
   try {
     const r = await raw(); if (!r.ok) return r;
-    const p = await r.json(), h = await (await env.HUB.get(env.HUB.idFromName("main")).fetch(new Request("https://shivdisha.in/hidden"))).json();
+    const p = await r.json(), h = await cached("hidden", PJ_TTL, () => ask(env, "main", "/hidden"));
     const bad = new Set(h.bad || []), today = istDate();
     p.jobs = (p.jobs || []).filter((j) => !bad.has(jobKey(j)) && !(h.auto && j.last && j.last < today));
     if (h.auto && Array.isArray(p.industry)) p.industry = p.industry.filter((x) => !x.last || x.last >= today);
-    return new Response(JSON.stringify(p), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-cache" } });
+    const b = JSON.stringify(p); PJ = { t: Date.now(), b };
+    return out(b);
   } catch (e) { return raw(); }
 }
 
@@ -533,8 +664,8 @@ export default {
     if (u.pathname === "/api/ai") return shivmitra(req, env, ctx);
     if (u.pathname === "/data/portal.json") return portalJson(req, env);
     if (u.pathname.startsWith("/api/")) {
-      if (u.pathname === "/api/status") { const st = env.HUB.get(env.HUB.idFromName("main")); const r = await st.fetch(new Request(u.origin + "/api/lb")); const lb = await r.json(); const us = await (await st.fetch(new Request(u.origin + "/api/users"))).json(); return J({ ok: true, telegram: !!(env.TG_TOKEN && env.TG_CHAT), ai: !!env.AI, players: lb.top.length, google_users: us.n }); }
-      return env.HUB.get(env.HUB.idFromName("main")).fetch(req);
+      try { return await api(req, env, u); }
+      catch (e) { const r = J({ ok: false, err: "busy" }, 503); r.headers.set("retry-after", "10"); return r; } // घटक भरला किंवा पुन्हा सुरू होत आहे; ब्राउझर थोड्या वेळाने पुन्हा पाठवतो
     }
     return env.ASSETS.fetch(req);
   },

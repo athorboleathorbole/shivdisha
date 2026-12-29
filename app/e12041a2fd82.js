@@ -5322,8 +5322,11 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
     let tab = "all", DD = [];
     const me = () => LS.get("vd-lb", null);
     const tot = () => { const t = LS.get("vd-lb-wk", {}); return t.wk === weekNow() ? t : { wk: weekNow(), r: 0, n: 0 }; };
-    const push = () => { const m = me(), t = tot(); if (!m || !HASAPI || !t.n) return Promise.resolve(); return api("/api/lb", { id: m.id, nick: m.nick, dist: m.dist, wk: t.wk, r: t.r, n: t.n }).catch(() => {}); };
-    window.__lbAdd = (r, n) => { const t = tot(); t.r += r; t.n += n; LS.set("vd-lb-wk", t); push(); };
+    const push = (n) => { const m = me(), t = tot(); if (!m || !HASAPI || !t.n) return Promise.resolve(); return api("/api/lb", { id: m.id, nick: m.nick, dist: m.dist, wk: t.wk, r: t.r, n: t.n }).catch(() => { if (n && n < 4) setTimeout(() => push(n + 1), (5 + Math.random() * 15) * 1000 * n); }); };
+    /* टेस्टचे गुण 40 सेकंदांत विखरून पाठवतो (50,000 जणांची टेस्ट एकाच क्षणी संपू शकते); पान लपले किंवा लीडरबोर्ड उघडला तर लगेच */
+    let lbT = 0; const flush = (n) => { clearTimeout(lbT); lbT = 0; return push(n); };
+    window.__lbAdd = (r, n) => { const t = tot(); t.r += r; t.n += n; LS.set("vd-lb-wk", t); if (!HASAPI || !me() || lbT) return; const w = Math.random() * 40000; window.__lbPend = Date.now() + w; lbT = setTimeout(() => flush(1), w); };
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && lbT) flush(1); });
     function drawJoin() {
       const m = me(), t = tot();
       if (!HASAPI) { join.innerHTML = `<p class="sub">लीडरबोर्ड shivdisha.in वरच दिसतो.</p>`; return; }
@@ -5335,12 +5338,13 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
         const nick = $("lb-nick").value.replace(/[<>&"'`]/g, "").trim(), d = $("lb-dist").value;
         if (nick.length < 2 || d === "") { $("lb-err").textContent = "टोपणनाव (किमान 2 अक्षरे) व जिल्हा दोन्ही भरा. खरे पूर्ण नाव देऊ नका."; return; }
         const old = me() || LS.get("vd-lb-old", null); LS.set("vd-lb", { id: (old && old.id) || [...crypto.getRandomValues(new Uint8Array(12))].map((b) => b.toString(36).padStart(2, "0")).join("").slice(0, 20), nick, dist: +d });
-        drawJoin(); push().then(load);
+        drawJoin(); push().then(fresh);
       }
       if (e.target.id === "lb-edit") { const m = me(); LS.set("vd-lb", null); drawJoin(); $("lb-nick").value = m.nick; $("lb-dist").value = m.dist; LS.set("vd-lb-old", m); }
       if (e.target.id === "lb-leave") { LS.set("vd-lb", null); drawJoin(); load(); }
     });
     const rows = (list) => `<table class="lb-t"><thead><tr><th>क्र.</th><th>टोपणनाव</th><th>जिल्हा</th><th class="n">बरोबर उत्तरे</th></tr></thead><tbody>${list.map((x) => `<tr class="${x.me ? "me" : ""}"><td>${x.rank <= 3 ? ["🥇", "🥈", "🥉"][x.rank - 1] : num.format(x.rank)}</td><td>${esc(x.nick)}</td><td>${esc((DD[x.dist] || {}).mr || "")}</td><td class="n">${num.format(x.r)} / ${num.format(x.n)}</td></tr>`).join("")}</tbody></table>`;
+    const fresh = () => { load(); setTimeout(() => { if (location.hash.startsWith("#leaderboard")) load(); }, 17000); }; /* क्रमवारी सर्व्हरवर दर 15 सेकंदांनी बदलते */
     async function load() {
       if (!HASAPI) { out.innerHTML = ""; return; }
       const m = me(), wk = tab === "prev" ? weekNow() - 1 : weekNow();
@@ -5352,7 +5356,7 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
       out.innerHTML = list.length ? head + rows(list.slice(0, 100)) : `<p class="sub">${tab === "prev" ? "मागील आठवड्याची क्रमवारी उपलब्ध नाही." : "या आठवड्यात अजून कोणीही सहभागी झालेले नाही. टेस्ट द्या आणि पहिले या!"}</p>`;
     }
     $("lb-tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-lbt]"); if (!b) return; tab = b.dataset.lbt; $("lb-tabs").querySelectorAll("[data-lbt]").forEach((x) => x.setAttribute("aria-pressed", x === b)); load(); });
-    let loaded = false; const go = () => { if (location.hash.startsWith("#leaderboard")) { drawJoin(); if (!loaded) { loaded = true; push(); } load(); } };
+    let loaded = false; const go = () => { if (location.hash.startsWith("#leaderboard")) { drawJoin(); if (!loaded || lbT) { loaded = true; flush().then(fresh); } else load(); } };
     DISTS.then((d) => { DD = d; drawJoin(); go(); }); window.addEventListener("hashchange", go);
   })();
 
@@ -5746,6 +5750,8 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
         const d = await api(`/api/lb?wk=${weekNow()}&me=${m.id}`), mine = d.top.find((x) => x.me);
         const dl = d.top.filter((x) => x.dist === m.dist), dm = dl.findIndex((x) => x.me);
         el.innerHTML = `<div class="pg-grid"><div class="pg-c"><b>${mine ? num.format(mine.rank) + " / " + num.format(d.top.length) : "—"}</b><span>🏆 राज्यस्तरीय क्रमांक (या आठवड्यात)</span></div><div class="pg-c"><b>${dm >= 0 ? num.format(dm + 1) + " / " + num.format(dl.length) : "—"}</b><span>📍 जिल्हानिहाय क्रमांक</span></div></div>`;
+        const w = (window.__lbPend || 0) - Date.now() + 17000; /* गुण पोहोचून क्रमवारी (दर 15 सेकंदांनी) बदलेपर्यंत */
+        if (w > 0) { el.insertAdjacentHTML("beforeend", `<p class="sub">आताच्या टेस्टचे गुण धरून क्रमांक सुमारे एका मिनिटात बदलेल.</p>`); setTimeout(() => { if (el.isConnected) rankLine(el); }, w); }
       } catch (e) { el.innerHTML = ""; }
     }
     window.__mkDone = (o) => {
