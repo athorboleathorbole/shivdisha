@@ -2734,7 +2734,7 @@
 
   /* ---------- पोलीस भरती मागील प्रश्नपत्रिका (सराव व परीक्षा) ---------- */
   (function pbpyq() {
-    const box = $("pq-box"); if (!box) return; let IDX = null, timer = null; const ny = new Intl.NumberFormat("mr-IN", { useGrouping: false });
+    const box = $("pq-box"); if (!box) return; let IDX = null, timer = null; const ny = new Intl.NumberFormat("mr-IN", { useGrouping: false }); const YB = { 2026: "२०२४-२५", 2025: "२०२२-२३", 2024: "२०२२-२३", 2023: "२०२१", 2021: "२०१९" }; const yl = (y) => ny.format(y) + (YB[y] ? ` (भरती ${YB[y]})` : "");
     const L = ["A", "B", "C", "D", "E"]; const F = { y: "", k: "", d: "", s: "" };
     const mmss = (s) => num.format(Math.floor(s / 3600)) + ":" + num.format(Math.floor(s % 3600 / 60)).padStart(2, "०") + ":" + num.format(s % 60).padStart(2, "०");
     const hist = () => LS.get("vd-pq-hist", {});
@@ -2748,7 +2748,7 @@
       const ks = Object.keys(IDX.K).filter((k) => IDX.papers.some((p) => p.k === k));
       box.innerHTML = `<div class="filters"><select id="pq-d" aria-label="जिल्हा निवडा"><option value="">सर्व जिल्हे / घटक</option>${ds.map((d) => `<option${F.d === d ? " selected" : ""}>${esc(d)}</option>`).join("")}</select>
         <select id="pq-k" aria-label="पद निवडा"><option value="">सर्व पदे</option>${ks.map((k) => `<option value="${k}"${F.k === k ? " selected" : ""}>${esc(IDX.K[k])}</option>`).join("")}</select>
-        <select id="pq-y" aria-label="वर्ष निवडा"><option value="">सर्व वर्षे</option>${ys.map((y) => `<option value="${y}"${String(F.y) === String(y) ? " selected" : ""}>${ny.format(y)}</option>`).join("")}</select>
+        <select id="pq-y" aria-label="वर्ष निवडा"><option value="">सर्व वर्षे</option>${ys.map((y) => `<option value="${y}"${String(F.y) === String(y) ? " selected" : ""}>${yl(y)}</option>`).join("")}</select>
         <input id="pq-s" type="search" placeholder="शोधा: उदा. पुणे, SRPF, चालक" aria-label="प्रश्नपत्रिका शोधा" value="${esc(F.s)}"></div>
         <p class="sub" id="pq-count" style="margin:0 0 .5rem"></p><div id="pq-list"></div>`;
       const draw = () => {
@@ -2756,7 +2756,7 @@
         const ps = IDX.papers.filter((p) => (!F.d || p.d === F.d) && (!F.k || p.k === F.k) && (!F.y || String(p.y) === String(F.y)) && (!s || (p.n + " " + p.d + " " + IDX.K[p.k]).includes(s)));
         $("pq-count").textContent = `${num.format(ps.length)} प्रश्नपत्रिका · ${num.format(ps.reduce((a, p) => a + p.c, 0))} प्रश्न`;
         const yrs = [...new Set(ps.map((p) => p.y))];
-        $("pq-list").innerHTML = ps.length ? yrs.map((y) => `<h3 class="sec">${ny.format(y)}</h3><div class="rs-yr">${ps.filter((p) => p.y === y).map((p) => {
+        $("pq-list").innerHTML = ps.length ? yrs.map((y) => `<h3 class="sec">${yl(y)}</h3><div class="rs-yr">${ps.filter((p) => p.y === y).map((p) => {
           const h = H[p.id]; return `<button class="item" type="button" data-pqp="${p.id}"><strong>${esc(p.n.replace(/\s*\d{4}$/, ""))}</strong><span>${esc(p.d)} · ${esc(IDX.K[p.k])}</span><span>${num.format(p.c)} प्रश्न${p.e ? ` · ${num.format(p.e)} स्पष्टीकरणे` : ""}</span>${h ? `<small>मागील गुण: ${num.format(h.r)} / ${num.format(h.t)} (${esc(h.d)})</small>` : ""}</button>`; }).join("")}</div>`).join("") : `<p class="empty">या निवडीसाठी प्रश्नपत्रिका नाही.</p>`;
       };
       const on = (id, k) => { $(id).oninput = (e) => { F[k] = e.target.value; draw(); }; };
