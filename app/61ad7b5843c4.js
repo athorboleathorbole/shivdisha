@@ -277,7 +277,7 @@ try {
   }
 
   /* मुख्यपृष्ठावर डॅशबोर्डची लिंक */
-  var home = $("home"); if (home && !home.querySelector(".dsh-home")) { var h2 = home.querySelector("h2"); if (h2) h2.insertAdjacentHTML("afterend", '<a class="dsh-home" href="#dashboard"><span style="font-size:1.6rem">👤</span><span><b>माझा डॅशबोर्ड</b><br><small class="sub">माझे प्रोफाइल, माझ्यासाठी पात्र नोकऱ्या, माझे अर्ज, प्रगती व जतन केलेले प्रश्न एकाच ठिकाणी</small></span></a>'); }
+  var home = $("home"); if (home && !home.querySelector(".dsh-home")) { var h2 = home.querySelector("h2"); if (h2) h2.insertAdjacentHTML("afterend", '<a class="dsh-home" href="#dashboard"><span style="font-size:1.6rem">👤</span><span><b>माझा अभ्यास</b><br><small class="sub">माझे प्रोफाइल, माझ्यासाठी पात्र नोकऱ्या, माझे अर्ज, प्रगती व जतन केलेले प्रश्न एकाच ठिकाणी</small></span></a>'); }
 
   var on = function () { return location.hash.slice(1).split("/")[0] === "dashboard"; }, lastU = null;
   var show = function () { if (!on()) return; draw(); lastU = localStorage.getItem("vd-g-user"); var s = location.hash.split("/")[1]; if (s && $("dsh-" + s)) setTimeout(function () { $("dsh-" + s).scrollIntoView({ block: "start" }); }, 80); };
@@ -496,11 +496,13 @@ try {
     const lead = (t.__mr.match(/^[^\u0900-\u097FA-Za-z0-9]*/) || [""])[0], trail = (t.__mr.match(/\s*$/) || [""])[0];
     t.nodeValue = lead + en + trail;
   };
+  Object.entries({"nav": {"dashboard": "My Study", "bharti": "Recruitment", "yojanakosh": "Scholarships & Schemes"}, "h2": {"dashboard": "My Study", "pragati": "My Study", "protsahan": "My Study", "bharti": "Recruitment", "smartbharti": "Recruitment", "patrata": "Recruitment", "majhyanokrya": "Recruitment", "yojanakosh": "Scholarships & Schemes", "shishyavrutti": "Scholarships & Schemes"}, "tiles": {"dashboard": ["My Study", "Profile, applications, progress & badges"], "bharti": ["Recruitment", "New jobs, smart search & eligibility check"], "yojanakosh": ["Scholarships & Schemes", "Scholarships, hostels, loans & internships"]}, "bbar": {"home": "Home", "topic": "Study", "sarav": "Practice", "dainik": "News", "dashboard": "My Study"}, "hub": {"dashboard": "Profile & Applications", "pragati": "My Progress", "protsahan": "Goals & Badges", "bharti": "New Jobs", "smartbharti": "Smart Search", "patrata": "By Eligibility", "majhyanokrya": "Age Check", "yojanakosh": "By Eligibility", "shishyavrutti": "Scholarships & Internships"}}).forEach(([k, v]) => { EN[k] = Object.assign(EN[k] || {}, v); });
   function applyLang() {
     const on = isEN(), pick = (m, k) => (on && m[k] ? m[k] : null);
     document.querySelectorAll("#nav a[href^='#']").forEach((a) => setTxt(a, pick(EN.nav, a.getAttribute("href").slice(1))));
     document.querySelectorAll("#groups a[data-grp]").forEach((a) => setTxt(a, pick(EN.groups, a.dataset.grp)));
     document.querySelectorAll("#bbar a[data-bb]").forEach((a) => setTxt(a, pick(EN.bbar, a.dataset.bb)));
+    document.querySelectorAll(".hub a").forEach((a) => setTxt(a.querySelector(".hl"), pick(EN.hub, a.getAttribute("href").slice(1))));
     document.querySelectorAll("main > section[id] > h2").forEach((h) => setTxt(h, pick(EN.h2, h.parentElement.id)));
     document.querySelectorAll("#tiles .tile").forEach((a) => { const k = (a.getAttribute("href") || "").slice(1), v = on && EN.tiles[k]; setTxt(a.querySelector("b"), v ? v[0] : null); setTxt(a.querySelector("small"), v ? v[1] : null); });
     const lb = document.querySelector('label[for="hs-q"]'); if (lb) setTxt(lb, on ? EN.text["hs-label"] : null);
@@ -702,7 +704,7 @@ try {
   if(show)panel.scrollTop=0;
  }
  function active(){
-  const id=location.hash.split('/')[0]||'#home';
+  const id=(location.hash.split('/')[0]||'#home').replace(/^#(pragati|protsahan)$/,'#dashboard');
   document.querySelectorAll('#quick-nav a').forEach(a=>{
    if(a.hash===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
@@ -710,7 +712,9 @@ try {
  toggle.addEventListener('click',()=>menu(panel.hidden));
  document.addEventListener('click',e=>{
   if(panel.hidden||toggle.contains(e.target))return;
-  if(!panel.contains(e.target)||e.target.closest('#nav a'))menu(false);
+  const grp=e.target.closest('#groups a[data-grp]');
+  const one=grp&&[...document.querySelectorAll('#nav a[data-g="'+grp.dataset.grp+'"]:not(.nav-off)')].filter(a=>!window.VG||VG.elOk(a)).length<2;
+  if(!panel.contains(e.target)||e.target.closest('#nav a')||one)menu(false);
  });
  document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&!panel.hidden){menu(false);toggle.focus()}
