@@ -1419,7 +1419,7 @@
     get("data/ex/ver.json").then((v) => { Object.assign(VER, v); badges(); }).catch(() => {});
     window.__ansLog = (sec, r, w) => { const t = T0(), d = (ANS.d[t] = ANS.d[t] || { r: 0, w: 0 }), s = (ANS.s[sec] = ANS.s[sec] || { r: 0, w: 0 }); d.r += r; d.w += w; s.r += r; s.w += w; LS.set("vd-ans", ANS); };
     /* 6. मोठ्या विभागांत विषय-यादी */
-    const NOTOC = new Set(["smartbharti", "gk", "leaderboard", "lakshya", "ghatna", "adhikar", "mahagk", "talathi", "agniveer", "vyakaran", "timer", "yojanakosh", "varshik", "catest", "majhyanokrya", "home", "policebharti", "abhyas", "career", "udyog", "pragati", "chuk", "calendar", "uttar", "pariksha", "jilha", "dose", "ujalni", "sarav"]);
+    const NOTOC = new Set(["mulakhat", "cutoff", "ujalni30", "dinvishesh", "nakasha", "shabd", "smartbharti", "gk", "leaderboard", "lakshya", "ghatna", "adhikar", "mahagk", "talathi", "agniveer", "vyakaran", "timer", "yojanakosh", "varshik", "catest", "majhyanokrya", "home", "policebharti", "abhyas", "career", "udyog", "pragati", "chuk", "calendar", "uttar", "pariksha", "jilha", "dose", "ujalni", "sarav"]);
     function toc(id) {
       const sec = $(id); if (!sec || NOTOC.has(id)) return;
       const hs = [...sec.querySelectorAll("h3.sec, h3.htitle")].filter((h) => !h.closest(".qcard, .gpanel, .toc-g") && h.offsetParent !== null && h.textContent.trim());
@@ -3752,6 +3752,384 @@
     js("data/topic.json?v=" + Math.floor(Date.now() / 18e5)).then((x) => { IX = x; show(); }).catch(() => { hc.hidden = true; if (location.hash.startsWith("#topic")) fail(); });
     window.addEventListener("hashchange", show);
     new MutationObserver(() => { const v = location.hash.slice(1).split("/")[0]; if (!v || v === "home") show(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  })();
+  (function teenTab() {
+    /* दिनविशेष (#dinvishesh), नकाशा सराव (#nakasha), इंग्रजी शब्दसंग्रह (#shabd): deploy/teen-tab.
+       data/dinvishesh.json, data/nakasha.json, data/shabd.json; टॅब उघडल्यावरच डाउनलोड होतात. */
+    const el = (id) => $(id), T = (a, b) => document.documentElement.classList.contains("en") ? b : a, L4 = ["A", "B", "C", "D"];
+    const shuf = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const uniq = (a) => [...new Set(a)], now = () => new Date(Date.now() + 198e5), dn = (d) => Math.floor((d || now()).getTime() / 864e5);
+    const load = (box, u, cb) => { if (load[u]) return cb(load[u]); box.innerHTML = `<p class="sub">${T("लोड होत आहे…", "Loading…")}</p>`; get(u).then((j) => { load[u] = j; cb(j); }).catch(() => { box.innerHTML = `<p class="callout">माहिती लोड झाली नाही. इंटरनेट तपासा. <button type="button" class="chip" data-re>🔄 पुन्हा प्रयत्न करा</button></p>`; box.querySelector("[data-re]").onclick = () => load(box, u, cb); }); };
+    const tabs = (L, cur, attr, cls) => `<div class="mk-row tt-tabs ${cls || ""}">${L.map(([k, t]) => `<button type="button" class="chip" data-${attr}="${k}" aria-pressed="${k === cur}">${t}</button>`).join("")}</div>`;
+    const mk = (q, right, wrong, e) => { const o = shuf([right, ...uniq(wrong).filter((x) => x && x !== right).slice(0, 3)]); return o.length < 4 ? null : { q, o, a: o.indexOf(right), e }; };
+
+    /* 10 प्रश्नांचा सराव: उत्तर दाबताच बरोबर/चूक व स्पष्टीकरण; चुकलेले "चुकलेले प्रश्न" मध्ये */
+    function quiz(box, qs, sec, again) {
+      let r = 0, w = 0; const N = qs.length;
+      box.innerHTML = qs.map((q, i) => `<div class="qcard" data-i="${i}"><h3><b>${i + 1}.</b> ${esc(q.q)}</h3><div class="opts">${q.o.map((o, k) => `<button type="button" class="opt" data-k="${k}">${L4[k]}. ${esc(o)}</button>`).join("")}</div></div>`).join("") + `<div class="tt-res" role="status"></div>`;
+      const res = box.querySelector(".tt-res"), upd = () => {
+        const d = r + w; res.innerHTML = d < N ? `<p class="sub">${d} / ${N} प्रश्न सोडवले</p>` : `<div class="tt-score"><b>${r} / ${N}</b> बरोबर${w ? `. चुकलेले ${w} प्रश्न <a href="#chuk">चुकलेले प्रश्न</a> मध्ये जमा झाले.` : ". उत्तम!"} <button type="button" class="btn" data-again>🔄 नवीन 10 प्रश्न</button></div>`;
+        if (d >= N) res.querySelector("[data-again]").onclick = () => { again(); box.scrollIntoView({ block: "start" }); };
+      };
+      upd();
+      box.onclick = (e) => {
+        const b = e.target.closest(".opt"); if (!b || b.disabled) return; const c = b.closest(".qcard"), q = qs[+c.dataset.i], k = +b.dataset.k, ok = k === q.a;
+        c.querySelectorAll(".opt").forEach((x, j) => { x.disabled = true; if (j === q.a) x.classList.add("right"); }); if (!ok) { b.classList.add("wrong"); srsWrong(q); }
+        ok ? r++ : w++; if (window.__ansLog) window.__ansLog(sec, ok ? 1 : 0, ok ? 0 : 1);
+        if (q.e) c.querySelector(".opts").insertAdjacentHTML("afterend", `<p class="exp">${ok ? "✅" : "❌"} ${esc(q.e)}</p>`); upd();
+      };
+    }
+
+    /* ================= इंग्रजी शब्दसंग्रह ================= */
+    const POS = { n: "नाम", v: "क्रियापद", adj: "विशेषण", adv: "क्रियाविशेषण", prep: "शब्दयोगी अव्यय", conj: "उभयान्वयी अव्यय" }, S0 = 20816;
+    const sh = { t: "aaj", off: 0, f: "W", q: "", n: 50, py: false };
+    const star = (x) => x[x.length - 1] ? `<span class="tt-star">⭐ परीक्षेत विचारलेला</span>` : "";
+    const say = (w) => window.speechSynthesis ? `<button type="button" class="tt-say" data-say="${esc(w.split(" / ")[0])}" aria-label="${esc(w)} उच्चार ऐका">🔊</button>` : "";
+    const row = (a, b) => b ? `<p class="tt-r"><b>${a}</b><span lang="en">${esc(b)}</span></p>` : "";
+    const wCard = (x) => `<div class="tt-w"><h3><span lang="en">${esc(x[0])}</span>${say(x[0])}${POS[x[1]] ? `<small>${POS[x[1]]}</small>` : ""}</h3><p class="tt-m">${esc(x[2])}</p>${row("समानार्थी", x[3].join(", "))}${row("विरुद्धार्थी", x[4].join(", "))}${x[5] ? `<p class="tt-e" lang="en">${esc(x[5])}</p>` : ""}${star(x)}</div>`;
+    const iCard = (x) => `<div class="tt-w tt-i"><h3><span lang="en">${esc(x[0])}</span>${say(x[0])}<small>वाक्प्रचार</small></h3><p class="tt-m">${esc(x[1])}</p>${row("Meaning", x[2])}${x[3] ? `<p class="tt-e" lang="en">${esc(x[3])}</p>` : ""}${star(x)}</div>`;
+    const oCard = (x) => `<div class="tt-w tt-o"><h3><span lang="en">${esc(x[1])}</span>${say(x[1])}<small>एका शब्दात उत्तर</small></h3><p class="tt-m">${esc(x[2])}</p>${row("Phrase", x[0])}${star(x)}</div>`;
+    const slice = (A, d, n) => Array.from({ length: n }, (_, i) => A[(((d * n + i) % A.length) + A.length) % A.length]);
+    const dayW = (D, d) => ({ W: slice(D.W, d, 7), I: slice(D.I, d, 2), O: slice(D.O, d, 1) });
+    const rel = (x) => new Set([x[0], ...x[3]].map((s) => s.toLowerCase())), hit = (A, B) => { for (const b of B) if (A.has(b.toLowerCase())) return true; return false; };
+    const mw = (s) => s.split(/[,\s/()]+/).filter((z) => z.length > 2);
+    function wq(D, x, i) {
+      const R = rel(x), M = new Set(mw(x[2])), far = shuf(D.W).filter((y) => y !== x && !hit(R, [y[0], ...y[3]]) && !(x[4].length && hit(new Set(x[4].map((s) => s.toLowerCase())), [y[0], ...y[3]])) && !mw(y[2]).some((z) => M.has(z)));
+      const e = `${x[0]} = ${x[2]}. समानार्थी: ${x[3].join(", ")}.${x[4].length ? ` विरुद्धार्थी: ${x[4].join(", ")}.` : ""}`, same = far.filter((y) => y[1] === x[1]), F = same.length > 8 ? same : far, k = i % (x[4].length ? 3 : 2);
+      if (k === 0) return mk(`Choose the synonym of "${x[0]}".`, x[3][0], [x[4][0], ...F.map((y) => y[3][0])], e);
+      if (k === 1) return mk(`"${x[0]}" या शब्दाचा अर्थ काय?`, x[2], F.map((y) => y[2]), e);
+      return mk(`Choose the antonym of "${x[0]}".`, x[4][0], [x[3][0], ...F.map((y) => y[3][0])], e);
+    }
+    const iq = (D, x) => { const M = new Set(mw(x[1])), F = shuf(D.I).filter((y) => y !== x && !mw(y[1]).some((z) => M.has(z))); return mk(`Choose the correct meaning of the idiom: "${x[0]}"`, x[2], F.map((y) => y[2]), `${x[0]} = ${x[1]}.`); };
+    const oq = (D, x) => mk(`Choose one word for: "${x[0]}"`, x[1], shuf(D.O).filter((y) => y !== x && y[2] !== x[2]).map((y) => y[1]), `${x[1]} = ${x[2]}.`);
+    const setQ = (D, P) => shuf([...P.W.map((x, i) => wq(D, x, i + Math.floor(Math.random() * 3))), ...P.I.map((x) => iq(D, x)), ...P.O.map((x) => oq(D, x))].filter(Boolean));
+    function shabd(D) {
+      const box = el("sh-main"), d = dn() - S0 - sh.off, P = dayW(D, d);
+      const lab = sh.off === 0 ? "आजचे 10 शब्द" : sh.off === 1 ? "कालचे 10 शब्द" : `${sh.off} दिवसांपूर्वीचे 10 शब्द`;
+      let h = tabs([["aaj", "📖 " + T("रोजचे 10 शब्द", "Daily 10")], ["sarav", "✍️ " + T("सराव", "Practice")], ["sarv", "🔎 " + T("सर्व शब्द", "All words")]], sh.t, "sht");
+      if (sh.t === "aaj") h += `<div class="tt-nav"><button type="button" class="chip" data-off="1">‹ आधीचे</button><b>${lab}</b><button type="button" class="chip" data-off="-1"${sh.off ? "" : " disabled"}>पुढचे ›</button></div><div class="tt-g">${P.W.map(wCard).join("")}${P.I.map(iCard).join("")}${P.O.map(oCard).join("")}</div><button type="button" class="btn tt-go" data-qz>✍️ या 10 शब्दांवर प्रश्न सोडवा</button><div id="sh-q"></div>`;
+      else if (sh.t === "sarav") h += `<p class="sub">संपूर्ण संग्रहातून 10 प्रश्न. परीक्षेत विचारलेले शब्द जास्त येतात.</p><div id="sh-q"></div>`;
+      else h += `<div class="tt-f"><select aria-label="प्रकार" data-shf>${[["W", "शब्द", D.W], ["I", "वाक्प्रचार", D.I], ["O", "एका शब्दात उत्तर", D.O]].map((x) => `<option value="${x[0]}"${x[0] === sh.f ? " selected" : ""}>${x[1]} (${x[2].length})</option>`).join("")}</select><input type="search" data-shs placeholder="शब्द किंवा अर्थ शोधा" value="${esc(sh.q)}" aria-label="शब्द शोधा"><label class="tt-ck"><input type="checkbox" data-shp${sh.py ? " checked" : ""}> फक्त परीक्षेत विचारलेले</label></div><div id="sh-l"></div>`;
+      box.innerHTML = h;
+      const rnd = () => { const pk = (A, n) => { const p = A.filter((x) => x[x.length - 1]); return shuf(uniq([...shuf(p).slice(0, Math.ceil(n * .6)), ...shuf(A).slice(0, n * 2)]).slice(0, n)); }; quiz(el("sh-q"), setQ(D, { W: pk(D.W, 7), I: pk(D.I, 2), O: pk(D.O, 1) }), "shabd", rnd); };
+      if (sh.t === "sarav") rnd(); if (sh.t === "sarv") list(D);
+      box.onclick = (e) => {
+        const b = e.target.closest("button"); if (!b) return;
+        if (b.dataset.say) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(b.dataset.say); u.lang = "en-IN"; u.rate = .85; speechSynthesis.speak(u); } catch (x) {} return; }
+        if (b.dataset.sht) { sh.t = b.dataset.sht; sh.n = 50; shabd(D); } else if (b.dataset.off) { sh.off = Math.max(0, sh.off + +b.dataset.off); shabd(D); }
+        else if ("qz" in b.dataset) { const go = () => quiz(el("sh-q"), setQ(D, P), "shabd", go); go(); b.hidden = true; el("sh-q").scrollIntoView({ block: "start" }); } else if ("more" in b.dataset) { sh.n += 50; list(D); }
+      };
+      box.oninput = (e) => { const t = e.target; if ("shs" in t.dataset) sh.q = t.value; else if ("shf" in t.dataset) sh.f = t.value; else if ("shp" in t.dataset) sh.py = t.checked; else return; sh.n = 50; list(D); };
+    }
+    function list(D) {
+      const q = sh.q.trim().toLowerCase(), C = { W: wCard, I: iCard, O: oCard }[sh.f], K = sh.f === "O" ? 1 : 0;
+      const A = D[sh.f].filter((x) => (!sh.py || x[x.length - 1]) && (!q || x.slice(0, -1).join(" ").toLowerCase().includes(q))).sort((a, b) => (q ? b[K].toLowerCase().startsWith(q) - a[K].toLowerCase().startsWith(q) : 0) || a[K].localeCompare(b[K], "en"));
+      el("sh-l").innerHTML = A.length ? `<p class="sub">${A.length} नोंदी</p><div class="tt-g">${A.slice(0, sh.n).map(C).join("")}</div>${A.length > sh.n ? `<button type="button" class="btn tt-go" data-more>आणखी दाखवा</button>` : ""}` : `<p class="callout">असा शब्द सापडला नाही.</p>`;
+    }
+
+    /* ================= दिनविशेष ================= */
+    const MN = "जानेवारी फेब्रुवारी मार्च एप्रिल मे जून जुलै ऑगस्ट सप्टेंबर ऑक्टोबर नोव्हेंबर डिसेंबर".split(" "), WD = "रविवार सोमवार मंगळवार बुधवार गुरुवार शुक्रवार शनिवार".split(" ");
+    const p2 = (n) => String(n).padStart(2, "0"), dmr = (k) => `${+k.slice(3)} ${MN[+k.slice(0, 2) - 1]}`, GR = { d: ["📅", "आजचे दिन"], j: ["🎂", "जयंती"], s: ["🕯️", "स्मृतिदिन"], g: ["📜", "या दिवशी घडलेल्या घटना"] }, BY = { d: "", j: "जन्म ", s: "निधन ", g: "" };
+    const dv = { t: "aaj", d: null, m: null, imp: true, ty: "", qm: "" };
+    /* दरवर्षी तारीख बदलणारे दिवस: [महिना, वार, कितवा (−1 = शेवटचा), नाव] */
+    const MOV = [[1, 0, -1, "जागतिक कुष्ठरोग दिन (जानेवारीचा शेवटचा रविवार)"], [3, 4, 2, "जागतिक मूत्रपिंड (किडनी) दिन (मार्चचा दुसरा गुरुवार)"], [5, 0, 2, "मातृदिन (मे महिन्याचा दुसरा रविवार)"], [5, 2, 1, "जागतिक दमा दिन (मे महिन्याचा पहिला मंगळवार)"], [6, 0, 3, "पितृदिन (जूनचा तिसरा रविवार)"], [7, 6, 1, "आंतरराष्ट्रीय सहकार दिन (जुलैचा पहिला शनिवार)"], [8, 0, 1, "मैत्री दिन (भारतात ऑगस्टचा पहिला रविवार)"], [10, 1, 1, "जागतिक अधिवास दिन (ऑक्टोबरचा पहिला सोमवार)"], [10, 4, 2, "जागतिक दृष्टी दिन (ऑक्टोबरचा दुसरा गुरुवार)"], [11, 4, 3, "जागतिक तत्त्वज्ञान दिन (नोव्हेंबरचा तिसरा गुरुवार)"]];
+    const mov = (y) => { const o = {}; MOV.forEach(([m, w, n, t]) => { const last = new Date(Date.UTC(y, m, 0)).getUTCDate(); let d = n > 0 ? 1 + ((w - new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 7) % 7) + (n - 1) * 7 : last - ((new Date(Date.UTC(y, m, 0)).getUTCDay() - w + 7) % 7); const k = p2(m) + "-" + p2(d); (o[k] = o[k] || []).push(["d", "", t, 1]); }); return o; };
+    const on = (D, k, y) => [...(D[k] || []), ...(mov(y)[k] || [])];
+    const li = (e) => `<li${e[3] ? ' class="imp"' : ""}>${e[1] ? `<b>${BY[e[0]]}${e[1]}</b> ` : ""}${esc(e[2])}</li>`;
+    const nm = (e) => e[2].split(",")[0].replace(/\s*\([^)]*\)/g, "").trim();
+    function dq(D, m) {
+      const A = []; Object.keys(D).forEach((k) => D[k].forEach((e) => { if (e[3] && !/काही/.test(e[2])) A.push({ k, e, n: nm(e) }); }));
+      const cnt = {}; A.forEach((x) => { if (x.e[0] === "d") cnt[x.n] = (cnt[x.n] || 0) + 1; }); const DD = A.filter((x) => x.e[0] === "d" && cnt[x.n] === 1);
+      const near = (x, P) => { const o = shuf(uniq(P.map((y) => y.k)).filter((k) => k !== x.k && !D[k].some((e) => nm(e) === x.n))), s = o.filter((k) => k.slice(0, 2) === x.k.slice(0, 2)); return [...s.slice(0, 1), ...o.filter((k) => !s.includes(k))]; };
+      const ex = (x) => `${dmr(x.k)}: ${x.e[1] ? BY[x.e[0]] + x.e[1] + ", " : ""}${x.e[2]}.`, out = [], S = (P) => shuf(P.filter((x) => !m || x.k.slice(0, 2) === m));
+      S(DD).slice(0, 6).forEach((x, i) => out.push(i % 2 ? mk(`${dmr(x.k)} रोजी कोणता दिवस साजरा केला जातो?`, x.n, shuf(DD).filter((y) => y.k !== x.k).map((y) => y.n), ex(x)) : mk(`"${x.n}" कधी असतो?`, dmr(x.k), near(x, DD).map(dmr), ex(x))));
+      const J = A.filter((x) => x.e[0] === "j"), M = A.filter((x) => x.e[0] === "s"), G = A.filter((x) => x.e[0] === "g" && !/\d{3,4}/.test(x.e[2]));
+      S(J).slice(0, 2).forEach((x) => out.push(mk(`${x.n} यांची जयंती कधी असते?`, dmr(x.k), near(x, J).map(dmr), ex(x)))); S(M).slice(0, 1).forEach((x) => out.push(mk(`${x.n} यांचा स्मृतिदिन कधी असतो?`, dmr(x.k), near(x, M).map(dmr), ex(x))));
+      S(G).slice(0, 2).forEach((x) => { const y = +x.e[1], cap = now().getUTCFullYear(); out.push(mk(`कोणत्या वर्षी? ${x.e[2]}`, String(y), shuf([-12, -7, -5, -3, -2, 2, 3, 4, 6, 9]).map((z) => y + z).filter((z) => z <= cap).map(String), ex(x))); });
+      return shuf(out.filter(Boolean)).slice(0, 10);
+    }
+    function din(D) {
+      const box = el("dv-main"), t = now(), d = dv.d || t, k = p2(d.getUTCMonth() + 1) + "-" + p2(d.getUTCDate()), y = d.getUTCFullYear(), isT = dn(d) === dn(t); if (!dv.m) dv.m = p2(t.getUTCMonth() + 1);
+      let h = tabs([["aaj", "📅 " + T("दिवसानुसार", "By day")], ["mah", "🗓️ " + T("महिन्यानुसार", "By month")], ["sarav", "✍️ " + T("सराव", "Practice")]], dv.t, "dvt");
+      if (dv.t === "aaj") {
+        const E = on(D, k, y);
+        h += `<div class="tt-nav"><button type="button" class="chip" data-dd="-1" aria-label="आदला दिवस">‹ ${T("आधी", "Prev")}</button><label class="tt-date"><b>${+k.slice(3)} ${MN[d.getUTCMonth()]} ${y}</b><small>${WD[d.getUTCDay()]}${isT ? ", आज" : ""} · तारीख निवडा</small><input type="date" data-dt value="${y}-${k}" aria-label="तारीख निवडा"></label><button type="button" class="chip" data-dd="1" aria-label="पुढचा दिवस">${T("पुढे", "Next")} ›</button></div>${isT ? "" : `<p style="text-align:center"><button type="button" class="chip" data-dd="0">आजचा दिवस दाखवा</button></p>`}`;
+        h += `<div class="dv-g">${Object.keys(GR).map((g) => { const L = E.filter((e) => e[0] === g); return L.length ? `<div class="dv-b dv-${g}"><h3>${GR[g][0]} ${g === "d" && !isT ? "या दिवसाचे महत्त्व" : GR[g][1]}</h3><ul>${L.map(li).join("")}</ul></div>` : ""; }).join("")}</div><p class="sub">⭐ असलेल्या नोंदी परीक्षेसाठी जास्त महत्त्वाच्या.</p>`;
+      } else if (dv.t === "mah") {
+        const M = mov(t.getUTCFullYear()), K = uniq([...Object.keys(D), ...Object.keys(M)]).filter((x) => x.slice(0, 2) === dv.m).sort();
+        h += `<div class="tt-f"><select aria-label="महिना" data-dm>${MN.map((n, i) => `<option value="${p2(i + 1)}"${p2(i + 1) === dv.m ? " selected" : ""}>${n}</option>`).join("")}</select><select aria-label="प्रकार" data-dty>${[["", "सर्व प्रकार"], ["d", "महत्त्वाचे दिन"], ["j", "जयंती"], ["s", "स्मृतिदिन"], ["g", "घटना"]].map((x) => `<option value="${x[0]}"${x[0] === dv.ty ? " selected" : ""}>${x[1]}</option>`).join("")}</select><label class="tt-ck"><input type="checkbox" data-di${dv.imp ? " checked" : ""}> फक्त परीक्षेसाठी महत्त्वाचे</label></div><div class="dv-m">${K.map((x) => { const L = on(D, x, t.getUTCFullYear()).filter((e) => (!dv.imp || e[3]) && (!dv.ty || e[0] === dv.ty)); return L.length ? `<div class="dv-r"><b>${dmr(x)}</b><ul>${L.map((e) => `<li>${GR[e[0]][0]} ${e[1] ? `<b>${BY[e[0]]}${e[1]}</b> ` : ""}${esc(e[2])}</li>`).join("")}</ul></div>` : ""; }).join("")}</div>`;
+      } else h += `<div class="tt-f"><select aria-label="कोणता महिना" data-dqm><option value="">पूर्ण वर्ष</option>${MN.map((n, i) => `<option value="${p2(i + 1)}"${p2(i + 1) === dv.qm ? " selected" : ""}>${n}</option>`).join("")}</select></div><div id="dv-q"></div>`;
+      box.innerHTML = h; if (dv.t === "sarav") { const go = () => quiz(el("dv-q"), dq(D, dv.qm), "dinvishesh", go); go(); }
+      box.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.dvt) { dv.t = b.dataset.dvt; din(D); } else if (b.dataset.dd) { const n = +b.dataset.dd; dv.d = n ? new Date(d.getTime() + n * 864e5) : null; din(D); } };
+      box.onchange = (e) => { const x = e.target, s = x.dataset; if ("dt" in s) { if (!x.value) return; dv.d = new Date(x.value + "T00:00:00Z"); } else if ("dm" in s) dv.m = x.value; else if ("dty" in s) dv.ty = x.value; else if ("di" in s) dv.imp = x.checked; else if ("dqm" in s) dv.qm = x.value; else return; din(D); };
+    }
+
+    /* ================= नकाशा सराव ================= */
+    const nk = { m: "MH", c: "a", md: "olkha", z: 1, sel: -1, n: 0, r: 0, seq: null, done: false };
+    const CN = (m) => ({ a: m === "MH" ? "जिल्हे" : "राज्ये व केंद्रशासित प्रदेश", r: "नद्या", d: "धरणे", s: m === "MH" ? "अभयारण्ये व राष्ट्रीय उद्याने" : "राष्ट्रीय उद्याने" }), CI = { a: "🗺️", r: "🌊", d: "🧱", s: "🐅" };
+    const WHAT = (m) => ({ a: m === "MH" ? "जिल्हा" : "राज्य / केंद्रशासित प्रदेश", r: "नदी", d: "धरण", s: m === "MH" ? "अभयारण्य / राष्ट्रीय उद्यान" : "राष्ट्रीय उद्यान" });
+    const inf = (x, c) => c === "a" ? x[4] : c === "r" ? x[2] : x[3], xy = (x, c) => c === "a" ? [x[2], x[3]] : c === "r" ? null : [x[1], x[2]];
+    function nakasha(D) {
+      const box = el("nk-main"), M = D[nk.m], A = M[nk.c], c = nk.c, W = M.w, H = M.h, w0 = Math.max(280, Math.min(720, box.clientWidth || 340)), k = W / (w0 * nk.z), wh = WHAT(nk.m)[c];
+      const tiny = {}; if (c === "a") A.forEach((x, i) => { const n = x[1].match(/-?[\d.]+/g).map(Number), X = n.filter((_, j) => !(j % 2)), Y = n.filter((_, j) => j % 2); if (Math.min(Math.max(...X) - Math.min(...X), Math.max(...Y) - Math.min(...Y)) < 17) tiny[i] = 1; });
+      if (!nk.seq) { nk.seq = shuf(A.map((_, i) => i).filter((i) => nk.md !== "shodha" || !tiny[i])).slice(0, 10); nk.n = nk.r = 0; nk.done = false; nk.pick = null; nk.op = null; }
+      const N = nk.seq.length, end = nk.md !== "paha" && nk.n >= N, cur = nk.md === "paha" ? nk.sel : end ? -1 : nk.seq[nk.n], x = A[cur], show = nk.md !== "shodha" || nk.done;
+      if (nk.md === "olkha" && x && !nk.op) {
+        const p = xy(x, c), o = A.map((_, i) => i).filter((i) => i !== cur); if (p) o.sort((a, b) => { const q = xy(A[a], c), r = xy(A[b], c); return Math.hypot(q[0] - p[0], q[1] - p[1]) - Math.hypot(r[0] - p[0], r[1] - p[1]); });
+        nk.op = shuf([cur, ...shuf(p ? o.slice(0, 9) : o).slice(0, 3)]);
+      }
+      const cls = (i) => (i === cur && show && x ? (nk.md === "shodha" ? " ok" : " on") : "") + (nk.md === "shodha" && nk.done && i === nk.pick && i !== cur ? " no" : "");
+      let g = M.a.map((a, i) => `<path class="nk-a${c === "a" ? cls(i) : ""}" data-i="${i}" d="${a[1]}"/>`).join("");
+      if (c !== "a" && c !== "r" ) g += M.r.map((r) => `<path class="nk-r dim" d="${r[1]}"/>`).join(""); if (c === "r") g += M.r.map((r, i) => `<path class="nk-r${cls(i)}" data-i="${i}" d="${r[1]}"/>`).join("");
+      if (c === "d" || c === "s") g += A.map((p, i) => [i, `<circle class="nk-p nk-${c}${cls(i)}" cx="${p[1]}" cy="${p[2]}" r="${(cls(i) ? 8 : 5) * k}"/>`]).sort((a, b) => !!cls(a[0]) - !!cls(b[0])).map((p) => p[1]).join("");
+      const ring = (i) => c === "a" && tiny[i] ? `<circle class="nk-ring" cx="${A[i][2]}" cy="${A[i][3]}" r="${13 * k}"/>` : ""; if (x && show) g += ring(cur);
+      const tx = (i) => { let p = xy(A[i], c); if (!p) { const n = A[i][1].match(/-?[\d.]+/g).map(Number), h = Math.floor(n.length / 4) * 2; p = [n[h], n[h + 1]]; } const an = p[0] < W * .2 ? "start" : p[0] > W * .8 ? "end" : "middle"; return `<text class="nk-t" x="${p[0]}" y="${p[1] - (c === "a" && !tiny[i] ? -4 : 13) * k}" text-anchor="${an}" font-size="${14 * k}" stroke-width="${4 * k}">${esc(A[i][0])}</text>`; };
+      if (nk.md === "paha" && x) g += tx(cur); if (nk.md === "shodha" && nk.done) { g += tx(cur); if (nk.pick != null && nk.pick !== cur) g += tx(nk.pick); } if (nk.md === "olkha" && nk.done && x) g += tx(cur);
+      const svg = `<div class="nk-w"><div class="nk-sc"><svg viewBox="0 0 ${W} ${H}" style="width:${w0 * nk.z}px" role="img" aria-label="${nk.m === "MH" ? "महाराष्ट्राचा" : "भारताचा"} नकाशा">${g}</svg></div><div class="nk-z"><button type="button" data-z="1" aria-label="नकाशा मोठा करा"${nk.z >= 3 ? " disabled" : ""}>+</button><button type="button" data-z="-1" aria-label="नकाशा लहान करा"${nk.z <= 1 ? " disabled" : ""}>−</button></div></div>`;
+      let q = "", b = "";
+      if (nk.md === "paha") { q = x ? `<b>${esc(x[0])}</b><br>${esc(inf(x, c))}` : `नकाशावर ${c === "r" ? "नदीवर" : c === "a" ? "भागावर" : "ठिपक्यावर"} दाबा किंवा खालील यादीतून निवडा.`; b = `<div class="nk-l">${A.map((a, i) => `<button type="button" data-ls="${i}" aria-pressed="${i === cur}">${esc(a[0])}</button>`).join("")}</div>`; }
+      else if (end) { q = `<b>${nk.r} / ${N}</b> बरोबर. ${nk.r === N ? "उत्तम!" : nk.r >= N * .6 ? "छान! आणखी एकदा प्रयत्न करा." : "आधी 'पाहा' मधून नकाशा वाचा आणि पुन्हा सराव करा."}`; b = `<button type="button" class="btn tt-go" data-new>🔄 पुन्हा 10 प्रश्न</button>`; }
+      else {
+        const ok = nk.pick === cur, r = nk.done ? `<p class="exp">${ok ? "✅ बरोबर." : `❌ बरोबर उत्तर: <b>${esc(x[0])}</b>.${nk.md === "shodha" && nk.pick != null ? ` तुम्ही दाबले: ${esc(A[nk.pick][0])}.` : ""}`} ${esc(inf(x, c))}</p><button type="button" class="btn tt-go" data-nx>${nk.n + 1 < N ? "पुढचा प्रश्न ›" : "निकाल पाहा"}</button>` : "";
+        q = `<small>प्रश्न ${nk.n + 1} / ${N} · बरोबर ${nk.r}</small><br>` + (nk.md === "olkha" ? `नकाशावर ${c === "d" || c === "s" ? "मोठ्या ठिपक्याने" : "ठळक रंगाने"} दाखवलेले ${wh} ओळखा.`.replace("दाखवलेले नदी", "दाखवलेली नदी").replace("दाखवलेले जिल्हा", "दाखवलेला जिल्हा") : `नकाशावर <b>${esc(x[0])}</b> कुठे आहे तिथे दाबा.`);
+        b = (nk.md === "olkha" ? `<div class="opts nk-o">${nk.op.map((i, j) => `<button type="button" class="opt${nk.done ? (i === cur ? " right" : i === nk.pick ? " wrong" : "") : ""}" data-op="${i}"${nk.done ? " disabled" : ""}>${L4[j]}. ${esc(A[i][0])}</button>`).join("")}</div>` : "") + r;
+      }
+      const sc = box.querySelector(".nk-sc"), sp = sc && sc.dataset.z === String(nk.z) + nk.m ? [sc.scrollLeft, sc.scrollTop] : null;
+      box.innerHTML = tabs([["MH", "महाराष्ट्र"], ["IN", "भारत"]], nk.m, "nm") + tabs(Object.entries(CN(nk.m)).map(([a, t]) => [a, CI[a] + " " + t]), c, "nc") + tabs([["olkha", "❓ ओळखा"], ["shodha", "👆 नकाशावर शोधा"], ["paha", "👁️ पाहा"]], nk.md, "nd", "nk-md") + `<div class="nk-box"><div class="nk-q" aria-live="polite">${q}</div>${svg}<div class="nk-b">${b}</div></div><p class="nk-c">नकाशा अभ्यासासाठी आहे; सीमा, नद्या व ठिकाणे अंदाजे दाखवली आहेत. नद्यांची काही माहिती © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p>`;
+      const s2 = box.querySelector(".nk-sc"); s2.dataset.z = String(nk.z) + nk.m;
+      if (sp) { s2.scrollLeft = sp[0]; s2.scrollTop = sp[1]; } else if (nk.z > 1) { const p = (x && show && xy(x, c)) || [W / 2, H / 2]; s2.scrollLeft = p[0] / k - s2.clientWidth / 2; s2.scrollTop = p[1] / k - s2.clientHeight / 2; }
+      const reset = () => { nk.seq = null; nk.sel = -1; }, ans = (i) => { nk.pick = i; nk.done = true; const ok = i === cur; if (ok) nk.r++; if (window.__ansLog) window.__ansLog("nakasha", ok ? 1 : 0, ok ? 0 : 1); nakasha(D); };
+      box.onclick = (e) => {
+        const t = e.target.closest("button"), s = t && t.dataset;
+        if (s) {
+          if (s.nm) { nk.m = s.nm; nk.z = 1; reset(); } else if (s.nc) { nk.c = s.nc; reset(); } else if (s.nd) { nk.md = s.nd; reset(); } else if (s.z) nk.z = Math.max(1, Math.min(3, nk.z + +s.z * .75)); else if (s.op) return ans(+s.op); else if (s.ls) { nk.sel = +s.ls; nakasha(D); el("nk-main").querySelector(".nk-box").scrollIntoView({ block: "start" }); return; }
+          else if ("nx" in s) { nk.n++; nk.done = false; nk.pick = null; nk.op = null; nakasha(D); el("nk-main").querySelector(".nk-box").scrollIntoView({ block: "start" }); return; } else if ("new" in s) reset(); else return; return nakasha(D);
+        }
+        const v = e.target.closest("svg"); if (!v || nk.md === "olkha" || end || (nk.md === "shodha" && nk.done)) return;
+        const R = v.getBoundingClientRect(), X = (e.clientX - R.left) * W / R.width, Y = (e.clientY - R.top) * H / R.height; let bi = null, bd = 34 * k;
+        if (c === "a") { const p = e.target.closest(".nk-a"); if (p) bi = +p.dataset.i; if (nk.md === "paha") A.forEach((a, i) => { const d = Math.hypot(a[2] - X, a[3] - Y); if (tiny[i] && d < 12 * k) bi = i; }); }
+        else if (c === "r") v.querySelectorAll(".nk-r").forEach((p) => { const n = p.getTotalLength(); for (let z = 0; z <= n; z += 6) { const o = p.getPointAtLength(z), d = Math.hypot(o.x - X, o.y - Y); if (d < bd) { bd = d; bi = +p.dataset.i; } } });
+        else A.forEach((a, i) => { const d = Math.hypot(a[1] - X, a[2] - Y); if (d < bd) { bd = d; bi = i; } });
+        if (bi == null) return; if (nk.md === "paha") { nk.sel = bi; nakasha(D); } else ans(bi);
+      };
+    }
+
+    const V = { shabd: ["sh-main", "shabd", shabd], dinvishesh: ["dv-main", "dinvishesh", din], nakasha: ["nk-main", "nakasha", nakasha] }; let shown = {};
+    const show = () => { const v = V[location.hash.slice(1).split("/")[0]]; if (!v) return; const d = dn(); if (shown[v[1]] === d) return; load(el(v[0]), `data/${v[1]}.json`, (D) => { shown[v[1]] = d; v[2](D); }); };
+    let rz = 0; window.addEventListener("resize", () => { clearTimeout(rz); const w = innerWidth; if (w === nk.iw) return; nk.iw = w; rz = setTimeout(() => { if (load["data/nakasha.json"] && location.hash.slice(1) === "nakasha") nakasha(load["data/nakasha.json"]); }, 200); });
+    nk.iw = innerWidth; window.addEventListener("hashchange", () => setTimeout(show, 0)); setTimeout(show, 0);
+  })();
+  /* ==== मुलाखत तयारी, MPSC कटऑफ, ३० दिवसांची उजळणी (deploy/tayari3; Ajit, 2026-12-30) ==== */
+  const TYJ = {}, tyGet = (u) => TYJ[u] || (TYJ[u] = fetch(u).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch((e) => { delete TYJ[u]; throw e; }));
+  const tyFail = (el, fn) => { el.innerHTML = `<p class="empty">लोड झाले नाही. इंटरनेट तपासा. <button class="chip" type="button">🔄 पुन्हा प्रयत्न करा</button></p>`; el.querySelector("button").onclick = fn; };
+  const tyOn = (id, fn) => { const go = () => { if (location.hash.slice(1).split("/")[0] === id) fn(location.hash.slice(1).split("/")[1] || ""); }; window.addEventListener("hashchange", go); setTimeout(go, 0); };
+  const tyD = (iso) => new Intl.DateTimeFormat("mr-IN", { day: "numeric", month: "short", year: "numeric" }).format(new Date(iso + "T12:00:00"));
+
+  (function cutoffTab() {
+    /* आयोगाच्या निकालांतील कटऑफ: data/cutoff.json (build_cutoff.py). T: e परीक्षा, y वर्ष, s टप्पा (p पूर्व, m मुख्य, f अंतिम), p पद, m कमाल गुण, d निकाल, r [प्रवर्ग, उपगट, गुण|null] */
+    const box = $("co-box"); if (!box) return;
+    const EX = { raj: "राज्यसेवा", b: "गट-ब", c: "गट-क" };
+    const ST = { p: "पूर्व परीक्षा", m: "मुख्य परीक्षा", f: "अंतिम निवड" }, STN = { raj: { p: "मुख्य परीक्षेसाठी पात्र होण्याचे कटऑफ", m: "मुलाखतीसाठी पात्र होण्याचे कटऑफ", f: "मुख्य परीक्षा + मुलाखत मिळून अंतिम कटऑफ" }, b: { p: "मुख्य परीक्षेसाठी पात्र होण्याचे कटऑफ", m: "शारीरिक चाचणीसाठी पात्र होण्याचे कटऑफ", f: "अंतिम शिफारशीचे कटऑफ" }, c: { p: "मुख्य परीक्षेसाठी पात्र होण्याचे कटऑफ", f: "अंतिम शिफारशीचे कटऑफ" } };
+    const CAT = { OPEN: "खुला", SC: "अनुसूचित जाती (SC)", ST: "अनुसूचित जमाती (ST)", VJA: "विमुक्त जाती (VJ-A)", NTB: "भटक्या जमाती (NT-B)", NTC: "भटक्या जमाती (NT-C)", NTD: "भटक्या जमाती (NT-D)", SBC: "विशेष मागास प्रवर्ग (SBC)", OBC: "इतर मागास वर्ग (OBC)", SEBC: "सामाजिक व शैक्षणिक मागास (SEBC)", EWS: "आर्थिकदृष्ट्या दुर्बल (EWS)", DIV: "दिव्यांग", ORP: "अनाथ", TR: "तृतीयपंथी" };
+    const SUB = { g: "सर्वसाधारण", f: "महिला", s: "खेळाडू", sa: "खेळाडू (गट-अ)", sb: "खेळाडू (गट-ब)", e: "माजी सैनिक", a: "अंशकालीन", q: "भूकंपग्रस्त", p: "प्रकल्पग्रस्त", xf: "महिलांची जागा, सर्वसाधारणला", xs: "खेळाडूची जागा, सर्वसाधारणला", xsa: "खेळाडू (गट-अ) ची जागा, सर्वसाधारणला", ta: "प्रकार A", tb: "प्रकार B", tc: "प्रकार C", tde: "प्रकार D व E", tab: "प्रकार A व B" };
+    const DT = { ta: "अंध, अल्पदृष्टी", tb: "कर्णबधिर", tc: "अस्थिव्यंग व इतर", tde: "बौद्धिक, बहुविकलांग व इतर" };
+    const PO = { ALL: "सर्व पदे", PSI: "पोलीस उपनिरीक्षक (PSI)", STI: "राज्यकर निरीक्षक (STI)", ASO: "सहायक कक्ष अधिकारी (ASO)", SR: "दुय्यम निबंधक / मुद्रांक निरीक्षक", CT: "लिपिक-टंकलेखक", CTM: "लिपिक-टंकलेखक (मराठी)", CTE: "लिपिक-टंकलेखक (इंग्रजी)", TX: "कर सहायक", SE: "दुय्यम निरीक्षक, राज्य उत्पादन शुल्क", II: "उद्योग निरीक्षक", TA: "तांत्रिक सहायक", BL: "बेलिफ लिपिक",
+      DYCA: "उपजिल्हाधिकारी", ACPA: "पोलीस उपअधीक्षक / सहायक पोलीस आयुक्त", ASCA: "सहायक राज्यकर आयुक्त", BDOA: "गटविकास अधिकारी (उच्च श्रेणी) / उपमुख्य कार्यकारी अधिकारी", TAHA: "तहसीलदार", ACMA: "मुख्याधिकारी / सहायक आयुक्त, नगरपरिषद (गट-अ)", COMB: "मुख्याधिकारी, नगरपरिषद (गट-ब)", MFAA: "सहायक संचालक, वित्त व लेखा सेवा", DRSA: "उपनिबंधक, सहकारी संस्था", EOEA: "शिक्षणाधिकारी", DEOB: "उपशिक्षणाधिकारी", POCA: "प्रकल्प अधिकारी / सहायक आयुक्त, आदिवासी विकास", APRB: "सहायक प्रकल्प अधिकारी / संशोधन अधिकारी (गट-ब)", APTB: "सहायक प्रकल्प अधिकारी (शिक्षण), आदिवासी विकास", CDPA: "बालविकास अधिकारी व समकक्ष", DDIA: "उद्योग उपसंचालक (तांत्रिक)", IOTB: "उद्योग अधिकारी (तांत्रिक)", ALCA: "सहायक कामगार आयुक्त", GLOB: "सरकारी कामगार अधिकारी", ACEA: "सहायक आयुक्त, कौशल्य विकास (गट-अ)", SDOB: "कौशल्य विकास, रोजगार व उद्योजकता मार्गदर्शन अधिकारी", SEOB: "कक्ष अधिकारी, मंत्रालय", PSOB: "कक्ष अधिकारी, MPSC", ARTA: "सहायक प्रादेशिक परिवहन अधिकारी (गट-अ)", ARTB: "सहायक प्रादेशिक परिवहन अधिकारी (गट-ब)", BDOB: "सहायक गटविकास अधिकारी", ARSB: "सहायक निबंधक, सहकारी संस्था", DSLB: "उपअधीक्षक, भूमी अभिलेख", DSEB: "उपअधीक्षक, राज्य उत्पादन शुल्क", ASEB: "सहायक आयुक्त, राज्य उत्पादन शुल्क", ICSB: "निरीक्षक, प्रमाणित शाळा व संस्था", ACRB: "सहायक नियंत्रक, शिधावाटप", IOSB: "निरीक्षण अधिकारी (पुरवठा)" };
+    const PK = Object.keys(PO), CK = Object.keys(CAT), fm = (v) => num.format(v), S = Object.assign({ e: "raj", s: "p", p: "ALL", y: 0, c: "OPEN", u: "g", v: "" }, LS.get("vd-cutoff", {}));
+    let D = null;
+    const sel = (id, lb, L, cur) => `<label>${lb}<select data-co="${id}">${L.map(([k, n]) => `<option value="${k}"${String(k) === String(cur) ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label>`;
+    const uniq = (a) => [...new Set(a)];
+    const gap = (v, c) => { const d = Math.round((v - c) * 100) / 100; return d >= 0 ? `<span class="co-ok">✔ ${d ? fm(d) + " जास्त" : "बरोबर तेवढे"}</span>` : `<span class="co-no">${fm(-d)} कमी</span>`; };
+    function draw() {
+      if (!EX[S.e]) S.e = "raj"; let L = D.T.filter((t) => t.e === S.e);
+      const ss = ["p", "m", "f"].filter((s) => L.some((t) => t.s === s)); if (!ss.includes(S.s)) S.s = "p"; L = L.filter((t) => t.s === S.s);
+      const ps = uniq(L.map((t) => t.p)).sort((a, b) => PK.indexOf(a) - PK.indexOf(b)); if (!ps.includes(S.p)) S.p = ps[0]; L = L.filter((t) => t.p === S.p).sort((a, b) => b.y - a.y);
+      const ys = L.map((t) => t.y); if (!ys.includes(+S.y)) S.y = ys[0]; const t = L.find((x) => x.y === +S.y);
+      const v = parseFloat(String(S.v).replace(/[०-९]/g, (c) => "०१२३४५६७८९".indexOf(c))), mine = v >= 0 && v <= t.m;
+      const rowsBy = CK.map((c) => [c, t.r.filter((r) => r[0] === c)]).filter((x) => x[1].length);
+      const cs = CK.filter((c) => L.some((x) => x.r.some((r) => r[0] === c))); const c0 = cs.includes(S.c) ? S.c : cs[0];
+      const us = Object.keys(SUB).filter((u) => L.some((x) => x.r.some((r) => r[0] === c0 && r[1] === u))), u0 = us.includes(S.u) ? S.u : us[0];
+      const same = uniq(L.map((x) => x.m)).length === 1, H = L.slice().reverse().map((x) => ({ y: x.y, m: x.m, v: (x.r.find((r) => r[0] === c0 && r[1] === u0) || [])[2] })), top = Math.max(1, ...H.map((x) => (x.v || 0) / x.m));
+      LS.set("vd-cutoff", S);
+      const main = rowsBy.filter(([c]) => !["DIV", "ORP", "TR"].includes(c)), oth = rowsBy.filter(([c]) => ["DIV", "ORP", "TR"].includes(c)), cell = (R, u) => { const r = R.find((x) => x[1] === u); return !r ? "–" : r[2] == null ? "–" : `<b>${fm(r[2])}</b>${mine ? "<br>" + gap(v, r[2]) : ""}`; };
+      const extra = (R) => R.filter((r) => !["g", "f"].includes(r[1]) && r[2] != null).map((r) => `<li>${SUB[r[1]]}: <b>${fm(r[2])}</b></li>`).join("");
+      box.innerHTML = `<div class="ty-chips" role="group" aria-label="परीक्षा">${Object.entries(EX).map(([k, n]) => `<button type="button" class="ty-b" data-coe="${k}" aria-pressed="${k === S.e}">${n}</button>`).join("")}</div>
+        <div class="ty-chips" role="group" aria-label="टप्पा">${ss.map((s) => `<button type="button" class="ty-b sm" data-cos="${s}" aria-pressed="${s === S.s}">${ST[s]}</button>`).join("")}</div>
+        <div class="ty-sel">${ps.length > 1 ? sel("p", "पद", ps.map((p) => [p, PO[p] || p]), S.p) : ""}${sel("y", "परीक्षेचे वर्ष", ys.map((y) => [y, String(y)]), S.y)}<label>तुमचे गुण<input data-co="v" type="text" inputmode="decimal" placeholder="उदा. ${fm(Math.round(t.m * .55))}" value="${esc(S.v)}"></label></div>
+        <h3 class="sec">${EX[t.e]} ${t.y}: ${t.p === "ALL" ? ST[t.s] : esc(PO[t.p])}</h3>
+        <p class="sub">${STN[t.e][t.s]}. एकूण ${fm(t.m)} गुणांपैकी. निकाल: ${tyD(t.d)}.</p>
+        ${S.v && !mine ? `<p class="callout">गुण ० ते ${fm(t.m)} या मर्यादेत लिहा.</p>` : ""}
+        <div class="tablebox"><table class="dtable co-t"><thead><tr><th>प्रवर्ग</th><th>सर्वसाधारण</th><th>महिला</th></tr></thead><tbody>${main.map(([c, R]) => { const x = extra(R); return `<tr${c === c0 ? ' class="me"' : ""}><td>${CAT[c]}${x ? `<details><summary>इतर राखीव जागा</summary><ul>${x}</ul></details>` : ""}</td><td>${cell(R, "g")}</td><td>${cell(R, "f")}</td></tr>`; }).join("")}</tbody></table></div>
+        ${oth.length ? `<div class="tablebox"><table class="dtable co-t"><thead><tr><th>दिव्यांग, अनाथ व तृतीयपंथी</th><th>गुण</th></tr></thead><tbody>${oth.map(([c, R]) => R.map((r) => `<tr><td>${CAT[c]}${r[1] === "g" ? "" : ": " + SUB[r[1]]}${c === "DIV" && DT[r[1]] ? ` <small>(${DT[r[1]]})</small>` : ""}</td><td>${r[2] == null ? "–" : `<b>${fm(r[2])}</b>`}</td></tr>`).join("")).join("")}</tbody></table></div>` : ""}
+        <p class="sub">“–” म्हणजे त्या गटात जागा नव्हती किंवा कोणीही पात्र ठरले नाही.</p>
+        <h3 class="sec">तुमच्या प्रवर्गाचे कटऑफ वर्षानुसार</h3>
+        <div class="ty-sel">${sel("c", "प्रवर्ग", cs.map((c) => [c, CAT[c]]), c0)}${sel("u", "गट", us.map((u) => [u, SUB[u]]), u0)}</div>
+        <div class="co-bars">${H.map((x) => `<div class="co-r"><span>${x.y}</span><i><u style="width:${x.v == null ? 0 : Math.max(2, x.v / x.m / top * 100)}%"></u></i><b>${x.v == null ? "–" : fm(x.v)}${same || x.v == null ? "" : `<small> / ${fm(x.m)}</small>`}</b></div>`).join("")}</div>
+        ${same ? "" : `<p class="sub">काही वर्षी एकूण गुण वेगळे होते, म्हणून पट्टी टक्केवारीनुसार काढली आहे.</p>`}
+        <details class="art-sec"><summary>कटऑफ वाचताना हे लक्षात ठेवा</summary><ul>
+          <li>कटऑफ दरवर्षी बदलते. जागा, पेपरची काठिण्यपातळी आणि उमेदवारांची संख्या यांवर ते ठरते. तयारी करताना मागील तीन वर्षांतील सर्वांत जास्त कटऑफपेक्षा थोडे वरचे लक्ष्य ठेवा.</li>
+          <li>राज्यसेवा पूर्व: 2021 मध्ये दोन्ही पेपर मिळून 400 गुण मोजले जात. 2022 पासून CSAT फक्त पात्रतेसाठी आहे आणि कटऑफ 200 गुणांवर लागते.</li>
+          <li>राज्यसेवा मुख्य: 2024 पर्यंत 800 गुण, 2025 मध्ये वर्णनात्मक परीक्षा आणि 1750 गुण. 2027 पासून 1250 गुण.</li>
+          <li>गट-ब आणि गट-क पूर्व: 2023 पर्यंत प्रत्येक पदाचे वेगळे कटऑफ, 2024 पासून सर्व पदांसाठी एकच कटऑफ.</li>
+          <li>PSI साठी मुख्य परीक्षेनंतर शारीरिक चाचणी आणि मुलाखत होते. अंतिम कटऑफ मुख्य परीक्षा (400) व मुलाखत (40) मिळून 440 गुणांवर लागते.</li></ul></details>
+        <p class="sub">हे आकडे <a href="https://mpsc.gov.in" target="_blank" rel="noopener">महाराष्ट्र लोकसेवा आयोगाने</a> जाहीर केलेल्या निकालांतील आहेत. ${tyD(D.d)} पर्यंतचे निकाल समाविष्ट आहेत.</p>`;
+    }
+    box.addEventListener("click", (e) => { const b = e.target.closest("[data-coe],[data-cos]"); if (!b) return; if (b.dataset.coe) { S.e = b.dataset.coe; S.p = "ALL"; S.y = 0; S.v = ""; } else { S.s = b.dataset.cos; S.y = 0; S.v = ""; } draw(); const f = box.querySelector(b.dataset.coe ? `[data-coe="${S.e}"]` : `[data-cos="${S.s}"]`); if (f) f.focus({ preventScroll: true }); });
+    box.addEventListener("change", (e) => { const k = e.target.dataset.co; if (!k) return; S[k] = e.target.value.trim(); draw(); const f = box.querySelector(`[data-co="${k}"]`); if (f && k !== "v") f.focus({ preventScroll: true }); });
+    const open = () => { if (D) return; tyGet("data/cutoff.json").then((d) => { D = d; draw(); }).catch(() => tyFail(box, open)); };
+    tyOn("cutoff", open);
+  })();
+
+  (function mulakhatTab() {
+    /* मुलाखत तयारी: प्रश्नसंच data/mulakhat.json (build_mulakhat.py). सराव केलेले प्रश्न: vd-mul-ok, माझी उत्तरे: vd-mul-n, दिवसाची यादी: vd-mul-c */
+    const box = $("mu-box"); if (!box) return;
+    const TB = [["niyam", "📋", "गुण व नियम"], ["tayari", "🪜", "तयारी कशी करावी"], ["prashna", "❓", "प्रश्न व उत्तरे"], ["sarav", "⏱️", "बोलून सराव"], ["divas", "🎯", "मुलाखतीचा दिवस"]];
+    let D = null, tab = "niyam", G = "", tm = null, cur = null;
+    const ok = () => LS.get("vd-mul-ok", {}), notes = () => LS.get("vd-mul-n", {}), key = (q) => { let h = 7; for (const c of q.q) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h.toString(36); };
+    const ul = (a) => `<ul>${a.map((x) => `<li>${x}</li>`).join("")}</ul>`, sec = (t, h, o) => `<details class="art-sec"${o ? " open" : ""}><summary>${t}</summary>${h}</details>`;
+    const DOC = ["मुलाखतीचे पत्र आणि ओळखपत्र", "वयाचा पुरावा (दहावीचे प्रमाणपत्र)", "पदवी प्रमाणपत्र आणि सर्व गुणपत्रिका", "अधिवास प्रमाणपत्र", "जात प्रमाणपत्र आणि जात वैधता प्रमाणपत्र (लागू असेल तर)", "नॉन-क्रिमीलेअर किंवा EWS प्रमाणपत्र (योग्य आर्थिक वर्षाचे)", "दिव्यांग प्रमाणपत्र: वैद्यकीय मंडळाचे, विहित नमुन्यातील", "खेळाडू, माजी सैनिक, अनाथ इ. आरक्षणाचा पुरावा (लागू असेल तर)", "नावात बदल असेल तर विवाह नोंदणी किंवा राजपत्राची प्रत", "नोकरीत असाल तर कार्यालयाचे ना-हरकत प्रमाणपत्र"];
+    const DAY = ["सकाळचे वृत्तपत्र वाचले: एक राज्य, एक देश, एक जग अशी बातमी तयार", "स्वतःचा अर्ज आणि पदांचा पसंतीक्रम पुन्हा वाचला", "मूळ कागदपत्रे आणि छायाप्रती क्रमाने लावल्या", "साधे, स्वच्छ, बसणारे कपडे आणि पॉलिश केलेले बूट", "पोचण्याचा रस्ता पाहिला; एक तास आधी पोचण्याचे नियोजन", "हलका नाश्ता आणि पाणी घेतले, फोन बंद केला"];
+    const P = {
+      niyam: () => `<h3 class="sec">मुलाखत किती गुणांची?</h3>
+        <div class="tablebox"><table class="dtable"><thead><tr><th>परीक्षा</th><th>मुलाखत</th><th>अंतिम यादीसाठी एकूण गुण</th></tr></thead><tbody>
+        <tr><td>राज्यसेवा 2027 पासून</td><td><b>175</b></td><td>मुख्य 1250 + मुलाखत 175 = 1425</td></tr>
+        <tr><td>राज्यसेवा 2025 व 2026</td><td><b>275</b></td><td>मुख्य 1750 + मुलाखत 275 = 2025</td></tr>
+        <tr><td>राज्यसेवा 2024 पर्यंत</td><td><b>100</b></td><td>मुख्य 800 + मुलाखत 100 = 900</td></tr>
+        <tr><td>पोलीस उपनिरीक्षक (PSI)</td><td><b>40</b></td><td>मुख्य 400 + मुलाखत 40 = 440</td></tr></tbody></table></div>
+        <p class="callout"><b>ASO, STI, दुय्यम निबंधक आणि गट-क पदांसाठी मुलाखत नसते.</b> तिथे मुख्य परीक्षेच्या गुणांवरच निवड होते.</p>
+        <h3 class="sec">निवड झालेल्यांना मुलाखतीत किती गुण मिळाले?</h3>
+        <div class="tablebox"><table class="dtable"><thead><tr><th>परीक्षा</th><th>सर्वांत कमी</th><th>सरासरी</th><th>सर्वांत जास्त</th></tr></thead><tbody>
+        ${[["राज्यसेवा 2024 (100 पैकी)", 41, 59, 70], ["राज्यसेवा 2023 (100 पैकी)", 46, 61.6, 75], ["राज्यसेवा 2022 (100 पैकी)", 43, 60.9, 76], ["राज्यसेवा 2021 (100 पैकी)", 33, 57.6, 73], ["PSI 2023 (40 पैकी)", 17, 23.7, 28], ["PSI 2022 (40 पैकी)", 16, 23.4, 28], ["PSI 2021 (40 पैकी)", 16, 22.9, 28]].map((r) => `<tr><td>${r[0]}</td>${r.slice(1).map((x) => `<td>${num.format(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+        <p class="sub">आयोगाच्या अंतिम निकालांतील शिफारस झालेल्या उमेदवारांच्या गुणांवरून काढलेले आकडे. मुलाखतीत 10 ते 15 गुणांचा फरक पद बदलू शकतो.</p>
+        ${sec("PSI साठी शारीरिक चाचणी", ul(["मुख्य परीक्षेनंतर 100 गुणांची शारीरिक चाचणी होते. मुलाखतीला जाण्यासाठी किमान <b>60 गुण</b> हवेत.", "हे गुण फक्त पात्रतेसाठी आहेत; अंतिम गुणवत्ता यादीत ते मिळवले जात नाहीत.", "महिला उमेदवारांसाठी धावणे, लांब उडी आणि गोळाफेक असे तीन प्रकार आहेत.", "म्हणून मुख्य परीक्षा झाल्या झाल्या मैदानाचा सराव सुरू करा; निकालाची वाट पाहू नका."]), 1)}
+        ${sec("कागदपत्रे: ही चूक करू नका", `<p>मुलाखतीच्या दिवशी सर्व मूळ प्रमाणपत्रे विहित नमुन्यात दाखवावी लागतात. ती नसतील तर मुलाखत घेतली जात नाही आणि मुदतवाढही मिळत नाही.</p>${ul(DOC)}<p>तुमच्या मुलाखत पत्रात दिलेली यादी अंतिम समजा. जात वैधता आणि नॉन-क्रिमीलेअर मिळायला वेळ लागतो, म्हणून मुख्य परीक्षेनंतर लगेच अर्ज करा. <a href="#dakhle">दाखले कसे काढायचे ते पाहा</a>.</p>`)}
+        ${sec("मुलाखतीचे वेळापत्रक कुठे कळते?", "<p>आयोगाच्या संकेतस्थळावर कार्यक्रम जाहीर होतो आणि मुलाखतीचे पत्र तुमच्या आयोगाच्या खात्यात (प्रोफाइल) येते. पत्र वेगळ्याने पोस्टाने येण्याची वाट पाहू नका; खाते नियमित तपासा.</p>")}`,
+      tayari: () => `<h3 class="sec">पाच आठवड्यांत तयारी</h3>
+        ${sec("आठवडा 1: स्वतःचा अर्ज", ul(["अर्जातील प्रत्येक शब्द ही एका प्रश्नाची सुरुवात आहे. नाव, जन्मगाव, शाळा, पदवी, गुण, मोकळा काळ, नोकरी, छंद, पुरस्कार: प्रत्येकावर पाच प्रश्न स्वतःच तयार करा.", "“ही पदवी असताना प्रशासनात का?” याचे तुमचे स्वतःचे उत्तर लिहा.", "पदांचा पसंतीक्रम आणि पहिल्या पाच पदांची कामे पाठ नव्हे, समजून घ्या."]), 1)}
+        ${sec("आठवडा 2: जिल्हा आणि महाराष्ट्र", ul(["जिल्ह्याचा इतिहास, नद्या, पाऊस, पिके, सिंचन, उद्योग, पर्यटन, प्रसिद्ध व्यक्ती.", "जिल्ह्यातील तीन प्रश्न आणि प्रत्येकावर दोन व्यवहार्य उपाय.", '<a href="#jilha">माझा जिल्हा</a> विभागातील नोट्स वाचा.']))}
+        ${sec("आठवडा 3: पदवीचा विषय आणि चालू घडामोडी", ul(["पदवीतील दहा मूलभूत संकल्पना साध्या मराठीत सांगा.", "वादाच्या पाच विषयांवर दोन्ही बाजू आणि तुमचे मत लिहा.", '<a href="#dainik">रोजच्या चालू घडामोडी</a> मोठ्याने एका मिनिटात सांगण्याचा सराव करा.']))}
+        ${sec("आठवडा 4: बोलण्याचा सराव", ul(["रोज दहा प्रश्नांची उत्तरे मोठ्याने द्या. उत्तर 90 सेकंदांत संपले पाहिजे.", "मोबाइलवर स्वतःचे चित्रीकरण करा: हात, नजर, “म्हणजे”, “ॲक्च्युअली” असे शब्द तपासा.", "मित्रांसोबत किमान तीन सराव मुलाखती द्या. त्यातील एकात अनोळखी व्यक्ती असू द्या."]))}
+        ${sec("आठवडा 5: कागदपत्रे, प्रवास आणि शांतता", ul(["कागदपत्रांची फाइल पूर्ण करा, कपडे एकदा घालून बघा.", "नवीन पुस्तक सुरू करू नका. स्वतःच्या टिपणांची उजळणी करा.", "झोप पूर्ण घ्या. थकलेला चेहरा कमी गुण देतो."]))}
+        <h3 class="sec">उत्तर देण्याची पद्धत</h3>
+        ${sec("कोणत्याही प्रश्नासाठी चार पायऱ्या", ul(["<b>ऐका:</b> प्रश्न पूर्ण होऊ द्या. मध्येच बोलू नका.", "<b>थांबा:</b> तीन सेकंद विचार करा. लगेच बोलणे म्हणजे हुशारी नव्हे.", "<b>नेमके उत्तर:</b> जे विचारले तेच पहिल्या वाक्यात सांगा.", "<b>कारण किंवा उदाहरण:</b> एक पुरेसे आहे. मग थांबा."]), 1)}
+        ${sec("मत विचारले तर", "<p>आधी विषय एका वाक्यात, मग बाजूचे दोन मुद्दे, विरुद्ध दोन मुद्दे आणि शेवटी तुमचे संतुलित मत. टोकाची भूमिका आणि पक्षाची भाषा टाळा. मंडळाने विरोध केला तर विचार करा; पटले तर मान्य करा, नाही पटले तर नम्रपणे ठाम राहा.</p>")}
+        ${sec("प्रसंग सांगितला तर", "<p>माहिती खरी आहे का → जीव आणि सुरक्षितता आधी → कोणाचा अधिकार → कोणता नियम → कोणाला कळवायचे → पुन्हा होऊ नये म्हणून काय, या क्रमाने बोला. राजीनामा देणे, बदली मागणे किंवा “वरिष्ठ सांगतील ते” ही उत्तरे देऊ नका.</p>")}
+        ${sec("उत्तर माहीत नसेल तर", "<p>“माफ करा, मला हे माहीत नाही. मी नंतर नक्की पाहीन.” एवढेच पुरेसे आहे. थोडी कल्पना असेल तर “अंदाज सांगू का?” असे विचारा. चुकीची माहिती ठामपणे सांगणे सर्वांत महागात पडते.</p>")}
+        ${sec("ताण देणारे प्रश्न आले तर", "<p>“तुमचे उत्तर चुकीचे आहे”, “तुम्ही या पदासाठी योग्य नाही” असे मुद्दाम म्हटले जाऊ शकते. तो तुमचा अपमान नसतो; तुमचा संयम पाहिला जातो. आवाज वाढवू नका, हसून टाळू नका, शांतपणे एकदाच उत्तर द्या.</p>")}`,
+      prashna: () => { const O = ok(), g = D.G.find((x) => x.id === G) || D.G[0], N = notes(), all = D.G.reduce((a, x) => a + x.q.length, 0), dn = D.G.reduce((a, x) => a + x.q.filter((q) => O[key(q)]).length, 0);
+        return `<p class="sub">${num.format(all)} प्रश्न, ${num.format(dn)} तयार. प्रश्न वाचा, आधी स्वतः मोठ्याने उत्तर द्या आणि मग मुद्दे उघडा.</p>
+        <div class="ty-sel"><label>प्रश्नांचा प्रकार<select data-mug>${D.G.map((x) => `<option value="${x.id}"${x === g ? " selected" : ""}>${x.i} ${esc(x.n)} (${num.format(x.q.length)})</option>`).join("")}</select></label></div>
+        ${g.q.map((q, i) => { const k = key(q); return `<details class="art-sec mu-q" data-k="${k}"><summary>${O[k] ? "✅ " : ""}${num.format(i + 1)}. ${esc(q.q)}</summary><p><b>उत्तर कसे द्यावे</b></p>${ul(q.k.map(esc))}${q.n ? `<p class="callout"><b>नमुना उत्तर:</b> ${esc(q.n)}<br><small>हे पाठ करू नका; स्वतःच्या माहितीने बदला.</small></p>` : ""}<label class="mu-n">माझे उत्तर<textarea rows="3" data-mun placeholder="तुमचे मुद्दे इथे लिहा. फक्त याच फोनवर राहतील.">${esc(N[k] || "")}</textarea></label><p class="mk-row"><button type="button" class="btn" data-muo>${O[k] ? "↩ पुन्हा तयारी हवी" : "✅ तयार झाला"}</button></p></details>`; }).join("")}`; },
+      sarav: () => `<p class="sub">प्रश्न येईल. तीन सेकंद विचार करा आणि मोठ्याने उत्तर द्या. 90 सेकंदांत उत्तर संपवा.</p>
+        <div class="ty-sel"><label>कोणते प्रश्न?<select data-mus><option value="">सर्व प्रकार मिसळून</option>${D.G.map((x) => `<option value="${x.id}"${x.id === G ? " selected" : ""}>${x.i} ${esc(x.n)}</option>`).join("")}</select></label></div>
+        <div id="mu-play"><p class="mk-row"><button type="button" class="btn primary" data-mup>▶ पहिला प्रश्न</button></p></div>`,
+      divas: () => { const C = LS.get("vd-mul-c", {}); return `<h3 class="sec">निघण्याआधी तपासा</h3><div class="ty-list">${DAY.map((x, i) => `<label class="ty-ck"><input type="checkbox" data-muc="${i}"${C[i] ? " checked" : ""}><span>${x}</span></label>`).join("")}</div>
+        ${sec("आत जाताना", ul(["दार वाजवून परवानगी घ्या. चालणे सरळ आणि सावकाश.", "आधी अध्यक्षांना आणि मग सर्व सदस्यांना नमस्कार.", "“बसा” म्हटल्यावरच बसा आणि धन्यवाद म्हणा. पाठ सरळ, हात मांडीवर.", "ज्यांनी प्रश्न विचारला त्यांच्याकडे पाहून सुरुवात करा, मग सर्वांकडे नजर फिरवा."]), 1)}
+        ${sec("बाहेर पडताना", ul(["“या आता” म्हटल्यावर शांतपणे उठा, सर्वांना धन्यवाद म्हणा.", "“माझी मुलाखत कशी झाली?” असे विचारू नका.", "बाहेर आल्यावर इतरांशी तुलना करू नका."]))}
+        ${sec("या चुका टाळा", ul(["पाठ केलेले भाषण म्हणून दाखवणे.", "प्रत्येक गोष्टीला “हो सर” म्हणणे किंवा प्रत्येक मुद्द्यावर वाद घालणे.", "मागील अधिकारी, राजकारणी, शिक्षक किंवा पालक यांना दोष देणे.", "आपल्या पदवीला किंवा नोकरीला कमी लेखणे.", "माहीत नसलेले आकडे ठामपणे सांगणे.", "अर्जात न जगलेले छंद लिहिणे.", "प्रश्न संपायच्या आधी उत्तर सुरू करणे.", "इंग्रजी शब्दांचा उगाच भडिमार. ज्या भाषेत सहज बोलता तीच निवडा."]))}
+        ${sec("मंडळ नेमके काय पाहते?", "<p>तुम्हाला किती माहिती आहे हे लेखी परीक्षेत पाहून झाले आहे. इथे निर्णय घेण्याची पद्धत, प्रामाणिकपणा, संयम, लोकांबद्दलची आस्था, स्पष्ट बोलणे आणि नेतृत्व पाहिले जाते. म्हणून “मला माहीत नाही” हे उत्तर नुकसान करत नाही, खोटेपणा करतो.</p>")}`; }
+    };
+    const paint = () => { clearInterval(tm); box.innerHTML = `<div class="ty-chips" role="group" aria-label="मुलाखत तयारीचे भाग">${TB.map(([k, i, n]) => `<a class="ty-b sm" href="#mulakhat/${k}"${k === tab ? ' aria-current="page"' : ""}>${i} ${n}</a>`).join("")}</div><div id="mu-in">${P[tab]()}</div>`; };
+    const ask = () => { clearInterval(tm); const L = D.G.filter((g) => !G || g.id === G).flatMap((g) => g.q.map((q) => [g, q])), O = ok(); let pool = L.filter((x) => !O[key(x[1])] && x[1] !== cur); if (!pool.length) pool = L; const [g, q] = pool[Math.floor(Math.random() * pool.length)]; cur = q; let s = 90;
+      $("mu-play").innerHTML = `<div class="mu-card"><small>${g.i} ${esc(g.n)}</small><p class="mu-big">${esc(q.q)}</p><p class="mu-tm" role="timer"><b>${num.format(s)}</b> सेकंद</p><p class="mk-row"><button type="button" class="btn" data-mua>👁 मुद्दे पाहा</button><button type="button" class="btn" data-mud>✅ तयार झाला</button><button type="button" class="btn primary" data-mup>पुढचा प्रश्न ▶</button></p><div id="mu-ans" hidden>${ul(q.k.map(esc))}${q.n ? `<p class="callout"><b>नमुना उत्तर:</b> ${esc(q.n)}</p>` : ""}</div></div>`;
+      tm = setInterval(() => { const b = $("mu-play") && $("mu-play").querySelector(".mu-tm"); if (!b) { clearInterval(tm); return; } s--; b.innerHTML = s > 0 ? `<b>${num.format(s)}</b> सेकंद` : "⏰ वेळ संपली. एका वाक्यात उत्तर संपवा."; if (s <= 0) clearInterval(tm); }, 1000); };
+    box.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.muo !== undefined) { const d = b.closest(".mu-q"), k = d.dataset.k, O = ok(); if (O[k]) delete O[k]; else O[k] = 1; LS.set("vd-mul-ok", O); const s = d.querySelector("summary"); s.textContent = (O[k] ? "✅ " : "") + s.textContent.replace(/^✅ /, ""); b.textContent = O[k] ? "↩ पुन्हा तयारी हवी" : "✅ तयार झाला"; }
+      else if (b.dataset.mup !== undefined) ask(); else if (b.dataset.mua !== undefined) { $("mu-ans").hidden = !$("mu-ans").hidden; }
+      else if (b.dataset.mud !== undefined && cur) { const O = ok(); O[key(cur)] = 1; LS.set("vd-mul-ok", O); ask(); } });
+    box.addEventListener("change", (e) => { const t = e.target; if (t.matches("[data-mug]")) { G = t.value; paint(); box.querySelector("[data-mug]").focus({ preventScroll: true }); } else if (t.matches("[data-mus]")) { G = t.value; ask(); } else if (t.dataset.muc !== undefined) { const C = LS.get("vd-mul-c", {}); C[t.dataset.muc] = t.checked ? 1 : 0; LS.set("vd-mul-c", C); } });
+    box.addEventListener("input", (e) => { if (!e.target.matches("[data-mun]")) return; const N = notes(), k = e.target.closest(".mu-q").dataset.k; if (e.target.value.trim()) N[k] = e.target.value.slice(0, 1500); else delete N[k]; LS.set("vd-mul-n", N); });
+    window.addEventListener("hashchange", () => clearInterval(tm));
+    const open = (s) => { if (TB.some((x) => x[0] === s)) tab = s; else if (!D) tab = "niyam"; if (D) return paint(); tyGet("data/mulakhat.json").then((d) => { D = d; paint(); }).catch(() => tyFail(box, () => open(s))); };
+    tyOn("mulakhat", open);
+  })();
+
+  (function ujalni30Tab() {
+    /* परीक्षेआधीची शेवटच्या ३० दिवसांची योजना. टॉपिक data/topic.json मधून: मागील परीक्षांत जास्त प्रश्न आलेले आधी.
+       साठवण vd-uj30 { t प्रकार, n नाव, d परीक्षा (iso), h वेळ, s पहिला दिवस (dayN), P [[ [प्रकार, id], … ], …], ok { "दिवस-क्रम": 1 } } */
+    const box = $("u3-box"); if (!box) return;
+    const GK = ["raj", "its", "bhu", "art", "vid"];
+    const TY = {   // n नाव, v भाग (vd-parts), w विषय व वजन, pp प्रश्नपत्रिका, re कॅलेंडर
+      raj: { n: "राज्यसेवा पूर्व", v: "mpsc", w: { raj: 3, its: 3, bhu: 3, art: 3, vid: 3, bu: 1, ag: 1 }, pp: "rspyq", re: /राज्यसेवा|राजपत्रित.*पूर्व|नागरी सेवा.*(MPSC|राज्य)/ },
+      b: { n: "MPSC गट-ब पूर्व (PSI, STI, ASO)", v: "mpsc", w: { raj: 3, its: 3, bhu: 3, art: 3, vid: 3, ag: 2, bu: 2 }, pp: "gbpyq", re: /गट[- ]?ब/ },
+      c: { n: "MPSC गट-क पूर्व", v: "mpsc", w: { raj: 3, its: 3, bhu: 3, art: 3, vid: 3, ag: 2, bu: 2 }, pp: "gcpyq", re: /गट[- ]?क/ },
+      police: { n: "पोलीस भरती", v: "police", w: { ag: 4, bu: 4, mar: 4, raj: 2, its: 2, bhu: 2, vid: 1, pol: 2 }, pp: "pbpyq", re: /पोलीस|SRPF|कारागृह/ },
+      talathi: { n: "तलाठी, जिल्हा परिषद व नगरपरिषद", v: "talathi", w: { mar: 3, eng: 3, ag: 2, bu: 2, raj: 2, its: 2, bhu: 2, art: 1, vid: 1 }, pp: "gcpyq", re: /तलाठी|जिल्हा परिषद|नगर ?परिषद|ग्रामसेवक/ },
+      upsc: { n: "UPSC नागरी सेवा पूर्व", v: "upsc", w: { raj: 3, its: 3, bhu: 4, art: 3, vid: 3, bu: 1, ag: 1 }, pp: "uppyq", re: /UPSC|नागरी सेवा|CDS|NDA|CAPF/ },
+      bank: { n: "बँक परीक्षा", v: "bank", w: { ag: 5, bu: 5, eng: 5 }, pp: "bkpyq", re: /बँक|IBPS|SBI|RBI|NABARD/ },
+      rail: { n: "रेल्वे (RRB)", v: "rail", w: { ag: 4, bu: 4, vid: 3, raj: 1, its: 1, bhu: 1 }, pp: "rrpyq", re: /रेल्वे|RRB|RRC/ },
+      ssc: { n: "SSC", v: "ssc", w: { ag: 4, bu: 4, eng: 4, raj: 1, its: 1, bhu: 1, vid: 1 }, pp: "sscpyq", re: /SSC|कर्मचारी निवड/ },
+      teach: { n: "TET, TAIT, CTET", v: "teach", w: { ped: 4, mar: 3, eng: 3, ag: 2, bu: 1, bhu: 1, its: 1, vid: 1 }, pp: "nvpyq", re: /TET|TAIT|शिक्षक/ },
+      health: { n: "आरोग्य विभाग भरती", v: "health", w: { mar: 3, eng: 3, ag: 2, bu: 2, vid: 2, raj: 1, its: 1, bhu: 1 }, pp: "nvpyq", re: /आरोग्य/ },
+      forest: { n: "वनरक्षक भरती", v: "forest", w: { mar: 3, eng: 3, ag: 2, bu: 2, bhu: 3, vid: 1, raj: 1, its: 1 }, pp: "nvpyq", re: /वनरक्षक|वन विभाग/ },
+      gen: { n: "इतर स्पर्धा परीक्षा", v: "", w: { raj: 2, its: 2, bhu: 2, art: 2, vid: 2, mar: 2, eng: 2, ag: 2, bu: 2 }, pp: "", re: /$^/ } };
+    const HR = { 2: ["2 ते 3 तास", 2], 4: ["4 ते 5 तास", 3], 6: ["6 तास किंवा जास्त", 4] };
+    let IX = null, F = null, CAL = [];
+    const T0 = () => dayN(), nOf = (iso) => dayN(new Date(iso + "T12:00:00")), isoN = (n) => { const d = fromDayN(n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+    const parts = () => { const p = LS.get("vd-parts", []); return Array.isArray(p) ? p : []; }, st = () => { const x = LS.get("vd-uj30", null); return x && Array.isArray(x.P) && x.d ? x : null; };
+    const cnt = (t) => t.c ? t.c[0] + t.c[1] + t.c[2] : 0, okX = (x) => !(window.GKX && window.GKX.okX) || window.GKX.okX(x);
+    const topics = () => { const m = {}; IX.S.forEach((s) => s.T.forEach((t) => { m[t.id] = [s, t]; })); return m; };
+    /* योजना तयार करणे: टप्पा 1 टॉपिक, टप्पा 2 पूर्ण पेपर + कमकुवत भाग, टप्पा 3 फक्त उजळणी, शेवटचा दिवस हलका */
+    function make(t, days, h, skip) {
+      const W = TY[t].w, n = HR[h][1], cu = {}, used = {}; Object.keys(W).forEach((k) => { const s = IX.S.find((x) => x.id === k); cu[k] = s ? s.T.filter((x) => okX(x.x) && (cnt(x) || x.h.length) && !skip[x.id]).sort((a, b) => cnt(b) - cnt(a)) : []; used[k] = 0; });
+      const keys = Object.keys(W), next = (today) => { const L = keys.filter((k) => cu[k].length && !today.includes(k)); if (!L.length) return null; L.sort((a, b) => used[a] / W[a] - used[b] / W[b]); used[L[0]]++; today.push(L[0]); return cu[L[0]].shift().id; };
+      const last = days >= 10 ? 4 : days >= 5 ? 2 : days >= 2 ? 1 : 0, mid = days >= 12 ? Math.round(days * .25) : days >= 6 ? 2 : 0, one = days - last - mid, P = [], done = [];
+      for (let i = 0; i < days; i++) {
+        const D = [], rem = days - i;
+        if (rem === 1 && days > 1) D.push(["lite", ""], ["one", ""], ["bag", ""], ["zop", ""]);
+        else if (i < one) { const today = []; for (let k = 0; k < n; k++) { const id = next(today); if (id) { D.push(["t", id]); done.push(id); } } D.push(["ca", ""]); if (i % 7 === 6) D.push(["pp", ""]); else D.push(["roj", ""]); D.push(["chuk", ""]); if (i % 3 === 2 && done.length > n) D.push(["re", done[Math.max(0, done.length - n * 3)]]); }
+        else if (i < one + mid) { const j = i - one, id = next([]); D.push(j % 2 ? ["roj", ""] : ["pp", ""]); if (id) D.push(["t", id]); if (done.length) D.push(["re", done[(j * n) % done.length]]); if (n > 2 && done.length > 1) D.push(["re", done[(j * n + 1) % done.length]]); D.push(["ca", ""], ["chuk", ""]); }
+        else { const j = i - one - mid; D.push(["one", ""]); for (let k = 0; k < Math.min(n, 3); k++) if (done.length) { const id = done[(mid * n + j * 3 + k) % done.length]; if (!D.some((x) => x[1] === id)) D.push(["re", id]); } D.push(["cam", ""], ["chuk", ""]); if (rem === 3) D.push(["pp", ""]); }
+        P.push(D);
+      }
+      return P;
+    }
+    const row = (x, M, S) => { const [k, id] = x, a = (h, i, t, s) => ({ h, i, t, s });
+      if (k === "t" || k === "re") { const z = M[id]; if (!z) return a("#topic", "📖", "टॉपिक", ""); const [s, t] = z, r = k === "re"; return a(`#topic/${id}/${r ? "test" : t.h.length ? "notes" : "pyq"}`, r ? "🔁" : "📖", t.t, r ? `${s.n}: पुन्हा वाचा व चाचणी द्या` : `${s.n}${cnt(t) ? `, मागील परीक्षांत ${num.format(cnt(t))} प्रश्न` : ""}`); }
+      const Y = TY[S.t], pv = Y.pp && parts().includes(Y.v);
+      return { ca: () => a("#dainik", "📰", "आजच्या चालू घडामोडी", "15 मिनिटे"), cam: () => a("#chalu", "🗓️", "चालू घडामोडींची एकत्र उजळणी", "मागील एक वर्षातील मुद्दे"), roj: () => a("#sarav/roj", "✍️", "आजची सराव चाचणी", "वेळ लावून"), pp: () => a(pv ? "#prashnapatrika/" + Y.pp : "#pariksha", "📝", pv ? "मागील एक पूर्ण प्रश्नपत्रिका" : "एक पूर्ण सराव परीक्षा", "खऱ्या परीक्षेच्या वेळेत, एकाच बैठकीत"), chuk: () => a("#chuk", "❌", "चुकलेले प्रश्न पुन्हा सोडवा", "10 मिनिटे"), one: () => a("#gk", "⚡", "एका ओळीतील मुद्द्यांची उजळणी", "फक्त वाचा, नवीन काही नाही"), lite: () => a("#ujalni", "🌿", "फक्त स्वतःच्या टिपणांची हलकी उजळणी", "2 तास पुरेसे"), bag: () => a("", "🎒", "प्रवेशपत्र, ओळखपत्र, फोटो आणि पेन पिशवीत ठेवा", "केंद्राचा रस्ता व वेळ पाहा"), zop: () => a("", "😴", "रात्री 7 ते 8 तास झोप घ्या", "जागरण करू नका") }[k](); };
+    const PH = (i, n) => { const last = n >= 10 ? 4 : n >= 5 ? 2 : n >= 2 ? 1 : 0, mid = n >= 12 ? Math.round(n * .25) : n >= 6 ? 2 : 0; return i < n - last - mid ? ["पाया", "जास्त विचारले जाणारे टॉपिक"] : i < n - last ? ["पेपर", "पूर्ण पेपर आणि कमकुवत भाग"] : ["उजळणी", "नवीन काही नाही"]; };
+    const dName = (n) => new Intl.DateTimeFormat("mr-IN", { weekday: "short", day: "numeric", month: "short" }).format(fromDayN(n));
+    function form(S) {
+      const P = parts(), my = LS.get("vd-myexam", null), ks = Object.keys(TY).filter((k) => k !== "gen"), mine = ks.filter((k) => P.includes(TY[k].v));
+      if (!F) { const m = my && my.d && nOf(my.d) > T0() ? my : null; const t = S ? S.t : (m && [...mine, ...ks].find((k) => TY[k].re.test(m.n))) || mine[0] || "gen"; F = { t, d: S ? S.d : m && TY[t].re.test(m.n) ? m.d : "", n: S ? S.n : m && TY[t].re.test(m.n) ? m.n : "", h: S ? S.h : 4 }; }
+      const E = CAL.filter((c) => nOf(c.d) > T0() && TY[F.t].re.test(c.n)).sort((a, b) => (a.d < b.d ? -1 : 1)).slice(0, 6), op = (k) => `<option value="${k}"${k === F.t ? " selected" : ""}>${TY[k].n}</option>`;
+      return `<div class="u3-f"><div class="ty-sel"><label>कोणती परीक्षा?<select data-u3="t">${mine.length ? `<optgroup label="तुमच्या परीक्षा">${mine.map(op).join("")}</optgroup><optgroup label="इतर">${ks.filter((k) => !mine.includes(k)).map(op).join("")}${op("gen")}</optgroup>` : ks.map(op).join("") + op("gen")}</select></label>
+        <label>परीक्षेची तारीख<input type="date" data-u3="d" min="${isoN(T0() + 1)}" value="${esc(F.d)}"></label>
+        <label>रोज किती वेळ?<select data-u3="h">${Object.entries(HR).map(([k, v]) => `<option value="${k}"${+k === +F.h ? " selected" : ""}>${v[0]}</option>`).join("")}</select></label></div>
+        ${E.length ? `<p class="sub">जाहीर तारखा:</p><div class="mk-row">${E.map((c) => `<button type="button" class="chip" data-u3c="${c.d}" data-n="${esc(c.n)}" aria-pressed="${F.d === c.d}">${esc(c.n)}: ${esc(tyD(c.d))}</button>`).join("")}</div>` : ""}
+        <p id="u3-msg" class="co-no" role="alert"></p><p class="mk-row"><button type="button" class="btn primary" data-u3go>📅 ${S ? "नवीन योजना तयार करा" : "माझी योजना तयार करा"}</button></p>${S ? `<p class="sub">नवीन योजना तयार केल्यास जुन्या योजनेतील खुणा जातील.</p>` : ""}</div>`;
+    }
+    function draw(keep) {
+      const S = st(), t = T0(); if (!S) { box.innerHTML = form(null); return; }
+      const M = topics(), n = S.P.length, i = t - S.s, ex = nOf(S.d), left = ex - t, all = S.P.reduce((a, d) => a + d.length, 0), dn = Object.keys(S.ok || {}).length, miss = S.P.slice(0, Math.max(0, i)).reduce((a, d, k) => a + d.filter((x, j) => !S.ok[k + "-" + j]).length, 0);
+      const list = (k) => `<div class="ty-list">${S.P[k].map((x, j) => { const r = row(x, M, S), on = S.ok[k + "-" + j]; return `<div class="u3-r${on ? " on" : ""}"><label class="ty-ck"><input type="checkbox" data-u3k="${k}-${j}"${on ? " checked" : ""} aria-label="${esc(r.t)}: झाले"><span aria-hidden="true">${r.i}</span></label><span class="u3-t">${r.h ? `<a href="${r.h}">${esc(r.t)}</a>` : `<b>${esc(r.t)}</b>`}<small>${esc(r.s)}</small></span></div>`; }).join("")}</div>`;
+      const day = (k, o) => { const p = PH(k, n), f = S.P[k].filter((x, j) => S.ok[k + "-" + j]).length; return `<details class="art-sec u3-d"${o ? " open" : ""} data-day="${k}"><summary>दिवस ${num.format(k + 1)}, ${esc(dName(S.s + k))} <small>${p[0]}: ${num.format(f)} / ${num.format(S.P[k].length)} झाले${f === S.P[k].length ? " ✅" : ""}</small></summary>${list(k)}</details>`; };
+      const op = keep ? new Set([...box.querySelectorAll(".u3-d[open]")].map((d) => +d.dataset.day)) : new Set(), D = (k) => day(k, op.has(k));
+      box.innerHTML = `<div class="cd-bar"><b class="n">${left > 0 ? num.format(left) : "🎯"}</b><span><b>${esc(S.n || TY[S.t].n)}</b><br><small>${left > 0 ? "दिवस बाकी, " : left === 0 ? "आज परीक्षा, " : "परीक्षा झाली, "}${esc(tyD(S.d))}</small></span></div>
+        <div class="u3-p" role="progressbar" aria-valuemin="0" aria-valuemax="${all}" aria-valuenow="${dn}" aria-label="पूर्ण झालेली कामे"><i style="width:${all ? dn / all * 100 : 0}%"></i></div><p class="sub">${num.format(dn)} / ${num.format(all)} कामे झाली.</p>
+        ${left < 0 ? `<p class="callout">ही परीक्षा झाली आहे. पुढच्या परीक्षेसाठी खाली नवीन योजना तयार करा.</p>` : left === 0 ? `<p class="callout"><b>आज परीक्षा आहे.</b> नवीन काही वाचू नका, वेळेआधी पोचा, आणि सोपे प्रश्न आधी सोडवा. शुभेच्छा!</p>` : i < 0 ? `<p class="callout"><b>ही योजना ${esc(dName(S.s))} पासून सुरू होईल.</b> तोपर्यंत <a href="#topic">टॉपिकनुसार अभ्यास</a> सुरू ठेवा. हवे असेल तर खालील दिवस आजपासूनही करू शकता.</p>` : `<h3 class="sec">आज: दिवस ${num.format(i + 1)} <small>(${PH(i, n)[1]})</small></h3>${list(i)}`}
+        ${miss && left > 0 && i >= 0 ? `<p class="callout">मागील दिवसांतील ${num.format(miss)} कामे राहिली आहेत. काळजी नको. <button type="button" class="btn" data-u3re>🔄 उरलेल्या दिवसांत पुन्हा वाटा</button></p>` : ""}
+        ${left > 0 ? `<h3 class="sec">पुढचे दिवस</h3>${S.P.map((x, k) => k > i ? D(k) : "").join("") || `<p class="sub">हा शेवटचा दिवस आहे.</p>`}` : ""}
+        ${i > 0 ? `<details class="art-sec u3-old"${keep && box.querySelector(".u3-old[open]") ? " open" : ""}><summary>झालेले दिवस (${num.format(Math.min(i, n))})</summary>${S.P.map((x, k) => k < i ? D(k) : "").join("")}</details>` : ""}
+        <details class="art-sec"><summary>⚙️ परीक्षा, तारीख किंवा वेळ बदला</summary>${form(S)}<p class="mk-row"><button type="button" class="btn" data-u3x>🗑 योजना काढून टाका</button></p></details>
+        <details class="art-sec"><summary>शेवटच्या ३० दिवसांचे पाच नियम</summary><ul><li>नवीन पुस्तक घेऊ नका. वाचलेलेच पुन्हा वाचा.</li><li>प्रत्येक पेपरनंतर चुका तपासायला पेपरइतकाच वेळ द्या.</li><li>गणित आणि बुद्धिमत्ता रोज थोडा वेळ; एकाच दिवशी जास्त नको.</li><li>पेपर खऱ्या परीक्षेच्याच वेळेत सोडवा.</li><li>झोप आणि जेवण यांची वेळ बदलू नका.</li></ul></details>`;
+      strip();
+    }
+    /* होमपेजवर योजनेची एक ओळ (योजना सुरू असेल तरच) */
+    function strip() { const h = $("home-cd"); if (!h) return; let e = $("u3-home"); const S = st(), i = S ? T0() - S.s : -1; if (!S || i < 0 || i >= S.P.length) { if (e) e.remove(); return; } if (!e) { e = document.createElement("a"); e.id = "u3-home"; e.className = "cd-bar"; e.href = "#ujalni30"; h.after(e); }
+      const f = S.P[i].filter((x, j) => S.ok[i + "-" + j]).length; e.innerHTML = `<b class="n">⏳</b><span><b>उजळणी योजना: दिवस ${num.format(i + 1)}</b><br><small>आजची ${num.format(S.P[i].length)} पैकी ${num.format(f)} कामे झाली</small></span>`; }
+    const start = (skip) => { const t0 = T0(), ex = nOf(F.d), left = ex - t0, n = Math.min(30, left); F.h = HR[F.h] ? +F.h : 4; LS.set("vd-uj30", { t: F.t, n: F.n, d: F.d, h: F.h, s: ex - n, P: make(F.t, n, F.h, skip || {}), ok: {} }); };
+    box.addEventListener("change", (e) => { const t = e.target; if (t.dataset.u3k) { const S = st(); if (t.checked) S.ok[t.dataset.u3k] = 1; else delete S.ok[t.dataset.u3k]; LS.set("vd-uj30", S); const y = window.scrollY, k = t.dataset.u3k; draw(true); window.scrollTo({ top: y, behavior: "instant" }); const f = box.querySelector(`[data-u3k="${k}"]`); if (f) f.focus({ preventScroll: true }); return; }
+      const k = t.dataset.u3; if (!k) return; F[k] = t.value; if (k === "t") { F.d = ""; F.n = ""; } if (k === "d") F.n = ""; if (k !== "h") reform(k); });
+    const reform = (k) => { const f = box.querySelector(".u3-f"), d = document.createElement("div"); d.innerHTML = form(st()); f.replaceWith(d.firstElementChild); const x = k && box.querySelector(`[data-u3="${k}"]`); if (x) x.focus({ preventScroll: true }); };
+    box.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.u3c) { F.d = b.dataset.u3c; F.n = b.dataset.n; reform(); }
+      else if (b.dataset.u3go !== undefined) { if (!F.d || !(nOf(F.d) > T0())) { $("u3-msg").textContent = "परीक्षेची पुढची तारीख निवडा."; box.querySelector('[data-u3="d"]').focus(); return; } start(); draw(); box.scrollIntoView({ block: "start" }); }
+      else if (b.dataset.u3re !== undefined) { const S = st(), sk = {}; S.P.forEach((d, k) => d.forEach((x, j) => { if (x[0] === "t" && S.ok[k + "-" + j]) sk[x[1]] = 1; })); F = { t: S.t, d: S.d, n: S.n, h: S.h }; start(sk); draw(); box.scrollIntoView({ block: "start" }); }
+      else if (b.dataset.u3x !== undefined) { if (b.dataset.sure) { LS.set("vd-uj30", null); F = null; strip(); draw(); } else { b.dataset.sure = 1; b.textContent = "नक्की काढायची? पुन्हा दाबा"; } } });
+    const open = () => { F = null; Promise.all([IX || tyGet("data/topic.json"), get("data/portal.json").catch(() => ({}))]).then(([x, p]) => { IX = x; CAL = (p.calendar || []).filter((c) => /^\d{4}-\d{2}-\d{2}$/.test(c.date)).map((c) => ({ n: c.exam, d: c.date })); draw(); }).catch(() => tyFail(box, open)); };
+    tyOn("ujalni30", open); setTimeout(strip, 600); window.addEventListener("hashchange", strip);
   })();
   (function ankpyq() {
     const box = $("ag-box"); if (!box) return; let IDX = null, timer = null; const PER = 25, C = {};
