@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>शिवदिशा: स्पर्धा परीक्षा, सरकारी भरती व चालू घडामोडी (मराठी)</title>
-<script>document.addEventListener("DOMContentLoaded",function(){window.__dcl=1})</script><link rel="preload" as="script" href="app/85ef52360d80.js">
+<script>document.addEventListener("DOMContentLoaded",function(){window.__dcl=1})</script><link rel="preload" as="script" href="app/81a616104523.js">
 <meta name="description" content="शिवदिशा: MPSC, तलाठी, पोलीस भरती, सरळसेवा व सर्व स्पर्धा परीक्षांसाठी मराठीतून नवीन सरकारी भरती, अभ्यासक्रम, रोजच्या चालू घडामोडी, सराव टेस्ट व जिल्हानिहाय माहिती. पूर्णपणे मोफत.">
 <link rel="canonical" href="https://shivdisha.in/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="शिवदिशा"><meta property="og:title" content="शिवदिशा: विद्यार्थ्याच्या आयुष्याला योग्य दिशादर्शक पोर्टल"><meta property="og:description" content="नवीन सरकारी भरती, अभ्यासक्रम, रोजच्या चालू घडामोडी व सराव टेस्ट मराठीत."><meta property="og:url" content="https://shivdisha.in/"><meta property="og:image" content="https://shivdisha.in/assets/shivdisha-banner.jpg"><meta property="og:locale" content="mr_IN">
@@ -1755,7 +1755,7 @@ html.aaj #home > .dsh-home, html.aaj #home-tiles > :is(#home-goal, #home-cd, #ho
 (function () { try { if (Array.isArray(JSON.parse(localStorage.getItem("vd-parts")))) document.documentElement.classList.add("aaj"); } catch (e) {} })();
 </script>
 <style id="tp-css">
-/* टॉपिकनुसार अभ्यास (Ajit, 2026-12-30): होमपेजवरील कार्ड व #topic पान */
+/* टॉपिक अभ्यास (Ajit, 2026-12-30): होमपेजवरील कार्ड व #topic पान */
 .tpk { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px 16px; margin: 0 0 14px; }
 .tpk h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 1.15rem; line-height: 1.5; }
 .tpk > p { margin: 0 0 10px; color: var(--muted); font-size: .95rem; }
@@ -2075,6 +2075,49 @@ body.in-exam .mk-bar { bottom: calc(6px + env(safe-area-inset-bottom)); }
 #sm-fab .sm-lg{width:1.6em;height:1.6em;vertical-align:-.45em}
 @media (max-width:600px){#sm-fab{background:#fff}#sm-fab .sm-lg{display:block;width:36px;height:36px}}
 </style>
+<style id="m5-css">
+/* 5 गटांचा मेनू: एका वेळी एकच यादी (Ajit, 2026-12-30) */
+#section-list{max-height:calc(100dvh - 134px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding-bottom:10px}
+#section-list[data-lv="g"] :is(#nav,.m5h),#section-list[data-lv="t"] :is(#groups,.m5q){display:none!important}
+.m5q{font-size:1.3rem;font-weight:700;margin:12px auto 0}
+.m5h{display:flex;align-items:center;gap:12px;padding-top:12px}
+.m5h button,.m5x button{font:inherit;font-weight:700;min-height:44px;padding:6px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;flex:none}
+.m5h b{font-size:1.25rem;outline:0}.m5x{margin:12px auto 0}
+html nav.sections #groups.groups,html.en nav.sections #groups.groups,html nav.sections #nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))!important;gap:8px!important;padding-block:10px 4px}
+html nav.sections #groups a[data-grp],html nav.sections #nav a[data-g]:not([hidden]){display:grid;grid-template-columns:44px minmax(0,1fr) 14px;column-gap:12px;align-items:center;justify-items:start;text-align:left;border:2px solid var(--gl);border-radius:16px!important;background:var(--gt);color:var(--ink);padding:9px 14px!important;min-height:68px}
+html nav.sections #nav a[data-g]:not([hidden]){grid-template-columns:32px minmax(0,1fr) 14px;border:1px solid var(--line);border-radius:12px!important;background:var(--card);min-height:54px;padding:7px 14px!important}
+html nav.sections :is(#groups,#nav) a .ti{grid-column:1;grid-row:1/span 2;justify-self:center;font-size:2rem!important;line-height:1.1}
+html nav.sections #nav a .ti{font-size:1.45rem!important}
+html nav.sections :is(#groups,#nav) a .tl{grid-column:2;grid-row:1/span 2;font-size:1.2rem;line-height:1.35}
+html nav.sections #groups a .tl{color:var(--gl);font-size:calc(1.2rem - 1px)}/* Ajit: मुख्य टॅबचा फॉन्ट 1 ने कमी */html nav.sections #nav a .tl{font-size:1.04rem}
+html nav.sections :is(#groups,#nav) a[data-s] .tl{grid-row:1}
+html nav.sections :is(#groups,#nav) a[data-s]::before{content:attr(data-s);grid-column:2;grid-row:2;font-size:.88rem;font-weight:500;line-height:1.35;color:var(--muted)}
+html.en nav.sections :is(#groups,#nav) a[data-se]::before{content:attr(data-se)}html.en nav.sections #nav a[data-s]:not([data-se])::before{content:none}
+html.en nav.sections #nav a[data-s]:not([data-se]) .tl{grid-row:1/span 2}
+html nav.sections :is(#groups,#nav) a::after{content:"›";grid-column:3;grid-row:1/span 2;font-size:1.4rem;line-height:1;color:var(--gl)}
+html nav.sections #groups a[data-grp][aria-current="true"]{background:var(--gt);border-color:var(--gl);border-width:3px;color:var(--ink);box-shadow:none}
+html nav.sections #nav a[data-g][aria-current="page"]:not([hidden]){box-shadow:none}
+html nav.sections #nav a[data-g][aria-current="page"]:not([hidden]):is(::before,::after){color:#fff}
+html nav.sections #nav a[aria-current="page"]:not([hidden])::before,html nav.sections #nav a[aria-current="page"]:not([hidden])::after{color:#fff}
+html nav.sections #nav a .nb{position:absolute;top:4px;right:8px}
+#nav .nvh{grid-column:1/-1;margin:8px 2px 0;font-weight:700;color:var(--gl)}#nav .nvh:first-child{margin-top:0}#nav .nvh[hidden]{display:none}
+.sections #nav .nvh{--gl:#b5480a}:root[data-theme="dark"] .sections #nav .nvh{--gl:#ffab73}
+#menu-open .mc,#menu-open[aria-expanded="true"] .mo{display:none}#menu-open[aria-expanded="true"] .mc{display:inline}
+html #quick-nav #menu-open[aria-expanded="true"]{background:var(--g2);color:#fff}
+/* माझे व मदत: जांभळा */
+body[data-g="help"],.sections [data-grp="help"],.sections #nav [data-g="help"]{--g1:#341a66;--g2:#6b3fb5;--gt:#efe7fb;--gl:#6b3fb5}
+:root[data-theme="dark"] :is(body[data-g="help"],.sections [data-grp="help"],.sections #nav [data-g="help"]){--gt:#261b3a;--gl:#c3a5ff}
+/* पानाची सुरुवात लहान */
+body[data-mj] header.hero{display:none}
+html main > section[id]:not(#home) > h2{min-height:0!important;padding:10px 16px!important;font-size:1.3rem!important;margin:0 0 10px;border-radius:14px;display:block!important;line-height:1.5!important}
+html main > section[id]:not(#home) > h2::before,html main > section[id]:not(#home) > h2::after{display:none!important}
+#home .hm-bc{display:none}
+.toprow{flex-wrap:nowrap}.toprow #vg-chg{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#prefbar{flex:none}
+#home .ticker{margin:16px 0;background:var(--g2,#b5480a);color:#fff}
+.m5-off{display:none!important}
+@media (max-width:600px){#prefbar{gap:5px}#prefbar #pf-lang .pb-t{display:none!important}#prefbar button{min-width:40px;min-height:40px;justify-content:center}header.hero{padding-bottom:.7rem}#bbar a{white-space:nowrap}
+ html nav.sections #groups a,html.en nav.sections #groups a{font-size:1rem!important}}
+</style>
 <style id="veg-css">#lz-bar { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60; background: #0d4a55; color: #fff; border-radius: 999px; padding: 6px 16px; font-size: .92rem; box-shadow: 0 2px 10px rgba(0,0,0,.25); pointer-events: none; }
 .lz > .gs { height: 0; }</style>
 </head>
@@ -2090,12 +2133,6 @@ body.in-exam .mk-bar { bottom: calc(6px + env(safe-area-inset-bottom)); }
       <img id="hb-img" src="assets/shivdisha-banner.webp?v=1d153551" alt="शिवदिशा — स्पर्धा परीक्षा विद्यार्थी पोर्टल, विद्यार्थ्याच्या आयुष्याला योग्य दिशादर्शक पोर्टल: नवीन भरती, पोलीस भरती, दैनिक चालू घडामोडी, सराव परीक्षा, अभ्यासक्रम, मागील प्रश्नपत्रिका, माझा जिल्हा, शिष्यवृत्ती व करिअर" width="1500" height="500"><script>if(window.__lite){var hb=document.getElementById("hb-img");hb.dataset.src=hb.getAttribute("src");hb.removeAttribute("src");}</script>
       <p class="banner-cap"><span><b>मा. ना. श्री. एकनाथजी शिंदे</b> उपमुख्यमंत्री, महाराष्ट्र राज्य</span><span><b>मा. खा. डॉ. श्रीकांतजी शिंदे</b> मार्गदर्शक</span></p>
     </div>
-    <div class="ticker" id="today" role="marquee" aria-label="महत्त्वाची माहिती"><div class="tk-track">
-      <span class="tk-item">📢 <b id="t-open">–</b> <small>भरती व प्रवेशासाठी अर्ज सध्या सुरू</small></span>
-      <span class="tk-item">⏰ <b id="t-near">–</b> <small id="t-near-l">सर्वात जवळची शेवटची तारीख</small></span>
-      <span class="tk-item">📝 <b id="t-exam">–</b> <small id="t-exam-l">पुढील मोठी परीक्षा</small></span>
-      <span class="tk-item">🗞️ <small id="stamp">माहिती लोड होत आहे…</small></span>
-    </div></div>
   </div>
 </header>
 
@@ -2103,15 +2140,18 @@ body.in-exam .mk-bar { bottom: calc(6px + env(safe-area-inset-bottom)); }
   <div class="wrap" id="quick-nav">
     <button type="button" id="mj"><span aria-hidden="true">←</span> <span class="mini-mr">मागे जा</span><span class="mini-en" lang="en">Back</span></button>
     <a href="#home"><span class="mini-mr">मुख्यपृष्ठ</span><span class="mini-en" lang="en">Home</span></a>
-    <a href="#dashboard"><span class="mini-mr">माझा अभ्यास</span><span class="mini-en" lang="en">My Study</span></a>
-    <button type="button" id="menu-open" aria-controls="section-list" aria-expanded="false">☰ <span class="mini-mr">विभाग</span><span class="mini-en" lang="en">Menu</span></button>
+    <a href="#dashboard"><span class="mini-mr">माझी प्रगती</span><span class="mini-en" lang="en">My Progress</span></a>
+    <button type="button" id="menu-open" aria-controls="section-list" aria-expanded="false"><span class="mo">☰ <span class="mini-mr">विभाग</span><span class="mini-en" lang="en">Menu</span></span><span class="mc">✕ <span class="mini-mr">बंद करा</span><span class="mini-en" lang="en">Close</span></span></button>
   </div>
-  <div id="section-list" hidden>
-  <div class="wrap groups" id="groups"><a href="#home" data-grp="home" class="vt0"><span class="ti" aria-hidden="true">📖</span> <span class="tl">आजचा अभ्यास</span></a><a href="#gk" data-grp="gkg" class="vt1"><span class="ti" aria-hidden="true">💡</span> <span class="tl">सामान्य ज्ञान</span></a><a href="#abhyaskram" data-grp="prep" class="vt2"><span class="ti" aria-hidden="true">🎯</span> <span class="tl">परीक्षा तयारी</span></a><a href="#pravesh" data-grp="ent" class="vt3"><span class="ti" aria-hidden="true">🚪</span> <span class="tl">प्रवेश परीक्षा</span></a><a href="#bharti" data-grp="job" class="vt4"><span class="ti" aria-hidden="true">📢</span> <span class="tl">भरती</span></a><a href="#career" data-grp="car" class="vt5"><span class="ti" aria-hidden="true">🧭</span> <span class="tl">करिअर</span></a><a href="#sarav" data-grp="exam" class="vt6"><span class="ti" aria-hidden="true">✍️</span> <span class="tl">सराव चाचणी</span></a><a href="#dainik" data-grp="ca" class="vt0"><span class="ti" aria-hidden="true">📰</span> <span class="tl">चालू घडामोडी</span></a><a href="#dakhle" data-grp="help" class="vt1"><span class="ti" aria-hidden="true">🛟</span> <span class="tl">दाखले व मदत</span></a></div>
-  <div class="wrap" id="nav"><a href="#home" data-g="home" class="vt0"><span class="ti" aria-hidden="true">🏠</span> <span class="tl">मुख्यपृष्ठ</span></a><a href="#topic" data-g="home" class="vt1"><span class="ti" aria-hidden="true">🎯</span> <span class="tl">टॉपिकनुसार अभ्यास</span></a><a href="#dashboard" data-g="home" class="vt2"><span class="ti" aria-hidden="true">👤</span> <span class="tl">माझा अभ्यास</span></a><a href="#pragati" data-g="home" class="vt3 nav-off"><span class="ti" aria-hidden="true">📈</span> <span class="tl">माझी प्रगती</span></a><a href="#protsahan" data-g="home" class="vt3 nav-off"><span class="ti" aria-hidden="true">🔥</span> <span class="tl">लक्ष्य व बॅज</span></a><a href="#lakshya" data-g="home" class="vt3"><span class="ti" aria-hidden="true">🎯</span> <span class="tl">माझे लक्ष्य</span></a><a href="#dose" data-g="home" class="vt4"><span class="ti" aria-hidden="true">⏱️</span> <span class="tl">रोजचा 10 मिनिटांचा डोस</span></a><a href="#abhyas" data-g="home" class="vt5"><span class="ti" aria-hidden="true">📖</span> <span class="tl">अभ्यास व लेक्चर्स</span></a><a href="#abhyasika" data-g="home" class="vt6"><span class="ti" aria-hidden="true">🏛️</span> <span class="tl">डिजिटल अभ्यासिका</span></a><a href="#timer" data-g="home" class="vt0"><span class="ti" aria-hidden="true">⏲️</span> <span class="tl">अभ्यास टायमर</span></a><a href="#ujalni" data-g="home" class="vt1"><span class="ti" aria-hidden="true">🔁</span> <span class="tl">माझी उजळणी</span></a><a href="#gk" data-g="gkg" class="vt0"><span class="ti" aria-hidden="true">💡</span> <span class="tl">सामान्य ज्ञान</span></a><a href="#ghatna" data-g="gkg" class="vt1 nav-off"><span class="ti" aria-hidden="true">📜</span> <span class="tl">भारतीय राज्यघटना</span></a><a href="#adhikar" data-g="gkg" class="vt1 nav-off"><span class="ti" aria-hidden="true">⚖️</span> <span class="tl">माहिती अधिकार व सेवा हक्क</span></a><a href="#mahagk" data-g="gkg" class="vt1 nav-off"><span class="ti" aria-hidden="true">🚩</span> <span class="tl">महाराष्ट्र विशेष</span></a><a href="#jilha" data-g="gkg" class="vt1 nav-off"><span class="ti" aria-hidden="true">📍</span> <span class="tl">माझा जिल्हा</span></a><a href="#nakasha" data-g="gkg" class="vt1"><span class="ti" aria-hidden="true">🗺️</span> <span class="tl">नकाशा सराव</span></a><a href="#shivmitra" data-g="home" class="vt2"><span class="ti" aria-hidden="true"><i class="sm-lg" aria-hidden="true"></i></span> <span class="tl">शिवमित्र</span></a><a href="#bharti" data-g="job" class="vt0"><span class="ti" aria-hidden="true">📢</span> <span class="tl">भरती</span></a><a href="#smartbharti" data-g="job" class="vt1 nav-off"><span class="ti" aria-hidden="true">🧠</span> <span class="tl">स्मार्ट भरती</span></a><a href="#patrata" data-g="job" class="vt1 nav-off"><span class="ti" aria-hidden="true">✅</span> <span class="tl">पात्रतेनुसार नोकऱ्या</span></a><a href="#majhyanokrya" data-g="job" class="vt1 nav-off"><span class="ti" aria-hidden="true">🧮</span> <span class="tl">वय व पात्रता तपासणी</span></a><a href="#calendar" data-g="job" class="vt1"><span class="ti" aria-hidden="true">📅</span> <span class="tl">परीक्षा कॅलेंडर</span></a><a href="#abhyaskram" data-g="prep" class="vt0"><span class="ti" aria-hidden="true">📋</span> <span class="tl">अभ्यासक्रम</span></a><a href="#policebharti" data-g="prep" class="vt1"><span class="ti" aria-hidden="true">👮</span> <span class="tl">पोलीस भरती</span></a><a href="#talathi" data-g="prep" class="vt2"><span class="ti" aria-hidden="true">🏡</span> <span class="tl">तलाठी व ग्रामसेवक</span></a><a href="#agniveer" data-g="prep" class="vt3"><span class="ti" aria-hidden="true">🎖️</span> <span class="tl">अग्निवीर व सैन्य भरती</span></a><a href="#policebharti/vishesh" data-g="prep" class="vt4"><span class="ti" aria-hidden="true">🎯</span> <span class="tl">पोलीस व सैन्य: पात्रता व कटऑफ</span></a><a href="#prashnapatrika" data-g="prep" class="vt5"><span class="ti" aria-hidden="true">📄</span> <span class="tl">मागील प्रश्नपत्रिका</span></a><a href="#mulakhat" data-g="prep" class="vt6"><span class="ti" aria-hidden="true">🎤</span> <span class="tl">मुलाखत तयारी</span></a><a href="#cutoff" data-g="prep" class="vt0"><span class="ti" aria-hidden="true">📊</span> <span class="tl">MPSC कटऑफ</span></a><a href="#ujalni30" data-g="prep" class="vt1"><span class="ti" aria-hidden="true">⏳</span> <span class="tl">३० दिवसांची उजळणी</span></a><a href="#pravesh" data-g="ent" class="vt0"><span class="ti" aria-hidden="true">🚪</span> <span class="tl">प्रवेश परीक्षा</span></a><a href="#sarav" data-g="exam" class="vt0"><span class="ti" aria-hidden="true">✍️</span> <span class="tl">सराव चाचणी</span></a><a href="#pariksha" data-g="exam" class="vt1"><span class="ti" aria-hidden="true">📝</span> <span class="tl">पूर्ण सराव परीक्षा</span></a><a href="#livequiz" data-g="exam" class="vt2"><span class="ti" aria-hidden="true">👥</span> <span class="tl">मित्रांसोबत Live Quiz</span></a><a href="#vishleshan" data-g="exam" class="vt3"><span class="ti" aria-hidden="true">📊</span> <span class="tl">कमकुवत विषय विश्लेषण</span></a><a href="#vyakaran" data-g="exam" class="vt4"><span class="ti" aria-hidden="true">🔤</span> <span class="tl">व्याकरण सराव (रोज 10)</span></a><a href="#shabd" data-g="exam" class="vt5"><span class="ti" aria-hidden="true">🔠</span> <span class="tl">इंग्रजी शब्दसंग्रह (रोज 10)</span></a><a href="#uttar" data-g="exam" class="vt6"><span class="ti" aria-hidden="true">🖊️</span> <span class="tl">उत्तरलेखन सराव</span></a><a href="#chuk" data-g="exam" class="vt0"><span class="ti" aria-hidden="true">❌</span> <span class="tl">चुकलेले प्रश्न</span></a><a href="#dainik" data-g="ca" class="vt0"><span class="ti" aria-hidden="true">🗞️</span> <span class="tl">दैनंदिन चालू घडामोडी</span></a><a href="#dinvishesh" data-g="ca" class="vt1"><span class="ti" aria-hidden="true">📅</span> <span class="tl">दिनविशेष</span></a><a href="#catest" data-g="ca" class="vt2"><span class="ti" aria-hidden="true">🎯</span> <span class="tl">चालू घडामोडी टेस्ट</span></a><a href="#leaderboard" data-g="ca" class="vt3"><span class="ti" aria-hidden="true">🏆</span> <span class="tl">साप्ताहिक लीडरबोर्ड</span></a><a href="#chalu" data-g="ca" class="vt4"><span class="ti" aria-hidden="true">📆</span> <span class="tl">चालू घडामोडी 2026</span></a><a href="#varshik" data-g="ca" class="vt5"><span class="ti" aria-hidden="true">📚</span> <span class="tl">2026 वार्षिक संकलन</span></a><a href="#career" data-g="car" class="vt0"><span class="ti" aria-hidden="true">🧭</span> <span class="tl">करिअर निवड</span></a><a href="#kaushalya" data-g="car" class="vt1"><span class="ti" aria-hidden="true">🛠️</span> <span class="tl">कौशल्य व नोकरी</span></a><a href="#udyog" data-g="car" class="vt2"><span class="ti" aria-hidden="true">🚀</span> <span class="tl">उद्योग व स्टार्टअप</span></a><a href="#yojanakosh" data-g="car" class="vt3"><span class="ti" aria-hidden="true">🎓</span> <span class="tl">शिष्यवृत्ती व योजना</span></a><a href="#shishyavrutti" data-g="car" class="vt4 nav-off"><span class="ti" aria-hidden="true">🎓</span> <span class="tl">शिष्यवृत्ती, कर्ज व इंटर्नशिप</span></a><a href="#prashikshan" data-g="car" class="vt4"><span class="ti" aria-hidden="true">🏫</span> <span class="tl">मोफत प्रशिक्षण</span></a><a href="#dakhle" data-g="help" class="vt0"><span class="ti" aria-hidden="true">📑</span> <span class="tl">दाखले व प्रमाणपत्रे</span></a><a href="#madat" data-g="help" class="vt1"><span class="ti" aria-hidden="true">🆘</span> <span class="tl">मदत व सुरक्षा</span></a><a href="#abhipray" data-g="help" class="vt2"><span class="ti" aria-hidden="true">💬</span> <span class="tl">प्रश्न / अभिप्राय</span></a><a href="#dhorane" data-g="help" class="vt3"><span class="ti" aria-hidden="true">📜</span> <span class="tl">वेबसाइट धोरणे</span></a></div>
+  <div id="section-list" data-lv="g" hidden>
+  <p class="wrap m5q"><span class="mini-mr">काय करायचे आहे?</span><span class="mini-en" lang="en">What would you like to do?</span></p>
+  <div class="wrap m5h"><button type="button" id="m5-all">← <span class="mini-mr">सर्व गट</span><span class="mini-en" lang="en">All groups</span></button><b id="m5-t" tabindex="-1"></b></div>
+  <div class="wrap groups" id="groups"><a href="#topic" data-grp="home" role="button" data-s="टॉपिक, सामान्य ज्ञान, तुमची परीक्षा" data-se="Topics, GK, your exam"><span class="ti" aria-hidden="true">📖</span> <span class="tl">अभ्यास</span></a><a href="#sarav" data-grp="exam" role="button" data-s="चाचण्या, मागील प्रश्नपत्रिका, चुकलेले प्रश्न" data-se="Tests, past papers, mistakes"><span class="ti" aria-hidden="true">✍️</span> <span class="tl">सराव</span></a><a href="#dainik" data-grp="ca" role="button" data-s="रोजच्या बातम्या, 2026 संकलन, टेस्ट" data-se="Daily news, 2026 collection, tests"><span class="ti" aria-hidden="true">📰</span> <span class="tl">घडामोडी</span></a><a href="#bharti" data-grp="job" role="button" data-s="नवीन जाहिराती, शिष्यवृत्ती, प्रशिक्षण" data-se="New jobs, scholarships, training"><span class="ti" aria-hidden="true">📢</span> <span class="tl">भरती व करिअर</span></a><a href="#dashboard" data-grp="help" role="button" data-s="माझी प्रगती, शिवमित्र, दाखले, मदत" data-se="My progress, Shivmitra, documents, help"><span class="ti" aria-hidden="true">👤</span> <span class="tl">माझे व मदत</span></a></div>
+  <div class="wrap" id="nav"><a href="#home" data-g="home" class="nav-off"><span class="ti" aria-hidden="true">🏠</span> <span class="tl">मुख्यपृष्ठ</span></a><p class="nvh" data-g="home"><span class="mini-mr">रोजचा अभ्यास</span><span class="mini-en" lang="en">Daily study</span></p><a href="#topic" data-g="home"><span class="ti" aria-hidden="true">🎯</span> <span class="tl">टॉपिक अभ्यास</span></a><a href="#gk" data-g="home"><span class="ti" aria-hidden="true">💡</span> <span class="tl">सामान्य ज्ञान</span></a><a href="#abhyas" data-g="home"><span class="ti" aria-hidden="true">📖</span> <span class="tl">अभ्यास व लेक्चर्स</span></a><a href="#abhyasika" data-g="home"><span class="ti" aria-hidden="true">🏛️</span> <span class="tl">डिजिटल अभ्यासिका</span></a><a href="#nakasha" data-g="home"><span class="ti" aria-hidden="true">🗺️</span> <span class="tl">नकाशा सराव</span></a><a href="#dose" data-g="home"><span class="ti" aria-hidden="true">⏱️</span> <span class="tl">रोजचा 10 मिनिटांचा डोस</span></a><a href="#timer" data-g="home"><span class="ti" aria-hidden="true">⏲️</span> <span class="tl">अभ्यास टायमर</span></a><p class="nvh" data-g="home"><span class="mini-mr">तुमची परीक्षा</span><span class="mini-en" lang="en">Your exam</span></p><a href="#abhyaskram" data-g="home"><span class="ti" aria-hidden="true">📋</span> <span class="tl">अभ्यासक्रम</span></a><a href="#policebharti" data-g="home" data-s="पूर्ण तयारी, पोलीस व सैन्य पात्रता" data-se="Full Preparation, Police & Army Eligibility"><span class="ti" aria-hidden="true">👮</span> <span class="tl">पोलीस भरती</span></a><a href="#policebharti/vishesh" data-g="home" class="nav-off"><span class="ti" aria-hidden="true">🎯</span> <span class="tl">पोलीस व सैन्य पात्रता</span></a><a href="#talathi" data-g="home"><span class="ti" aria-hidden="true">🏡</span> <span class="tl">तलाठी व ग्रामसेवक</span></a><a href="#agniveer" data-g="home"><span class="ti" aria-hidden="true">🎖️</span> <span class="tl">अग्निवीर व सैन्य भरती</span></a><a href="#pravesh" data-g="home"><span class="ti" aria-hidden="true">🚪</span> <span class="tl">प्रवेश परीक्षा</span></a><a href="#mulakhat" data-g="home"><span class="ti" aria-hidden="true">🎤</span> <span class="tl">मुलाखत तयारी</span></a><a href="#cutoff" data-g="home"><span class="ti" aria-hidden="true">📊</span> <span class="tl">MPSC कटऑफ</span></a><a href="#ujalni30" data-g="home"><span class="ti" aria-hidden="true">⏳</span> <span class="tl">३० दिवसांची उजळणी</span></a><a href="#ghatna" data-g="home" class="nav-off"><span class="ti" aria-hidden="true">📜</span> <span class="tl">भारतीय राज्यघटना</span></a><a href="#adhikar" data-g="home" class="nav-off"><span class="ti" aria-hidden="true">⚖️</span> <span class="tl">माहिती अधिकार व सेवा हक्क</span></a><a href="#mahagk" data-g="home" class="nav-off"><span class="ti" aria-hidden="true">🚩</span> <span class="tl">महाराष्ट्र विशेष</span></a><a href="#jilha" data-g="home" class="nav-off"><span class="ti" aria-hidden="true">📍</span> <span class="tl">माझा जिल्हा</span></a><a href="#sarav" data-g="exam" data-s="रोजची चाचणी, पूर्ण परीक्षा" data-se="Daily Test, Full Mock"><span class="ti" aria-hidden="true">✍️</span> <span class="tl">सराव चाचणी</span></a><a href="#pariksha" data-g="exam" class="nav-off"><span class="ti" aria-hidden="true">📝</span> <span class="tl">पूर्ण सराव परीक्षा</span></a><a href="#prashnapatrika" data-g="exam"><span class="ti" aria-hidden="true">📄</span> <span class="tl">मागील प्रश्नपत्रिका</span></a><a href="#chuk" data-g="exam" data-s="चुकलेले प्रश्न, माझी उजळणी, कमकुवत विषय" data-se="Mistakes, Revision, Weak Topics"><span class="ti" aria-hidden="true">🔁</span> <span class="tl">चुका व उजळणी</span></a><a href="#ujalni" data-g="exam" class="nav-off"><span class="ti" aria-hidden="true">🔁</span> <span class="tl">माझी उजळणी</span></a><a href="#vishleshan" data-g="exam" class="nav-off"><span class="ti" aria-hidden="true">📊</span> <span class="tl">कमकुवत विषय विश्लेषण</span></a><a href="#vyakaran" data-g="exam"><span class="ti" aria-hidden="true">🔤</span> <span class="tl">व्याकरण सराव (रोज 10)</span></a><a href="#shabd" data-g="exam"><span class="ti" aria-hidden="true">🔠</span> <span class="tl">इंग्रजी शब्दसंग्रह (रोज 10)</span></a><a href="#uttar" data-g="exam"><span class="ti" aria-hidden="true">🖊️</span> <span class="tl">उत्तरलेखन सराव</span></a><a href="#livequiz" data-g="exam"><span class="ti" aria-hidden="true">👥</span> <span class="tl">मित्रांसोबत Live Quiz</span></a><a href="#dainik" data-g="ca"><span class="ti" aria-hidden="true">🗞️</span> <span class="tl">दैनंदिन चालू घडामोडी</span></a><a href="#chalu" data-g="ca" data-s="विषयवार, वार्षिक संकलन" data-se="By Subject, Yearly Collection"><span class="ti" aria-hidden="true">📆</span> <span class="tl">चालू घडामोडी 2026</span></a><a href="#varshik" data-g="ca" class="nav-off"><span class="ti" aria-hidden="true">📚</span> <span class="tl">2026 वार्षिक संकलन</span></a><a href="#catest" data-g="ca"><span class="ti" aria-hidden="true">🎯</span> <span class="tl">चालू घडामोडी टेस्ट</span></a><a href="#dinvishesh" data-g="ca"><span class="ti" aria-hidden="true">📅</span> <span class="tl">दिनविशेष</span></a><a href="#leaderboard" data-g="ca"><span class="ti" aria-hidden="true">🏆</span> <span class="tl">साप्ताहिक लीडरबोर्ड</span></a><a href="#bharti" data-g="job" data-s="नवीन भरती, स्मार्ट भरती, पात्रतेनुसार नोकऱ्या, वय व पात्रता तपासणी"><span class="ti" aria-hidden="true">📢</span> <span class="tl">भरती</span></a><a href="#smartbharti" data-g="job" class="nav-off"><span class="ti" aria-hidden="true">🧠</span> <span class="tl">स्मार्ट भरती</span></a><a href="#patrata" data-g="job" class="nav-off"><span class="ti" aria-hidden="true">✅</span> <span class="tl">पात्रतेनुसार नोकऱ्या</span></a><a href="#majhyanokrya" data-g="job" class="nav-off"><span class="ti" aria-hidden="true">🧮</span> <span class="tl">वय व पात्रता तपासणी</span></a><a href="#calendar" data-g="job"><span class="ti" aria-hidden="true">📅</span> <span class="tl">परीक्षा कॅलेंडर</span></a><a href="#yojanakosh" data-g="job" data-s="पात्रतेनुसार योजना, शिष्यवृत्ती, कर्ज व इंटर्नशिप"><span class="ti" aria-hidden="true">🎓</span> <span class="tl">शिष्यवृत्ती व योजना</span></a><a href="#shishyavrutti" data-g="job" class="nav-off"><span class="ti" aria-hidden="true">🎓</span> <span class="tl">शिष्यवृत्ती, कर्ज व इंटर्नशिप</span></a><a href="#prashikshan" data-g="job"><span class="ti" aria-hidden="true">🏫</span> <span class="tl">मोफत प्रशिक्षण</span></a><a href="#career" data-g="job"><span class="ti" aria-hidden="true">🧭</span> <span class="tl">करिअर निवड</span></a><a href="#kaushalya" data-g="job"><span class="ti" aria-hidden="true">🛠️</span> <span class="tl">कौशल्य व नोकरी</span></a><a href="#udyog" data-g="job"><span class="ti" aria-hidden="true">🚀</span> <span class="tl">उद्योग व स्टार्टअप</span></a><a href="#dashboard" data-g="help" data-s="माहिती व अर्ज, गुण व अचूकता, लक्ष्य व बॅज"><span class="ti" aria-hidden="true">👤</span> <span class="tl">माझी प्रगती</span></a><a href="#pragati" data-g="help" class="nav-off"><span class="ti" aria-hidden="true">📈</span> <span class="tl">माझी प्रगती</span></a><a href="#protsahan" data-g="help" class="nav-off"><span class="ti" aria-hidden="true">🔥</span> <span class="tl">लक्ष्य व बॅज</span></a><a href="#lakshya" data-g="help"><span class="ti" aria-hidden="true">🎯</span> <span class="tl">माझे लक्ष्य</span></a><a href="#shivmitra" data-g="help"><span class="ti" aria-hidden="true"><i class="sm-lg" aria-hidden="true"></i></span> <span class="tl">शिवमित्र</span></a><a href="#dakhle" data-g="help"><span class="ti" aria-hidden="true">📑</span> <span class="tl">दाखले व प्रमाणपत्रे</span></a><a href="#madat" data-g="help"><span class="ti" aria-hidden="true">🆘</span> <span class="tl">मदत व सुरक्षा</span></a><a href="#abhipray" data-g="help"><span class="ti" aria-hidden="true">💬</span> <span class="tl">प्रश्न / अभिप्राय</span></a><a href="#dhorane" data-g="help"><span class="ti" aria-hidden="true">📜</span> <span class="tl">वेबसाइट धोरणे</span></a></div>
+  <p class="wrap m5x"><button type="button" id="m5-ex">🎛️ <span class="mini-mr">परीक्षा निवड बदला</span><span class="mini-en" lang="en">Change exams</span></button></p>
   </div>
 </nav>
-<nav id="bbar" aria-label="झटपट मेनू"><a href="#home" data-bb="home"><span>🏠</span>होम</a><a href="#topic" data-bb="topic"><span>📖</span>आजचा अभ्यास</a><a href="#sarav" data-bb="sarav"><span>✍️</span>सराव</a><a href="#dainik" data-bb="dainik"><span>📰</span>घडामोडी</a><a href="#dashboard" data-bb="dashboard"><span>👤</span>माझे</a></nav>
+<nav id="bbar" aria-label="झटपट मेनू"><a href="#home" data-bb="home"><span>🏠</span>होम</a><a href="#topic" data-bb="topic"><span>📖</span>टॉपिक अभ्यास</a><a href="#sarav" data-bb="sarav"><span>✍️</span>सराव</a><a href="#dainik" data-bb="dainik"><span>📰</span>घडामोडी</a><a href="#dashboard" data-bb="dashboard"><span>👤</span>माझे</a></nav>
 <script id="mj-js">(function(){
  var H=history,B=document.body,key=function(){return location.hash.replace(/^#/,"")||"home"},d=0,at=key(),skip="";
  var put=function(){try{H.replaceState({mj:d},"")}catch(e){}};
@@ -2132,6 +2172,37 @@ body.in-exam .mk-bar { bottom: calc(6px + env(safe-area-inset-bottom)); }
  };
  document.addEventListener("DOMContentLoaded",show);
 })();</script>
+<script id="m5-js">(function(){
+ var D=document,$=function(i){return D.getElementById(i)},P=$("section-list"),N=$("nav"),GR=$("groups"),ok=function(a){return !window.VG||VG.elOk(a)};
+ var all=function(s){return [].slice.call(D.querySelectorAll(s))};
+ function lv(g){
+  P.dataset.lv=g?"t":"g";if(!g)return;
+  var a=GR.querySelector('[data-grp="'+g+'"]');P.dataset.cur=g;$("m5-t").innerHTML=a.querySelector(".ti").outerHTML+" "+a.querySelector(".tl").outerHTML;
+  /* फक्त सैन्य निवडल्यास पोलीस भरतीऐवजी "पोलीस व सैन्य पात्रता" थेट दिसते */
+  var pb=N.querySelector('a[href="#policebharti"]'),vs=N.querySelector('a[href="#policebharti/vishesh"]');if(pb&&vs)vs.classList.toggle("nav-off",ok(pb)||!ok(vs));
+  N.hidden=false;all("#nav > *").forEach(function(x){x.hidden=x.dataset.g!==g});
+  /* टॅब नसलेले उपशीर्षक नको */
+  all("#nav .nvh").forEach(function(h){if(h.dataset.g!==g)return;var n=h.nextElementSibling,k=0;for(;n&&n.tagName==="A";n=n.nextElementSibling)if(n.dataset.g===g&&!n.classList.contains("nav-off")&&ok(n))k++;h.hidden=!k});
+ }
+ GR.addEventListener("click",function(e){var a=e.target.closest("a[data-grp]");if(!a)return;e.preventDefault();lv(a.dataset.grp);P.scrollTop=0;$("m5-t").focus({preventScroll:true})});
+ GR.addEventListener("keydown",function(e){if(e.key===" "){var a=e.target.closest("a[data-grp]");if(a){e.preventDefault();a.click()}}});
+ $("m5-all").onclick=function(){var g=P.dataset.cur;lv("");var a=GR.querySelector('[data-grp="'+g+'"]');if(a)a.focus({preventScroll:true});P.scrollTop=0};
+ $("m5-ex").onclick=function(){var b=$("vg-chg");$("menu-open").click();if(b)b.click()};
+ $("menu-open").addEventListener("click",function(){lv("");var h=D.querySelector("header.hero");if(h&&scrollY<h.offsetHeight&&this.getAttribute("aria-expanded")!=="true")scrollTo({top:h.offsetTop+h.offsetHeight,behavior:"instant"})},true);
+ /* पोलीस भरती: वरची पट्टी व आतील टॅब एकमेकांशी जुळलेले */
+ D.addEventListener("DOMContentLoaded",function(){
+  var c=D.querySelector('#pb-tabs [data-pbt="vishesh"]'),H=D.querySelector("#policebharti > .hub");if(!c||!H)return;
+  var A=H.querySelectorAll("a"),pb=N.querySelector('a[href="#policebharti"]');
+  if(pb&&!ok(pb)){H.hidden=true;return}
+  var h=D.querySelector("#policebharti > h2"),up=function(){if(h.nextElementSibling!==H)h.after(H)};up();setTimeout(up,1500);
+  c.classList.add("m5-off");
+  var sync=function(){var v=c.getAttribute("aria-pressed")==="true";A[v?1:0].setAttribute("aria-current","page");A[v?0:1].removeAttribute("aria-current")};
+  sync();new MutationObserver(sync).observe(c,{attributes:true,attributeFilter:["aria-pressed"]});
+  A[0].addEventListener("click",function(){if(c.getAttribute("aria-pressed")!=="true")return;var f=all('#pb-tabs [data-pbt]:not([data-pbt="vishesh"])').filter(ok)[0];if(f)f.click()});
+  A[1].addEventListener("click",function(){if(c.getAttribute("aria-pressed")!=="true")c.click()});
+ });
+})();
+</script>
 <script>VG.menus()</script>
 
 <main class="wrap">
@@ -2314,7 +2385,8 @@ body.in-exam .mk-bar { bottom: calc(6px + env(safe-area-inset-bottom)); }
     </div>
   </section>
   <section id="policebharti" hidden>
-    <h2>महाराष्ट्र पोलीस भरती: शून्यापासून खाकी वर्दीपर्यंत</h2>
+    <h2>👮 पोलीस भरती</h2>
+    <nav class="hub" aria-label="पोलीस भरती"><a href="#policebharti" aria-current="page"><span class="hi" aria-hidden="true">👮</span> <span class="hl">पूर्ण तयारी</span></a><a href="#policebharti/vishesh"><span class="hi" aria-hidden="true">🎯</span> <span class="hl">पोलीस व सैन्य पात्रता</span></a></nav>
     <p class="sub kay"><b>इथे काय मिळेल:</b> पोलीस भरतीची पूर्ण तयारी: मार्गदर्शन, रोजची 100 प्रश्नांची चाचणी, मैदानी सराव आणि कटऑफ.</p>
     <p class="sub">पात्रता, उंची व शारीरिक निकष भरती → ‘पात्रतेनुसार नोकऱ्या’ मध्ये आहेत.</p>
     <p class="callout">“पोलीस भरती म्हणजे नुसती अंधाधुंद मेहनत नाही, तर मैदानी चाचणीत आघाडी आणि लेखी परीक्षेत 90+ गुणांचे अचूक गणित!”</p>
@@ -2600,7 +2672,8 @@ body.in-exam .mk-bar { bottom: calc(6px + env(safe-area-inset-bottom)); }
   </section>
 
   <section id="sarav" hidden>
-    <h2>सराव चाचणी</h2>
+    <h2>✍️ सराव चाचणी</h2>
+    <nav class="hub" aria-label="सराव चाचणी"><a href="#sarav" aria-current="page"><span class="hi" aria-hidden="true">✍️</span> <span class="hl">रोजची चाचणी</span></a><a href="#pariksha"><span class="hi" aria-hidden="true">📝</span> <span class="hl">पूर्ण परीक्षा</span></a></nav>
     <p class="sub kay"><b>इथे काय मिळेल:</b> तुमच्या परीक्षेनुसार आजची चाचणी आणि विषयवार चाचण्या.</p>
     <div class="filters" id="sv-tabs"><button class="chip" type="button" data-sv="ex" aria-pressed="true">🎯 रोजची व परीक्षेनुसार चाचणी</button><button class="chip" type="button" data-sv="tp" aria-pressed="false">📚 विषयवार चाचणी</button></div>
     <div id="sp-box"><p class="sub">चाचण्या लोड होत आहेत…</p></div>
@@ -2615,10 +2688,11 @@ body.in-exam .mk-bar { bottom: calc(6px + env(safe-area-inset-bottom)); }
   </section>
 
   <section id="pariksha" hidden>
-    <h2>पूर्ण सराव परीक्षा व विषयवार सराव</h2>
+    <h2>✍️ सराव चाचणी</h2>
+    <nav class="hub" aria-label="सराव चाचणी"><a href="#sarav"><span class="hi" aria-hidden="true">✍️</span> <span class="hl">रोजची चाचणी</span></a><a href="#pariksha" aria-current="page"><span class="hi" aria-hidden="true">📝</span> <span class="hl">पूर्ण परीक्षा</span></a></nav>
     <p class="sub kay"><b>इथे काय मिळेल:</b> खऱ्या परीक्षेसारखी वेळ लावून पाच विषयांची पूर्ण चाचणी आणि विषयवार सराव.</p>
     <p class="sub">शेवटी गुण, विषयानुसार कमकुवत भाग आणि चुकलेल्या प्रश्नांची उत्तरे दिसतात. आधी न आलेले प्रश्न आधी दिले जातात. निकाल फक्त तुमच्या फोन/ब्राउझरमध्ये जतन राहतात.</p>
-    <p class="mk-row xp-strip"><a class="chip" href="#topic">🎯 टॉपिकनुसार अभ्यास</a><a class="chip" href="#prashnapatrika/csatutr">📖 CSAT: 100 सराव उतारे</a><a class="chip" href="#prashnapatrika">📄 मागील प्रश्नपत्रिका (2021–2026)</a><a class="chip" href="#livequiz">👥 मित्रांसोबत Live Quiz</a><a class="chip" href="#vishleshan">📊 कमकुवत विषय विश्लेषण</a><a class="chip" href="#chuk">🔁 चुकीच्या प्रश्नांची पुनर्परीक्षा</a><a class="chip" href="#leaderboard">🏆 जिल्हा व राज्य रँकिंग</a></p>
+    <p class="mk-row xp-strip"><a class="chip" href="#topic">🎯 टॉपिक अभ्यास</a><a class="chip" href="#prashnapatrika/csatutr">📖 CSAT: 100 सराव उतारे</a><a class="chip" href="#prashnapatrika">📄 मागील प्रश्नपत्रिका (2021–2026)</a><a class="chip" href="#livequiz">👥 मित्रांसोबत Live Quiz</a><a class="chip" href="#vishleshan">📊 कमकुवत विषय विश्लेषण</a><a class="chip" href="#chuk">🔁 चुकीच्या प्रश्नांची पुनर्परीक्षा</a><a class="chip" href="#leaderboard">🏆 जिल्हा व राज्य रँकिंग</a></p>
     <div id="mk-box"><p class="sub">प्रश्नसंच लोड होत आहे…</p></div>
   </section>
 
@@ -2638,7 +2712,7 @@ body.in-exam .mk-bar { bottom: calc(6px + env(safe-area-inset-bottom)); }
     <p><a href="#catest">🎯 आजची टेस्ट द्या आणि गुण वाढवा →</a></p>
   </section>
   <section id="topic" hidden>
-    <h2>🎯 टॉपिकनुसार अभ्यास</h2>
+    <h2>🎯 टॉपिक अभ्यास</h2>
     <p class="sub kay"><b>इथे काय मिळेल:</b> विषय आणि टॉपिक निवडा. मग पूर्ण टॉपिक वाचा, मागील परीक्षांतील प्रश्न सोडवा आणि शेवटी चाचणी द्या.</p>
     <div id="tp-pick"></div>
     <div id="tp-main"><p class="sub">लोड होत आहे…</p></div>
@@ -2674,22 +2748,22 @@ body.in-exam .mk-bar { bottom: calc(6px + env(safe-area-inset-bottom)); }
     <div id="u3-box"><p class="sub">लोड होत आहे…</p></div>
   </section>
   <section id="dashboard" hidden>
-    <h2>👤 माझा अभ्यास</h2>
-    <nav class="hub" aria-label="माझा अभ्यास"><a href="#dashboard" aria-current="page"><span class="hi" aria-hidden="true">👤</span> <span class="hl">माझी माहिती व अर्ज</span></a><a href="#pragati"><span class="hi" aria-hidden="true">📈</span> <span class="hl">माझी प्रगती</span></a><a href="#protsahan"><span class="hi" aria-hidden="true">🔥</span> <span class="hl">लक्ष्य व बॅज</span></a></nav>
+    <h2>👤 माझी प्रगती</h2>
+    <nav class="hub" aria-label="माझा अभ्यास"><a href="#dashboard" aria-current="page"><span class="hi" aria-hidden="true">👤</span> <span class="hl">माझी माहिती व अर्ज</span></a><a href="#pragati"><span class="hi" aria-hidden="true">📈</span> <span class="hl">गुण व अचूकता</span></a><a href="#protsahan"><span class="hi" aria-hidden="true">🔥</span> <span class="hl">लक्ष्य व बॅज</span></a></nav>
     <p class="sub kay"><b>इथे काय मिळेल:</b> तुमची माहिती, पात्र नोकऱ्या, केलेले अर्ज आणि जतन केलेले प्रश्न व नोट्स.</p>
     <div id="dsh-box"><p class="sub">लोड होत आहे…</p></div>
   </section>
   <section id="protsahan" hidden>
-    <h2>👤 माझा अभ्यास</h2>
-    <nav class="hub" aria-label="माझा अभ्यास"><a href="#dashboard"><span class="hi" aria-hidden="true">👤</span> <span class="hl">माझी माहिती व अर्ज</span></a><a href="#pragati"><span class="hi" aria-hidden="true">📈</span> <span class="hl">माझी प्रगती</span></a><a href="#protsahan" aria-current="page"><span class="hi" aria-hidden="true">🔥</span> <span class="hl">लक्ष्य व बॅज</span></a></nav>
+    <h2>👤 माझी प्रगती</h2>
+    <nav class="hub" aria-label="माझा अभ्यास"><a href="#dashboard"><span class="hi" aria-hidden="true">👤</span> <span class="hl">माझी माहिती व अर्ज</span></a><a href="#pragati"><span class="hi" aria-hidden="true">📈</span> <span class="hl">गुण व अचूकता</span></a><a href="#protsahan" aria-current="page"><span class="hi" aria-hidden="true">🔥</span> <span class="hl">लक्ष्य व बॅज</span></a></nav>
     <p class="sub kay"><b>इथे काय मिळेल:</b> रोजचे लक्ष्य, सलग अभ्यासाचे दिवस, बॅज, साप्ताहिक आव्हान, प्रमाणपत्र आणि मासिक अहवाल.</p>
     <p class="sub">ही नोंद तुमच्या फोनमध्ये राहते<span class='lg-only'>; Google ने लॉगिन केल्यास सर्व उपकरणांवर दिसते</span>.</p>
     <div class="filters" id="pr-tabs"><button class="chip" type="button" data-prt="aaj" aria-pressed="true">🔥 स्ट्रीक व रोजचे लक्ष्य</button><button class="chip" type="button" data-prt="badge" aria-pressed="false">🏅 डिजिटल बॅज</button><button class="chip" type="button" data-prt="spardha" aria-pressed="false">🏆 साप्ताहिक स्पर्धा</button><button class="chip" type="button" data-prt="cert" aria-pressed="false">📜 प्रमाणपत्र</button><button class="chip" type="button" data-prt="ahval" aria-pressed="false">📊 मासिक प्रगती अहवाल</button></div>
     <div id="pr-box"><p class="sub">लोड होत आहे…</p></div>
   </section>
   <section id="pragati" hidden>
-    <h2>👤 माझा अभ्यास</h2>
-    <nav class="hub" aria-label="माझा अभ्यास"><a href="#dashboard"><span class="hi" aria-hidden="true">👤</span> <span class="hl">माझी माहिती व अर्ज</span></a><a href="#pragati" aria-current="page"><span class="hi" aria-hidden="true">📈</span> <span class="hl">माझी प्रगती</span></a><a href="#protsahan"><span class="hi" aria-hidden="true">🔥</span> <span class="hl">लक्ष्य व बॅज</span></a></nav>
+    <h2>👤 माझी प्रगती</h2>
+    <nav class="hub" aria-label="माझा अभ्यास"><a href="#dashboard"><span class="hi" aria-hidden="true">👤</span> <span class="hl">माझी माहिती व अर्ज</span></a><a href="#pragati" aria-current="page"><span class="hi" aria-hidden="true">📈</span> <span class="hl">गुण व अचूकता</span></a><a href="#protsahan"><span class="hi" aria-hidden="true">🔥</span> <span class="hl">लक्ष्य व बॅज</span></a></nav>
     <p class="sub kay"><b>इथे काय मिळेल:</b> तुम्ही सोडवलेले प्रश्न, चाचण्यांचे गुण आणि विषयवार अचूकता.</p>
     <p class="sub">ही माहिती फक्त तुमच्या या मोबाईल / संगणकावरच साठवली जाते.</p>
     <div id="pg-box"><p class="sub">लोड होत आहे…</p></div>
@@ -2712,7 +2786,8 @@ body.in-exam .mk-bar { bottom: calc(6px + env(safe-area-inset-bottom)); }
     <div id="lq-box"><p class="sub">लोड होत आहे…</p></div>
   </section>
   <section id="vishleshan" hidden>
-    <h2>📊 कमकुवत विषयांचे विश्लेषण</h2>
+    <h2>🔁 चुका व उजळणी</h2>
+    <nav class="hub" aria-label="चुका व उजळणी"><a href="#chuk"><span class="hi" aria-hidden="true">❌</span> <span class="hl">चुकलेले प्रश्न</span></a><a href="#ujalni"><span class="hi" aria-hidden="true">🔁</span> <span class="hl">माझी उजळणी</span></a><a href="#vishleshan" aria-current="page"><span class="hi" aria-hidden="true">📊</span> <span class="hl">कमकुवत विषय</span></a></nav>
     <p class="sub kay"><b>इथे काय मिळेल:</b> कोणत्या विषयात तुम्ही कमी पडता आणि आधी कशाचा अभ्यास करायचा ते.</p>
     <p class="sub">ही माहिती तुमच्या फोनमध्येच राहते.</p>
     <div id="vs-box"><p class="sub">लोड होत आहे…</p></div>
@@ -2723,7 +2798,8 @@ body.in-exam .mk-bar { bottom: calc(6px + env(safe-area-inset-bottom)); }
     <div id="ab-box"><p class="sub">लोड होत आहे…</p></div>
   </section>
   <section id="chuk" hidden>
-    <h2>माझे चुकलेले प्रश्न</h2>
+    <h2>🔁 चुका व उजळणी</h2>
+    <nav class="hub" aria-label="चुका व उजळणी"><a href="#chuk" aria-current="page"><span class="hi" aria-hidden="true">❌</span> <span class="hl">चुकलेले प्रश्न</span></a><a href="#ujalni"><span class="hi" aria-hidden="true">🔁</span> <span class="hl">माझी उजळणी</span></a><a href="#vishleshan"><span class="hi" aria-hidden="true">📊</span> <span class="hl">कमकुवत विषय</span></a></nav>
     <p class="sub kay"><b>इथे काय मिळेल:</b> चाचण्यांमध्ये तुमचे चुकलेले सर्व प्रश्न, पुन्हा सोडवण्यासाठी.</p>
     <p class="sub">पोर्टलवरील कोणत्याही चाचणीत (दैनंदिन चाचणी, सराव चाचणी, पूर्ण सराव परीक्षा, 10 मिनिटांचा डोस, पोलीस भरती प्रश्नसंच) चुकलेले प्रश्न आपोआप इथे जमा होतात. पुन्हा सोडवताना बरोबर आलेला प्रश्न संग्रहातून निघून जातो.</p>
     <div id="ck-re"></div>
@@ -2756,6 +2832,12 @@ body.in-exam .mk-bar { bottom: calc(6px + env(safe-area-inset-bottom)); }
       <div class="hcards" id="home-jobs"></div>
       <p><a href="#bharti">सर्व भरती जाहिराती पाहा →</a></p>
     </div>
+    <div class="ticker" id="today" role="marquee" aria-label="महत्त्वाची माहिती"><div class="tk-track">
+      <span class="tk-item">📢 <b id="t-open">–</b> <small>भरती व प्रवेशासाठी अर्ज सध्या सुरू</small></span>
+      <span class="tk-item">⏰ <b id="t-near">–</b> <small id="t-near-l">सर्वात जवळची शेवटची तारीख</small></span>
+      <span class="tk-item">📝 <b id="t-exam">–</b> <small id="t-exam-l">पुढील मोठी परीक्षा</small></span>
+      <span class="tk-item">🗞️ <small id="stamp">माहिती लोड होत आहे…</small></span>
+    </div></div>
     <div class="portal-share ps-mr" lang="mr">
       <strong>शिवदिशा पोर्टल शेअर करा</strong>
       <a href="https://wa.me/?text=%E0%A4%B6%E0%A4%BF%E0%A4%B5%E0%A4%A6%E0%A4%BF%E0%A4%B6%E0%A4%BE%20%7C%20%E0%A4%AE%E0%A4%B0%E0%A4%BE%E0%A4%A0%E0%A5%80%E0%A4%A4%E0%A5%82%E0%A4%A8%20%E0%A4%B8%E0%A5%8D%E0%A4%AA%E0%A4%B0%E0%A5%8D%E0%A4%A7%E0%A4%BE%20%E0%A4%AA%E0%A4%B0%E0%A5%80%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%E0%A4%82%E0%A4%9A%E0%A5%80%20%E0%A4%AE%E0%A5%8B%E0%A4%AB%E0%A4%A4%20%E0%A4%A4%E0%A4%AF%E0%A4%BE%E0%A4%B0%E0%A5%80%0A%E0%A4%B8%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%80%20%E0%A4%AD%E0%A4%B0%E0%A4%A4%E0%A5%80%2C%20%E0%A4%9A%E0%A4%BE%E0%A4%B2%E0%A5%82%20%E0%A4%98%E0%A4%A1%E0%A4%BE%E0%A4%AE%E0%A5%8B%E0%A4%A1%E0%A5%80%2C%20%E0%A4%AE%E0%A4%BE%E0%A4%97%E0%A5%80%E0%A4%B2%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B6%E0%A5%8D%E0%A4%A8%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%95%E0%A4%BE%20%E0%A4%86%E0%A4%A3%E0%A4%BF%20%E0%A4%B8%E0%A4%B0%E0%A4%BE%E0%A4%B5%20%E0%A4%9A%E0%A4%BE%E0%A4%9A%E0%A4%A3%E0%A5%8D%E0%A4%AF%E0%A4%BE%20%E0%A4%8F%E0%A4%95%E0%A4%BE%E0%A4%9A%20%E0%A4%A0%E0%A4%BF%E0%A4%95%E0%A4%BE%E0%A4%A3%E0%A5%80.%0Ahttps%3A%2F%2Fshivdisha.in%2F" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
@@ -2769,7 +2851,8 @@ body.in-exam .mk-bar { bottom: calc(6px + env(safe-area-inset-bottom)); }
   </section>
 
   <section id="ujalni" hidden>
-    <h2>माझी उजळणी</h2>
+    <h2>🔁 चुका व उजळणी</h2>
+    <nav class="hub" aria-label="चुका व उजळणी"><a href="#chuk"><span class="hi" aria-hidden="true">❌</span> <span class="hl">चुकलेले प्रश्न</span></a><a href="#ujalni" aria-current="page"><span class="hi" aria-hidden="true">🔁</span> <span class="hl">माझी उजळणी</span></a><a href="#vishleshan"><span class="hi" aria-hidden="true">📊</span> <span class="hl">कमकुवत विषय</span></a></nav>
     <p class="sub kay"><b>इथे काय मिळेल:</b> तुम्ही ☆ दाबून जतन केलेले मुद्दे आणि चुकलेले प्रश्न, योग्य दिवशी पुन्हा उजळणीसाठी.</p>
     <p class="sub">कोणत्याही वन-लायनरसमोरील ☆ दाबून ती इथे जतन करा. फ्लॅशकार्डने स्वतःची उजळणी करा. ही यादी फक्त तुमच्या या फोन/ब्राउझरमध्ये जतन राहते.</p>
     <h3 class="htitle" id="srs-h">आज उजळणीसाठी</h3>
@@ -2813,7 +2896,8 @@ body.in-exam .mk-bar { bottom: calc(6px + env(safe-area-inset-bottom)); }
   </section>
 
   <section id="chalu" hidden>
-    <h2>चालू घडामोडी 2026: भारत व महाराष्ट्र</h2>
+    <h2>📆 चालू घडामोडी 2026</h2>
+    <nav class="hub" aria-label="चालू घडामोडी 2026"><a href="#chalu" aria-current="page"><span class="hi" aria-hidden="true">📆</span> <span class="hl">विषयवार</span></a><a href="#varshik"><span class="hi" aria-hidden="true">📚</span> <span class="hl">वार्षिक संकलन</span></a></nav>
     <p class="sub kay"><b>इथे काय मिळेल:</b> 2026 मधील भारत व महाराष्ट्राच्या घडामोडी, विषयवार प्रश्नोत्तरांत.</p>
     <p class="sub" id="ca-note"></p>
     <div class="filters" id="ca-tabs"></div>
@@ -2968,7 +3052,8 @@ body.in-exam .mk-bar { bottom: calc(6px + env(safe-area-inset-bottom)); }
   </section>
 
   <section id="varshik" hidden>
-    <h2>चालू घडामोडी 2026: वार्षिक संकलन</h2>
+    <h2>📆 चालू घडामोडी 2026</h2>
+    <nav class="hub" aria-label="चालू घडामोडी 2026"><a href="#chalu"><span class="hi" aria-hidden="true">📆</span> <span class="hl">विषयवार</span></a><a href="#varshik" aria-current="page"><span class="hi" aria-hidden="true">📚</span> <span class="hl">वार्षिक संकलन</span></a></nav>
     <p class="sub kay"><b>इथे काय मिळेल:</b> 2026 च्या सर्व घडामोडी एकाच ठिकाणी, विषयवार, आणि त्यांवरील चाचणी.</p>
     <p class="sub">संकलन रोज नवीन घडामोडींसह अद्ययावत होते.</p>
     <div id="vs-box"><p class="sub">लोड होत आहे…</p></div>
@@ -3251,8 +3336,8 @@ window.RZ = (function () {
   return api;
 })();
 </script>
-<script defer src="app/85ef52360d80.js"></script>
-<script defer src="app/c208f32045af.js"></script>
+<script defer src="app/81a616104523.js"></script>
+<script defer src="app/1518c6a5ad3b.js"></script>
 <style id="dsh-css">
 /* विद्यार्थी वैयक्तिक डॅशबोर्ड (Ajit, 2026-12-21) */
 #dashboard .dsh-hero{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:12px 14px;margin-bottom:12px}

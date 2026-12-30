@@ -277,7 +277,7 @@ try {
   }
 
   /* मुख्यपृष्ठावर डॅशबोर्डची लिंक */
-  var home = $("home"); if (home && !home.querySelector(".dsh-home")) { var h2 = home.querySelector("h2"); if (h2) h2.insertAdjacentHTML("afterend", '<a class="dsh-home" href="#dashboard"><span style="font-size:1.6rem">👤</span><span><b>माझा अभ्यास</b><br><small class="sub">माझे प्रोफाइल, माझ्यासाठी पात्र नोकऱ्या, माझे अर्ज, प्रगती व जतन केलेले प्रश्न एकाच ठिकाणी</small></span></a>'); }
+  var home = $("home"); if (home && !home.querySelector(".dsh-home")) { var h2 = home.querySelector("h2"); if (h2) h2.insertAdjacentHTML("afterend", '<a class="dsh-home" href="#dashboard"><span style="font-size:1.6rem">👤</span><span><b>माझी प्रगती</b><br><small class="sub">माझे प्रोफाइल, माझ्यासाठी पात्र नोकऱ्या, माझे अर्ज, प्रगती व जतन केलेले प्रश्न एकाच ठिकाणी</small></span></a>'); }
 
   var on = function () { return location.hash.slice(1).split("/")[0] === "dashboard"; }, lastU = null;
   var show = function () { if (!on()) return; draw(); lastU = localStorage.getItem("vd-g-user"); var s = location.hash.split("/")[1]; if (s && $("dsh-" + s)) setTimeout(function () { $("dsh-" + s).scrollIntoView({ block: "start" }); }, 80); };
@@ -330,7 +330,7 @@ try {
 
   /* ---------- तीन कामे ---------- */
   const box = document.createElement("div"); box.id = "aaj";
-  /* क्रम (Ajit, 2026-12-30): टॉपिकनुसार अभ्यास (#aj-tp मध्ये deploy/topic-tab), कालच्या चुका, चालू घडामोडी, आजची चाचणी */
+  /* क्रम (Ajit, 2026-12-30): टॉपिक अभ्यास (#aj-tp मध्ये deploy/topic-tab), कालच्या चुका, चालू घडामोडी, आजची चाचणी */
   box.innerHTML = `<div class="aj-top"></div><div id="aj-tp"></div><ol></ol>`; const TP = $("tp-main") ? 1 : 0;
   function card(n, ok, title, body, go) {
     return `<li class="aj${ok ? " ok" : ""}"><h4><span class="aj-n" aria-hidden="true">${ok ? "✓" : nf(n)}</span>${title}</h4>${body}<div class="aj-go">${go.map(([h, t, b2]) => `<a href="${h}"${b2 ? ' class="b2"' : ""}>${t}</a>`).join("")}</div></li>`;
@@ -390,7 +390,7 @@ try {
     const [v, s] = location.hash.slice(1).split("/");
     if (sec) { const on = v === "chuk" && s === "kal"; sec.classList.toggle("aj-kal", on); if (on) quiz(); else ck.innerHTML = ""; }
     if (v === "dainik") { const S = state(); if (!S.ca) { S.ca = 1; set("vd-aaj", S); } }
-    if (v === "topic" && s) { const S = state(); if (!S.tp) { S.tp = 1; set("vd-aaj", S); } }   /* टॉपिकनुसार अभ्यास (deploy/topic-tab) */
+    if (v === "topic" && s) { const S = state(); if (!S.tp) { S.tp = 1; set("vd-aaj", S); } }   /* टॉपिक अभ्यास (deploy/topic-tab) */
     if (!v || v === "home") draw();
   }
   /* design10 ची वरची पट्टी या स्क्रिप्टनंतर तयार होते, म्हणून मांडणी पान पूर्ण वाचून झाल्यावर */
@@ -497,7 +497,8 @@ try {
     t.nodeValue = lead + en + trail;
   };
   Object.assign(EN.nav, {"mulakhat": "Interview Preparation", "cutoff": "MPSC Cutoffs", "ujalni30": "30-Day Revision Plan"}); EN.h2 = Object.assign(EN.h2 || {}, {"mulakhat": "Interview Preparation", "cutoff": "MPSC Cutoffs", "ujalni30": "30-Day Revision Plan"});
-  Object.entries({"nav": {"dashboard": "My Study", "bharti": "Recruitment", "yojanakosh": "Scholarships & Schemes"}, "h2": {"dashboard": "My Study", "pragati": "My Study", "protsahan": "My Study", "bharti": "Recruitment", "smartbharti": "Recruitment", "patrata": "Recruitment", "majhyanokrya": "Recruitment", "yojanakosh": "Scholarships & Schemes", "shishyavrutti": "Scholarships & Schemes"}, "tiles": {"dashboard": ["My Study", "Profile, applications, progress & badges"], "bharti": ["Recruitment", "New jobs, smart search & eligibility check"], "yojanakosh": ["Scholarships & Schemes", "Scholarships, hostels, loans & internships"]}, "bbar": {"home": "Home", "topic": "Study", "sarav": "Practice", "dainik": "News", "dashboard": "My Study"}, "hub": {"dashboard": "Profile & Applications", "pragati": "My Progress", "protsahan": "Goals & Badges", "bharti": "New Jobs", "smartbharti": "Smart Search", "patrata": "By Eligibility", "majhyanokrya": "Age Check", "yojanakosh": "By Eligibility", "shishyavrutti": "Scholarships & Internships"}}).forEach(([k, v]) => { EN[k] = Object.assign(EN[k] || {}, v); });
+  Object.entries({"nav": {"dashboard": "My Study", "bharti": "Recruitment", "yojanakosh": "Scholarships & Schemes"}, "h2": {"dashboard": "My Study", "pragati": "My Study", "protsahan": "My Study", "bharti": "Recruitment", "smartbharti": "Recruitment", "patrata": "Recruitment", "majhyanokrya": "Recruitment", "yojanakosh": "Scholarships & Schemes", "shishyavrutti": "Scholarships & Schemes"}, "tiles": {"dashboard": ["My Progress", "Profile, applications, progress & badges"], "bharti": ["Recruitment", "New jobs, smart search & eligibility check"], "yojanakosh": ["Scholarships & Schemes", "Scholarships, hostels, loans & internships"]}, "bbar": {"home": "Home", "topic": "Study", "sarav": "Practice", "dainik": "News", "dashboard": "My Study"}, "hub": {"dashboard": "Profile & Applications", "pragati": "My Progress", "protsahan": "Goals & Badges", "bharti": "New Jobs", "smartbharti": "Smart Search", "patrata": "By Eligibility", "majhyanokrya": "Age Check", "yojanakosh": "By Eligibility", "shishyavrutti": "Scholarships & Internships"}}).forEach(([k, v]) => { EN[k] = Object.assign(EN[k] || {}, v); });
+  Object.entries({"groups": {"home": "Study", "exam": "Practice", "ca": "Current Affairs", "job": "Jobs & Career", "help": "Me & Help"}, "nav": {"sarav": "Practice Tests", "chuk": "Mistakes & Revision", "chalu": "Current Affairs 2026", "policebharti": "Police Recruitment", "topic": "Topic Study", "dashboard": "My Progress", "policebharti/vishesh": "Police & Army Eligibility"}, "h2": {"sarav": "Practice Tests", "pariksha": "Practice Tests", "chuk": "Mistakes & Revision", "ujalni": "Mistakes & Revision", "vishleshan": "Mistakes & Revision", "chalu": "Current Affairs 2026", "varshik": "Current Affairs 2026", "policebharti": "Police Recruitment", "topic": "Topic Study", "dashboard": "My Progress", "pragati": "My Progress", "protsahan": "My Progress"}, "hub": {"sarav": "Daily Test", "pariksha": "Full Mock", "chuk": "Mistakes", "ujalni": "Revision", "vishleshan": "Weak Topics", "chalu": "By Subject", "varshik": "Yearly Collection", "policebharti": "Full Preparation", "policebharti/vishesh": "Police & Army Eligibility", "pragati": "Scores & Accuracy"}, "bbar": {"topic": "Topics", "dashboard": "Me"}}).forEach(([k, v]) => { EN[k] = Object.assign(EN[k] || {}, v); });
   function applyLang() {
     const on = isEN(), pick = (m, k) => (on && m[k] ? m[k] : null);
     document.querySelectorAll("#nav a[href^='#']").forEach((a) => setTxt(a, pick(EN.nav, a.getAttribute("href").slice(1))));
