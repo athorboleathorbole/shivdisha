@@ -1,6 +1,6 @@
 // शिवदिशा पोर्टल: ऑफलाइन वापरासाठी service worker.
 // पेज व चित्रे: आधी cache मधून; data/*.json: आधी इंटरनेटवरून, नसल्यास शेवटची सेव्ह केलेली प्रत.
-const CACHE = "vidyarthi-disha-v321";
+const CACHE = "vidyarthi-disha-v322";
 // "अभ्यास साहित्य ऑफलाइनसाठी जतन करा" (डिजिटल अभ्यासिका) चा cache; इंटरनेट नसताना fallback
 const OFFLINE = "shivdisha-offline";
 // data/*.json: आवृत्ती बदलली तरी न पुसला जाणारा cache (कमी इंटरनेटवर पुन्हा पूर्ण डाउनलोड नको)
@@ -25,6 +25,7 @@ self.addEventListener("fetch", (e) => {
   const isFont = /fonts\.(googleapis|gstatic)\.com$/.test(url.host);
   if (!sameOrigin && !isFont) return;
   if (sameOrigin && url.pathname.startsWith("/api/")) return;
+  if (sameOrigin && url.pathname.endsWith(".pdf")) return;
   if (isData && url.pathname.startsWith("/data/ex/") && /\/[0-9a-f]{12}\.json$/.test(url.pathname)) {
     e.respondWith(caches.match(url.origin + url.pathname).then((m) => m || fetch(req).then((r) => { if (r.ok) { const copy = r.clone(); caches.open(DATA).then((c) => c.put(url.origin + url.pathname, copy)); } return r; })));
     return;
