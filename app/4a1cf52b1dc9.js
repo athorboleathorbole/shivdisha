@@ -3908,7 +3908,7 @@
         const v = e.target.closest("svg"); if (!v || nk.md === "olkha" || end || (nk.md === "shodha" && nk.done)) return;
         const R = v.getBoundingClientRect(), X = (e.clientX - R.left) * W / R.width, Y = (e.clientY - R.top) * H / R.height; let bi = null, bd = 34 * k;
         if (c === "a") { const p = e.target.closest(".nk-a"); if (p) bi = +p.dataset.i; else A.forEach((a, i) => { const d = Math.hypot(a[2] - X, a[3] - Y); if (d < bd) { bd = d; bi = i; } }); if (nk.md === "paha") A.forEach((a, i) => { const d = Math.hypot(a[2] - X, a[3] - Y); if (tiny[i] && d < 7 * k) bi = i; }); }
-        else if (c === "r") v.querySelectorAll(".nk-r").forEach((p) => { const n = p.getTotalLength(); for (let z = 0; z <= n; z += 6) { const o = p.getPointAtLength(z), d = Math.hypot(o.x - X, o.y - Y); if (d < bd) { bd = d; bi = +p.dataset.i; } } });
+        else if (c === "r") { let cd = 1e9; v.querySelectorAll(".nk-r").forEach((p) => { const n = p.getTotalLength(), i = +p.dataset.i; for (let z = 0; z <= n; z += 2) { const o = p.getPointAtLength(z), d = Math.hypot(o.x - X, o.y - Y); if (i === cur && d < cd) cd = d; if (d < bd) { bd = d; bi = i; } } }); if (nk.md === "shodha" && bi != null && cd <= bd + 5 * k) bi = cur; }
         else A.forEach((a, i) => { const d = Math.hypot(a[1] - X, a[2] - Y); if (d < bd) { bd = d; bi = i; } });
         if (bi == null) return; if (nk.md === "paha") { nk.sel = bi; nakasha(D); } else ans(bi);
       };
