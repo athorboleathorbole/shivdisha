@@ -1142,7 +1142,7 @@
   /* ---------- home: tiles + whole-portal search ---------- */
   let SEARCHLOAD = null, SEARCHN = (s) => String(s || "").toLowerCase();
   (function home() {
-    const T = [["dashboard","माझा अभ्यास","माझी माहिती, अर्ज, प्रगती व बॅज"],["calendar","परीक्षा कॅलेंडर","परीक्षा व शेवटच्या तारखांची उलटी गणना"],["dose","रोजचा 10 मिनिटांचा डोस","10 घडामोडी, 5 प्रश्न, 1 संकल्पना"],["chuk","चुकलेले प्रश्न","सर्व चाचण्यांतील चुकांचा संग्रह"],["uttar","उत्तरलेखन सराव","रोज एक वर्णनात्मक प्रश्न"],["yojana","माझा अभ्यास आराखडा","परीक्षेनुसार रोजचे वेळापत्रक"],["pyqan","PYQ विश्लेषण","कोणत्या विषयावर जास्त प्रश्न"],["shivmitra","🤖 शिवमित्र","प्रश्न, गणित, करिअर, वेळापत्रक"],["bharti","भरती","नवीन जाहिराती, स्मार्ट शोध व पात्रता तपासणी"],["policebharti","पोलीस भरती","मार्गदर्शन व पोलीस प्रशासन नोट्स"],["dainik","दैनंदिन चालू घडामोडी","तारीखनिहाय वन-लायनर"],["chalu","चालू घडामोडी 2026","विषयवार प्रश्नोत्तरे"],["gk","सामान्य ज्ञान","500+ वन-लायनर"],["prashnapatrika","मागील प्रश्नपत्रिका","PYQ व जिल्हानिहाय वन-लायनर"],["pariksha","पूर्ण सराव परीक्षा","100 प्रश्न, वेळ, गुण व कमकुवत विषय"],["livequiz","मित्रांसोबत Live Quiz","कोड पाठवा, एकाच वेळी सोडवा"],["vishleshan","कमकुवत विषय विश्लेषण","सर्व परीक्षांतील विषयवार अचूकता"],["abhyasika","डिजिटल अभ्यासिका","नोट्स, ई-पुस्तके, ऑडिओ, Flashcards, माझ्या नोट्स"],["sarav","सराव चाचणी","रोजची चालू घडामोडी, सामान्य ज्ञान, पोलीस, व्याकरण, गणित व बुद्धिमत्ता चाचणी"],["abhyaskram","अभ्यासक्रम","परीक्षानिहाय अभ्यासक्रम"],["jilha","माझा जिल्हा","जिल्ह्याच्या उपविषयवार नोट्स व भरती"],["ujalni","माझी उजळणी","बुकमार्क व फ्लॅशकार्ड"],["dakhle","दाखले व प्रमाणपत्रे","लागणारी कागदपत्रे"],["lakshya","माझे लक्ष्य","परीक्षा निवडा; रोजचा क्रम व भरती"],["ghatna","भारतीय राज्यघटना","कलमे, दुरुस्त्या, नवीन फौजदारी कायदे (BNS) व प्रश्न"],["adhikar","माहिती अधिकार व सेवा हक्क","RTI 2005, लोकसेवा हक्क 2015: कलमे, अपील व प्रश्न"],["mahagk","महाराष्ट्र विशेष","भूगोल, वारसा, संत व जिल्हा क्विझ"],["vyakaran","व्याकरण सराव","रोज 10 प्रश्न: मराठी व इंग्रजी"],["timer","अभ्यास टायमर","25 मिनिटे अभ्यास, 5 मिनिटे विश्रांती"],["talathi","तलाठी व ग्रामसेवक","महसूल, गाव नमुने, पंचायत राज"],["agniveer","अग्निवीर भरती","पात्रता, शारीरिक चाचणी व प्रश्न"],["yojanakosh","शिष्यवृत्ती व योजना","पात्रतेनुसार शिष्यवृत्ती, वसतिगृह, कर्ज व इंटर्नशिप"],["varshik","2026 वार्षिक संकलन","विषयवार PDF व 200 प्रश्नांची टेस्ट"]];
+    const T = [["dashboard","माझा अभ्यास","माझी माहिती, अर्ज, प्रगती व बॅज"],["calendar","परीक्षा कॅलेंडर","परीक्षा व शेवटच्या तारखांची उलटी गणना"],["dose","रोजचा 10 मिनिटांचा डोस","10 घडामोडी, 5 प्रश्न, 1 संकल्पना"],["chuk","चुकलेले प्रश्न","सर्व चाचण्यांतील चुकांचा संग्रह"],["uttar","उत्तरलेखन सराव","रोज एक वर्णनात्मक प्रश्न"],["yojana","माझा अभ्यास आराखडा","परीक्षेनुसार रोजचे वेळापत्रक"],["pyqan","PYQ विश्लेषण","कोणत्या विषयावर जास्त प्रश्न"],["shivmitra","शिवमित्र","प्रश्न, गणित, करिअर, वेळापत्रक"],["bharti","भरती","नवीन जाहिराती, स्मार्ट शोध व पात्रता तपासणी"],["policebharti","पोलीस भरती","मार्गदर्शन व पोलीस प्रशासन नोट्स"],["dainik","दैनंदिन चालू घडामोडी","तारीखनिहाय वन-लायनर"],["chalu","चालू घडामोडी 2026","विषयवार प्रश्नोत्तरे"],["gk","सामान्य ज्ञान","500+ वन-लायनर"],["prashnapatrika","मागील प्रश्नपत्रिका","PYQ व जिल्हानिहाय वन-लायनर"],["pariksha","पूर्ण सराव परीक्षा","100 प्रश्न, वेळ, गुण व कमकुवत विषय"],["livequiz","मित्रांसोबत Live Quiz","कोड पाठवा, एकाच वेळी सोडवा"],["vishleshan","कमकुवत विषय विश्लेषण","सर्व परीक्षांतील विषयवार अचूकता"],["abhyasika","डिजिटल अभ्यासिका","नोट्स, ई-पुस्तके, ऑडिओ, Flashcards, माझ्या नोट्स"],["sarav","सराव चाचणी","रोजची चालू घडामोडी, सामान्य ज्ञान, पोलीस, व्याकरण, गणित व बुद्धिमत्ता चाचणी"],["abhyaskram","अभ्यासक्रम","परीक्षानिहाय अभ्यासक्रम"],["jilha","माझा जिल्हा","जिल्ह्याच्या उपविषयवार नोट्स व भरती"],["ujalni","माझी उजळणी","बुकमार्क व फ्लॅशकार्ड"],["dakhle","दाखले व प्रमाणपत्रे","लागणारी कागदपत्रे"],["lakshya","माझे लक्ष्य","परीक्षा निवडा; रोजचा क्रम व भरती"],["ghatna","भारतीय राज्यघटना","कलमे, दुरुस्त्या, नवीन फौजदारी कायदे (BNS) व प्रश्न"],["adhikar","माहिती अधिकार व सेवा हक्क","RTI 2005, लोकसेवा हक्क 2015: कलमे, अपील व प्रश्न"],["mahagk","महाराष्ट्र विशेष","भूगोल, वारसा, संत व जिल्हा क्विझ"],["vyakaran","व्याकरण सराव","रोज 10 प्रश्न: मराठी व इंग्रजी"],["timer","अभ्यास टायमर","25 मिनिटे अभ्यास, 5 मिनिटे विश्रांती"],["talathi","तलाठी व ग्रामसेवक","महसूल, गाव नमुने, पंचायत राज"],["agniveer","अग्निवीर भरती","पात्रता, शारीरिक चाचणी व प्रश्न"],["yojanakosh","शिष्यवृत्ती व योजना","पात्रतेनुसार शिष्यवृत्ती, वसतिगृह, कर्ज व इंटर्नशिप"],["varshik","2026 वार्षिक संकलन","विषयवार PDF व 200 प्रश्नांची टेस्ट"]];
     $("tiles").innerHTML = T.map(([h, t, d]) => `<a class="tile${h === "shanka" ? " need-ai" : ""}" href="#${h}"><b>${esc(t)}</b><small>${esc(d)}</small></a>`).join("");
     const N = (s) => String(s ?? "").toLowerCase().replace(/[०-९]/g, (c) => "०१२३४५६७८९".indexOf(c)).replace(/,/g, "");
     const SRC = [
@@ -1295,7 +1295,7 @@
       if (!L.length) { box.innerHTML = `<p class="callout">अजून एकही चुकलेला प्रश्न नाही. <a href="#sarav">सराव चाचणी</a> किंवा <a href="#pariksha">पूर्ण सराव परीक्षा</a> सोडवा.</p>`; return; }
       box.innerHTML = `<div class="pg-grid"><div class="pg-c"><b>${num.format(L.length)}</b><span>संग्रहातील प्रश्न</span></div><div class="pg-c"><b>${num.format(L.filter((x) => (x.n || 1) > 1).length)}</b><span>एकापेक्षा जास्त वेळा चुकलेले</span></div></div>
         <p class="mk-row"><button class="btn primary" type="button" id="ck-go">🔁 ${num.format(Math.min(20, L.length))} प्रश्न पुन्हा सोडवा</button></p><div class="quiz" id="ck-quiz"></div>
-        <details class="art-sec" style="margin-top:12px"><summary>सर्व चुकलेले प्रश्न व उत्तरे पाहा (${num.format(L.length)})</summary><ol class="gk" style="margin-top:8px">${L.map((x) => `<li><span>${esc(x.q)} – <span class="a">${esc(x.o[x.a])}</span>${x.e ? `<span class="c">${esc(x.e)}</span>` : ""}</span><a class="sm-src" href="#shivmitra/chuk/${esc(x.id)}" style="white-space:nowrap">🤖 समजावा</a><button class="bm" type="button" data-ckdel="${esc(x.id)}" title="काढा" aria-label="संग्रहातून काढा">✕</button></li>`).join("")}</ol></details>`;
+        <details class="art-sec" style="margin-top:12px"><summary>सर्व चुकलेले प्रश्न व उत्तरे पाहा (${num.format(L.length)})</summary><ol class="gk" style="margin-top:8px">${L.map((x) => `<li><span>${esc(x.q)} – <span class="a">${esc(x.o[x.a])}</span>${x.e ? `<span class="c">${esc(x.e)}</span>` : ""}</span><a class="sm-src" href="#shivmitra/chuk/${esc(x.id)}" style="white-space:nowrap"><i class="sm-lg" aria-hidden="true"></i> समजावा</a><button class="bm" type="button" data-ckdel="${esc(x.id)}" title="काढा" aria-label="संग्रहातून काढा">✕</button></li>`).join("")}</ol></details>`;
       $("ck-go").onclick = () => {
         const qs = L.slice().sort((a, b) => (b.n || 1) - (a.n || 1) || a.t - b.t).slice(0, 20); let done = 0, right = 0;
         $("ck-quiz").innerHTML = qs.map((q, i) => `<div class="qcard" data-i="${i}"><h3><b>${num.format(i + 1)}.</b>${MQ(q.q, (x) => esc(x).replace(/\n/g, '<br>'))}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div></div>`).join("") + `<p class="score" id="ck-score"></p>`;
@@ -5009,7 +5009,7 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
       if (h[1] === "chuk" && h[2]) setTimeout(() => { const d = document.querySelector(`#sm-kout [data-kid="${CSS.escape(h[2])}"]`); if (d) { d.open = true; d.scrollIntoView({ block: "center" }); } }, 80);
     };
     window.addEventListener("hashchange", onHash);
-    document.body.insertAdjacentHTML("beforeend", `<a id="sm-fab" href="#shivmitra" title="शिवमित्रला विचारा"><span aria-hidden="true">🤖</span><span class="fb-t"> शिवमित्र</span></a>`);
+    document.body.insertAdjacentHTML("beforeend", `<a id="sm-fab" href="#shivmitra" title="शिवमित्रला विचारा"><span aria-hidden="true"><i class="sm-lg" aria-hidden="true"></i></span><span class="fb-t"> शिवमित्र</span></a>`);
 
     /* --- आवाज: बोलून प्रश्न (ब्राउझरमधील मोफत सुविधा) व उत्तर ऐका --- */
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -5043,7 +5043,7 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
         AILEFT = j.left; AIWHY = ""; return j.text;
       } catch (e) { return null; }
     }
-    const aiHTML = (t) => `<div class="sm-ai">${esc(t).replace(/\n{2,}/g, "<br><br>").replace(/\n/g, "<br>")}</div><p class="sm-src">🤖 AI उत्तर: चूक असू शकते; परीक्षेपूर्वी अधिकृत स्रोत तपासा.${AILEFT != null ? ` आज उरलेले AI प्रश्न: ${num.format(Math.max(0, AILEFT))}` : ""}</p>`;
+    const aiHTML = (t) => `<div class="sm-ai">${esc(t).replace(/\n{2,}/g, "<br><br>").replace(/\n/g, "<br>")}</div><p class="sm-src"><i class="sm-lg" aria-hidden="true"></i> AI उत्तर: चूक असू शकते; परीक्षेपूर्वी अधिकृत स्रोत तपासा.${AILEFT != null ? ` आज उरलेले AI प्रश्न: ${num.format(Math.max(0, AILEFT))}` : ""}</p>`;
     const aiNote = () => AIWHY ? `<p class="sm-src">ℹ️ ${esc(AIWHY)}</p>` : "";
     const looksMath = (q) => /\d/.test(toL(q)) && /गणित|सोडव|किती|टक्के|%|व्याज|नफा|तोटा|सरासरी|वेग|किमी|दिवस|गुणोत्तर|भाग|बेरीज|वजाबाकी|गुणाकार|भागाकार|वर्ग|घन|मूळ|क्षेत्रफळ|परिमिती|घनफळ|=|\+|×|÷/.test(toL(q));
 
@@ -5183,7 +5183,7 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
     $("sm-gfree").addEventListener("submit", async (e) => {
       e.preventDefault(); const q = $("sm-gq").value.trim(); if (!q) return;
       const r = mathFromText(q); if (r) { $("sm-gout").innerHTML = solveHTML(r); return; }
-      $("sm-gout").innerHTML = `<p class="sub">🤖 सोडवत आहे…</p>`;
+      $("sm-gout").innerHTML = `<p class="sub"><i class="sm-lg" aria-hidden="true"></i> सोडवत आहे…</p>`;
       const t = await ai("math", q);
       $("sm-gout").innerHTML = t ? `<div class="sm-steps"><h3>📝 ${esc(q)}</h3>${aiHTML(t)}</div>` : `<p class="callout">${AIWHY ? esc(AIWHY) + " " : ""}हे गणित आपोआप ओळखता आले नाही. खालून गणिताचा प्रकार निवडून संख्या भरा.</p>`;
     });
@@ -5205,7 +5205,7 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
     /* --- प्रश्नोत्तर (चॅट) --- */
     const chat = $("sm-chat"), HIST = [];
     const scrollEnd = () => { const last = chat.lastElementChild; if (last) last.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
-    const addMsg = (who, html) => { chat.insertAdjacentHTML("beforeend", who === "me" ? `<div class="sm-msg me">${html}</div>` : `<div class="sm-msg bot"><span class="sm-who">🤖 शिवमित्र</span>${html}</div>`); scrollEnd(); return chat.lastElementChild; };
+    const addMsg = (who, html) => { chat.insertAdjacentHTML("beforeend", who === "me" ? `<div class="sm-msg me">${html}</div>` : `<div class="sm-msg bot"><span class="sm-who"><i class="sm-lg" aria-hidden="true"></i> शिवमित्र</span>${html}</div>`); scrollEnd(); return chat.lastElementChild; };
     function alertBot(t) { addMsg("bot", `<p class="sm-main">${esc(t)}</p>`); }
     const go = (h, t) => `<a class="btn" href="#${h}">${t}</a>`;
     const sayBtn = (t) => window.speechSynthesis ? `<button class="btn" type="button" data-say="${esc(t.slice(0, 600))}">🔊 ऐका</button>` : "";
@@ -5220,8 +5220,8 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
       e.preventDefault(); const q = $("sm-q").value.trim(); if (!q || busy) return;
       busy = true; $("sm-q").value = ""; addMsg("me", esc(q)); HIST.push(q);
       const wait = addMsg("bot", `<p class="sm-main">शोधत आहे…</p>`);
-      try { wait.innerHTML = `<span class="sm-who">🤖 शिवमित्र</span>` + await answer(q); }
-      catch (err) { wait.innerHTML = `<span class="sm-who">🤖 शिवमित्र</span><p class="sm-main">माहिती लोड झाली नाही. इंटरनेट तपासून पुन्हा विचारा.</p>`; }
+      try { wait.innerHTML = `<span class="sm-who"><i class="sm-lg" aria-hidden="true"></i> शिवमित्र</span>` + await answer(q); }
+      catch (err) { wait.innerHTML = `<span class="sm-who"><i class="sm-lg" aria-hidden="true"></i> शिवमित्र</span><p class="sm-main">माहिती लोड झाली नाही. इंटरनेट तपासून पुन्हा विचारा.</p>`; }
       busy = false; scrollEnd();
     });
     async function answer(q) {
@@ -5308,7 +5308,7 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
         ${iv.length ? `<h3 class="htitle">💡 तुमच्या आवडीनुसार क्षेत्रे</h3><ul class="bullets">${iv.map((x) => `<li><b>${esc(x[0])}</b> (${esc(x[1])}): ${esc(x[2])}</li>`).join("")}</ul>` : `<p class="sub">आवड निवडल्यास त्यानुसार क्षेत्रे सुचवली जातील.</p>`}
         ${em.length ? `<h3 class="htitle">🚀 वाढणारी नवी क्षेत्रे</h3><div class="tablebox"><table class="dtable"><thead><tr><th>क्षेत्र</th><th>काय शिकावे</th><th>नोकरीच्या संधी</th></tr></thead><tbody>${em.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody></table></div>` : ""}
         ${sk.length ? `<h3 class="htitle">🛠️ लवकर रोजगार देणारे कौशल्य अभ्यासक्रम</h3><div class="tablebox"><table class="dtable"><thead><tr><th>कौशल्य</th><th>कालावधी</th><th>संधी</th></tr></thead><tbody>${sk.map((r) => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[3])}</td></tr>`).join("")}</tbody></table></div>` : ""}
-        <div id="sm-cai"><p><button class="btn primary" type="button" id="sm-caibtn">🤖 शिवमित्रचा वैयक्तिक करिअर सल्ला मिळवा</button></p></div>
+        <div id="sm-cai"><p><button class="btn primary" type="button" id="sm-caibtn"><i class="sm-lg" aria-hidden="true"></i> शिवमित्रचा वैयक्तिक करिअर सल्ला मिळवा</button></p></div>
         <h3 class="htitle">✅ तुमची पुढील पावले</h3><ol class="bullets">${steps.map((s) => `<li>${s}</li>`).join("")}</ol>
         ${(g.guidance || []).length ? `<p class="sub">अधिक मार्गदर्शन: ${g.guidance.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(" · ")}</p>` : ""}`;
     }
@@ -5319,9 +5319,9 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
       const ints = [...document.querySelectorAll("#sm-cint [data-ci][aria-pressed=true]")].map((b) => b.textContent);
       const ok = [...document.querySelectorAll("#sm-cout tbody tr")].filter((tr) => tr.querySelector(".sm-ok")).map((tr) => tr.cells[0].textContent).slice(0, 12);
       const q = `शिक्षण: ${edu}; वय: ${age != null ? age : "माहीत नाही"}; प्रवर्ग: ${cat}${$("sm-cpwd").checked ? "; दिव्यांग" : ""}; आवड: ${ints.join(", ") || "सांगितलेली नाही"}.\nवयानुसार पात्र सरकारी भरती: ${ok.join(", ") || "नाही"}.`;
-      $("sm-cai").innerHTML = `<p class="sub">🤖 सल्ला तयार होत आहे…</p>`;
+      $("sm-cai").innerHTML = `<p class="sub"><i class="sm-lg" aria-hidden="true"></i> सल्ला तयार होत आहे…</p>`;
       const t = await ai("career", q);
-      $("sm-cai").innerHTML = t ? `<h3 class="htitle">🤖 शिवमित्रचा वैयक्तिक सल्ला</h3><div class="sm-steps">${aiHTML(t)}</div>` : `<p class="sub">${esc(AIWHY || "सध्या AI सल्ला उपलब्ध नाही; वरील तक्ते व पुढील पावले पाहा.")}</p>`;
+      $("sm-cai").innerHTML = t ? `<h3 class="htitle"><i class="sm-lg" aria-hidden="true"></i> शिवमित्रचा वैयक्तिक सल्ला</h3><div class="sm-steps">${aiHTML(t)}</div>` : `<p class="sub">${esc(AIWHY || "सध्या AI सल्ला उपलब्ध नाही; वरील तक्ते व पुढील पावले पाहा.")}</p>`;
     });
 
     /* --- वैयक्तिक तासवार वेळापत्रक --- */
@@ -5436,11 +5436,11 @@ ${ctx.length ? ctx.map((h, i) => `${i + 1}. ${h.t}`).join("\n") : "(संबं
       hits = hits.filter((h) => N(h.t).includes(rl.slice(0, Math.max(3, Math.min(rl.length, 12)))) || keywords(x.q).filter((a) => a.some((w) => h.n.includes(w))).length >= 2 || h.n.includes(ql.slice(0, 20)));
       kb.lastElementChild.outerHTML = mr ? "<span></span>" : hits.length ? `<p class="sm-src" style="margin-top:6px"><b>पोर्टलमधील संबंधित मुद्दे:</b></p><ol class="gk">${hits.slice(0, 3).map((h, i) => `<li><b>${num.format(i + 1)}.</b><span>${esc(h.t)}<span class="c"><a href="#${esc(h.h)}">${esc(h.src)}</a></span></span></li>`).join("")}</ol>`
         : `<p class="sub">💡 लक्षात ठेवा: “${esc(x.q.slice(0, 120))}” → <b>${esc(right)}</b>. ${x.e ? "" : "या विषयाचे नोट्स ‘सामान्य ज्ञान’ विभागात वाचा."}</p>`;
-      if (!AIOFF) kb.insertAdjacentHTML("beforeend", `<div class="sm-kai"><button class="btn" type="button" data-kai="1">🤖 शिवमित्र, सविस्तर समजावून सांगा</button></div>`);
+      if (!AIOFF) kb.insertAdjacentHTML("beforeend", `<div class="sm-kai"><button class="btn" type="button" data-kai="1"><i class="sm-lg" aria-hidden="true"></i> शिवमित्र, सविस्तर समजावून सांगा</button></div>`);
     }, true);
     $("sm-kout").addEventListener("click", async (e) => {
       const b = e.target.closest("[data-kai]"); if (!b) return; const d = b.closest("details.sm-kq"), box = b.parentElement, x = (LS.get("vd-wrong", {}))[d.dataset.kid]; if (!x) return;
-      box.innerHTML = `<p class="sub">🤖 समजावत आहे…</p>`;
+      box.innerHTML = `<p class="sub"><i class="sm-lg" aria-hidden="true"></i> समजावत आहे…</p>`;
       const q = `प्रश्न: ${x.q}\nपर्याय: ${x.o.map((o, k) => `(${k + 1}) ${o}`).join("  ")}\nबरोबर उत्तर: ${x.o[x.a]}${x.e ? "\nपोर्टलमधील स्पष्टीकरण: " + x.e : ""}`;
       const t = await ai(/\d/.test(x.q) && looksMath(x.q) ? "math" : "wrong", q);
       box.innerHTML = t ? `<div class="sm-why">${aiHTML(t)}</div>` : `<p class="sub">${esc(AIWHY || "सध्या AI स्पष्टीकरण उपलब्ध नाही.")}</p>`;
