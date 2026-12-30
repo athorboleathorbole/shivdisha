@@ -2692,7 +2692,7 @@
       const qs = P.qs; let done = 0, right = 0; const per = 25; let shown = 0;
       box.innerHTML = `<p><button class="chip" type="button" id="rs-back">← परत</button> <b>${esc(P.n)}</b>: उत्तर निवडताच बरोबर/चूक दिसेल.</p><div class="quiz rs-q" id="rs-pq"></div><p><button class="chip" type="button" id="rs-more">आणखी प्रश्न दाखवा ↓</button></p><p class="score" id="rs-ps"></p>`;
       $("rs-back").onclick = () => open(P.id);
-      const more = () => { const part = qs.slice(shown, shown + per); $("rs-pq").insertAdjacentHTML("beforeend", part.map((q, j) => { const i = shown + j; return `<div class="qcard" data-i="${i}">${pass(P.P, q)}<h3><b>${num.format(q.n)}.</b>${BI.q(q, rich)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`; }).join("")); shown += part.length; $("rs-more").hidden = shown >= qs.length; };
+      const more = () => { const part = qs.slice(shown, shown + per); $("rs-pq").insertAdjacentHTML("beforeend", part.map((q, j) => { const i = shown + j; return `<div class="qcard" data-i="${i}">${pass(P.P, q)}<h3><b>${num.format(q.m || q.n)}.</b>${BI.q(q, rich)}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${optHtml(q, k)}</button>`).join("")}</div></div>`; }).join("")); shown += part.length; $("rs-more").hidden = shown >= qs.length; };
       $("rs-more").onclick = more; more();
       RZ.prac("rs", P.id, P.n, "prashnapatrika/rspyq", { id: P.id, N: qs.length }, () => practice(P));
       $("rs-pq").onclick = (e) => {
