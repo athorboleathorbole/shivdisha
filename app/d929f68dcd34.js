@@ -330,6 +330,8 @@ try {
 
   /* ---------- तीन कामे ---------- */
   const box = document.createElement("div"); box.id = "aaj";
+  /* क्रम (Ajit, 2026-12-30): टॉपिकनुसार अभ्यास (#aj-tp मध्ये deploy/topic-tab), कालच्या चुका, चालू घडामोडी, आजची चाचणी */
+  box.innerHTML = `<div class="aj-top"></div><div id="aj-tp"></div><ol></ol>`; const TP = $("tp-main") ? 1 : 0;
   function card(n, ok, title, body, go) {
     return `<li class="aj${ok ? " ok" : ""}"><h4><span class="aj-n" aria-hidden="true">${ok ? "✓" : nf(n)}</span>${title}</h4>${body}<div class="aj-go">${go.map(([h, t, b2]) => `<a href="${h}"${b2 ? ' class="b2"' : ""}>${t}</a>`).join("")}</div></li>`;
   }
@@ -337,22 +339,22 @@ try {
     const S = state(), t = S.d, H = get("vd-sp50", []), r = Array.isArray(H) && H.find((h) => h.t === "roj" && h.date === t), k = kal(S), bg = others() ? big() : "", ps = sunPol();
     const exam = get("vd-myexam", null) || (() => { const p = get("vd-plan", {}); return p && p.exam && p.date ? { n: p.exam, d: p.date } : null; })();
     const left = exam && exam.d ? Math.round((at(exam.d) - at(t)) / 864e5) : -1;
-    const c1 = card(1, !!r, T("आजची चाचणी", "Today's test"),
+    const c1 = card(TP + 3, !!r, T("आजची चाचणी", "Today's test"),
       r ? `<p class="aj-ok">${T("आज सोडवली. गुण", "Done today. Score")}: ${nf(r.m)} / ${nf(r.mm)}</p>` : `<p>${T(`${nf(20)} प्रश्न, ${nf(20)} मिनिटे`, "20 questions, 20 minutes")}</p><ul><li>${T(`बुद्धिमत्ता व अंकगणित: ${nf(10)}`, "Reasoning and maths: 10")}</li><li>${T(`चालू घडामोडी: ${nf(10)}`, "Current affairs: 10")}</li></ul>`,
       [["#sarav/roj", r ? T("पुन्हा सोडवा", "Try again") : T("चाचणी सोडवा", "Start the test"), !!r]].concat(bg ? [["#sarav", bg === "full" ? T("आज परीक्षेची पूर्ण चाचणीही आहे", "Full exam test is also open today") : T("आज परीक्षेची 50% चाचणीही आहे", "50% exam test is also open today"), true]] : []).concat(ps ? [["#sarav", T("आज पोलीस भरतीची संपूर्ण प्रश्नपत्रिकाही आहे", "Full police paper is also open today"), true]] : []));
-    const c2 = card(2, !!S.ca, T("चालू घडामोडी", "Current affairs"),
+    const c2 = card(TP + 2, !!S.ca, T("चालू घडामोडी", "Current affairs"),
       NEWS ? `<p${S.ca ? ' class="aj-ok"' : ""}>${S.ca ? T("आज पाहिल्या.", "Opened today.") + " " : ""}${T(`${dm(NEWS.d)}: ${nf(NEWS.L.length)} नवीन`, `${dm(NEWS.d)}: ${nf(NEWS.L.length)} new`)}</p><ul>${NEWS.L.slice(0, 2).map((x) => `<li><span>${esc(x)}</span></li>`).join("")}</ul>`
         : `<p>${NERR ? T("आत्ता लोड झाल्या नाहीत. इंटरनेट तपासा.", "Could not load now. Check the internet.") : T("लोड होत आहे…", "Loading…")}</p>`,
       [["#dainik", S.ca ? T("पुन्हा वाचा", "Read again") : T("घडामोडी वाचा", "Read"), !!S.ca]]);
     const isY = !S.kd || S.kd === yest();
-    const c3 = card(3, k.ok, isY ? T("कालच्या चुका", "Yesterday's mistakes") : T(`${dm(S.kd)} च्या चुका`, `Mistakes from ${dm(S.kd)}`),
+    const c3 = card(TP + 1, k.ok, isY ? T("कालच्या चुका", "Yesterday's mistakes") : T(`${dm(S.kd)} च्या चुका`, `Mistakes from ${dm(S.kd)}`),
       !S.k0 ? `<p>${T("अजून चुकलेला प्रश्न नाही. आजच्या चाचणीत जे प्रश्न चुकतील ते उद्या इथे दिसतील.", "No mistakes yet. Questions you miss in today's test will appear here tomorrow.")}</p>`
         : k.ok ? `<p class="aj-ok">${T(`${nf(k.done)} प्रश्न पुन्हा सोडवले.`, `${nf(k.done)} questions solved again.`)}</p>`
         : `<p>${T(`${nf(S.k0)} प्रश्न चुकले होते. ${k.done ? `${nf(k.done)} पुन्हा सोडवले.` : "ते पुन्हा सोडवा."}`, `You missed ${nf(S.k0)}. ${k.done ? nf(k.done) + " solved again." : "Solve them again."}`)}</p><ul class="d">${ofDay(S.kd).slice(0, 2).map((x) => `<li><span>${esc(x.q)}</span></li>`).join("")}</ul>`,
       !S.k0 ? [] : k.left ? [["#chuk/kal", k.ok ? T("आणखी सोडवा", "Solve more") : T(`${nf(Math.min(k.left, k.goal - k.done))} प्रश्न सोडवा`, `Solve ${nf(Math.min(k.left, k.goal - k.done))}`), k.ok]] : [["#chuk", T("सर्व चुका पाहा", "See all mistakes"), true]]);
-    const tp = $("tp-main") ? 1 : 0, tot = (S.k0 ? 3 : 2) + tp, dn = (tp && S.tp ? 1 : 0) + (r ? 1 : 0) + (S.ca ? 1 : 0) + (k.ok ? 1 : 0);
-    const h = `<div class="aj-top"><p><b>${dn === tot ? T("आजचा अभ्यास पूर्ण झाला!", "Today's study is complete!") : T(`आजची कामे: ${nf(tot)} पैकी ${nf(dn)} पूर्ण`, `${nf(dn)} of ${nf(tot)} tasks done`)}</b></p>${left > 0 ? `<p>${esc(exam.n)}: ${T(`${nf(left)} दिवस बाकी`, `${nf(left)} days left`)}</p>` : ""}</div><ol>${c1}${c2}${c3}</ol>`;
-    if (box.__h !== h) { box.__h = h; box.innerHTML = h; }
+    const tot = (S.k0 ? 3 : 2) + TP, dn = (TP && S.tp ? 1 : 0) + (r ? 1 : 0) + (S.ca ? 1 : 0) + (k.ok ? 1 : 0);
+    const top = `<p><b>${dn === tot ? T("आजचा अभ्यास पूर्ण झाला!", "Today's study is complete!") : T(`आजची कामे: ${nf(tot)} पैकी ${nf(dn)} पूर्ण`, `${nf(dn)} of ${nf(tot)} tasks done`)}</b></p>${left > 0 ? `<p>${esc(exam.n)}: ${T(`${nf(left)} दिवस बाकी`, `${nf(left)} days left`)}</p>` : ""}`, li = c3 + c2 + c1;
+    if (box.__h !== top + li) { box.__h = top + li; box.querySelector(".aj-top").innerHTML = top; box.querySelector("ol").innerHTML = li; }
   }
 
   /* ---------- बाकीचे सर्व घडीत ---------- */
@@ -388,7 +390,7 @@ try {
     const [v, s] = location.hash.slice(1).split("/");
     if (sec) { const on = v === "chuk" && s === "kal"; sec.classList.toggle("aj-kal", on); if (on) quiz(); else ck.innerHTML = ""; }
     if (v === "dainik") { const S = state(); if (!S.ca) { S.ca = 1; set("vd-aaj", S); } }
-    if (v === "topic" && s) { const S = state(); if (!S.tp) { S.tp = 1; set("vd-aaj", S); } }   /* 4) टॉपिकनुसार अभ्यास (deploy/topic-tab) */
+    if (v === "topic" && s) { const S = state(); if (!S.tp) { S.tp = 1; set("vd-aaj", S); } }   /* टॉपिकनुसार अभ्यास (deploy/topic-tab) */
     if (!v || v === "home") draw();
   }
   /* design10 ची वरची पट्टी या स्क्रिप्टनंतर तयार होते, म्हणून मांडणी पान पूर्ण वाचून झाल्यावर */

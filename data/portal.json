@@ -1,6 +1,21 @@
 {
- "verified_on": "2026-12-21",
+ "verified_on": "2026-12-30",
  "jobs": [
+  {
+   "org": "द ओरिएंटल इन्शुरन्स कंपनी लिमिटेड (OICL)",
+   "post": "प्रशासकीय अधिकारी (AO) स्केल-I – जनरलिस्ट व स्पेशालिस्ट",
+   "posts": 596,
+   "qual": "पदवीधर; स्पेशालिस्ट पदांसाठी संबंधित व्यावसायिक पात्रता (सविस्तर पात्रता अधिकृत अधिसूचनेत)",
+   "age": "वयोमर्यादा अधिकृत अधिसूचनेत पाहा",
+   "open": "2026-12-29",
+   "last": "2027-01-12",
+   "lastText": "12 जानेवारी 2027",
+   "region": "अखिल भारत",
+   "level": "graduate",
+   "official": "https://orientalinsurance.org.in",
+   "src": "https://www.careerindia.com/news/oicl-ao-recruitment-2026-596-vacancies-apply-from-dec-29-070561.html",
+   "note": "एकूण 596 पदे (जनरलिस्ट 200, स्पेशालिस्ट 396). पूर्व परीक्षा 25 जानेवारी 2027 व मुख्य परीक्षा 7 मार्च 2027 (संभाव्य)."
+  },
   {
    "org": "बँक ऑफ महाराष्ट्र",
    "post": "जनरलिस्ट ऑफिसर (स्केल II)",
@@ -68,25 +83,6 @@
    "open": "2026-12-23",
    "apply": "https://ibpsreg.ibps.in/nabrdamdec26/",
    "exam": "2027-02-01"
-  },
-  {
-   "org": "UPSC",
-   "post": "NDA & NA (I) आणि CDS (I) 2027",
-   "posts": null,
-   "qual": "NDA: 12 वी; CDS: पदवी",
-   "age": "जाहिरातीनुसार",
-   "open": "2026-12-02",
-   "last": "2026-12-24",
-   "exam": "2027-04-11",
-   "region": "अखिल भारत",
-   "level": "12th",
-   "official": "https://upsc.gov.in",
-   "src": "https://news.careers360.com/upsc-exam-calendar-2027-out-upsc-gov-in-cse-ifs-prelims-on-may-23-recruitment-exam-nda-na-cds-ii",
-   "notice": "https://upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf",
-   "notice2": "https://upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf",
-   "notice2Text": "CDS (I) अधिसूचना",
-   "apply": "https://upsconline.nic.in/",
-   "lastText": "24 डिसेंबर 2026 (सायं. 6 पर्यंत; मुदतवाढ)"
   },
   {
    "org": "UPSC",

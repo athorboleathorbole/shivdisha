@@ -3608,7 +3608,7 @@
     /* टॉपिकनुसार अभ्यास: विषय → टॉपिक → 1) पूर्ण टॉपिक 2) मागील परीक्षांतील प्रश्न (सोपे/मध्यम/अवघड) 3) 25 प्रश्नांची चाचणी.
        यादी data/topic.json (deploy/topic-tab/build.py). #topic/<टॉपिक>/<notes|pyq|test>. निवड: localStorage vd-tp; पाहिलेले प्रश्न: vd-tp-seen */
     const main = $("tp-main"); if (!main) return;
-    const N = 25, STEP = 25, L = ["A", "B", "C", "D", "E"], LV = ["सोपे", "मध्यम", "अवघड"], LVN = ["सोपे", "सोपे + मध्यम", "सोपे + मध्यम + अवघड"], C = {}; let IX = null, timer = null, tok = 0, LVL = null, NL = 0;
+    const N = 25, STEP = 25, L = ["A", "B", "C", "D", "E"], LV = ["सोपे", "मध्यम", "अवघड", "नवीन सराव"], LVN = ["सोपे", "सोपे + मध्यम", "सोपे + मध्यम + अवघड"], C = {}; let IX = null, timer = null, tok = 0, LVL = null, NL = 0;
     const T = (a, b) => document.documentElement.classList.contains("en") ? b : a;
     const mmss = (s) => num.format(Math.floor(s / 60)) + ":" + num.format(s % 60).padStart(2, "०");
     const tbl = (h) => h.replace(/(?:^\|.*\|[ ]*(?:\n|$))+/gm, (m) => `<div class="tw" style="overflow-x:auto"><table>${m.trim().split("\n").map((l, i) => `<tr>${l.trim().slice(1, -1).split("|").map((c) => i ? `<td>${c.trim()}</td>` : `<th>${c.trim()}</th>`).join("")}</tr>`).join("")}</table></div>`);
@@ -3644,7 +3644,7 @@
     const hc = document.createElement("div");
     function show() {
       if (!IX) return; clearInterval(timer); const my = ++tok; const [v, id, tb] = location.hash.slice(1).split("/"), r = last(), h = $("tp-home");
-      if (h && (!v || v === "home" || v !== "topic")) { pick(h, r.s, r.t, ""); const A = LS.get("vd-aaj", {}), d = new Date(), ok = A.tp && A.d === `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; hc.classList.toggle("ok", !!ok); $("tp-n").textContent = ok ? "✓" : num.format(4); }
+      if (h && (!v || v === "home" || v !== "topic")) { pick(h, r.s, r.t, ""); const A = LS.get("vd-aaj", {}), d = new Date(), ok = A.tp && A.d === `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; hc.classList.toggle("ok", !!ok); $("tp-n").textContent = ok ? "✓" : num.format(1); }
       if (v !== "topic") { main.innerHTML = ""; return; }
       const f = id && find(id), tab = ["notes", "pyq", "test"].includes(tb) ? tb : f && !f.t.h.length ? "pyq" : "notes";
       if (!f) { pick($("tp-pick"), r.s, "", ""); main.innerHTML = `<p class="sub">${T("वरून विषय आणि टॉपिक निवडा.", "Choose a subject and topic above.")}</p>`; return; }
@@ -3674,8 +3674,9 @@
     const bank = (t) => C[t.id] || (C[t.id] = js(`data/${t.b}.json`).then((D) => { const n = D.Q.length; return { P: D.P || [], Q: D.Q.map((q, i) => ({ ...q, l: q.l || Math.min(3, Math.floor(i * 3 / n) + 1) })) }; }).catch((e) => { delete C[t.id]; throw e; }));
     function pyq(s, t, on) {
       if (!cnt(t)) { main.innerHTML = `<h3 class="sec">${esc(t.t)}</h3>${none}`; return; }
-      bank(t).then((D) => {
-        if (!on()) return; const G = [1, 2, 3].map((l) => D.Q.filter((q) => q.l === l)); let l = LVL && LVL.t === t.id && G[LVL.l].length ? LVL.l : G.findIndex((g) => g.length);
+      /* t.nw = नव्याने लिहिलेले सराव प्रश्न (ankpyq/c_*.json): चौथे बटण */
+      Promise.all([bank(t), ...(t.nw || []).map((f) => js(`data/${f}.json`))]).then(([D, ...NW]) => {
+        if (!on()) return; const G = [1, 2, 3].map((l) => D.Q.filter((q) => q.l === l)); if (NW.length) G.push(NW.flatMap((x) => x.Q)); let l = LVL && LVL.t === t.id && G[LVL.l].length ? LVL.l : G.findIndex((g) => g.length);
         main.innerHTML = `<h3 class="sec">${esc(t.t)}: मागील परीक्षांतील प्रश्न</h3><div class="tp-lv" role="group" aria-label="प्रश्नांची पातळी">${G.map((g, i) => `<button type="button" class="l${i + 1}" data-l="${i}" aria-pressed="false"${g.length ? "" : " disabled"}>${LV[i]} (${num.format(g.length)})</button>`).join("")}</div><div id="tp-qs"></div>`;
         const go = (k) => { LVL = { t: t.id, l: k }; main.querySelectorAll(".tp-lv button").forEach((b, i) => b.setAttribute("aria-pressed", i === k)); practice(t, D.P, G[k], k); };
         main.querySelector(".tp-lv").onclick = (e) => { const b = e.target.closest("button"); if (b && !b.disabled) go(+b.dataset.l); };
@@ -3743,9 +3744,9 @@
       show(); tok++; go(); const P = [], Q = r.qs.Q.map((q, i) => { if (!r.qs.P[i]) return q; let k = P.indexOf(r.qs.P[i]); if (k < 0) k = P.push(r.qs.P[i]) - 1; return { ...q, p: k }; }); exam(f.t, P, Q);
     }));
 
-    /* ---------- होमपेजवरील कार्ड: आजच्या कामांतील चौथे काम (Ajit, 2026-12-30); टॉपिक उघडला की पूर्ण (vd-aaj.tp) ---------- */
-    hc.className = "tpk"; hc.innerHTML = `<h3><span class="aj-n" id="tp-n" aria-hidden="true">४</span><span>🎯 </span><span class="mini-mr">टॉपिकनुसार अभ्यास</span><span class="mini-en" lang="en">Study by Topic</span></h3><p><span class="mini-mr">विषय आणि टॉपिक निवडा. नोट्स, मागील प्रश्न आणि चाचणी एकाच ठिकाणी.</span><span class="mini-en" lang="en">Choose a subject and topic: notes, past questions and a test in one place.</span></p><div id="tp-home"></div>`;
-    const place = (n) => { const a = $("aaj") || (n > 40 && ($("hm-hero") || $("home-tiles"))); if (a) { a.after(hc); show(); } else setTimeout(() => place(n + 1), 50); }; place(0);
+    /* ---------- होमपेजवरील कार्ड: आजच्या कामांतील पहिले काम (Ajit, 2026-12-30); टॉपिक उघडला की पूर्ण (vd-aaj.tp) ---------- */
+    hc.className = "tpk"; hc.innerHTML = `<h3><span class="aj-n" id="tp-n" aria-hidden="true">१</span><span>🎯 </span><span class="mini-mr">टॉपिकनुसार अभ्यास</span><span class="mini-en" lang="en">Study by Topic</span></h3><p><span class="mini-mr">विषय आणि टॉपिक निवडा. नोट्स, मागील प्रश्न आणि चाचणी एकाच ठिकाणी.</span><span class="mini-en" lang="en">Choose a subject and topic: notes, past questions and a test in one place.</span></p><div id="tp-home"></div>`;
+    const place = (n) => { const s = $("aj-tp"); if (s && s.isConnected) { s.append(hc); show(); return; } const a = (n > 40 && ($("hm-hero") || $("home-tiles"))); if (a) { a.after(hc); show(); } else setTimeout(() => place(n + 1), 50); }; place(0);
     js("data/topic.json?v=" + Math.floor(Date.now() / 18e5)).then((x) => { IX = x; show(); }).catch(() => { hc.hidden = true; if (location.hash.startsWith("#topic")) fail(); });
     window.addEventListener("hashchange", show);
     new MutationObserver(() => { const v = location.hash.slice(1).split("/")[0]; if (!v || v === "home") show(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
