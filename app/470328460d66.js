@@ -3619,12 +3619,14 @@
     const wrong = (q) => { if (solo(q)) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e || "" }); };
     const X = () => window.GKX || null, okX = (x) => !X() || !X().okX || X().okX(x), lv0 = () => (X() && X().cur ? X().cur().lv : 3) || 3;
     /* परीक्षेनुसार सामान्य ज्ञान (gk-pariksha): त्या परीक्षेला नसलेले विषय व टॉपिक यादीत नकोत. नोट्सची पातळी इथे विद्यार्थी निवडतो (Ajit, 2026-12-30); सुरुवात परीक्षेच्या पातळीने */
-    const subs = () => IX.S.filter((s) => !X() || X().group(s.g)), tops = (s) => s.T.filter((t) => okX(t.x) && (!t.gs || t.c || t.gs.some((g) => okX(g[1]))));
+    const ONLY = { pol: "police", ped: "teach" };   // फक्त ती परीक्षा निवडलेल्यांना (काहीच निवडले नसेल तर सर्वांना)
+    const okS = (s) => { const p = LS.get("vd-parts", []); return ONLY[s.id] ? !Array.isArray(p) || !p.length || p.includes(ONLY[s.id]) : s.id === "ch" || !X() || X().group(s.g); };
+    const subs = () => IX.S.filter(okS), tops = (s) => s.T.filter((t) => okX(t.x) && (!t.gs || t.c || t.gs.some((g) => okX(g[1]))));
     const find = (id) => { for (const s of IX.S) { const t = s.T.find((x) => x.id === id); if (t) return { s, t }; } return null; };
     const cnt = (t) => t.c ? t.c[0] + t.c[1] + t.c[2] : 0;
     const tcnt = (t) => t.c ? t.c[0] + t.c[1] || t.c[2] : 0;   // चाचणीसाठी उपलब्ध प्रश्न
     const last = () => { const r = LS.get("vd-tp", {}); return r && typeof r === "object" ? r : {}; };
-    const soon = (w) => `<p class="callout">${w} तयार होत आहेत. तोपर्यंत <b>पूर्ण टॉपिक</b> वाचा.</p>`;
+    const none = `<p class="callout">2021 ते 2026 च्या उपलब्ध प्रश्नपत्रिकांत या टॉपिकचा प्रश्न आढळला नाही. <b>पूर्ण टॉपिक</b> वाचा.</p>`;
 
     /* ---------- निवड: दोन ड्रॉपडाऊन व तीन टॅब ---------- */
     function pick(box, sid, tid, tab) {
@@ -3635,15 +3637,16 @@
         <label>${T("टॉपिक", "Topic")}<select data-tpt${s ? "" : " disabled"}><option value="">${s ? T("टॉपिक निवडा", "Choose a topic") : T("आधी विषय निवडा", "Choose a subject first")}</option>${parts.length > 1 ? parts.map((p) => `<optgroup label="${esc(p)}">${TT.filter((x) => (x.p || "") === p).map(op).join("")}</optgroup>`).join("") : TT.map(op).join("")}</select></label></div>
         <nav class="tp-tabs" aria-label="${T("टॉपिकचे टॅब", "Topic tabs")}">${tb("notes", "📖", T("पूर्ण टॉपिक", "Full topic"), T("नोट्स वाचा", "Read notes"))}${tb("pyq", "📄", T("मागील परीक्षांतील प्रश्न", "Past exam questions"), t && cnt(t) ? T(`${num.format(cnt(t))} प्रश्न`, `${cnt(t)} questions`) : T("सोपे, मध्यम, अवघड", "Easy, medium, hard"))}${tb("test", "⏱️", T("25 प्रश्नांची चाचणी", "25-question test"), T("स्वतःला तपासा", "Test yourself"))}</nav>`;
       box.querySelector("[data-tps]").onchange = (e) => { LS.set("vd-tp", { s: e.target.value, t: "" }); if (box.id === "tp-pick") history.replaceState(null, "", "#topic"); show(); const n = box.querySelector("[data-tpt]"); if (n && !n.disabled) n.focus({ preventScroll: true }); };
-      box.querySelector("[data-tpt]").onchange = (e) => { LS.set("vd-tp", { s: sid, t: e.target.value }); if (box.id === "tp-pick") { location.hash = e.target.value ? `#topic/${e.target.value}/${tab || "notes"}` : "#topic"; if (!e.target.value) show(); } else show(); };
+      box.querySelector("[data-tpt]").onchange = (e) => { LS.set("vd-tp", { s: sid, t: e.target.value }); if (box.id === "tp-pick") { const n = find(e.target.value); location.hash = n ? `#topic/${n.t.id}/${(tab !== "notes" && tab) || (n.t.h.length ? "notes" : "pyq")}` : "#topic"; if (!e.target.value) show(); } else show(); };
       box.onclick = (e) => { if (e.target.closest('.tp-tabs a[aria-disabled]')) { const x = box.querySelector(s ? "[data-tpt]" : "[data-tps]"); x.focus(); toastSel(x); } };
     }
     const toastSel = (x) => { x.style.outline = "3px solid var(--accent)"; setTimeout(() => { x.style.outline = ""; }, 1200); };
+    const hc = document.createElement("div");
     function show() {
       if (!IX) return; clearInterval(timer); const my = ++tok; const [v, id, tb] = location.hash.slice(1).split("/"), r = last(), h = $("tp-home");
-      if (h && (!v || v === "home" || v !== "topic")) pick(h, r.s, r.t, "");
+      if (h && (!v || v === "home" || v !== "topic")) { pick(h, r.s, r.t, ""); const A = LS.get("vd-aaj", {}), d = new Date(), ok = A.tp && A.d === `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; hc.classList.toggle("ok", !!ok); $("tp-n").textContent = ok ? "✓" : num.format(4); }
       if (v !== "topic") { main.innerHTML = ""; return; }
-      const f = id && find(id), tab = ["notes", "pyq", "test"].includes(tb) ? tb : "notes";
+      const f = id && find(id), tab = ["notes", "pyq", "test"].includes(tb) ? tb : f && !f.t.h.length ? "pyq" : "notes";
       if (!f) { pick($("tp-pick"), r.s, "", ""); main.innerHTML = `<p class="sub">${T("वरून विषय आणि टॉपिक निवडा.", "Choose a subject and topic above.")}</p>`; return; }
       LS.set("vd-tp", { s: f.s.id, t: f.t.id }); pick($("tp-pick"), f.s.id, f.t.id, tab);
       main.innerHTML = `<p class="sub">लोड होत आहे…</p>`;
@@ -3670,7 +3673,7 @@
     /* ---------- 2) मागील परीक्षांतील प्रश्न: सोपे / मध्यम / अवघड ---------- */
     const bank = (t) => C[t.id] || (C[t.id] = js(`data/${t.b}.json`).then((D) => { const n = D.Q.length; return { P: D.P || [], Q: D.Q.map((q, i) => ({ ...q, l: q.l || Math.min(3, Math.floor(i * 3 / n) + 1) })) }; }).catch((e) => { delete C[t.id]; throw e; }));
     function pyq(s, t, on) {
-      if (!cnt(t)) { main.innerHTML = `<h3 class="sec">${esc(t.t)}</h3>${soon("या टॉपिकचे मागील परीक्षांतील प्रश्न")}`; return; }
+      if (!cnt(t)) { main.innerHTML = `<h3 class="sec">${esc(t.t)}</h3>${none}`; return; }
       bank(t).then((D) => {
         if (!on()) return; const G = [1, 2, 3].map((l) => D.Q.filter((q) => q.l === l)); let l = LVL && LVL.t === t.id && G[LVL.l].length ? LVL.l : G.findIndex((g) => g.length);
         main.innerHTML = `<h3 class="sec">${esc(t.t)}: मागील परीक्षांतील प्रश्न</h3><div class="tp-lv" role="group" aria-label="प्रश्नांची पातळी">${G.map((g, i) => `<button type="button" class="l${i + 1}" data-l="${i}" aria-pressed="false"${g.length ? "" : " disabled"}>${LV[i]} (${num.format(g.length)})</button>`).join("")}</div><div id="tp-qs"></div>`;
@@ -3706,7 +3709,7 @@
       return out.sort((a, b) => a.n - b.n);
     }
     function test(s, t, on) {
-      if (!cnt(t)) { main.innerHTML = `<h3 class="sec">${esc(t.t)}</h3>${soon("या टॉपिकच्या चाचणीचे प्रश्न")}`; return; }
+      if (!cnt(t)) { main.innerHTML = `<h3 class="sec">${esc(t.t)}</h3>${none}`; return; }
       const n = Math.min(N, tcnt(t)), H = (LS.get("vd-tp-hist", {}) || {})[t.id];
       main.innerHTML = `<h3 class="sec">${esc(t.t)}: ${num.format(n)} प्रश्नांची चाचणी</h3><p class="sub">${num.format(n)} प्रश्न, ${num.format(n)} मिनिटे. सोपे व मध्यम प्रश्न. प्रत्येक वेळी नवे प्रश्न येतात. निकालात बरोबर उत्तरे व स्पष्टीकरण दिसते.</p>${H ? `<p>मागील गुण: <b>${num.format(H.r)} / ${num.format(H.t)}</b> (${esc(H.d)})</p>` : ""}<p class="mk-row"><button class="btn primary" type="button" id="tp-go">चाचणी सुरू करा</button></p>`;
       $("tp-go").onclick = (e) => { e.currentTarget.disabled = true; bank(t).then((D) => { if (on()) exam(t, D.P, choose(t, D)); }).catch(() => on() && fail()); };
@@ -3740,8 +3743,8 @@
       show(); tok++; go(); const P = [], Q = r.qs.Q.map((q, i) => { if (!r.qs.P[i]) return q; let k = P.indexOf(r.qs.P[i]); if (k < 0) k = P.push(r.qs.P[i]) - 1; return { ...q, p: k }; }); exam(f.t, P, Q);
     }));
 
-    /* ---------- होमपेजवरील कार्ड: "आजचा अभ्यास" च्या तीन कामांखाली ---------- */
-    const hc = document.createElement("div"); hc.className = "tpk"; hc.innerHTML = `<h3>🎯 <span class="mini-mr">टॉपिकनुसार अभ्यास</span><span class="mini-en" lang="en">Study by Topic</span></h3><p><span class="mini-mr">विषय आणि टॉपिक निवडा. नोट्स, मागील प्रश्न आणि चाचणी एकाच ठिकाणी.</span><span class="mini-en" lang="en">Choose a subject and topic: notes, past questions and a test in one place.</span></p><div id="tp-home"></div>`;
+    /* ---------- होमपेजवरील कार्ड: आजच्या कामांतील चौथे काम (Ajit, 2026-12-30); टॉपिक उघडला की पूर्ण (vd-aaj.tp) ---------- */
+    hc.className = "tpk"; hc.innerHTML = `<h3><span class="aj-n" id="tp-n" aria-hidden="true">४</span><span>🎯 </span><span class="mini-mr">टॉपिकनुसार अभ्यास</span><span class="mini-en" lang="en">Study by Topic</span></h3><p><span class="mini-mr">विषय आणि टॉपिक निवडा. नोट्स, मागील प्रश्न आणि चाचणी एकाच ठिकाणी.</span><span class="mini-en" lang="en">Choose a subject and topic: notes, past questions and a test in one place.</span></p><div id="tp-home"></div>`;
     const place = (n) => { const a = $("aaj") || (n > 40 && ($("hm-hero") || $("home-tiles"))); if (a) { a.after(hc); show(); } else setTimeout(() => place(n + 1), 50); }; place(0);
     js("data/topic.json?v=" + Math.floor(Date.now() / 18e5)).then((x) => { IX = x; show(); }).catch(() => { hc.hidden = true; if (location.hash.startsWith("#topic")) fail(); });
     window.addEventListener("hashchange", show);

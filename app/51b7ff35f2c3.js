@@ -350,7 +350,7 @@ try {
         : k.ok ? `<p class="aj-ok">${T(`${nf(k.done)} प्रश्न पुन्हा सोडवले.`, `${nf(k.done)} questions solved again.`)}</p>`
         : `<p>${T(`${nf(S.k0)} प्रश्न चुकले होते. ${k.done ? `${nf(k.done)} पुन्हा सोडवले.` : "ते पुन्हा सोडवा."}`, `You missed ${nf(S.k0)}. ${k.done ? nf(k.done) + " solved again." : "Solve them again."}`)}</p><ul class="d">${ofDay(S.kd).slice(0, 2).map((x) => `<li><span>${esc(x.q)}</span></li>`).join("")}</ul>`,
       !S.k0 ? [] : k.left ? [["#chuk/kal", k.ok ? T("आणखी सोडवा", "Solve more") : T(`${nf(Math.min(k.left, k.goal - k.done))} प्रश्न सोडवा`, `Solve ${nf(Math.min(k.left, k.goal - k.done))}`), k.ok]] : [["#chuk", T("सर्व चुका पाहा", "See all mistakes"), true]]);
-    const tot = S.k0 ? 3 : 2, dn = (r ? 1 : 0) + (S.ca ? 1 : 0) + (k.ok ? 1 : 0);
+    const tp = $("tp-main") ? 1 : 0, tot = (S.k0 ? 3 : 2) + tp, dn = (tp && S.tp ? 1 : 0) + (r ? 1 : 0) + (S.ca ? 1 : 0) + (k.ok ? 1 : 0);
     const h = `<div class="aj-top"><p><b>${dn === tot ? T("आजचा अभ्यास पूर्ण झाला!", "Today's study is complete!") : T(`आजची कामे: ${nf(tot)} पैकी ${nf(dn)} पूर्ण`, `${nf(dn)} of ${nf(tot)} tasks done`)}</b></p>${left > 0 ? `<p>${esc(exam.n)}: ${T(`${nf(left)} दिवस बाकी`, `${nf(left)} days left`)}</p>` : ""}</div><ol>${c1}${c2}${c3}</ol>`;
     if (box.__h !== h) { box.__h = h; box.innerHTML = h; }
   }
@@ -388,6 +388,7 @@ try {
     const [v, s] = location.hash.slice(1).split("/");
     if (sec) { const on = v === "chuk" && s === "kal"; sec.classList.toggle("aj-kal", on); if (on) quiz(); else ck.innerHTML = ""; }
     if (v === "dainik") { const S = state(); if (!S.ca) { S.ca = 1; set("vd-aaj", S); } }
+    if (v === "topic" && s) { const S = state(); if (!S.tp) { S.tp = 1; set("vd-aaj", S); } }   /* 4) टॉपिकनुसार अभ्यास (deploy/topic-tab) */
     if (!v || v === "home") draw();
   }
   /* design10 ची वरची पट्टी या स्क्रिप्टनंतर तयार होते, म्हणून मांडणी पान पूर्ण वाचून झाल्यावर */
