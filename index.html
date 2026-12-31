@@ -2107,6 +2107,20 @@ html #quick-nav #menu-open[aria-expanded="true"]{background:var(--g2);color:#fff
 /* माझे व मदत: जांभळा */
 body[data-g="help"],.sections [data-grp="help"],.sections #nav [data-g="help"]{--g1:#341a66;--g2:#6b3fb5;--gt:#efe7fb;--gl:#6b3fb5}
 :root[data-theme="dark"] :is(body[data-g="help"],.sections [data-grp="help"],.sections #nav [data-g="help"]){--gt:#261b3a;--gl:#c3a5ff}
+/* मुख्यपृष्ठावर थेट 5 गट */
+#m5-home{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px;margin:0 0 14px}
+#m5-home a{display:grid;grid-template-columns:44px minmax(0,1fr) 14px;column-gap:12px;align-items:center;border:2px solid var(--gl);border-radius:16px;background:var(--gt);color:var(--ink);padding:9px 14px;min-height:68px;text-decoration:none}
+#m5-home .ti{grid-row:1/span 2;justify-self:center;font-size:2rem;line-height:1.1}
+#m5-home .tl{grid-column:2;font-size:calc(1.2rem - 1px);font-weight:700;line-height:1.35;color:var(--gl)}
+#m5-home .ts{grid-column:2;grid-row:2;font-size:.88rem;font-weight:500;line-height:1.35;color:var(--muted)}
+#m5-home a::after{content:"›";grid-column:3;grid-row:1/span 2;font-size:1.4rem;line-height:1;color:var(--gl)}
+#m5-home a:focus-visible{outline:3px solid var(--gl);outline-offset:2px}
+#home:has(#home-tiles[hidden]) #m5-home{display:none}
+#m5-home [data-m5="home"]{--gt:#fdeadb;--gl:#b5480a}:root[data-theme="dark"] #m5-home [data-m5="home"]{--gt:#33200f;--gl:#ffab73}
+#m5-home [data-m5="exam"]{--gt:#e3edfb;--gl:#1d5fbf}:root[data-theme="dark"] #m5-home [data-m5="exam"]{--gt:#14243d;--gl:#7fb0ff}
+#m5-home [data-m5="ca"]{--gt:#fbe4ef;--gl:#b3246b}:root[data-theme="dark"] #m5-home [data-m5="ca"]{--gt:#351526;--gl:#ff7eb6}
+#m5-home [data-m5="job"]{--gt:#ddf3f2;--gl:#0f6b6b}:root[data-theme="dark"] #m5-home [data-m5="job"]{--gt:#0f2b2a;--gl:#4fd1c5}
+#m5-home [data-m5="help"]{--gt:#efe7fb;--gl:#6b3fb5}:root[data-theme="dark"] #m5-home [data-m5="help"]{--gt:#261b3a;--gl:#c3a5ff}
 /* पानाची सुरुवात लहान */
 body[data-mj] header.hero{display:none}
 html main > section[id]:not(#home) > h2{min-height:0!important;padding:10px 16px!important;font-size:1.3rem!important;margin:0 0 10px;border-radius:14px;display:block!important;line-height:1.5!important}
@@ -2186,6 +2200,9 @@ html main > section[id]:not(#home) > h2::before,html main > section[id]:not(#hom
  }
  GR.addEventListener("click",function(e){var a=e.target.closest("a[data-grp]");if(!a)return;e.preventDefault();lv(a.dataset.grp);P.scrollTop=0;$("m5-t").focus({preventScroll:true})});
  GR.addEventListener("keydown",function(e){if(e.key===" "){var a=e.target.closest("a[data-grp]");if(a){e.preventDefault();a.click()}}});
+ /* मुख्यपृष्ठावरील 5 गट: मेनू थेट त्याच गटात उघडतो. बाहेर दाबल्यास मेनू बंद करणाऱ्या नियमापर्यंत हा क्लिक जाऊ द्यायचा नाही */
+ D.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("#m5-home a");if(!a)return;e.preventDefault();e.stopPropagation();if($("menu-open").getAttribute("aria-expanded")!=="true")$("menu-open").click();lv(a.dataset.m5);P.scrollTop=0;$("m5-t").focus({preventScroll:true})},true);
+ D.addEventListener("keydown",function(e){if(e.key===" "){var a=e.target.closest&&e.target.closest("#m5-home a");if(a){e.preventDefault();a.click()}}});
  $("m5-all").onclick=function(){var g=P.dataset.cur;lv("");var a=GR.querySelector('[data-grp="'+g+'"]');if(a)a.focus({preventScroll:true});P.scrollTop=0};
  $("m5-ex").onclick=function(){var b=$("vg-chg");$("menu-open").click();if(b)b.click()};
  $("menu-open").addEventListener("click",function(){lv("");var h=D.querySelector("header.hero");if(h&&scrollY<h.offsetHeight&&this.getAttribute("aria-expanded")!=="true")scrollTo({top:h.offsetTop+h.offsetHeight,behavior:"instant"})},true);
@@ -2813,6 +2830,7 @@ html main > section[id]:not(#home) > h2::before,html main > section[id]:not(#hom
   </section>
   <section id="home" hidden>
     <h2>मुख्यपृष्ठ</h2>
+    <nav id="m5-home" aria-label="मुख्य विभाग"><a href="#topic" data-m5="home" role="button"><span class="ti" aria-hidden="true">📖</span><span class="tl"><span class="mini-mr">अभ्यास</span><span class="mini-en" lang="en">Study</span></span><span class="ts"><span class="mini-mr">टॉपिक, सामान्य ज्ञान, तुमची परीक्षा</span><span class="mini-en" lang="en">Topics, GK, your exam</span></span></a><a href="#sarav" data-m5="exam" role="button"><span class="ti" aria-hidden="true">✍️</span><span class="tl"><span class="mini-mr">सराव</span><span class="mini-en" lang="en">Practice</span></span><span class="ts"><span class="mini-mr">चाचण्या, मागील प्रश्नपत्रिका, चुकलेले प्रश्न</span><span class="mini-en" lang="en">Tests, past papers, mistakes</span></span></a><a href="#dainik" data-m5="ca" role="button"><span class="ti" aria-hidden="true">📰</span><span class="tl"><span class="mini-mr">घडामोडी</span><span class="mini-en" lang="en">Current Affairs</span></span><span class="ts"><span class="mini-mr">रोजच्या बातम्या, 2026 संकलन, टेस्ट</span><span class="mini-en" lang="en">Daily news, 2026 collection, tests</span></span></a><a href="#bharti" data-m5="job" role="button"><span class="ti" aria-hidden="true">📢</span><span class="tl"><span class="mini-mr">भरती व करिअर</span><span class="mini-en" lang="en">Jobs & Career</span></span><span class="ts"><span class="mini-mr">नवीन जाहिराती, शिष्यवृत्ती, प्रशिक्षण</span><span class="mini-en" lang="en">New jobs, scholarships, training</span></span></a><a href="#dashboard" data-m5="help" role="button"><span class="ti" aria-hidden="true">👤</span><span class="tl"><span class="mini-mr">माझे व मदत</span><span class="mini-en" lang="en">Me & Help</span></span><span class="ts"><span class="mini-mr">माझी प्रगती, शिवमित्र, दाखले, मदत</span><span class="mini-en" lang="en">My progress, Shivmitra, documents, help</span></span></a></nav>
     <div class="hsearch">
       <label for="hs-q" class="sub" style="margin:0 0 6px;display:block">संपूर्ण पोर्टलमध्ये मराठी किंवा इंग्रजीत शोधा: चालू घडामोडी, सामान्य ज्ञान, राज्यघटना, महाराष्ट्र विशेष, मागील प्रश्नपत्रिका, पोलीस भरती, नोकऱ्या, योजना…</label>
       <input id="hs-q" type="search" placeholder="विषय, परीक्षा किंवा नोकरी शोधा…" aria-label="संपूर्ण पोर्टलमध्ये शोधा" autocomplete="off">
@@ -3337,7 +3355,7 @@ window.RZ = (function () {
 })();
 </script>
 <script defer src="app/81a616104523.js"></script>
-<script defer src="app/1518c6a5ad3b.js"></script>
+<script defer src="app/aab525221ed3.js"></script>
 <style id="dsh-css">
 /* विद्यार्थी वैयक्तिक डॅशबोर्ड (Ajit, 2026-12-21) */
 #dashboard .dsh-hero{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:12px 14px;margin-bottom:12px}

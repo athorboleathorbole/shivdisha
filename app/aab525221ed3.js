@@ -360,7 +360,7 @@ try {
   /* ---------- बाकीचे सर्व घडीत ---------- */
   const fold = (mr, e) => { const d = document.createElement("details"); d.className = "home-fold"; d.innerHTML = `<summary><span class="mini-mr">${mr}</span><span class="mini-en" lang="en">${e}</span></summary><div class="aj-more"></div>`; return d; };
   function arrange() {
-    const hero = $("hm-hero"); if (hero) hero.after(box); else home.prepend(box);
+    const hero = $("hm-hero"); const g5 = $("m5-home"); if (g5) g5.after(box); else if (hero) hero.after(box); else home.prepend(box);
     const more = fold("माझे लक्ष्य, प्रगती व रोजचा डोस", "My goal, progress and daily dose"), m = more.lastChild;
     [home.querySelector(".dsh-home"), $("home-goal"), $("home-cd"), $("home-pr"), $("home-ct"), tiles.querySelector(":scope > .dosebar")].forEach((x) => x && m.append(x));
     const all = $("tiles") && $("tiles").closest("details"); if (all) all.after(more); else tiles.prepend(more);
