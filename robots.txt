@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /admin/
+Disallow: /kaksh/
 
 Sitemap: https://shivdisha.in/sitemap.xml

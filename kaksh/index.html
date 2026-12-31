@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="mr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#c2500a"><title>कक्ष ऑपरेटर | शिवदिशा</title>
+<style>
+:root{--bg:#fff8f1;--ink:#2a1709;--muted:#6e5643;--line:#f1dcc6;--acc:#c2500a}
+*{box-sizing:border-box}body{margin:0;font-family:Mukta,"Noto Sans Devanagari",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:#b4470a;color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}header h1{margin:0;font-size:1.2rem;flex:1 1 240px}header a{color:#fff}
+main{max-width:860px;margin:0 auto;padding:16px}.hide{display:none!important}.sub{color:var(--muted);font-size:.9rem;margin:2px 0 8px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:9px 18px;font:inherit;cursor:pointer}.btn:disabled{opacity:.6}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font:inherit;color:var(--ink);cursor:pointer}.pill{border:1px solid currentColor;border-radius:999px;padding:0 10px;font-size:.82rem;color:var(--acc)}
+#lf{max-width:380px;margin:24px auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:12px}#lf h2{margin:0;font-size:1.2rem}#lf label{display:grid;gap:4px}#lf input{font:inherit;font-size:1.1rem;padding:10px;border:1px solid var(--line);border-radius:8px;width:100%}#le{margin:0;color:#b4232a}
+:focus-visible{outline:3px solid #1d5fbf;outline-offset:2px}
+.sl-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.sl-f{display:flex;flex-wrap:wrap;gap:6px}
+.chip[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.sl-q{flex:1 1 220px;min-width:0;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px}
+.sl-c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+.sl-h{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:1.05rem}.sl-h a{color:var(--acc)}
+.sl-b{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 10px}
+.sl-c label{display:block;font-size:.9rem;color:var(--muted)}
+.sl-c textarea{display:block;width:100%;min-height:64px;font:inherit;color:var(--ink);padding:8px;border:1px solid var(--line);border-radius:8px;resize:vertical}
+.sl-a{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:8px}.sl-a select{font:inherit;padding:6px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}.sl-s{font-size:.85rem;color:var(--muted)}
+
+</style></head><body>
+<header><h1>विद्यार्थी सहाय्यता कक्ष: आलेल्या समस्या</h1><span id="me"></span><a href="/">पोर्टल</a></header>
+<main><form id="lf" class="hide"><h2>ऑपरेटर लॉगिन</h2><label>मोबाईल नंबर<input id="mob" type="tel" inputmode="numeric" autocomplete="username" required></label><label>पिन<input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required></label><button class="btn">लॉगिन करा</button><p id="le" role="alert"></p></form><div id="box"></div></main>
+<script src="/assets/samasya-list.js?v=0aa084f777"></script>
+<script>
+(function(){"use strict";
+var K="sd-op",$=function(i){return document.getElementById(i)},u=null,L=null,tm;try{u=JSON.parse(localStorage.getItem(K))}catch(e){}
+function api(p,b){var h={"content-type":"application/json"};if(u)h.authorization="Bearer "+u.token;return fetch(p,{method:"POST",headers:h,body:JSON.stringify(b||{}),cache:"no-store"}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){j._s=r.status;return j})})}
+function out(m){localStorage.removeItem(K);u=null;L=null;clearInterval(tm);$("box").innerHTML="";$("me").innerHTML="";$("lf").classList.remove("hide");$("le").textContent=m||""}
+function open(){$("lf").classList.add("hide");$("me").innerHTML='<span></span> <a href="#" id="lo">लॉगआउट</a>';$("me").firstChild.textContent=u.mob;$("lo").onclick=function(e){e.preventDefault();api("/api/op/logout").catch(function(){});out()};
+ L=window.SAMLIST($("box"),api,{out:function(){out("लॉगिनची मुदत संपली. पुन्हा लॉगिन करा.")},count:function(n){document.title=(n?"("+n+") ":"")+"कक्ष ऑपरेटर | शिवदिशा"}});
+ /* दर मिनिटाला ताजे; ऑपरेटर उत्तर लिहीत असल्यास थांबते */
+ tm=setInterval(function(){var a=document.activeElement;if(document.hidden||(a&&/TEXTAREA|SELECT|INPUT/.test(a.tagName))||[].some.call(document.querySelectorAll(".sl-c textarea"),function(t){return t.value!==t.defaultValue})||[].some.call(document.querySelectorAll(".sl-c option"),function(o){return o.selected!==o.defaultSelected})||document.querySelectorAll(".sl-c").length>50)return;L.load()},60000)}
+$("lf").onsubmit=function(e){e.preventDefault();var b=$("lf").querySelector("button");b.disabled=true;$("le").textContent="";api("/api/op/login",{mob:$("mob").value,pin:$("pin").value}).then(function(r){$("pin").value="";if(!r.ok){$("le").textContent=r.err==="lock"?"चुकीच्या पिनचे खूप प्रयत्न झाले. "+r.min+" मिनिटांनी पुन्हा प्रयत्न करा.":r.err==="limit"?"आज या इंटरनेट जोडणीवरून खूप प्रयत्न झाले. उद्या पुन्हा करा.":r.err==="bad"?"मोबाईल नंबर किंवा पिन चुकीचा आहे.":"लॉगिन झाले नाही. थोड्या वेळाने पुन्हा करा.";return}u={token:r.token,mob:r.mob};localStorage.setItem(K,JSON.stringify(u));open()}).catch(function(){$("le").textContent="लॉगिन झाले नाही. इंटरनेट तपासा."}).finally(function(){b.disabled=false})};
+u?open():out();
+})();
+</script></body></html>

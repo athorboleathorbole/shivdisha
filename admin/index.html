@@ -46,6 +46,15 @@ th { background: #fdf1e5; font-weight: 600; } .tw { overflow-x: auto; }
 .err { color: var(--warn); } .hide { display: none !important; }
 .sw { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; font-weight: 600; } .sw input { width: 20px; height: 20px; }
 input.note { font: inherit; font-size: .85rem; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; width: 100%; margin-top: 4px; }
+.sl-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.sl-f{display:flex;flex-wrap:wrap;gap:6px}
+.chip[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.sl-q{flex:1 1 220px;min-width:0;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px}
+.sl-c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+.sl-h{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:1.05rem}.sl-h a{color:var(--acc)}
+.sl-b{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 10px}
+.sl-c label{display:block;font-size:.9rem;color:var(--muted)}
+.sl-c textarea{display:block;width:100%;min-height:64px;font:inherit;color:var(--ink);padding:8px;border:1px solid var(--line);border-radius:8px;resize:vertical}
+.sl-a{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:8px}.sl-a select{font:inherit;padding:6px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}.sl-s{font-size:.85rem;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -58,6 +67,7 @@ input.note { font: inherit; font-size: .85rem; padding: 3px 6px; border: 1px sol
       <button data-t="di">🗺️ जिल्हानिहाय</button>
       <button data-t="ex">📝 परीक्षा व टेस्ट</button>
       <button data-t="rp">⚠️ प्रश्न तक्रारी <span id="rp-n"></span></button>
+      <button data-t="sam">📨 समस्या <span id="sam-n"></span></button>
       <button data-t="jb">✅ भरती पडताळणी</button>
       <button data-t="xp">⏳ कालबाह्य माहिती</button>
       <button class="chip" id="reload" style="margin-left:auto">🔄 ताजे करा</button>
@@ -66,10 +76,12 @@ input.note { font: inherit; font-size: .85rem; padding: 3px 6px; border: 1px sol
     <section id="t-di" class="hide"></section>
     <section id="t-ex" class="hide"></section>
     <section id="t-rp" class="hide"></section>
+    <section id="t-sam" class="hide"></section>
     <section id="t-jb" class="hide"></section>
     <section id="t-xp" class="hide"></section>
   </div>
 </main>
+<script src="/assets/samasya-list.js?v=0aa084f777"></script>
 <script>
 (function () {
   "use strict";
@@ -153,7 +165,7 @@ input.note { font: inherit; font-size: .85rem; padding: 3px 6px; border: 1px sol
     return meta.then(function () { return Promise.all([api("/api/admin/stats"), api("/api/admin/jobs")]); }).then(function (a) {
       S = a[0]; JB = a[1]; if (!S.ok) { $("t-ov").innerHTML = '<p class="err">आकडेवारी मिळाली नाही.</p>'; return; }
       $("rp-n").textContent = S.repOpen ? "(" + N(S.repOpen) + ")" : "";
-      drawOv(); drawDi(); drawEx(); drawRp("open"); drawJb(); drawXp();
+      drawOv(); drawDi(); drawEx(); drawRp("open"); drawJb(); drawXp(); drawSam();
     });
   }
 
@@ -274,6 +286,19 @@ input.note { font: inherit; font-size: .85rem; padding: 3px 6px; border: 1px sol
         '<div class="card"><h2>📅 दिनदर्शिकेतील होऊन गेलेल्या परीक्षा (' + N(cal.length) + ")</h2>" + li(cal.slice(-15), function (c) { return fd(c.date) + " · " + esc(c.exam); }) + "</div>";
       $("auto").onchange = function (e) { api("/api/admin/cfg", { auto: e.target.checked }).then(function (r) { if (r.ok) { JB.auto = r.auto; drawJb(); drawXp(); } }); };
     });
+  }
+
+  /* ---------- ७. कक्षाला आलेल्या समस्या व ऑपरेटर (deploy/samasya) ---------- */
+  function drawSam() {
+    $("t-sam").innerHTML = '<div class="card"><h2>📨 विद्यार्थ्यांच्या समस्या</h2><div id="sam-l"></div></div><div class="card"><h2>👤 कक्षाचे ऑपरेटर</h2><p class="sub">ऑपरेटर <a href="/kaksh/">shivdisha.in/kaksh</a> येथे मोबाईल नंबर व पिनने लॉगिन करतात. त्यांना फक्त आलेल्या समस्या दिसतात.</p><div id="op-l"></div><form id="op-f" style="display:flex;flex-wrap:wrap;gap:8px"><input class="note" id="op-m" style="flex:2 1 240px;width:auto;font-size:1rem;padding:8px" placeholder="मोबाईल नंबर (दोन असल्यास मध्ये स्वल्पविराम)" aria-label="मोबाईल नंबर" required><input class="note" id="op-p" type="password" inputmode="numeric" autocomplete="new-password" style="flex:1 1 140px;width:auto;font-size:1rem;padding:8px" placeholder="पिन (किमान 6 अंक)" aria-label="पिन" required><button class="btn">जोडा / पिन बदला</button></form><p id="op-e" class="sub" aria-live="polite"></p></div>';
+    window.SAMLIST($("sam-l"), function (p, b) { return api(p, b || {}); }, { admin: true, out: start, count: function (n) { $("sam-n").textContent = n ? "(" + N(n) + ")" : ""; } });
+    var ops = function () { return api("/api/op/ops").then(function (r) {
+      if (!r.ok) throw 0;
+      $("op-l").innerHTML = r.ops.length ? '<div class="tw"><table><tr><th>मोबाईल</th><th>शेवटचे लॉगिन</th><th></th></tr>' + r.ops.map(function (o) { return '<tr data-m="' + esc(o.mob) + '"><td>' + esc(o.mob) + (o.lock ? ' <span class="pill p-bad">तात्पुरते कुलूप</span>' : "") + "</td><td>" + (o.seen ? new Date(o.seen).toLocaleString("mr-IN") : "अजून नाही") + "</td><td>" + (o.lock ? '<button class="chip sm" data-o="unlock">कुलूप काढा</button> ' : "") + '<button class="chip sm" data-o="rm">काढून टाका</button></td></tr>'; }).join("") + "</table></div>" : '<p class="err">अजून ऑपरेटर जोडलेला नाही. खाली नंबर व पिन टाका.</p>';
+    }).catch(function () { $("op-l").innerHTML = '<p class="err">ऑपरेटरची यादी मिळाली नाही.</p>'; }); };
+    $("op-l").onclick = function (e) { var b = e.target.closest("[data-o]"); if (!b) return; if (b.dataset.o === "rm" && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = "नक्की? पुन्हा दाबा"; return; } api("/api/op/" + b.dataset.o, { mob: b.closest("tr").dataset.m }).then(ops); };
+    $("op-f").onsubmit = function (e) { e.preventDefault(); api("/api/op/set", { mob: $("op-m").value, pin: $("op-p").value }).then(function (r) { $("op-e").textContent = r.ok ? "जतन झाले. ऑपरेटर आता लॉगिन करू शकतात." : r.err === "mob" ? "मोबाईल नंबर 10 अंकी हवा. दोन नंबरांमध्ये स्वल्पविराम द्या." : r.err === "pin" ? "पिन 6 ते 12 अंकी हवा." : "जतन झाले नाही. पुन्हा करा."; if (r.ok) { $("op-f").reset(); ops(); } }).catch(function () { $("op-e").textContent = "जतन झाले नाही. इंटरनेट तपासा."; }); };
+    ops();
   }
 
   document.querySelectorAll("#tabs [data-t]").forEach(function (b) {

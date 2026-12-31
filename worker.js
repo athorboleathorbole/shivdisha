@@ -174,6 +174,99 @@ export class Hub extends DurableObject {
   }
   // ---- Admin Dashboard (फक्त अजित यांचे Google खाते) ----
   // वापर नोंद अनामिक: डिव्हाइसचा random id, जिल्हा क्रमांक, लक्ष्य परीक्षा, टेस्ट प्रकार, उघडलेले विभाग. नाव/ईमेल/फोन/IP साठवले जात नाहीत (IP फक्त hash करून रोजच्या मर्यादेसाठी).
+  // ---- विद्यार्थी सहाय्यता कक्षाला समस्या (deploy/samasya; Ajit, 2027-01-01). फक्त "main" घटकात. ----
+  // समस्या फक्त लॉगिन केलेला ऑपरेटर व admin पाहू शकतो. पिन कधीही साठवत नाही, फक्त salt + PBKDF2.
+  samInit() {
+    if (this._sam) return; this._sam = true;
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS sam (id TEXT PRIMARY KEY, name TEXT, mob TEXT, dist TEXT, cat TEXT, edu TEXT, body TEXT, st TEXT, reply TEXT, by TEXT, ts INTEGER, upd INTEGER);
+      CREATE INDEX IF NOT EXISTS sam_ts ON sam (ts);
+      CREATE TABLE IF NOT EXISTS ops (mob TEXT PRIMARY KEY, salt TEXT, h TEXT, fails INTEGER, lock INTEGER, created INTEGER, seen INTEGER);
+      CREATE TABLE IF NOT EXISTS opsess (tok TEXT PRIMARY KEY, mob TEXT, exp INTEGER);`);
+  }
+  async pinHash(pin, salt) {
+    const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(pin), "PBKDF2", false, ["deriveBits"]);
+    return b64u(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: b64uDec(salt), iterations: 100000 }, k, 256));
+  }
+  async samWho(req) {
+    const t = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+    if (/^op_[A-Za-z0-9_-]{40,50}$/.test(t)) {
+      const r = this.sql.exec("SELECT s.mob AS mob FROM opsess s JOIN ops o ON o.mob = s.mob WHERE s.tok=? AND s.exp>?", await sha(t), Date.now()).toArray()[0];
+      return r ? { op: r.mob } : null;
+    }
+    const w = await this.who(req); return w && this.isAdmin(w.sub) ? { admin: true } : null;
+  }
+  async samasya(p, m, u, req) {
+    this.samInit();
+    const now = Date.now(), b = m === "POST" ? JSON.parse((await req.text()).slice(0, 20000) || "{}") : {};
+    const mobOf = (x) => { const d = String(x || "").replace(/[०-९]/g, (c) => c.charCodeAt(0) - 0x966).replace(/\D/g, "").replace(/^(?:0|91)(?=\d{10}$)/, ""); return /^[6-9]\d{9}$/.test(d) ? d : ""; };
+    const pinOf = (x) => String(x || "").replace(/[०-९]/g, (c) => c.charCodeAt(0) - 0x966).trim();
+    const one = (q, ...a) => this.sql.exec(q, ...a).toArray()[0];
+    const txt = (x, n) => String(x == null ? "" : x).replace(/[\u0000-\u0009\u000b-\u001f]/g, " ").trim().slice(0, n);
+    if (p === "/api/sam/new" && m === "POST") {
+      const name = txt(b.name, 80), mob = mobOf(b.mob), dist = txt(b.dist, 40), cat = txt(b.cat, 60), edu = txt(b.edu, 80), body = txt(b.body, 2000);
+      if (name.length < 2 || !mob || !dist || !cat || body.length < 10 || b.ok !== true) return J({ ok: false, err: "bad" }, 400);
+      const dup = one("SELECT id FROM sam WHERE mob=? AND body=? AND ts>?", mob, body, now - 6 * 3600e3); if (dup) return J({ ok: true, id: dup.id });
+      if (one("SELECT COUNT(*) AS n FROM sam WHERE mob=? AND ts>?", mob, now - 864e5).n >= 5) return J({ ok: false, err: "limit" }, 429);
+      if (!(await this.ipOk(req, "sam", 100))) return J({ ok: false, err: "limit" }, 429); // एकाच कॉलेजच्या WiFi वरून अनेक विद्यार्थी
+      let id; do { id = String(10000000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 90000000)); } while (one("SELECT 1 FROM sam WHERE id=?", id));
+      this.sql.exec("INSERT INTO sam (id, name, mob, dist, cat, edu, body, st, reply, by, ts, upd) VALUES (?, ?, ?, ?, ?, ?, ?, 'new', '', '', ?, ?)", id, name, mob, dist, cat, edu, body, now, now);
+      return J({ ok: true, id });
+    }
+    if (p === "/api/sam/st" && m === "POST") {
+      if (!(await this.ipOk(req, "samst", 100))) return J({ ok: false, err: "limit" }, 429);
+      const r = one("SELECT id, cat, st, reply, ts, upd FROM sam WHERE id=? AND mob=?", pinOf(b.id).replace(/\D/g, ""), mobOf(b.mob));
+      return r ? J({ ok: true, r }) : J({ ok: false, err: "nf" }, 404);
+    }
+    if (p === "/api/op/login" && m === "POST") {
+      if (!(await this.ipOk(req, "oplog", 40))) return J({ ok: false, err: "limit" }, 429);
+      const mob = mobOf(b.mob), o = mob && one("SELECT * FROM ops WHERE mob=?", mob);
+      if (!o) return J({ ok: false, err: "bad" }, 403);
+      if (o.lock > now) return J({ ok: false, err: "lock", min: Math.ceil((o.lock - now) / 60000) }, 429);
+      // प्रयत्न आधीच मोजतो, म्हणजे एकाच वेळी अनेक पिन वापरून मर्यादा चुकवता येत नाही. दर 5 चुकांनंतर कुलूप: 15 मिनिटे, 30, 60 … जास्तीत जास्त 12 तास
+      const f = o.fails + 1; this.sql.exec("UPDATE ops SET fails=?, lock=? WHERE mob=?", f, f % 5 ? 0 : now + Math.min(720, 15 * 2 ** (f / 5 - 1)) * 60000, mob);
+      if ((await this.pinHash(pinOf(b.pin), o.salt)) !== o.h) return J({ ok: false, err: "bad" }, 403);
+      const tok = "op_" + b64u(crypto.getRandomValues(new Uint8Array(32)));
+      this.sql.exec("UPDATE ops SET fails=0, lock=0, seen=? WHERE mob=?", now, mob);
+      this.sql.exec("DELETE FROM opsess WHERE exp<?", now);
+      this.sql.exec("INSERT INTO opsess (tok, mob, exp) VALUES (?, ?, ?)", await sha(tok), mob, now + 7 * 864e5);
+      return J({ ok: true, token: tok, mob });
+    }
+    // ---- येथून पुढे फक्त ऑपरेटर किंवा admin ----
+    const w = await this.samWho(req); if (!w) return J({ ok: false, err: "login" }, 401);
+    if (p === "/api/op/logout" && m === "POST") { this.sql.exec("DELETE FROM opsess WHERE tok=?", await sha((req.headers.get("authorization") || "").replace(/^Bearer\s+/i, ""))); return J({ ok: true }); }
+    if (p === "/api/op/list" && m === "POST") {
+      const st = ["new", "wip", "done"].includes(b.st) ? b.st : "", q = txt(b.q, 60), num = pinOf(q).replace(/\D/g, ""), off = Math.max(0, Math.floor(+b.off) || 0), W = [], A = [];
+      if (st) { W.push("st=?"); A.push(st); }
+      if (q) { W.push("(instr(name, ?) > 0 OR instr(dist, ?) > 0 OR instr(cat, ?) > 0 OR (? <> '' AND (instr(id, ?) > 0 OR instr(mob, ?) > 0)))"); A.push(q, q, q, num, num, num); }
+      const rows = this.sql.exec("SELECT * FROM sam" + (W.length ? " WHERE " + W.join(" AND ") : "") + " ORDER BY ts DESC, id LIMIT 51 OFFSET ?", ...A, off).toArray();
+      const n = { new: 0, wip: 0, done: 0 }; for (const x of this.sql.exec("SELECT st, COUNT(*) AS n FROM sam GROUP BY st")) n[x.st] = x.n;
+      return J({ ok: true, rows: rows.slice(0, 50), more: rows.length > 50, n });
+    }
+    if (p === "/api/op/upd" && m === "POST") {
+      if (!["new", "wip", "done"].includes(b.st)) return J({ ok: false }, 400);
+      const id = String(b.id || ""); if (!one("SELECT 1 FROM sam WHERE id=?", id)) return J({ ok: false, err: "nf" }, 404);
+      this.sql.exec("UPDATE sam SET st=?, reply=?, by=?, upd=? WHERE id=?", b.st, txt(b.reply, 1000), w.op || "admin", now, id);
+      return J({ ok: true, r: one("SELECT * FROM sam WHERE id=?", id) });
+    }
+    if (!w.admin) return J({ ok: false, err: "forbidden" }, 403);
+    // ---- फक्त admin: ऑपरेटर व समस्या हटवणे ----
+    if (p === "/api/op/del" && m === "POST") { this.sql.exec("DELETE FROM sam WHERE id=?", String(b.id || "")); return J({ ok: true }); }
+    if (p === "/api/op/ops") return J({ ok: true, ops: this.sql.exec("SELECT mob, lock, created, seen FROM ops ORDER BY created").toArray().map((x) => ({ ...x, lock: x.lock > now })) });
+    if (p === "/api/op/set" && m === "POST") {
+      const L = [...new Set(String(b.mob || "").split(/[,;\n|]+/).map((x) => x.trim()).filter(Boolean))], M = L.map(mobOf), pin = pinOf(b.pin);
+      if (!M.length || M.length > 10 || M.includes("")) return J({ ok: false, err: "mob" }, 400);
+      if (!/^\d{6,12}$/.test(pin)) return J({ ok: false, err: "pin" }, 400);
+      for (const mob of M) {
+        const salt = b64u(crypto.getRandomValues(new Uint8Array(16))), h = await this.pinHash(pin, salt);
+        this.sql.exec("INSERT INTO ops (mob, salt, h, fails, lock, created, seen) VALUES (?, ?, ?, 0, 0, ?, 0) ON CONFLICT(mob) DO UPDATE SET salt=excluded.salt, h=excluded.h, fails=0, lock=0", mob, salt, h, now);
+        this.sql.exec("DELETE FROM opsess WHERE mob=?", mob); // पिन बदलल्यास जुने लॉगिन बंद
+      }
+      return J({ ok: true });
+    }
+    if (p === "/api/op/unlock" && m === "POST") { this.sql.exec("UPDATE ops SET fails=0, lock=0 WHERE mob=?", mobOf(b.mob)); return J({ ok: true }); }
+    if (p === "/api/op/rm" && m === "POST") { const mob = mobOf(b.mob); this.sql.exec("DELETE FROM opsess WHERE mob=?", mob); this.sql.exec("DELETE FROM ops WHERE mob=?", mob); return J({ ok: true }); }
+    return J({ ok: false }, 404);
+  }
   admins() { return JSON.parse(this.kget("admins") || "[]"); }
   isAdmin(sub) { return !!sub && this.admins().includes(sub); }
   addAdmin(sub) { const a = this.admins(); if (!a.includes(sub)) { a.push(sub); this.kset("admins", JSON.stringify(a)); } }
@@ -432,6 +525,7 @@ export class Hub extends DurableObject {
       if (p === "/agg/pop") return J(await this.aggPop());
       if (p === "/mig") { await this.migrate(); return J({ ok: true }); }
       if (p === "/api/ping" || p === "/api/ev" || p === "/api/rep") return m === "POST" ? await this.track(p, req) : J({ ok: false }, 405);
+      if (p.startsWith("/api/sam/") || p.startsWith("/api/op/")) return await this.samasya(p, m, u, req);
       if (p.startsWith("/api/admin/")) return await this.admin(p, m, u, req);
       if (p === "/hidden") return J(this.hidden());
       if (p === "/api/vapid") return J({ key: (await this.vapid()).pub });
