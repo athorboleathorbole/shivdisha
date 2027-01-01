@@ -869,7 +869,7 @@ img { -webkit-user-drag: none; }
   /* सर्व्हरवरील प्रगती (दुसऱ्या डिव्हाइसवरून नवीन असल्यास) इथे आणते; बदल झाल्यास पान एकदा reload */
   function pull(first) {
     return call("/api/me").then(function (r) {
-      user.name = r.name; user.pic = r.pic; put(UK, user); fixLb(r.lbid);
+      user.name = r.name; user.pic = r.pic; put(UK, user); fixLb(r.lbid); setReg(r.reg);
       var local = +(getJ(SK) || 0), changed = false;
       if (r.data && r.dts > local) {
         busy = true;
@@ -885,7 +885,7 @@ img { -webkit-user-drag: none; }
   function fixLb(id) { if (!id) return; var m = getJ("vd-lb"); if (m && m.id !== id) { m.id = id; ls.setItem("vd-lb", JSON.stringify(m)); } user.lbid = id; put(UK, user); }
 
   function signedOut(silent) {
-    user = null; rawDel.call(ls, UK); rawDel.call(ls, SK);
+    user = null; rawDel.call(ls, UK); rawDel.call(ls, SK); rawDel.call(ls, "vd-g-reg");
     try { google.accounts.id.disableAutoSelect(); } catch (e) {}
     draw(); if (!silent) toast("तुम्ही लॉगआउट झालात. या डिव्हाइसवरील प्रगती तशीच आहे.");
   }
@@ -893,7 +893,7 @@ img { -webkit-user-drag: none; }
     fetch("/api/auth", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(resp.access_token ? { access_token: resp.access_token } : { credential: resp.credential }) })
       .then(function (r) { return r.json(); }).then(function (r) {
         if (!r.ok) throw 0;
-        user = { token: r.token, name: r.name, pic: r.pic, lbid: r.lbid }; put(UK, user); put("vd-g-pick", "1");
+        user = { token: r.token, name: r.name, pic: r.pic, lbid: r.lbid }; put(UK, user); put("vd-g-pick", "1"); setReg(r.reg);
         toast("नमस्कार " + r.name.split(" ")[0] + "! तुमची प्रगती आता तुमच्या Google खात्याशी जोडली आहे.");
         return pull(true).then(draw);
       }).catch(function () { toast("लॉगिन झाले नाही. थोड्या वेळाने पुन्हा प्रयत्न करा."); });
@@ -904,6 +904,9 @@ img { -webkit-user-drag: none; }
     document.body.appendChild(d); setTimeout(function () { d.remove(); }, 4500);
   }
   var gisReady = false;
+  /* विद्यार्थी माहिती फॉर्म: सर्व्हरवरील नोंद हीच खरी */
+  function setReg(r) { if (r === undefined) return; if (r) put("vd-g-reg", r); else rawDel.call(ls, "vd-g-reg"); }
+  function sendReg(b) { return call("/api/me/reg", b).then(function (r) { setReg(r.reg); return r; }); }
   var gisP = null;
   function loadGis() {
     if (window.google && google.accounts) return Promise.resolve();
@@ -959,11 +962,12 @@ img { -webkit-user-drag: none; }
       if (m) { m.remove(); return; }
       var w = document.querySelector("#acct .g-wrap"); m = document.createElement("div"); m.id = "g-menu";
       m.innerHTML = '<p><b></b></p><p class="sub">तुमची प्रगती, बुकमार्क, उजळणी व चाचणी इतिहास या Google खात्याशी जोडलेले आहेत. दुसऱ्या मोबाईलवर याच खात्याने लॉगिन केल्यास ते तिथेही दिसतील.</p>' +
-        '<button type="button" class="g-x" id="g-sync">🔄 आत्ता सिंक करा</button><button type="button" class="g-x" id="g-out">लॉगआउट</button><button type="button" class="g-x" id="g-del">🗑️ सर्व्हरवरील माझी माहिती हटवा</button><p class="sub" style="margin:8px 0 0"><a href="/privacy/">गोपनीयता धोरण</a></p>';
+        '<button type="button" class="g-x" id="g-sync">🔄 आत्ता सिंक करा</button><button type="button" class="g-x" id="g-reg">✏️ माझी माहिती बदला</button><button type="button" class="g-x" id="g-out">लॉगआउट</button><button type="button" class="g-x" id="g-del">🗑️ सर्व्हरवरील माझी माहिती हटवा</button><p class="sub" style="margin:8px 0 0"><a href="/privacy/">गोपनीयता धोरण</a></p>';
       m.querySelector("b").textContent = user.name; w.appendChild(m); return;
     }
     if (!m) return;
     if (e.target.id === "g-sync") { m.remove(); pull(false).then(function () { toast("सिंक झाले ✅"); }); return; }
+    if (e.target.id === "g-reg") { m.remove(); if (window.VG) VG.form(); return; }
     if (e.target.id === "g-out") { m.remove(); var u = user; ((timer && save()) || Promise.resolve()).then(function () { call("/api/logout", {}).catch(function () {}); signedOut(false); }); return; }
     if (e.target.id === "g-del") {
       if (!confirm("सर्व्हरवर साठवलेली तुमची प्रगती व खाते कायमचे हटवायचे? (या डिव्हाइसवरील प्रगती राहील)")) return;
@@ -972,7 +976,7 @@ img { -webkit-user-drag: none; }
     if (!e.target.closest("#g-menu")) m.remove();
   });
   document.addEventListener("DOMContentLoaded", function () { draw(); if (user) pull(false); });
-  window.__glogin = { draw: draw, save: save, pull: function () { return pull(false); } };
+  window.__glogin = { draw: draw, reg: sendReg, save: save, pull: function () { return pull(false); } };
 })();
 </script>
 <style id="adm-track-css">
@@ -1407,6 +1411,12 @@ html.vg-edit #vg{position:fixed;inset:0;z-index:900;overflow-y:auto}
 #vg-gbtn{position:relative}#vg #g-btn.g-wait{position:absolute;visibility:hidden;pointer-events:none}
 #g-own{display:flex;align-items:center;justify-content:center;gap:12px;width:280px;max-width:100%;height:42px;border:1px solid #dadce0;border-radius:999px;background:#fff;color:#3c4043;font:inherit;font-weight:500;cursor:pointer}
 #g-alt{border:0;background:none;color:var(--accent);font:inherit;font-size:.9rem;text-decoration:underline;padding:8px;cursor:pointer}
+#vg .vg-fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:0 0 16px}
+#vg .vg-f span{display:block;font-weight:600;margin:0 0 4px}
+#vg .vg-f input,#vg .vg-f select{width:100%;box-sizing:border-box;min-height:46px;font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--muted);border-radius:10px;background:var(--card);color:var(--ink)}
+#vg .vg-f input:focus,#vg .vg-f select:focus{outline:2px solid var(--accent);outline-offset:1px}
+#vg .vg-reg .vg-go{position:static}#vg .vg-reg .vg-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+#vg legend{font-weight:600;padding:0;margin:0 0 8px}#vg .vg-err{font-weight:600;color:var(--accent)}
 #vg fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}
 #vg .vg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
 #vg .vg-c{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:11px 12px;cursor:pointer}
@@ -1534,15 +1544,17 @@ html.vg-nologin .lg-only{display:none!important}
   /* ---------- पडदे: लॉगिन व विभाग निवड ---------- */
   var logged = !NEED || !!(getJ("vd-g-user") || {}).token, shown = "";
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var mustPick = function () { return !Array.isArray(getJ("vd-parts")) || ls.getItem("vd-g-pick") === "1"; };
+  var mustPick = function () { return !Array.isArray(getJ("vd-parts")) || (!NEED && ls.getItem("vd-g-pick") === "1"); };
+  // लॉगिन सक्तीचे असताना माहिती फॉर्म भरल्याशिवाय पोर्टल उघडत नाही; परीक्षा निवड याच फॉर्ममध्ये (Ajit, 2027-01-01)
+  var mustForm = function () { return NEED && !getJ("vd-g-reg"); };
   function draw() {
-    var want = !logged ? "login" : mustPick() ? "pick" : "";
+    var want = !logged ? "login" : mustForm() ? "form" : mustPick() ? "pick" : "";
     root.classList.toggle("vg-lock", !!want);
     var box = document.getElementById("vg"); if (!box) return;
     if (want) root.classList.remove("vg-edit"); else if (root.classList.contains("vg-edit")) return;
     if (want === shown && box.innerHTML) return;
     shown = want;
-    if (want === "login") loginHtml(box); else if (want === "pick") pickHtml(box, false); else box.innerHTML = "";
+    if (want === "login") loginHtml(box); else if (want === "form") formHtml(box, false); else if (want === "pick") pickHtml(box, false); else box.innerHTML = "";
   }
   function loginHtml(box) {
     var inapp = /FBAN|FBAV|Instagram|Line\/|Snapchat|; wv\)/.test(navigator.userAgent);
@@ -1569,15 +1581,53 @@ html.vg-nologin .lg-only{display:none!important}
     f.onsubmit = function (e) { e.preventDefault(); go.disabled = true; msg.textContent = T("उघडत आहे…", "Opening…"); choose(val()); };
     window.scrollTo(0, 0);
   }
-  function choose(v) {
+  function choose(v, sent) {
     var linked = root.classList.contains("vg-lock") ? location.hash : "";
     ls.setItem("vd-parts", JSON.stringify(v)); ls.removeItem("vd-g-pick"); compute();
     var goals = all("go", sel), g = getJ("vd-goal"); if (goals.length && goals.indexOf(g) < 0) ls.setItem("vd-goal", JSON.stringify(goals[0]));
     // लिंकवरून आलेला विद्यार्थी त्या पानावर जातो
     var to = linked && linked !== "#home" && hashOk(linked) ? linked : "#home";
     var fin = function () { history.replaceState(null, "", to); location.reload(); }, t = setTimeout(fin, 3000), done = function () { clearTimeout(t); fin(); };
-    var s = window.__glogin && window.__glogin.save(); if (s && s.then) s.then(done, done); else done();
+    var G = window.__glogin, w = G ? [G.save(), !sent && getJ("vd-g-reg") ? G.reg({ only: "ex", ex: v }).catch(function () {}) : 0] : [];
+    Promise.all(w).then(done, done);
   }
+  var PLACES = [["home", "घरी", "At home"], ["lib", "अभ्यासिका / वाचनालय", "Study room / library"], ["class", "खाजगी क्लास / अकॅडमी", "Coaching class / academy"], ["college", "महाविद्यालय", "College"], ["hostel", "वसतिगृह", "Hostel"], ["inst", "सारथी / बार्टी / महाज्योती किंवा इतर शासकीय संस्था", "SARTHI / BARTI / Mahajyoti or other government institute"], ["other", "इतर", "Other"]];
+  function formHtml(box, cancel) {
+    var r = getJ("vd-g-reg") || {}, u = getJ("vd-g-user") || {}, cur = r.ex || readPick().map(function (p) { return p.id; }), none = !!(r.ex && !r.ex.length);
+    var inp = function (k, l, v, ac) { return '<label class="vg-f"><span>' + l + '</span><input name="' + k + '" type="text" required minlength="2" maxlength="' + (k === "pname" ? 100 : k === "name" ? 80 : 60) + '" autocomplete="' + ac + '" value="' + esc(v || "") + '"></label>'; };
+    box.innerHTML = '<form class="vg-box vg-reg" role="dialog" aria-modal="true" aria-labelledby="vg-h"><h2 id="vg-h">' + T("तुमची माहिती भरा", "Fill in your details") + '</h2><p class="vg-sub">' + T("ही माहिती एकदाच भरायची आहे. त्यानंतर पोर्टल उघडेल.", "You fill this in only once. The portal opens after that.") + "</p>" +
+      '<div class="vg-fg">' + inp("name", T("पूर्ण नाव", "Full name"), r.name || u.name, "name") + inp("vil", T("गाव / शहर", "Village / city"), r.vil, "off") + inp("tal", T("तालुका", "Taluka"), r.tal, "off") +
+      '<label class="vg-f"><span>' + T("जिल्हा", "District") + '</span><select name="dist" required><option value="">' + T("लोड होत आहे…", "Loading…") + "</option></select></label></div>" +
+      '<fieldset><legend>' + T("कोणत्या परीक्षेची तयारी करत आहात?", "Which exams are you preparing for?") + '</legend><div class="vg-grid">' +
+      PARTS.filter(function (p) { return !p.all; }).map(function (p) { return '<label class="vg-c"><input type="checkbox" name="ex" value="' + p.id + '"' + (cur.indexOf(p.id) >= 0 ? " checked" : "") + "><span><b>" + p.i + " " + esc(T(p.n[0], p.n[1])) + "</b></span></label>"; }).join("") +
+      '<label class="vg-c"><input type="checkbox" name="none"' + (none ? " checked" : "") + "><span><b>" + T("इतर / अजून ठरलेले नाही", "Other / not decided yet") + "</b></span></label></div></fieldset>" +
+      '<div class="vg-fg"><label class="vg-f"><span>' + T("अभ्यास कुठे करता?", "Where do you study?") + '</span><select name="place" required><option value="">' + T("निवडा", "Choose") + "</option>" + PLACES.map(function (p) { return '<option value="' + p[0] + '"' + (r.place === p[0] ? " selected" : "") + ">" + T(p[1], p[2]) + "</option>"; }).join("") + "</select></label>" +
+      inp("pname", T("अभ्यासाच्या ठिकाणाचे नाव / शहर", "Name of the place / city"), r.pname, "off") + "</div>" +
+      '<p class="vg-sub">' + T("ही माहिती शिवदिशाचे प्रशासक पाहू शकतात. ती इतर विद्यार्थ्यांना दिसत नाही.", "Shivdisha's administrators can see these details. Other students cannot.") + ' <a href="/privacy/">' + T("गोपनीयता धोरण", "Privacy policy") + "</a></p>" +
+      '<div class="vg-go"><button type="submit" class="p">' + T("जतन करा व पुढे जा →", "Save and continue →") + "</button>" + (cancel ? '<button type="button" data-x>' + T("रद्द करा", "Cancel") + "</button>" : "") + '<span class="vg-err" role="alert"></span></div></form>';
+    var f = box.firstChild, E = f.elements, go = f.querySelector(".p"), msg = f.querySelector(".vg-err"), D = E.dist;
+    var exs = function () { return [].slice.call(f.querySelectorAll("[name=ex]:checked")).map(function (i) { return i.value; }); };
+    var load = function () {
+      fetch("data/districts.json").then(function (x) { if (!x.ok) throw 0; return x.json(); }).then(function (d) {
+        var sv = r.dist != null ? String(r.dist) : ls.getItem("dist") || "";
+        D.innerHTML = '<option value="">' + T("जिल्हा निवडा", "Choose district") + "</option>" + d.districts.map(function (x, i) { return [T(x.mr, x.en), i]; }).sort(function (a, b) { return a[0].localeCompare(b[0], "mr"); }).map(function (x) { return '<option value="' + x[1] + '"' + (String(x[1]) === sv ? " selected" : "") + ">" + esc(x[0]) + "</option>"; }).join("");
+        msg.textContent = "";
+      }).catch(function () { msg.textContent = T("जिल्ह्यांची यादी आली नाही. पुन्हा प्रयत्न करत आहे…", "Could not load the districts. Trying again…"); if (D.isConnected) setTimeout(load, 4000); });
+    };
+    load();
+    f.onchange = function (e) { if (e.target.name === "none" && e.target.checked) f.querySelectorAll("[name=ex]").forEach(function (i) { i.checked = false; }); if (e.target.name === "ex" && e.target.checked) E.none.checked = false; };
+    if (cancel) f.querySelector("[data-x]").onclick = close;
+    f.onsubmit = function (e) {
+      e.preventDefault(); var v = exs(), b = { ex: v, dist: +D.value, place: E.place.value }, bad = null;
+      ["name", "vil", "tal", "pname"].forEach(function (k) { b[k] = E[k].value.replace(/\s+/g, " ").trim(); if (b[k].length < 2 && !bad) bad = E[k]; });
+      if (bad) { msg.textContent = T("सर्व माहिती भरा.", "Fill in every field."); bad.focus(); return; }
+      if (!v.length && !E.none.checked) { msg.textContent = T("किमान एक परीक्षा किंवा “इतर” निवडा.", "Choose at least one exam or “Other”."); f.querySelector("[name=ex]").focus(); return; }
+      go.disabled = true; msg.textContent = T("जतन करत आहे…", "Saving…");
+      window.__glogin.reg(b).then(function () { ls.setItem("dist", String(b.dist)); choose(v, true); }).catch(function () { go.disabled = false; msg.textContent = T("जतन झाले नाही. इंटरनेट तपासून पुन्हा प्रयत्न करा.", "Not saved. Check your internet and try again."); });
+    };
+    window.scrollTo(0, 0);
+  }
+  function form() { var b = document.getElementById("vg"); root.classList.add("vg-edit"); shown = "edit"; formHtml(b, true); b.scrollTop = 0; }
   function edit() { var b = document.getElementById("vg"); root.classList.add("vg-edit"); shown = "edit"; pickHtml(b, true); b.scrollTop = 0; b.querySelector("input").focus(); }
   function close() { root.classList.remove("vg-edit"); shown = ""; document.getElementById("vg").innerHTML = ""; }
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && root.classList.contains("vg-edit")) close(); });
@@ -1646,7 +1696,7 @@ html.vg-nologin .lg-only{display:none!important}
   });
   window.VG = {
     need: NEED, loginOn: LOGIN, draw: draw, menus: menus, exams: function () { return picked.length; },
-    login: function (on) { logged = !NEED || !!on; if (!on && NEED) shown = shown === "login" ? shown : ""; compute(); draw(); },
+    form: form, login: function (on) { logged = !NEED || !!on; if (!on && NEED) shown = shown === "login" ? shown : ""; compute(); draw(); },
     secOk: function (id, chip) { var c = chip && document.querySelector(chip); return hashOk(id) && !isOff(c); },
     elOk: function (el) { return !inOff(el) && !(window.GKX && !GKX.seen(el)); },
     calOk: function (t) { return job || !res.length || res.some(function (r) { return r.test(t); }); }

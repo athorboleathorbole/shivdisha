@@ -64,6 +64,7 @@ input.note { font: inherit; font-size: .85rem; padding: 3px 6px; border: 1px sol
   <div id="app" class="hide">
     <nav id="tabs" aria-label="विभाग">
       <button data-t="ov" aria-pressed="true">📊 आढावा</button>
+      <button data-t="rg">👥 विद्यार्थी नोंदणी</button>
       <button data-t="di">🗺️ जिल्हानिहाय</button>
       <button data-t="ex">📝 परीक्षा व टेस्ट</button>
       <button data-t="rp">⚠️ प्रश्न तक्रारी <span id="rp-n"></span></button>
@@ -73,6 +74,7 @@ input.note { font: inherit; font-size: .85rem; padding: 3px 6px; border: 1px sol
       <button class="chip" id="reload" style="margin-left:auto">🔄 ताजे करा</button>
     </nav>
     <section id="t-ov"></section>
+    <section id="t-rg" class="hide"></section>
     <section id="t-di" class="hide"></section>
     <section id="t-ex" class="hide"></section>
     <section id="t-rp" class="hide"></section>
@@ -165,7 +167,7 @@ input.note { font: inherit; font-size: .85rem; padding: 3px 6px; border: 1px sol
     return meta.then(function () { return Promise.all([api("/api/admin/stats"), api("/api/admin/jobs")]); }).then(function (a) {
       S = a[0]; JB = a[1]; if (!S.ok) { $("t-ov").innerHTML = '<p class="err">आकडेवारी मिळाली नाही.</p>'; return; }
       $("rp-n").textContent = S.repOpen ? "(" + N(S.repOpen) + ")" : "";
-      drawOv(); drawDi(); drawEx(); drawRp("open"); drawJb(); drawXp(); drawSam();
+      drawOv(); drawRg(); drawDi(); drawEx(); drawRp("open"); drawJb(); drawXp(); drawSam();
     });
   }
 
@@ -181,6 +183,36 @@ input.note { font: inherit; font-size: .85rem; padding: 3px 6px; border: 1px sol
       '<div class="grid2"><div class="card"><h2>📈 रोज सक्रिय विद्यार्थी (३० दिवस)</h2>' + cols(S.daily, 30) + '</div><div class="card"><h2>🆕 रोज नवीन विद्यार्थी (३० दिवस)</h2>' + cols(S.newDaily, 30) + "</div></div>" +
       '<div class="card"><h2>⚙️ इतर सुविधा</h2><div class="kpis">' + kpi(S.google.n, "Google लॉगिन खाती") + kpi(S.google.a7, "७ दिवसांत लॉगिन वापरलेले") + kpi(S.push, "भरती सूचना (push) सुरू") + kpi(S.lb, "या आठवड्याच्या लीडरबोर्डमध्ये") + kpi(S.ai, "आज शिवमित्र AI प्रश्न") + kpi(S.repOpen, "उघड्या प्रश्न तक्रारी") + "</div>" +
       (S.lastCron ? '<p class="sub" style="margin-top:8px">रोजचे स्वयंचलित काम शेवटचे: ' + esc(new Date(S.lastCron.at).toLocaleString("mr-IN")) + (S.lastCron.jobsErr ? ' · <span class="err">भरती तपासणी त्रुटी: ' + esc(S.lastCron.jobsErr) + "</span>" : "") + (S.lastCron.tgErr ? ' · <span class="err">Telegram त्रुटी</span>' : "") + "</p>" : "") + "</div>";
+  }
+  /* ---------- विद्यार्थी नोंदणी: लॉगिननंतरचा फॉर्म ---------- */
+  var REX = { mpsc: "MPSC", police: "पोलीस भरती", talathi: "तलाठी, ग्रामसेवक, ZP व नगरपरिषद", upsc: "UPSC", bank: "बँकिंग", rail: "रेल्वे", ssc: "SSC", sena: "अग्निवीर व सैन्य", teach: "शिक्षक भरती", health: "आरोग्य विभाग", forest: "वनरक्षक", ent: "प्रवेश परीक्षा", none: "इतर / ठरलेले नाही" };
+  var RPL = { home: "घरी", lib: "अभ्यासिका / वाचनालय", class: "खाजगी क्लास / अकॅडमी", college: "महाविद्यालय", hostel: "वसतिगृह", inst: "शासकीय संस्था", other: "इतर" };
+  var RQ = { dist: "", ex: "", q: "" };
+  var rex = function (r) { return (r.ex || "none").split(",").map(function (k) { return REX[k] || k; }).join(", "); };
+  var rurl = function (off, lim) { return "/api/admin/regs?dist=" + RQ.dist + "&ex=" + RQ.ex + "&q=" + encodeURIComponent(RQ.q) + "&off=" + off + "&lim=" + lim; };
+  function drawRg() {
+    var box = $("t-rg"); box.innerHTML = '<div class="card"><p class="sub">लोड होत आहे…</p></div>';
+    api(rurl(0, 100)).then(function (r) {
+      if (!r.ok) { box.innerHTML = '<p class="err">नोंदी मिळाल्या नाहीत.</p>'; return; }
+      var op = function (v, l, c) { return '<option value="' + esc(v) + '"' + (String(v) === c ? " selected" : "") + ">" + esc(l) + "</option>"; };
+      box.innerHTML = '<div class="card"><h2>👥 विद्यार्थी नोंदणी</h2><p class="sub">लॉगिननंतर विद्यार्थ्यांनी भरलेली माहिती. ही वैयक्तिक माहिती आहे; डाउनलोड केलेली यादी कोणालाही पाठवू नका.</p><div class="kpis">' + kpi(r.total, "एकूण नोंदणी") + kpi(r.n, "या यादीत") + "</div></div>" +
+        '<div class="grid2"><div class="card"><h2>📝 परीक्षेनुसार</h2>' + bars(r.exams.map(function (x) { return { l: REX[x.k] || x.k, v: x.n }; })) + '</div><div class="card"><h2>🗺️ जिल्ह्यानुसार</h2>' + bars(r.dists.map(function (x) { return { l: dn(x.dist), v: x.n }; })) + '</div><div class="card"><h2>📚 अभ्यासाचे ठिकाण</h2>' + bars(r.places.map(function (x) { return { l: RPL[x.place] || x.place, v: x.n }; })) + "</div></div>" +
+        '<div class="card"><form id="rg-f" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px"><select name="dist" aria-label="जिल्हा">' + op("", "सर्व जिल्हे", RQ.dist) + DIST.map(function (d, i) { return op(i, d, RQ.dist); }).join("") + '</select><select name="ex" aria-label="परीक्षा">' + op("", "सर्व परीक्षा", RQ.ex) + Object.keys(REX).filter(function (k) { return k !== "none"; }).map(function (k) { return op(k, REX[k], RQ.ex); }).join("") +
+        '</select><input name="q" type="search" aria-label="शोध" placeholder="नाव, गाव, तालुका" value="' + esc(RQ.q) + '"><button class="btn sm">शोधा</button><button type="button" class="chip sm" id="rg-csv">⬇️ Excel साठी यादी (CSV)</button></form><div class="tw"><table><thead><tr><th>नाव</th><th>गाव</th><th>तालुका</th><th>जिल्हा</th><th>परीक्षा</th><th>अभ्यासाचे ठिकाण</th><th>नोंद</th></tr></thead><tbody id="rg-b"></tbody></table></div><p><button class="chip" id="rg-more">आणखी दाखवा</button></p></div>';
+      var n = 0, add = function (L) { n += L.length; $("rg-b").insertAdjacentHTML("beforeend", L.map(function (x) { return "<tr><td>" + [x.name, x.vil, x.tal, dn(x.dist), rex(x), (RPL[x.place] || x.place) + ": " + x.pname, fd(day(x.ts))].map(esc).join("</td><td>") + "</td></tr>"; }).join("") || (n ? "" : '<tr><td colspan="7">अजून नोंद नाही.</td></tr>')); $("rg-more").classList.toggle("hide", n >= r.n); };
+      add(r.rows);
+      $("rg-more").onclick = function () { api(rurl(n, 100)).then(function (y) { if (y.ok) add(y.rows); }); };
+      $("rg-f").onsubmit = function (e) { e.preventDefault(); RQ = { dist: this.elements.dist.value, ex: this.elements.ex.value, q: this.elements.q.value.trim() }; drawRg(); };
+      $("rg-csv").onclick = function () {
+        var b = this, out = [["नाव", "गाव", "तालुका", "जिल्हा", "परीक्षा", "अभ्यासाचे ठिकाण", "ठिकाणाचे नाव", "नोंद"]]; b.disabled = true;
+        var c = function (v) { v = String(v == null ? "" : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+        (function next(off) {
+          return api(rurl(off, 1000)).then(function (y) { if (!y.ok) throw 0; y.rows.forEach(function (x) { out.push([x.name, x.vil, x.tal, dn(x.dist), rex(x), RPL[x.place] || x.place, x.pname, day(x.ts)]); }); if (y.rows.length === 1000) return next(off + 1000); });
+        })(0).then(function () {
+          var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + out.map(function (x) { return x.map(c).join(","); }).join("\r\n")], { type: "text/csv" })); a.download = "shivdisha-vidyarthi-" + day() + ".csv"; a.click();
+        }).catch(function () { alert("यादी डाउनलोड झाली नाही."); }).then(function () { b.disabled = false; });
+      };
+    });
   }
   /* ---------- २. जिल्हानिहाय ---------- */
   function drawDi() {

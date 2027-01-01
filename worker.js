@@ -22,6 +22,7 @@ const b64uDec = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "
 const sha = async (t) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, "0")).join("");
 const LQ_REV = 5000; // उत्तर दाखवण्याचा वेळ (ms)
 const SHARDS = 32, LB_TTL = 15, PJ_TTL = 60, POP_TTL = 300; // सेकंद
+const REG_EX = ["mpsc", "police", "talathi", "upsc", "bank", "rail", "ssc", "sena", "teach", "health", "forest", "ent"], REG_PL = ["home", "lib", "class", "college", "hostel", "inst", "other"];
 const shardOf = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return (h >>> 0) % SHARDS; };
 const hubOf = (env, name) => env.HUB.get(env.HUB.idFromName(name));
 const IN = "https://hub.internal"; // घटकांमधील अंतर्गत विनंत्या; बाहेरून फक्त /api/* पोहोचते
@@ -87,6 +88,40 @@ export class Hub extends DurableObject {
     const ma = /max-age=(\d+)/.exec(r.headers.get("cache-control") || ""), ttl = Math.min(86400, ma ? +ma[1] : 3600) * 1000;
     this.kset("gjwks", JSON.stringify({ keys, exp: Date.now() + ttl }));
     return keys;
+  }
+  // ---- लॉगिननंतरचा विद्यार्थी माहिती फॉर्म (Ajit, 2027-01-01). विद्यार्थी स्वतःची नोंद व admin सर्व नोंदी पाहू शकतो. ----
+  regInit() {
+    if (this._reg) return; this._reg = true;
+    this.sql.exec("CREATE TABLE IF NOT EXISTS reg (sub TEXT PRIMARY KEY, name TEXT, vil TEXT, tal TEXT, dist INTEGER, place TEXT, pname TEXT, ex TEXT, ts INTEGER, upd INTEGER); CREATE INDEX IF NOT EXISTS reg_ts ON reg (ts)");
+  }
+  regOf(sub) {
+    this.regInit(); const r = this.sql.exec("SELECT name, vil, tal, dist, place, pname, ex FROM reg WHERE sub=?", sub).toArray()[0];
+    return r ? { ...r, ex: r.ex ? r.ex.split(",") : [] } : null;
+  }
+  regSave(sub, b) {
+    const t = (x, n) => String(x == null ? "" : x).replace(/[<>\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+    const o = this.regOf(sub), ex = Array.isArray(b.ex) ? [...new Set(b.ex.map(String))].filter((x) => REG_EX.includes(x)) : null;
+    if (b.only === "ex") { if (o && ex) this.sql.exec("UPDATE reg SET ex=?, upd=? WHERE sub=?", ex.join(","), Date.now(), sub); return this.regOf(sub); }
+    const r = { name: t(b.name, 80), vil: t(b.vil, 60), tal: t(b.tal, 60), dist: Number.isInteger(b.dist) ? b.dist : -1, place: String(b.place || ""), pname: t(b.pname, 100) };
+    if (r.name.length < 2 || r.vil.length < 2 || r.tal.length < 2 || r.dist < 0 || r.dist > 35 || !REG_PL.includes(r.place) || r.pname.length < 2 || !ex) return null;
+    const now = Date.now();
+    this.sql.exec("INSERT INTO reg (sub, name, vil, tal, dist, place, pname, ex, ts, upd) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(sub) DO UPDATE SET name=excluded.name, vil=excluded.vil, tal=excluded.tal, dist=excluded.dist, place=excluded.place, pname=excluded.pname, ex=excluded.ex, upd=excluded.upd", sub, r.name, r.vil, r.tal, r.dist, r.place, r.pname, ex.join(","), now, now);
+    return this.regOf(sub);
+  }
+  regList(u) {
+    this.regInit(); const g = (k) => u.searchParams.get(k) || "", W = [], A = [];
+    if (/^\d{1,2}$/.test(g("dist"))) { W.push("dist=?"); A.push(+g("dist")); }
+    if (REG_EX.includes(g("ex"))) { W.push("(',' || ex || ',') LIKE ?"); A.push("%," + g("ex") + ",%"); }
+    const q = g("q").trim().slice(0, 40); if (q) { W.push("instr(name || ' ' || vil || ' ' || tal || ' ' || pname, ?) > 0"); A.push(q); }
+    const w = W.length ? " WHERE " + W.join(" AND ") : "", off = Math.max(0, +g("off") || 0), lim = Math.min(1000, Math.max(1, +g("lim") || 100));
+    const all = (s, ...a) => this.sql.exec(s, ...a).toArray();
+    const o = { ok: true, n: all("SELECT COUNT(*) AS n FROM reg" + w, ...A)[0].n, rows: all("SELECT name, vil, tal, dist, place, pname, ex, ts FROM reg" + w + " ORDER BY ts DESC, sub LIMIT ? OFFSET ?", ...A, lim, off) };
+    if (!off) {
+      o.total = all("SELECT COUNT(*) AS n FROM reg")[0].n; o.dists = all("SELECT dist, COUNT(*) AS n FROM reg GROUP BY dist ORDER BY n DESC"); o.places = all("SELECT place, COUNT(*) AS n FROM reg GROUP BY place ORDER BY n DESC");
+      const e = {}; for (const r of all("SELECT ex, COUNT(*) AS n FROM reg GROUP BY ex")) for (const k of r.ex ? r.ex.split(",") : ["none"]) e[k] = (e[k] || 0) + r.n;
+      o.exams = Object.entries(e).map(([k, n]) => ({ k, n })).sort((a, b) => b.n - a.n);
+    }
+    return o;
   }
   // पर्यायी लॉगिन बटण (Google चे iframe बटण न दिसल्यास): access token आमच्याच client साठी आहे का ते Google कडून तपासणे
   async verifyAccess(t) {
@@ -338,6 +373,7 @@ export class Hub extends DurableObject {
     if (!this.isAdmin(w.sub)) return J({ ok: false, err: "forbidden" }, 403);
     const one = (q, ...a) => this.sql.exec(q, ...a).toArray()[0] || {}, all = (q, ...a) => this.sql.exec(q, ...a).toArray();
     const day = istDate();
+    if (p === "/api/admin/regs") return J(this.regList(u));
     if (p === "/api/admin/stats") {
       await this.migrate();
       const P = await this.parts("/part/stats"), sum = (f) => P.reduce((t, x) => t + (f(x) || 0), 0), by = (f, key, ord) => mergeBy(P.map((x) => x[f]), key).sort((x, y) => ord ? (y[ord] || 0) - (x[ord] || 0) : x[key] < y[key] ? -1 : 1);
@@ -505,7 +541,7 @@ export class Hub extends DurableObject {
         // Admin: Worker secret ADMIN_EMAIL (स्वल्पविरामाने अनेक) शी जुळल्यास फक्त sub admins यादीत; ईमेल साठवला जात नाही
         const ae = String(this.env.ADMIN_EMAIL || "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean);
         if (ae.length && pl.email_verified && ae.includes(String(pl.email || "").toLowerCase())) this.addAdmin(pl.sub);
-        return J({ ok: true, token: tok, name, pic, lbid: await this.lbId(pl.sub), dts: row.dts || 0, admin: this.isAdmin(pl.sub) || undefined });
+        return J({ ok: true, token: tok, name, pic, lbid: await this.lbId(pl.sub), dts: row.dts || 0, reg: this.regOf(pl.sub), admin: this.isAdmin(pl.sub) || undefined });
       }
       if (p === "/api/me") {
         const w = await this.who(req); if (!w) return J({ ok: false }, 401);
@@ -518,7 +554,13 @@ export class Hub extends DurableObject {
           return J({ ok: true, dts: now });
         }
         const r = this.sql.exec("SELECT data, dts FROM users WHERE sub=?", w.sub).toArray()[0];
-        return J({ ok: true, name: w.name, pic: w.pic, lbid: await this.lbId(w.sub), dts: r.dts || 0, data: r.data ? JSON.parse(r.data) : null });
+        return J({ ok: true, name: w.name, pic: w.pic, lbid: await this.lbId(w.sub), dts: r.dts || 0, reg: this.regOf(w.sub), data: r.data ? JSON.parse(r.data) : null });
+      }
+      if (p === "/api/me/reg" && m === "POST") {
+        const w = await this.who(req); if (!w) return J({ ok: false }, 401);
+        const txt = await req.text(); if (txt.length > 4000) return J({ ok: false, err: "big" }, 413);
+        const b = JSON.parse(txt), r = this.regSave(w.sub, b && typeof b === "object" ? b : {});
+        return r || b.only ? J({ ok: true, reg: r }) : J({ ok: false, err: "fields" }, 400);
       }
       if (p === "/api/logout" && m === "POST") {
         const t = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
@@ -527,7 +569,7 @@ export class Hub extends DurableObject {
       }
       if (p === "/api/me/delete" && m === "POST") {
         const w = await this.who(req); if (!w) return J({ ok: false }, 401);
-        this.sql.exec("DELETE FROM sess WHERE sub=?", w.sub); this.sql.exec("DELETE FROM users WHERE sub=?", w.sub);
+        this.sql.exec("DELETE FROM sess WHERE sub=?", w.sub); this.sql.exec("DELETE FROM users WHERE sub=?", w.sub); this.regInit(); this.sql.exec("DELETE FROM reg WHERE sub=?", w.sub);
         return J({ ok: true });
       }
       if (p.startsWith("/part/")) return await this.part(p, u, req);
