@@ -1,0 +1,36 @@
+{
+  "asOf": "2027-01-01",
+  "scope": "Available paper datasets loaded for this update; structural audit only. Not verification of substantive historical or current facts; repeated PYQs are not necessarily errors.",
+  "papers": {
+    "files": 277,
+    "questions": 25902,
+    "missingExplanation": 6792,
+    "invalidAnswer": 0,
+    "duplicates": 292,
+    "conflictingAnswer": 0,
+    "examples": []
+  },
+  "topicBanksChanged": {
+    "files": 193,
+    "questions": 30219,
+    "invalidAnswer": 0,
+    "invalidSource": 0,
+    "countMismatch": 0
+  },
+  "legacy": {
+    "already": 247,
+    "linked": 395,
+    "added": 3050,
+    "rule": 3050,
+    "exact": 621,
+    "unmatched": 6423,
+    "invalid": 26,
+    "addedWithExplanation": 1149
+  },
+  "explanationReuse": 340,
+  "newCurrentAffairs": {
+    "items": 4,
+    "officialSourceLinks": 4
+  },
+  "reviewQueue": "data/review/legacy-pyq-queue.json"
+}
