@@ -1419,7 +1419,7 @@
     get("data/ex/ver.json").then((v) => { Object.assign(VER, v); badges(); }).catch(() => {});
     window.__ansLog = (sec, r, w) => { const t = T0(), d = (ANS.d[t] = ANS.d[t] || { r: 0, w: 0 }), s = (ANS.s[sec] = ANS.s[sec] || { r: 0, w: 0 }); d.r += r; d.w += w; s.r += r; s.w += w; LS.set("vd-ans", ANS); };
     /* 6. मोठ्या विभागांत विषय-यादी */
-    const NOTOC = new Set(["mulakhat", "cutoff", "ujalni30", "dinvishesh", "nakasha", "shabd", "smartbharti", "gk", "leaderboard", "lakshya", "ghatna", "adhikar", "mahagk", "talathi", "agniveer", "vyakaran", "timer", "yojanakosh", "varshik", "catest", "majhyanokrya", "home", "policebharti", "abhyas", "career", "udyog", "pragati", "chuk", "calendar", "uttar", "pariksha", "jilha", "dose", "ujalni", "sarav"]);
+    const NOTOC = new Set(["video", "mulakhat", "cutoff", "ujalni30", "dinvishesh", "nakasha", "shabd", "smartbharti", "gk", "leaderboard", "lakshya", "ghatna", "adhikar", "mahagk", "talathi", "agniveer", "vyakaran", "timer", "yojanakosh", "varshik", "catest", "majhyanokrya", "home", "policebharti", "abhyas", "career", "udyog", "pragati", "chuk", "calendar", "uttar", "pariksha", "jilha", "dose", "ujalni", "sarav"]);
     function toc(id) {
       const sec = $(id); if (!sec || NOTOC.has(id)) return;
       const hs = [...sec.querySelectorAll("h3.sec, h3.htitle")].filter((h) => !h.closest(".qcard, .gpanel, .toc-g") && h.offsetParent !== null && h.textContent.trim());
@@ -4130,6 +4130,55 @@
       else if (b.dataset.u3x !== undefined) { if (b.dataset.sure) { LS.set("vd-uj30", null); F = null; strip(); draw(); } else { b.dataset.sure = 1; b.textContent = "नक्की काढायची? पुन्हा दाबा"; } } });
     const open = () => { F = null; Promise.all([IX || tyGet("data/topic.json"), get("data/portal.json").catch(() => ({}))]).then(([x, p]) => { IX = x; CAL = (p.calendar || []).filter((c) => /^\d{4}-\d{2}-\d{2}$/.test(c.date)).map((c) => ({ n: c.exam, d: c.date })); draw(); }).catch(() => tyFail(box, open)); };
     tyOn("ujalni30", open); setTimeout(strip, 600); window.addEventListener("hashchange", strip);
+  })();
+  /* ==== 🎬 व्हिडिओ लेक्चर्स (deploy/video). data/video.json: v = [{k id, t शीर्षक, s विषय, e परीक्षा ([] = सर्व), f mp4 लिंक, by शिक्षक, d कालावधी, p 1 = संपूर्ण मालिका (k = playlist id), c मालिकेतील संख्या}] ==== */
+  (function videoTab() {
+    const box = $("vl-box"); if (!box) return;
+    /* शिवदिशाचे YouTube चॅनेल (Ajit, 2027-01-01) */
+    const CHL = '<p class="vl-b"><a class="btn" href="https://www.youtube.com/@SHIVDISHA2027" target="_blank" rel="noopener">▶ शिवदिशाचे YouTube चॅनेल उघडा</a></p>';
+    let D = null, ex = null, sub = "";
+    const seen = () => { const v = LS.get("vd-vl", []); return Array.isArray(v) ? v : []; };
+    const mine = () => { const p = LS.get("vd-parts", []); return Array.isArray(p) ? p.filter((x) => D.ex[x]) : []; };
+    const inEx = (v) => ex === "all" || !v.e.length || (ex === "mine" ? mine() : [ex]).some((x) => v.e.includes(x));
+    const exT = (v) => v.e.length ? v.e.map((x) => D.ex[x]).join(", ") : "सर्व परीक्षा";
+    const cnt = (W) => { const m = W.filter((v) => v.p).length, l = W.length - m; return [l && `${DV(l)} लेक्चर${l > 1 ? "्स" : ""}`, m && `${DV(m)} मालिका`].filter(Boolean).join(", "); };
+    const pn = (v) => v.c ? `मालिका · ${DV(v.c)} लेक्चर्स` : "संपूर्ण मालिका";
+    /* YouTube चे चित्र Lite Mode मध्ये किंवा न मिळाल्यास दिसत नाही; त्याजागी रंगीत चौकट व ▶ */
+    const pic = (v) => `<span class="vl-pic">${v.f || v.p || window.__lite ? "" : `<img src="https://i.ytimg.com/vi/${esc(v.k)}/mqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`}<i aria-hidden="true">▶</i>${v.p || v.d ? `<small>${v.p ? pn(v) : esc(v.d)}</small>` : ""}</span>`;
+    const card = (v, S) => `<a class="vl-c" href="#video/${esc(v.k)}">${pic(v)}<span class="vl-t"><b>${esc(v.t)}</b><small>${esc([v.by, exT(v)].filter(Boolean).join(" · "))}</small>${S.includes(v.k) ? '<small class="vl-ok">✓ पाहिले</small>' : ""}</span></a>`;
+    const list = () => {
+      const my = mine(), S = seen(); if (ex === null || (ex === "mine" && !my.length)) ex = my.length && D.v.some((v) => v.e.some((x) => my.includes(x))) ? "mine" : "all";
+      const has = Object.keys(D.ex).filter((x) => D.v.some((v) => v.e.includes(x))), A = D.v.filter(inEx), subs = [...new Set(A.map((v) => v.s))];
+      if (!subs.includes(sub)) sub = "";
+      const opt = (v, n, c) => `<option value="${esc(v)}"${v === c ? " selected" : ""}>${esc(n)}</option>`, L = subs.filter((x) => !sub || x === sub);
+      box.innerHTML = `<div class="vl-sel"><label>परीक्षा<select data-vl="ex">${my.length ? opt("mine", "माझ्या परीक्षा", ex) : ""}${opt("all", "सर्व परीक्षा", ex)}${has.map((x) => opt(x, D.ex[x], ex)).join("")}</select></label><label>विषय<select data-vl="sub">${opt("", "सर्व विषय", sub)}${subs.map((x) => opt(x, x, sub)).join("")}</select></label></div>`
+        + (L.length ? L.map((x) => { const W = A.filter((v) => v.s === x); return `<h3 class="sec">${esc(x)} <small class="vl-n">${cnt(W)}</small></h3><div class="vl-g">${W.map((v) => card(v, S)).join("")}</div>`; }).join("") : '<p class="empty">या परीक्षेसाठी अजून लेक्चर नाही. वर "सर्व परीक्षा" निवडा.</p>') + CHL;
+    };
+    const play = (v) => {
+      const L = D.v.filter((x) => x.s === v.s), nx = L[L.indexOf(v) + 1], S = seen(), done = S.includes(v.k);
+      const url = v.f || (v.p ? "https://www.youtube.com/playlist?list=" : "https://www.youtube.com/watch?v=") + v.k;
+      box.innerHTML = `<p><button class="btn" type="button" id="vl-back">← सर्व लेक्चर्स</button></p>
+        <div class="vl-p">${v.f ? `<video src="${esc(v.f)}" controls playsinline preload="metadata" controlslist="nodownload"></video>` : `<iframe src="https://www.youtube-nocookie.com/embed/${v.p ? "videoseries?list=" + esc(v.k) + "&" : esc(v.k) + "?"}rel=0&playsinline=1&hl=mr" title="${esc(v.t)}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`}</div>
+        <h3 class="vl-h">${esc(v.t)}</h3><p class="sub">${esc([v.s, v.by, exT(v), v.p ? pn(v) : v.d].filter(Boolean).join(" · "))}</p>${v.p ? '<p class="sub">एक लेक्चर संपल्यावर पुढचे आपोआप सुरू होते. दुसरे लेक्चर निवडण्यासाठी व्हिडिओवरील यादीचे बटण दाबा.</p>' : ""}
+        <p class="vl-b"><button class="btn" type="button" data-vlok aria-pressed="${done}">${done ? "✓ पाहिले" : "पाहिले अशी खूण करा"}</button>${v.f ? "" : `<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">व्हिडिओ इथे दिसत नसेल तर YouTube वर उघडा</a>`}</p>
+        ${nx ? `<h3 class="sec">${nx.p ? "पुढची मालिका" : "पुढचे लेक्चर"}</h3><div class="vl-g">${card(nx, S)}</div>` : ""}`;
+    };
+    const key = () => { const [a, b] = location.hash.slice(1).split("/"); return a === "video" ? b || "" : null; };
+    let cur = null;
+    const go = () => {
+      const k = key(); if (k === null) { if (cur) { box.innerHTML = ""; cur = null; } return; } /* दुसऱ्या विभागात गेल्यावर व्हिडिओ थांबतो */
+      if (!D) { fetch("data/video.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => { D = j; go(); }).catch(() => { box.innerHTML = '<p class="empty">लोड झाले नाही. इंटरनेट तपासा. <button class="chip" type="button" data-vlre>🔄 पुन्हा प्रयत्न करा</button></p>'; }); return; }
+      const v = D.v.find((x) => x.k === k), was = cur; cur = v ? v.k : null; if (v) play(v); else list();
+      if (v || was) window.scrollTo({ top: Math.max(0, $("video").getBoundingClientRect().top + scrollY - 130), behavior: "instant" });
+    };
+    box.addEventListener("change", (e) => { const n = e.target.dataset.vl; if (!n) return; if (n === "ex") ex = e.target.value; else sub = e.target.value; list(); const s = box.querySelector(`[data-vl="${n}"]`); if (s) s.focus(); });
+    box.addEventListener("click", (e) => {
+      if (e.target.closest("[data-vlre]")) return go();
+      if (e.target.closest("#vl-back")) { location.hash = "#video"; return; }
+      const b = e.target.closest("[data-vlok]"); if (!b || !cur) return;
+      const S = seen(), on = !S.includes(cur); LS.set("vd-vl", on ? S.concat(cur) : S.filter((x) => x !== cur)); b.setAttribute("aria-pressed", on); b.textContent = on ? "✓ पाहिले" : "पाहिले अशी खूण करा";
+    });
+    window.addEventListener("hashchange", go); setTimeout(go, 0);
   })();
   (function ankpyq() {
     const box = $("ag-box"); if (!box) return; let IDX = null, timer = null; const PER = 25, C = {};
