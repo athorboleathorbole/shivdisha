@@ -962,17 +962,13 @@ img { -webkit-user-drag: none; }
       if (m) { m.remove(); return; }
       var w = document.querySelector("#acct .g-wrap"); m = document.createElement("div"); m.id = "g-menu";
       m.innerHTML = '<p><b></b></p><p class="sub">तुमची प्रगती, बुकमार्क, उजळणी व चाचणी इतिहास या Google खात्याशी जोडलेले आहेत. दुसऱ्या मोबाईलवर याच खात्याने लॉगिन केल्यास ते तिथेही दिसतील.</p>' +
-        '<button type="button" class="g-x" id="g-sync">🔄 आत्ता सिंक करा</button><button type="button" class="g-x" id="g-reg">✏️ माझी माहिती बदला</button><button type="button" class="g-x" id="g-out">लॉगआउट</button><button type="button" class="g-x" id="g-del">🗑️ सर्व्हरवरील माझी माहिती हटवा</button><p class="sub" style="margin:8px 0 0"><a href="/privacy/">गोपनीयता धोरण</a></p>';
+        '<button type="button" class="g-x" id="g-sync">🔄 आत्ता सिंक करा</button><button type="button" class="g-x" id="g-reg">✏️ माझी माहिती बदला</button><button type="button" class="g-x" id="g-out">लॉगआउट</button><p class="sub" style="margin:8px 0 0"><a href="/privacy/">गोपनीयता धोरण</a></p>';
       m.querySelector("b").textContent = user.name; w.appendChild(m); return;
     }
     if (!m) return;
     if (e.target.id === "g-sync") { m.remove(); pull(false).then(function () { toast("सिंक झाले ✅"); }); return; }
     if (e.target.id === "g-reg") { m.remove(); if (window.VG) VG.form(); return; }
     if (e.target.id === "g-out") { m.remove(); var u = user; ((timer && save()) || Promise.resolve()).then(function () { call("/api/logout", {}).catch(function () {}); signedOut(false); }); return; }
-    if (e.target.id === "g-del") {
-      if (!confirm("सर्व्हरवर साठवलेली तुमची प्रगती व खाते कायमचे हटवायचे? (या डिव्हाइसवरील प्रगती राहील)")) return;
-      m.remove(); call("/api/me/delete", {}).then(function () { signedOut(true); toast("तुमची माहिती सर्व्हरवरून हटवली."); }).catch(function () { toast("हटवता आले नाही. पुन्हा प्रयत्न करा."); }); return;
-    }
     if (!e.target.closest("#g-menu")) m.remove();
   });
   document.addEventListener("DOMContentLoaded", function () { draw(); if (user) pull(false); });

@@ -115,7 +115,7 @@ export class Hub extends DurableObject {
     const q = g("q").trim().slice(0, 40); if (q) { W.push("instr(name || ' ' || vil || ' ' || tal || ' ' || pname, ?) > 0"); A.push(q); }
     const w = W.length ? " WHERE " + W.join(" AND ") : "", off = Math.max(0, +g("off") || 0), lim = Math.min(1000, Math.max(1, +g("lim") || 100));
     const all = (s, ...a) => this.sql.exec(s, ...a).toArray();
-    const o = { ok: true, n: all("SELECT COUNT(*) AS n FROM reg" + w, ...A)[0].n, rows: all("SELECT name, vil, tal, dist, place, pname, ex, ts FROM reg" + w + " ORDER BY ts DESC, sub LIMIT ? OFFSET ?", ...A, lim, off) };
+    const o = { ok: true, n: all("SELECT COUNT(*) AS n FROM reg" + w, ...A)[0].n, rows: all("SELECT rowid AS id, name, vil, tal, dist, place, pname, ex, ts FROM reg" + w + " ORDER BY ts DESC, sub LIMIT ? OFFSET ?", ...A, lim, off) };
     if (!off) {
       o.total = all("SELECT COUNT(*) AS n FROM reg")[0].n; o.dists = all("SELECT dist, COUNT(*) AS n FROM reg GROUP BY dist ORDER BY n DESC"); o.places = all("SELECT place, COUNT(*) AS n FROM reg GROUP BY place ORDER BY n DESC");
       const e = {}; for (const r of all("SELECT ex, COUNT(*) AS n FROM reg GROUP BY ex")) for (const k of r.ex ? r.ex.split(",") : ["none"]) e[k] = (e[k] || 0) + r.n;
@@ -374,6 +374,12 @@ export class Hub extends DurableObject {
     const one = (q, ...a) => this.sql.exec(q, ...a).toArray()[0] || {}, all = (q, ...a) => this.sql.exec(q, ...a).toArray();
     const day = istDate();
     if (p === "/api/admin/regs") return J(this.regList(u));
+    // विद्यार्थी स्वतः माहिती हटवू शकत नाही (Ajit, 2027-01-01); मागणी आल्यास फक्त admin हटवतो
+    if (p === "/api/admin/regdel" && m === "POST") {
+      this.regInit(); const b = await req.json(), r = all("SELECT sub FROM reg WHERE rowid=? AND ts=?", +b.id || 0, +b.ts || 0)[0]; if (!r) return J({ ok: false }, 404);
+      for (const t of ["sess", "users", "reg"]) this.sql.exec(`DELETE FROM ${t} WHERE sub=?`, r.sub);
+      return J({ ok: true });
+    }
     if (p === "/api/admin/stats") {
       await this.migrate();
       const P = await this.parts("/part/stats"), sum = (f) => P.reduce((t, x) => t + (f(x) || 0), 0), by = (f, key, ord) => mergeBy(P.map((x) => x[f]), key).sort((x, y) => ord ? (y[ord] || 0) - (x[ord] || 0) : x[key] < y[key] ? -1 : 1);
@@ -565,11 +571,6 @@ export class Hub extends DurableObject {
       if (p === "/api/logout" && m === "POST") {
         const t = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
         if (t) this.sql.exec("DELETE FROM sess WHERE tok=?", await sha(t));
-        return J({ ok: true });
-      }
-      if (p === "/api/me/delete" && m === "POST") {
-        const w = await this.who(req); if (!w) return J({ ok: false }, 401);
-        this.sql.exec("DELETE FROM sess WHERE sub=?", w.sub); this.sql.exec("DELETE FROM users WHERE sub=?", w.sub); this.regInit(); this.sql.exec("DELETE FROM reg WHERE sub=?", w.sub);
         return J({ ok: true });
       }
       if (p.startsWith("/part/")) return await this.part(p, u, req);
