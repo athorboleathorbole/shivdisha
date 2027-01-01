@@ -88,6 +88,16 @@ export class Hub extends DurableObject {
     this.kset("gjwks", JSON.stringify({ keys, exp: Date.now() + ttl }));
     return keys;
   }
+  // पर्यायी लॉगिन बटण (Google चे iframe बटण न दिसल्यास): access token आमच्याच client साठी आहे का ते Google कडून तपासणे
+  async verifyAccess(t) {
+    const i = await fetch("https://oauth2.googleapis.com/tokeninfo?access_token=" + encodeURIComponent(String(t).slice(0, 4000)));
+    if (!i.ok) throw new Error("token"); const a = await i.json();
+    if (a.aud !== GCLIENT || !a.sub || !(+a.expires_in > 0)) throw new Error("aud");
+    const r = await fetch("https://openidconnect.googleapis.com/v1/userinfo", { headers: { authorization: "Bearer " + t } });
+    if (!r.ok) throw new Error("userinfo"); const u = await r.json();
+    if (u.sub !== a.sub) throw new Error("sub");
+    return { sub: u.sub, name: u.name, given_name: u.given_name, picture: u.picture };
+  }
   async verifyGoogle(tok) {
     const parts = String(tok || "").split(".");
     if (parts.length !== 3 || tok.length > 4096) throw new Error("bad token");
@@ -483,7 +493,7 @@ export class Hub extends DurableObject {
       if (p.startsWith("/api/lq/")) return await this.lq(p, m, u, req);
       if (p === "/api/auth" && m === "POST") {
         const b = await req.json(); let pl;
-        try { pl = await this.verifyGoogle(b.credential); } catch (e) { return J({ ok: false, err: "login" }, 401); }
+        try { pl = b.access_token ? await this.verifyAccess(b.access_token) : await this.verifyGoogle(b.credential); } catch (e) { return J({ ok: false, err: "login" }, 401); }
         const name = String(pl.name || pl.given_name || "विद्यार्थी").replace(/[<>&"'`\u0000-\u001f]/g, "").slice(0, 60);
         const pic = /^https:\/\/[a-z0-9.-]+\.googleusercontent\.com\//.test(pl.picture || "") ? String(pl.picture).slice(0, 400) : "";
         const now = Date.now();

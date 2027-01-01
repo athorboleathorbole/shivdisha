@@ -890,7 +890,7 @@ img { -webkit-user-drag: none; }
     draw(); if (!silent) toast("तुम्ही लॉगआउट झालात. या डिव्हाइसवरील प्रगती तशीच आहे.");
   }
   function onCred(resp) {
-    fetch("/api/auth", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ credential: resp.credential }) })
+    fetch("/api/auth", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(resp.access_token ? { access_token: resp.access_token } : { credential: resp.credential }) })
       .then(function (r) { return r.json(); }).then(function (r) {
         if (!r.ok) throw 0;
         user = { token: r.token, name: r.name, pic: r.pic, lbid: r.lbid }; put(UK, user); put("vd-g-pick", "1");
@@ -904,9 +904,37 @@ img { -webkit-user-drag: none; }
     document.body.appendChild(d); setTimeout(function () { d.remove(); }, 4500);
   }
   var gisReady = false;
+  var gisP = null;
   function loadGis() {
     if (window.google && google.accounts) return Promise.resolve();
-    return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client?hl=mr"; s.async = true; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+    if (gisP) return gisP;
+    gisP = new Promise(function (ok, no) {
+      var add = function () { var s = document.createElement("script"); s.src = "https://accounts.google.com/gsi/client?hl=mr"; s.async = true; s.fetchPriority = "high"; s.onload = ok; s.onerror = no; document.head.appendChild(s); };
+      add(); setTimeout(function () { if (!(window.google && google.accounts)) add(); }, 10000);
+    });
+    gisP.catch(function () { gisP = null; });
+    return gisP;
+  }
+  /* Google चे iframe बटण न दिसल्यास चालणारे स्वतःचे बटण: Google ची खिडकी थेट उघडते */
+  function popLogin() {
+    if (!(window.google && google.accounts && google.accounts.oauth2)) {
+      toast("Google शी जोडत आहे, थोडे थांबा…");
+      loadGis().then(function () { toast("आता लॉगिन बटणावर पुन्हा टॅप करा."); }, function () { toast("Google शी जोडता आले नाही. इंटरनेट तपासून पुन्हा प्रयत्न करा."); }); return;
+    }
+    google.accounts.oauth2.initTokenClient({ client_id: CID, scope: "openid profile", callback: function (r) { if (r && r.access_token) onCred(r); else toast("लॉगिन झाले नाही. पुन्हा प्रयत्न करा."); },
+      error_callback: function (e) { toast(e && e.type === "popup_failed_to_open" ? "Google ची खिडकी उघडली नाही. ब्राउझरमध्ये पॉप-अपला परवानगी द्या." : "लॉगिन पूर्ण झाले नाही. पुन्हा प्रयत्न करा."); } }).requestAccessToken();
+  }
+  function ownBtn(box) {
+    if (box.id !== "vg-gbtn") return;
+    var g = box.firstChild, o = document.createElement("button"), n = 0; o.type = "button"; o.id = "g-own"; o.onclick = popLogin;
+    o.innerHTML = '<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Google सह साइन इन करा</span>';
+    box.insertBefore(o, g); g.className = "g-wait";
+    var t = setInterval(function () {
+      if (!g.isConnected || ++n > 300) { clearInterval(t); return; }
+      var f = g.querySelector("iframe"); if (!f || f.offsetHeight < 20) return;
+      clearInterval(t); o.remove(); g.className = "";
+      var a = document.createElement("button"); a.type = "button"; a.id = "g-alt"; a.textContent = "वरचे बटण दिसत नाही किंवा चालत नाही? इथे टॅप करा"; a.onclick = popLogin; box.appendChild(a);
+    }, 200);
   }
   function draw() {
     if (window.VG) VG.login(!!user);
@@ -919,10 +947,10 @@ img { -webkit-user-drag: none; }
         "<b>" + esc(first) + "</b><small>▾</small></button></div>";
       return;
     }
-    box.innerHTML = '<div id="g-btn"></div>';
+    box.innerHTML = '<div id="g-btn"></div>'; ownBtn(box);
     loadGis().then(function () {
       if (!gisReady) { google.accounts.id.initialize({ client_id: CID, callback: onCred, auto_select: false, cancel_on_tap_outside: true, use_fedcm_for_prompt: true }); gisReady = true; }
-      var b = document.getElementById("g-btn"); if (b) google.accounts.id.renderButton(b, { type: "standard", theme: "outline", size: "large", width: 280, text: "signin_with", shape: "pill", locale: "mr", logo_alignment: "left" });
+      var b = document.getElementById("g-btn"); if (b && !b.dataset.r && (b.dataset.r = 1)) google.accounts.id.renderButton(b, { type: "standard", theme: "outline", size: "large", width: 280, text: "signin_with", shape: "pill", locale: "mr", logo_alignment: "left" });
     }).catch(function () { box.innerHTML = '<p>Google लॉगिन लोड झाले नाही. इंटरनेट तपासा.</p><button type="button" class="btn">पुन्हा प्रयत्न करा</button>'; box.lastChild.onclick = draw; });
   }
   document.addEventListener("click", function (e) {
@@ -944,7 +972,7 @@ img { -webkit-user-drag: none; }
     if (!e.target.closest("#g-menu")) m.remove();
   });
   document.addEventListener("DOMContentLoaded", function () { draw(); if (user) pull(false); });
-  window.__glogin = { save: save, pull: function () { return pull(false); } };
+  window.__glogin = { draw: draw, save: save, pull: function () { return pull(false); } };
 })();
 </script>
 <style id="adm-track-css">
@@ -1376,6 +1404,9 @@ html.vg-edit #vg{position:fixed;inset:0;z-index:900;overflow-y:auto}
 #vg .vg-sub{color:var(--muted);font-size:.95rem}
 #vg #g-btn,#vg #vg-gbtn{min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
 #g-btn iframe{max-width:none}
+#vg-gbtn{position:relative}#vg #g-btn.g-wait{position:absolute;visibility:hidden;pointer-events:none}
+#g-own{display:flex;align-items:center;justify-content:center;gap:12px;width:280px;max-width:100%;height:42px;border:1px solid #dadce0;border-radius:999px;background:#fff;color:#3c4043;font:inherit;font-weight:500;cursor:pointer}
+#g-alt{border:0;background:none;color:var(--accent);font:inherit;font-size:.9rem;text-decoration:underline;padding:8px;cursor:pointer}
 #vg fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}
 #vg .vg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
 #vg .vg-c{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:11px 12px;cursor:pointer}
@@ -1520,6 +1551,8 @@ html.vg-nologin .lg-only{display:none!important}
       (inapp ? '<p class="vg-sub" style="margin-top:14px"><b>' + T("लॉगिन होत नसल्यास", "If sign-in fails") + ":</b> " + T("हे पान दुसऱ्या ॲपच्या आत उघडले आहे. Chrome किंवा Safari मध्ये shivdisha.in उघडा.", "this page is open inside another app. Open shivdisha.in in Chrome or Safari.") + "</p>" : "") +
       (!inapp && navigator.standalone ? '<p class="vg-sub" style="margin-top:14px"><b>' + T("लॉगिन होत नसल्यास", "If sign-in fails") + ":</b> " + T("Safari मध्ये shivdisha.in उघडून तिथे लॉगिन करा.", "open shivdisha.in in Safari and sign in there.") + "</p>" : "") +
       '<p class="vg-sub" style="margin:16px 0 0">' + T("तुमचा ईमेल साठवला जात नाही.", "Your email is not stored.") + ' <a href="/privacy/">' + T("गोपनीयता धोरण", "Privacy policy") + "</a></p></div>";
+    // इतर फाईल्सची वाट न पाहता Google बटण लगेच
+    if (window.__glogin) window.__glogin.draw();
   }
   function pickHtml(box, cancel) {
     var cur = readPick().map(function (p) { return p.id; });
@@ -1564,6 +1597,13 @@ html.vg-nologin .lg-only{display:none!important}
     var bb = document.getElementById("bbar");
     if (bb) {
       var vis = function () { return $$("#bbar a").filter(function (a) { return !isOff(a) && !a.classList.contains("vg-off"); }); };
+      var add = function (x) { if (!x || vis().length >= 7 || bb.querySelector('[data-bb="' + x[0] + '"]')) return; var a = document.createElement("a"); a.href = "#" + x[0]; a.dataset.bb = x[0]; a.innerHTML = "<span>" + x[1] + "</span>" + x[2]; if (!isOff(a)) bb.insertBefore(a, bb.children[1] || null); };
+      // पट्टीत कमाल 7: जागा नसेल तर "बुकमार्क" च्या जागी निवडलेल्या परीक्षेचे बटण; परीक्षा न निवडल्यास प्रश्नपत्रिका व बुकमार्कच्या जागी करिअर व शिष्यवृत्ती
+      var hide = function (k) { var x = bb.querySelector('[data-bb="' + k + '"]'); if (x) x.classList.add("vg-off"); };
+      var extra = picked.filter(function (p) { return p.bb; });
+      if (!picked.length) { hide("prashnapatrika"); hide("ujalni"); extra = PARTS.filter(function (p) { return p.id === "career" || p.id === "schol"; }); }
+      else if (extra.length && vis().length >= 7) hide("ujalni");
+      extra.slice(0, Math.max(0, 7 - vis().length)).reverse().forEach(function (p) { add(p.bb); });
       bb.classList.add("vgn"); bb.style.setProperty("--n", vis().length || 1);
     }
     var tr = document.querySelector(".toprow"), acct = document.getElementById("acct");
