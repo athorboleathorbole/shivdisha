@@ -1661,7 +1661,7 @@
       $("pjt-res").scrollIntoView({ block: "center" });
     }
     get("data/pjt/index.json").then((x) => { IDX = x; shell(); }).catch(() => { box.innerHTML = `<p class="empty">माहिती लोड झाली नाही.</p>`; });
-    RZ.reg("pjt", (r, go) => RZ.wait(() => IDX && $("pjt-t")).then(() => { document.querySelector('#pb-tabs [data-pbt="jt"]').click(); st.d = r.x.d; st.m = r.x.m; shell(); QS = r.qs; go(); run(r.x.dn); }));
+    RZ.reg("pjt", (r, go) => RZ.wait(() => IDX && $("pjt-t")).then(() => { document.querySelector('#pb-tabs [data-pbt="jt"]').click(); st.d = r.x.d; st.m = r.x.m; shell(); if (r.v) return; QS = r.qs; go(); run(r.x.dn); }));
   })();
   /*SARAV50>*/
   /* ---------- सराव चाचणी (sarav50): रोज 20 प्रश्न; परीक्षेनुसार 50% चाचणी पहिल्या व तिसऱ्या रविवारी; पूर्ण चाचणी दर महिन्याच्या 1 तारखेला; पोलीस भरतीची (t.wk) संपूर्ण प्रश्नपत्रिका दर रविवारी ---------- */
@@ -2689,7 +2689,7 @@
         $("rs-back").onclick = list;
         $("rs-prac").onclick = () => practice(P);
         $("rs-exam").onclick = () => exam(P, mins, $("rs-neg").checked);
-        box.scrollIntoView({ block: "start" }); if (go) go(P);
+        box.scrollIntoView({ block: "start" }); RZ.op("rs", "prashnapatrika/rspyq/" + P.id, P.n); if (go) go(P);
       }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="rs-back">← परत</button></p>`; $("rs-back").onclick = list; });
     }
     function practice(P) {
@@ -2741,7 +2741,7 @@
     get("data/rspyq/index.json").then((ix) => { IDX = ix; $("rs-src").textContent = ix.src; list(); })
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.rspyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="rs"]'); if (b) b.click(); };
-    RZ.reg("rs", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
+    RZ.reg("rs", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.v ? 0 : r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
   })();
 
   /* ---------- पोलीस भरती मागील प्रश्नपत्रिका (सराव व परीक्षा) ---------- */
@@ -2787,7 +2787,7 @@
         $("pq-back").onclick = list;
         $("pq-prac").onclick = () => practice(P);
         $("pq-exam").onclick = () => exam(P, mins, $("pq-neg").checked);
-        box.scrollIntoView({ block: "start" }); if (go) go(P);
+        box.scrollIntoView({ block: "start" }); RZ.op("pq", "prashnapatrika/pbpyq/" + P.id, P.n); if (go) go(P);
       }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="pq-back">← परत</button></p>`; $("pq-back").onclick = list; });
     }
     function practice(P) {
@@ -2840,7 +2840,7 @@
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.pbpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="pb"]'); if (b) b.click(); };
     if (/\/pbpyq$/.test(location.hash)) ALIAS.pbpyq();
-    RZ.reg("pq", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
+    RZ.reg("pq", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.v ? 0 : r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
   })();
   (function gcpyq() {
     const box = $("gq-box"); if (!box) return; let IDX = null, timer = null; const ny = new Intl.NumberFormat("mr-IN", { useGrouping: false });
@@ -2884,7 +2884,7 @@
         $("gq-back").onclick = list;
         $("gq-prac").onclick = () => practice(P);
         $("gq-exam").onclick = () => exam(P, mins, $("gq-neg").checked);
-        box.scrollIntoView({ block: "start" }); if (go) go(P);
+        box.scrollIntoView({ block: "start" }); RZ.op("gq", "prashnapatrika/gcpyq/" + P.id, P.n); if (go) go(P);
       }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="gq-back">← परत</button></p>`; $("gq-back").onclick = list; });
     }
     function practice(P) {
@@ -2937,7 +2937,7 @@
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.gcpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="gc"]'); if (b) b.click(); };
     if (/\/gcpyq$/.test(location.hash)) ALIAS.gcpyq();
-    RZ.reg("gq", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
+    RZ.reg("gq", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.v ? 0 : r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
   })();
   (function gbpyq() {
     const box = $("gb-box"); if (!box) return; let IDX = null, timer = null; const ny = new Intl.NumberFormat("mr-IN", { useGrouping: false });
@@ -2982,7 +2982,7 @@
         $("gb-back").onclick = list;
         $("gb-prac").onclick = () => practice(P);
         $("gb-exam").onclick = () => exam(P, mins, $("gb-neg").checked);
-        box.scrollIntoView({ block: "start" }); if (go) go(P);
+        box.scrollIntoView({ block: "start" }); RZ.op("gb", "prashnapatrika/gbpyq/" + P.id, P.n); if (go) go(P);
       }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="gb-back">← परत</button></p>`; $("gb-back").onclick = list; });
     }
     function practice(P) {
@@ -3035,7 +3035,7 @@
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.gbpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="gb"]'); if (b) b.click(); };
     if (/\/gbpyq$/.test(location.hash)) ALIAS.gbpyq();
-    RZ.reg("gb", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
+    RZ.reg("gb", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.v ? 0 : r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
   })();
   (function mxpyq() {
     const box = $("mx-box"); if (!box) return; let IDX = null, timer = null; const ny = new Intl.NumberFormat("mr-IN", { useGrouping: false });
@@ -3080,7 +3080,7 @@
         $("mx-back").onclick = list;
         $("mx-prac").onclick = () => practice(P);
         $("mx-exam").onclick = () => exam(P, mins, $("mx-neg").checked);
-        box.scrollIntoView({ block: "start" }); if (go) go(P);
+        box.scrollIntoView({ block: "start" }); RZ.op("mx", "prashnapatrika/mxpyq/" + P.id, P.n); if (go) go(P);
       }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="mx-back">← परत</button></p>`; $("mx-back").onclick = list; });
     }
     function practice(P) {
@@ -3133,7 +3133,7 @@
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.mxpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="mx"]'); if (b) b.click(); };
     if (/\/mxpyq$/.test(location.hash)) ALIAS.mxpyq();
-    RZ.reg("mx", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
+    RZ.reg("mx", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.v ? 0 : r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
   })();
   (function uppyq() {
     const box = $("up-box"); if (!box) return; let IDX = null, timer = null; const ny = new Intl.NumberFormat("mr-IN", { useGrouping: false });
@@ -3178,7 +3178,7 @@
         $("up-back").onclick = list;
         $("up-prac").onclick = () => practice(P);
         $("up-exam").onclick = () => exam(P, mins, $("up-neg").checked);
-        box.scrollIntoView({ block: "start" }); if (go) go(P);
+        box.scrollIntoView({ block: "start" }); RZ.op("up", "prashnapatrika/uppyq/" + P.id, P.n); if (go) go(P);
       }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="up-back">← परत</button></p>`; $("up-back").onclick = list; });
     }
     function practice(P) {
@@ -3231,7 +3231,7 @@
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.uppyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="up"]'); if (b) b.click(); };
     if (/\/uppyq$/.test(location.hash)) ALIAS.uppyq();
-    RZ.reg("up", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
+    RZ.reg("up", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.v ? 0 : r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
   })();
   (function cdpyq() {
     const box = $("cd-box"); if (!box) return; let IDX = null, timer = null; const ny = new Intl.NumberFormat("mr-IN", { useGrouping: false });
@@ -3276,7 +3276,7 @@
         $("cd-back").onclick = list;
         $("cd-prac").onclick = () => practice(P);
         $("cd-exam").onclick = () => exam(P, mins, $("cd-neg").checked);
-        box.scrollIntoView({ block: "start" }); if (go) go(P);
+        box.scrollIntoView({ block: "start" }); RZ.op("cd", "prashnapatrika/cdpyq/" + P.id, P.n); if (go) go(P);
       }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="cd-back">← परत</button></p>`; $("cd-back").onclick = list; });
     }
     function practice(P) {
@@ -3329,7 +3329,7 @@
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.cdpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="cd"]'); if (b) b.click(); };
     if (/\/cdpyq$/.test(location.hash)) ALIAS.cdpyq();
-    RZ.reg("cd", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
+    RZ.reg("cd", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.v ? 0 : r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
   })();
   (function cfpyq() {
     const box = $("cf-box"); if (!box) return; let IDX = null, timer = null; const ny = new Intl.NumberFormat("mr-IN", { useGrouping: false });
@@ -3372,7 +3372,7 @@
         $("cf-back").onclick = list;
         $("cf-prac").onclick = () => practice(P);
         $("cf-exam").onclick = () => exam(P, mins, $("cf-neg").checked);
-        box.scrollIntoView({ block: "start" }); if (go) go(P);
+        box.scrollIntoView({ block: "start" }); RZ.op("cf", "prashnapatrika/cfpyq/" + P.id, P.n); if (go) go(P);
       }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="cf-back">← परत</button></p>`; $("cf-back").onclick = list; });
     }
     function practice(P) {
@@ -3425,7 +3425,7 @@
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.cfpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="cf"]'); if (b) b.click(); };
     if (/\/cfpyq$/.test(location.hash)) ALIAS.cfpyq();
-    RZ.reg("cf", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
+    RZ.reg("cf", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.v ? 0 : r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
   })();
   (function eppyq() {
     const box = $("ep-box"); if (!box) return; let IDX = null, timer = null; const ny = new Intl.NumberFormat("mr-IN", { useGrouping: false });
@@ -3469,7 +3469,7 @@
         $("ep-back").onclick = list;
         $("ep-prac").onclick = () => practice(P);
         $("ep-exam").onclick = () => exam(P, mins, $("ep-neg").checked);
-        box.scrollIntoView({ block: "start" }); if (go) go(P);
+        box.scrollIntoView({ block: "start" }); RZ.op("ep", "prashnapatrika/eppyq/" + P.id, P.n); if (go) go(P);
       }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="ep-back">← परत</button></p>`; $("ep-back").onclick = list; });
     }
     function practice(P) {
@@ -3522,7 +3522,7 @@
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.eppyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="ep"]'); if (b) b.click(); };
     if (/\/eppyq$/.test(location.hash)) ALIAS.eppyq();
-    RZ.reg("ep", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
+    RZ.reg("ep", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.v ? 0 : r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
   })();
   (function nvpyq() {
     const box = $("nv-box"); if (!box) return; let IDX = null, timer = null;
@@ -3553,7 +3553,7 @@
         $("nv-back").onclick = list;
         $("nv-prac").onclick = () => practice(P);
         $("nv-exam").onclick = () => exam(P, mins, !!P.neg && $("nv-neg").checked);
-        box.scrollIntoView({ block: "start" }); if (go) go(P);
+        box.scrollIntoView({ block: "start" }); RZ.op("nv", "prashnapatrika/nvpyq/" + P.id, P.n); if (go) go(P);
       }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="nv-back">← परत</button></p>`; $("nv-back").onclick = list; });
     }
     function practice(P) {
@@ -3606,7 +3606,7 @@
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.nvpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="nv"]'); if (b) b.click(); };
     if (/\/nvpyq$/.test(location.hash)) ALIAS.nvpyq();
-    RZ.reg("nv", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
+    RZ.reg("nv", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.v ? 0 : r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
   })();
   (function topicpage() {
     /* टॉपिक अभ्यास: विषय → टॉपिक → 1) पूर्ण टॉपिक 2) मागील परीक्षांतील प्रश्न (सोपे/मध्यम/अवघड) 3) 25 प्रश्नांची चाचणी.
@@ -4225,7 +4225,7 @@
         const S = { id: id + "-" + (s + 1), t: id, s, n: `${t.t}: संच ${num.format(s + 1)}`, P: D.P, qs: D.Q.slice(s * PER, s * PER + PER), last: s + 1 >= sets(t.n) };
         box.innerHTML = `<p><button class="chip" type="button" id="ag-back">← ${esc(t.t)}</button></p><h3 class="sec">${esc(S.n)}</h3>
           <div class="mk-row"><button class="btn" type="button" id="ag-prac">📘 सराव करा (उत्तर लगेच)</button> <button class="btn" type="button" id="ag-exam">⏱ चाचणी द्या (${num.format(S.qs.length)} मिनिटे)</button></div>`;
-        $("ag-back").onclick = () => topic(id); $("ag-prac").onclick = () => practice(S); $("ag-exam").onclick = () => exam(S); box.scrollIntoView({ block: "start" }); if (go) go(S);
+        $("ag-back").onclick = () => topic(id); $("ag-prac").onclick = () => practice(S); $("ag-exam").onclick = () => exam(S); box.scrollIntoView({ block: "start" }); RZ.op("ag", "prashnapatrika/ankpyq/" + S.t + "/" + (S.s + 1), S.n); if (go) go(S);
       }).catch(fail);
     }
     const nav = (S) => `<p class="mk-row">${S.last ? "" : `<button class="btn" type="button" id="ag-nx">पुढील संच →</button> `}<button class="chip" type="button" id="ag-up">← सर्व संच</button></p>`;
@@ -4267,7 +4267,7 @@
     get("data/ankpyq/index.json").then((ix) => { IDX = ix; home(); }).catch(() => { box.innerHTML = `<p class="empty">प्रश्न लोड झाले नाहीत.</p>`; });
     ALIAS.ankpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="ag"]'); if (b) b.click(); };
     if (/\/ankpyq$/.test(location.hash)) ALIAS.ankpyq();
-    RZ.reg("ag", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.t, r.x.s, (S) => { go(); r.p ? practice(S) : exam(S); })));
+    RZ.reg("ag", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.t, r.x.s, (S) => { go(); r.v ? 0 : r.p ? practice(S) : exam(S); })));
   })();
   (function tpcpyq() {
     const box = $("tc-box"); if (!box) return; let IDX = null, timer = null; const PER = 25, C = {};
@@ -4317,7 +4317,7 @@
         const S = { id: id + "-" + (s + 1), t: id, s, n: `${t.t}: ${LV[x.l]}, संच ${num.format(x.k + 1)}`, P: D.P, qs: D.Q.slice(x.a, x.a + x.c), last: s + 1 >= A.length };
         box.innerHTML = `<p><button class="chip" type="button" id="tc-back">← ${esc(t.t)}</button></p><h3 class="sec">${esc(S.n)}</h3>
           <div class="mk-row"><button class="btn" type="button" id="tc-prac">📘 सराव करा (उत्तर लगेच)</button> <button class="btn" type="button" id="tc-exam">⏱ चाचणी द्या (${num.format(S.qs.length)} मिनिटे)</button></div>`;
-        $("tc-back").onclick = () => topic(id); $("tc-prac").onclick = () => practice(S); $("tc-exam").onclick = () => exam(S); box.scrollIntoView({ block: "start" }); if (go) go(S);
+        $("tc-back").onclick = () => topic(id); $("tc-prac").onclick = () => practice(S); $("tc-exam").onclick = () => exam(S); box.scrollIntoView({ block: "start" }); RZ.op("tc", "prashnapatrika/tpcpyq/" + S.t + "/" + (S.s + 1), S.n); if (go) go(S);
       }).catch(fail);
     }
     const nav = (S) => `<p class="mk-row">${S.last ? "" : `<button class="btn" type="button" id="tc-nx">पुढील संच →</button> `}<button class="chip" type="button" id="tc-up">← सर्व संच</button></p>`;
@@ -4359,7 +4359,7 @@
     get("data/tpcpyq/index.json").then((ix) => { IDX = ix; ix.S.forEach((s) => s.T.forEach((t) => { TP[t.id] = t; })); home(); }).catch(() => { box.innerHTML = `<p class="empty">प्रश्न लोड झाले नाहीत.</p>`; });
     ALIAS.tpcpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="tc"]'); if (b) b.click(); };
     if (/\/tpcpyq$/.test(location.hash)) ALIAS.tpcpyq();
-    RZ.reg("tc", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.t, r.x.s, (S) => { go(); r.p ? practice(S) : exam(S); })));
+    RZ.reg("tc", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.t, r.x.s, (S) => { go(); r.v ? 0 : r.p ? practice(S) : exam(S); })));
   })();
   (function budpyq() {
     const box = $("bu-box"); if (!box) return; let IDX = null, timer = null; const PER = 25, C = {};
@@ -4398,7 +4398,7 @@
         const S = { id: id + "-" + (s + 1), t: id, s, n: `${t.t}: संच ${num.format(s + 1)}`, P: D.P, qs: D.Q.slice(s * PER, s * PER + PER), last: s + 1 >= sets(t.n) };
         box.innerHTML = `<p><button class="chip" type="button" id="bu-back">← ${esc(t.t)}</button></p><h3 class="sec">${esc(S.n)}</h3>
           <div class="mk-row"><button class="btn" type="button" id="bu-prac">📘 सराव करा (उत्तर लगेच)</button> <button class="btn" type="button" id="bu-exam">⏱ चाचणी द्या (${num.format(S.qs.length)} मिनिटे)</button></div>`;
-        $("bu-back").onclick = () => topic(id); $("bu-prac").onclick = () => practice(S); $("bu-exam").onclick = () => exam(S); box.scrollIntoView({ block: "start" }); if (go) go(S);
+        $("bu-back").onclick = () => topic(id); $("bu-prac").onclick = () => practice(S); $("bu-exam").onclick = () => exam(S); box.scrollIntoView({ block: "start" }); RZ.op("bu", "prashnapatrika/budpyq/" + S.t + "/" + (S.s + 1), S.n); if (go) go(S);
       }).catch(fail);
     }
     const nav = (S) => `<p class="mk-row">${S.last ? "" : `<button class="btn" type="button" id="bu-nx">पुढील संच →</button> `}<button class="chip" type="button" id="bu-up">← सर्व संच</button></p>`;
@@ -4440,7 +4440,7 @@
     get("data/budpyq/index.json").then((ix) => { IDX = ix; home(); }).catch(() => { box.innerHTML = `<p class="empty">प्रश्न लोड झाले नाहीत.</p>`; });
     ALIAS.budpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="bu"]'); if (b) b.click(); };
     if (/\/budpyq$/.test(location.hash)) ALIAS.budpyq();
-    RZ.reg("bu", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.t, r.x.s, (S) => { go(); r.p ? practice(S) : exam(S); })));
+    RZ.reg("bu", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.t, r.x.s, (S) => { go(); r.v ? 0 : r.p ? practice(S) : exam(S); })));
   })();
   (function csatutr() {
     const box = $("cu-box"); if (!box) return; let IDX = null, timer = null; const C = {};
@@ -4474,7 +4474,7 @@
         const x = D[s], S = { id: x.n, t: id, s, n: `उतारा ${num.format(x.n)}: ${x.t}`, x, qs: x.q, last: s + 1 >= t.n };
         box.innerHTML = `<p><button class="chip" type="button" id="cu-back">← ${esc(t.t)}</button></p><h3 class="sec">${esc(S.n)}</h3>
           <div class="mk-row"><button class="btn" type="button" id="cu-prac">📘 सराव करा (उत्तर लगेच)</button> <button class="btn" type="button" id="cu-exam">⏱ चाचणी द्या (${num.format(MIN)} मिनिटे)</button></div>`;
-        $("cu-back").onclick = () => topic(id); $("cu-prac").onclick = () => practice(S); $("cu-exam").onclick = () => exam(S); box.scrollIntoView({ block: "start" }); if (go) go(S);
+        $("cu-back").onclick = () => topic(id); $("cu-prac").onclick = () => practice(S); $("cu-exam").onclick = () => exam(S); box.scrollIntoView({ block: "start" }); RZ.op("cu", "prashnapatrika/csatutr/" + S.t + "/" + (S.s + 1), S.n); if (go) go(S);
       }).catch(fail);
     }
     const nav = (S) => `<p class="mk-row">${S.last ? "" : `<button class="btn" type="button" id="cu-nx">पुढील उतारा →</button> `}<button class="chip" type="button" id="cu-up">← सर्व उतारे</button></p>`;
@@ -4515,7 +4515,7 @@
     get("data/csatutr/index.json").then((ix) => { IDX = ix; home(); }).catch(() => { box.innerHTML = `<p class="empty">प्रश्न लोड झाले नाहीत.</p>`; });
     ALIAS.csatutr = () => { const b = document.querySelector('#pp-tabs [data-ppt="cu"]'); if (b) b.click(); };
     if (/\/csatutr$/.test(location.hash)) ALIAS.csatutr();
-    RZ.reg("cu", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.t, r.x.s, (S) => { go(); r.p ? practice(S) : exam(S); })));
+    RZ.reg("cu", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.t, r.x.s, (S) => { go(); r.v ? 0 : r.p ? practice(S) : exam(S); })));
   })();
   (function bkpyq() {
     const box = $("bk-box"); if (!box) return; let IDX = null, timer = null; const ny = new Intl.NumberFormat("mr-IN", { useGrouping: false });
@@ -4561,7 +4561,7 @@
         $("bk-back").onclick = list;
         $("bk-prac").onclick = () => practice(P);
         $("bk-exam").onclick = () => exam(P, mins, $("bk-neg").checked);
-        box.scrollIntoView({ block: "start" }); if (go) go(P);
+        box.scrollIntoView({ block: "start" }); RZ.op("bk", "prashnapatrika/bkpyq/" + P.id, P.n); if (go) go(P);
       }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="bk-back">← परत</button></p>`; $("bk-back").onclick = list; });
     }
     function practice(P) {
@@ -4614,7 +4614,7 @@
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.bkpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="bk"]'); if (b) b.click(); };
     if (/\/bkpyq$/.test(location.hash)) ALIAS.bkpyq();
-    RZ.reg("bk", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
+    RZ.reg("bk", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.v ? 0 : r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
   })();
   (function sscpyq() {
     const box = $("sc-box"); if (!box) return; let IDX = null, timer = null; const ny = new Intl.NumberFormat("mr-IN", { useGrouping: false });
@@ -4659,7 +4659,7 @@
         $("sc-back").onclick = list;
         $("sc-prac").onclick = () => practice(P);
         $("sc-exam").onclick = () => exam(P, mins, $("sc-neg").checked);
-        box.scrollIntoView({ block: "start" }); if (go) go(P);
+        box.scrollIntoView({ block: "start" }); RZ.op("sc", "prashnapatrika/sscpyq/" + P.id, P.n); if (go) go(P);
       }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="sc-back">← परत</button></p>`; $("sc-back").onclick = list; });
     }
     function practice(P) {
@@ -4712,7 +4712,7 @@
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.sscpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="sc"]'); if (b) b.click(); };
     if (/\/sscpyq$/.test(location.hash)) ALIAS.sscpyq();
-    RZ.reg("sc", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
+    RZ.reg("sc", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.v ? 0 : r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
   })();
   (function rrpyq() {
     const box = $("rr-box"); if (!box) return; let IDX = null, timer = null; const ny = new Intl.NumberFormat("mr-IN", { useGrouping: false });
@@ -4757,7 +4757,7 @@
         $("rr-back").onclick = list;
         $("rr-prac").onclick = () => practice(P);
         $("rr-exam").onclick = () => exam(P, mins, $("rr-neg").checked);
-        box.scrollIntoView({ block: "start" }); if (go) go(P);
+        box.scrollIntoView({ block: "start" }); RZ.op("rr", "prashnapatrika/rrpyq/" + P.id, P.n); if (go) go(P);
       }).catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाली नाही. <button class="chip" type="button" id="rr-back">← परत</button></p>`; $("rr-back").onclick = list; });
     }
     function practice(P) {
@@ -4810,7 +4810,7 @@
       .catch(() => { box.innerHTML = `<p class="empty">प्रश्नपत्रिका लोड झाल्या नाहीत.</p>`; });
     ALIAS.rrpyq = () => { const b = document.querySelector('#pp-tabs [data-ppt="rr"]'); if (b) b.click(); };
     if (/\/rrpyq$/.test(location.hash)) ALIAS.rrpyq();
-    RZ.reg("rr", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
+    RZ.reg("rr", (r, go) => RZ.wait(() => IDX).then(() => open(r.x.id, (P) => { go(); r.v ? 0 : r.p ? practice(P) : exam(P, r.x.m, r.x.g); })));
   })();
 
   /* ---------- क्रांतिकारी सुविधा: सामायिक ---------- */

@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>शिवदिशा: स्पर्धा परीक्षा, सरकारी भरती व चालू घडामोडी (मराठी)</title>
-<script>document.addEventListener("DOMContentLoaded",function(){window.__dcl=1})</script><link rel="preload" as="script" href="app/270101a1b2c3.js">
+<script>document.addEventListener("DOMContentLoaded",function(){window.__dcl=1})</script><link rel="preload" as="script" href="app/b33b52d69636.js">
 <meta name="description" content="शिवदिशा: MPSC, तलाठी, पोलीस भरती, सरळसेवा व सर्व स्पर्धा परीक्षांसाठी मराठीतून नवीन सरकारी भरती, अभ्यासक्रम, रोजच्या चालू घडामोडी, सराव टेस्ट व जिल्हानिहाय माहिती. पूर्णपणे मोफत.">
 <link rel="canonical" href="https://shivdisha.in/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="शिवदिशा"><meta property="og:title" content="शिवदिशा: विद्यार्थ्याच्या आयुष्याला योग्य दिशादर्शक पोर्टल"><meta property="og:description" content="नवीन सरकारी भरती, अभ्यासक्रम, रोजच्या चालू घडामोडी व सराव टेस्ट मराठीत."><meta property="og:url" content="https://shivdisha.in/"><meta property="og:image" content="https://shivdisha.in/assets/shivdisha-banner.jpg"><meta property="og:locale" content="mr_IN">
@@ -1436,6 +1436,8 @@ html nav.sections .groups.groups.vgn[class]{grid-template-columns:repeat(var(--n
 #bbar.vgn{grid-template-columns:repeat(var(--n),1fr)}
 /* लॉगिन बंद असताना "लॉगिन केल्यास…" असे उल्लेख लपवणे */
 html.vg-nologin .lg-only{display:none!important}
+#vg .vg-reg [hidden]{display:none}#vg .vg-f select:disabled{opacity:.65}#vg .vg-same{margin:0 0 12px;max-width:420px}#vg .vg-login .vg-f{margin:0 0 10px}#vg .vg-login .vg-err:empty{display:none}
+#vg .vg-login .vg-go{background:none;border:0;padding:6px 0 0}
 </style>
 <script id="vg-js">
 /* LOGIN = true असताना पोर्टल फक्त Google लॉगिननेच उघडते; लॉगिननंतर विद्यार्थी चेकबॉक्सने विभाग निवडतो आणि फक्त तेच विभाग दिसतात (Ajit, 2026-12-22).
@@ -1600,34 +1602,76 @@ html.vg-nologin .lg-only{display:none!important}
       if (window.__glogin) window.__glogin.pull();
     }, 6000);
   }
+  /* जिल्हा → तालुका → गाव: एक निवडले की पुढची यादी आपोआप (Ajit, 2027-01-02). याद्या: data/districts.json व data/gaav/<जिल्हा क्रमांक>.json */
+  var GET = {}, getData = function (u) { return GET[u] || (GET[u] = fetch(u).then(function (x) { if (!x.ok) throw 0; return x.json(); }).catch(function (e) { delete GET[u]; throw e; })); };
+  var OTHER = "*";
+  function locHtml(p) {
+    return '<label class="vg-f"><span>' + T("जिल्हा", "District") + '</span><select name="' + p + 'dist" required><option value="">' + T("लोड होत आहे…", "Loading…") + '</option></select></label>' +
+      '<label class="vg-f"><span>' + T("तालुका", "Taluka") + '</span><select name="' + p + 'tal" required disabled><option value="">' + T("आधी जिल्हा निवडा", "Choose the district first") + '</option></select></label>' +
+      '<label class="vg-f"><span>' + T("गाव / शहर", "Village / city") + '</span><select name="' + p + 'vil" required disabled><option value="">' + T("आधी तालुका निवडा", "Choose the taluka first") + '</option></select></label>' +
+      '<label class="vg-f" hidden><span>' + T("गाव / शहर / परिसराचे नाव लिहा", "Type the village / city / area") + '</span><input name="' + p + 'oth" type="text" maxlength="60" autocomplete="off"></label>';
+  }
+  function locOn(f, p, r, msg) {
+    var E = f.elements, D = E[p + "dist"], K = E[p + "tal"], V = E[p + "vil"], O = E[p + "oth"], G = null, want = { d: r.dist != null ? String(r.dist) : "", t: r.tal || "", v: r.vil || "" };
+    var opts = function (s, head, L, cur) { s.innerHTML = '<option value="">' + head + "</option>" + L.map(function (x) { return '<option value="' + esc(x[0]) + '"' + (x[0] === cur ? " selected" : "") + ">" + esc(x[1]) + "</option>"; }).join(""); s.disabled = false; };
+    var wait = function (s, t) { s.innerHTML = '<option value="">' + t + "</option>"; s.disabled = true; };
+    var oth = function () { var on = V.value === OTHER; O.parentNode.hidden = !on; O.required = on && !D.closest("[hidden]"); };
+    var vils = function () {
+      var t = G && G.filter(function (x) { return x[0] === K.value; })[0]; if (!t) { wait(V, T("आधी तालुका निवडा", "Choose the taluka first")); oth(); return; }
+      var inL = t[1].indexOf(want.v) >= 0, o = [OTHER, T("शहर किंवा यादीत नसलेले गाव: स्वतः लिहा", "City or village not in the list: type it")];
+      opts(V, T("गाव निवडा", "Choose village"), [o].concat(t[1].map(function (v) { return [v, v]; })), inL ? want.v : want.v || !t[1].length ? OTHER : "");
+      if (want.v && !inL) O.value = want.v; want.v = ""; oth();
+    };
+    var tals = function () {
+      G = null; wait(V, T("आधी तालुका निवडा", "Choose the taluka first")); oth(); var d = D.value; if (d === "") { wait(K, T("आधी जिल्हा निवडा", "Choose the district first")); return; }
+      wait(K, T("लोड होत आहे…", "Loading…"));
+      getData("data/gaav/" + d + ".json").then(function (g) {
+        if (D.value !== d) return; G = g; msg.textContent = "";
+        opts(K, T("तालुका निवडा", "Choose taluka"), g.map(function (x) { return [x[0], x[0]]; }), g.length === 1 ? g[0][0] : want.t); want.t = ""; vils();
+      }).catch(function () { if (D.value !== d || !D.isConnected) return; msg.textContent = T("तालुक्यांची यादी आली नाही. पुन्हा प्रयत्न करत आहे…", "Could not load the talukas. Trying again…"); setTimeout(function () { if (D.value === d && !G) tals(); }, 4000); });
+    };
+    var load = function () {
+      getData("data/districts.json").then(function (d) {
+        opts(D, T("जिल्हा निवडा", "Choose district"), d.districts.map(function (x, i) { return [String(i), T(x.mr, x.en)]; }).sort(function (a, b) { return a[1].localeCompare(b[1], "mr"); }), want.d); msg.textContent = ""; if (D.value !== "") tals();
+      }).catch(function () { msg.textContent = T("जिल्ह्यांची यादी आली नाही. पुन्हा प्रयत्न करत आहे…", "Could not load the districts. Trying again…"); if (D.isConnected) setTimeout(load, 4000); });
+    };
+    D.onchange = function () { want.t = want.v = O.value = ""; tals(); }; K.onchange = function () { want.v = O.value = ""; vils(); }; V.onchange = function () { oth(); if (V.value === OTHER) O.focus(); };
+    load();
+    return { oth: oth, val: function () { return { dist: D.value === "" ? -1 : +D.value, tal: K.value, vil: V.value === OTHER ? O.value.replace(/\s+/g, " ").trim() : V.value }; }, bad: function () { return D.value === "" ? D : !K.value ? K : !V.value ? V : V.value === OTHER && O.value.trim().length < 2 ? O : null; } };
+  }
+  // मोबाईल: +91, 0, मोकळ्या जागा व मराठी अंक चालतात; चूक असल्यास ""
+  var mobOf = function (v) { v = String(v || "").replace(/[०-९]/g, function (x) { return x.charCodeAt(0) - 2406; }).replace(/\D/g, "").replace(/^(?:0091|91|0)(?=\d{10}$)/, ""); return /^[6-9]\d{9}$/.test(v) && !/^(\d)\1{9}$/.test(v) ? v : ""; };
+  var mobInp = function (v) { return '<label class="vg-f"><span>' + T("मोबाईल नंबर", "Mobile number") + '</span><input name="mob" type="tel" inputmode="tel" required maxlength="17" autocomplete="tel-national" placeholder="' + T("10 अंकी नंबर", "10-digit number") + '" value="' + esc(v || "") + '"></label>'; };
+  var MOBERR = function () { return T("10 अंकी बरोबर मोबाईल नंबर लिहा.", "Enter a valid 10-digit mobile number."); };
   function formHtml(box, cancel) {
     var r = getJ("vd-g-reg") || {}, u = getJ("vd-g-user") || {}, cur = r.ex || readPick().map(function (p) { return p.id; }), none = !!(r.ex && !r.ex.length);
     var inp = function (k, l, v, ac) { return '<label class="vg-f"><span>' + l + '</span><input name="' + k + '" type="text" required minlength="2" maxlength="' + (k === "pname" ? 100 : k === "name" ? 80 : 60) + '" autocomplete="' + ac + '" value="' + esc(v || "") + '"></label>'; };
-    box.innerHTML = '<form class="vg-box vg-reg" role="dialog" aria-modal="true" aria-labelledby="vg-h"><h2 id="vg-h">' + T("तुमची माहिती भरा", "Fill in your details") + '</h2><p class="vg-sub">' + T("ही माहिती एकदाच भरायची आहे. त्यानंतर पोर्टल उघडेल.", "You fill this in only once. The portal opens after that.") + "</p>" +
-      '<div class="vg-fg">' + inp("name", T("पूर्ण नाव", "Full name"), r.name || u.name, "name") + inp("vil", T("गाव / शहर", "Village / city"), r.vil, "off") + inp("tal", T("तालुका", "Taluka"), r.tal, "off") +
-      '<label class="vg-f"><span>' + T("जिल्हा", "District") + '</span><select name="dist" required><option value="">' + T("लोड होत आहे…", "Loading…") + "</option></select></label></div>" +
+    box.innerHTML = '<form class="vg-box vg-reg" role="dialog" aria-modal="true" aria-labelledby="vg-h"><h2 id="vg-h">' + T("तुमची माहिती भरा", "Fill in your details") + '</h2><p class="vg-sub">' + T("ही माहिती एकदाच भरायची आहे. सर्व माहिती आवश्यक आहे. त्यानंतर पोर्टल उघडेल.", "You fill this in only once. Every field is required. The portal opens after that.") + "</p>" +
+      '<div class="vg-fg">' + inp("name", T("पूर्ण नाव", "Full name"), r.name || u.name, "name") + mobInp(r.mob) + '</div><fieldset><legend>' + T("घरचा पत्ता", "Home address") + '</legend><div class="vg-fg">' + locHtml("") + "</div></fieldset>" +
       '<fieldset><legend>' + T("कोणत्या परीक्षेची तयारी करत आहात?", "Which exams are you preparing for?") + '</legend><div class="vg-grid">' +
       PARTS.filter(function (p) { return !p.all; }).map(function (p) { return '<label class="vg-c"><input type="checkbox" name="ex" value="' + p.id + '"' + (cur.indexOf(p.id) >= 0 ? " checked" : "") + "><span><b>" + p.i + " " + esc(T(p.n[0], p.n[1])) + "</b></span></label>"; }).join("") +
       '<label class="vg-c"><input type="checkbox" name="none"' + (none ? " checked" : "") + "><span><b>" + T("इतर / अजून ठरलेले नाही", "Other / not decided yet") + "</b></span></label></div></fieldset>" +
-      '<div class="vg-fg"><label class="vg-f"><span>' + T("अभ्यास कुठे करता?", "Where do you study?") + '</span><select name="place" required><option value="">' + T("निवडा", "Choose") + "</option>" + PLACES.map(function (p) { return '<option value="' + p[0] + '"' + (r.place === p[0] ? " selected" : "") + ">" + T(p[1], p[2]) + "</option>"; }).join("") + "</select></label>" +
-      inp("pname", T("अभ्यासाच्या ठिकाणाचे नाव / शहर", "Name of the place / city"), r.pname, "off") + "</div>" +
+      '<div class="vg-fg"><label class="vg-f"><span>' + T("अभ्यास कुठे करता?", "Where do you study?") + '</span><select name="place" required><option value="">' + T("निवडा", "Choose") + "</option>" + PLACES.map(function (p) { return '<option value="' + p[0] + '"' + (r.place === p[0] ? " selected" : "") + ">" + T(p[1], p[2]) + "</option>"; }).join("") + "</select></label></div>" +
+      '<fieldset data-st hidden><legend>' + T("अभ्यासाच्या ठिकाणाचा पत्ता", "Address of the study place") + '</legend><div class="vg-fg">' + inp("pname", T("अभ्यासिका / क्लास / संस्थेचे नाव", "Name of the study room / class / institute"), r.pname, "off") + '</div><label class="vg-c vg-same"><input type="checkbox" name="same"><span><b>' + T("घरच्याच गावात / शहरात", "Same village / city as home") + '</b></span></label><div class="vg-fg" data-sl>' + locHtml("s") + "</div></fieldset>" +
       '<p class="vg-sub">' + T("ही माहिती शिवदिशाचे प्रशासक पाहू शकतात. ती इतर विद्यार्थ्यांना दिसत नाही.", "Shivdisha's administrators can see these details. Other students cannot.") + ' <a href="/privacy/">' + T("गोपनीयता धोरण", "Privacy policy") + "</a></p>" +
       '<div class="vg-go"><button type="submit" class="p">' + T("जतन करा व पुढे जा →", "Save and continue →") + "</button>" + (cancel ? '<button type="button" data-x>' + T("रद्द करा", "Cancel") + "</button>" : "") + '<span class="vg-err" role="alert"></span></div></form>';
-    var f = box.firstChild, E = f.elements, go = f.querySelector(".p"), msg = f.querySelector(".vg-err"), D = E.dist;
+    var f = box.firstChild, E = f.elements, go = f.querySelector(".p"), msg = f.querySelector(".vg-err"), ST = f.querySelector("[data-st]"), SL = f.querySelector("[data-sl]");
     var exs = function () { return [].slice.call(f.querySelectorAll("[name=ex]:checked")).map(function (i) { return i.value; }); };
-    var load = function () {
-      fetch("data/districts.json").then(function (x) { if (!x.ok) throw 0; return x.json(); }).then(function (d) {
-        var sv = r.dist != null ? String(r.dist) : ls.getItem("dist") || "";
-        D.innerHTML = '<option value="">' + T("जिल्हा निवडा", "Choose district") + "</option>" + d.districts.map(function (x, i) { return [T(x.mr, x.en), i]; }).sort(function (a, b) { return a[0].localeCompare(b[0], "mr"); }).map(function (x) { return '<option value="' + x[1] + '"' + (String(x[1]) === sv ? " selected" : "") + ">" + esc(x[0]) + "</option>"; }).join("");
-        msg.textContent = "";
-      }).catch(function () { msg.textContent = T("जिल्ह्यांची यादी आली नाही. पुन्हा प्रयत्न करत आहे…", "Could not load the districts. Trying again…"); if (D.isConnected) setTimeout(load, 4000); });
+    var same = r.sdist != null && r.place !== "home" && r.sdist === r.dist && r.stal === r.tal && r.svil === r.vil; E.same.checked = same;
+    var H = locOn(f, "", { dist: r.dist != null ? r.dist : ls.getItem("dist") || null, tal: r.tal, vil: r.vil }, msg), S = locOn(f, "s", same ? {} : { dist: r.sdist, tal: r.stal, vil: r.svil }, msg);
+    // घरी अभ्यास = घरचाच पत्ता; इतर ठिकाणी नाव व पत्ता दोन्ही आवश्यक
+    var study = function () {
+      var out = !!E.place.value && E.place.value !== "home", own = out && !E.same.checked; ST.hidden = !out; SL.hidden = !own; E.pname.required = out;
+      ["sdist", "stal", "svil"].forEach(function (k) { E[k].required = own; }); S.oth();
     };
-    load();
+    study(); E.place.onchange = E.same.onchange = study;
     f.onchange = function (e) { if (e.target.name === "none" && e.target.checked) f.querySelectorAll("[name=ex]").forEach(function (i) { i.checked = false; }); if (e.target.name === "ex" && e.target.checked) E.none.checked = false; };
     if (cancel) f.querySelector("[data-x]").onclick = close;
     f.onsubmit = function (e) {
-      e.preventDefault(); var v = exs(), b = { ex: v, dist: +D.value, place: E.place.value }, bad = null;
-      ["name", "vil", "tal", "pname"].forEach(function (k) { b[k] = E[k].value.replace(/\s+/g, " ").trim(); if (b[k].length < 2 && !bad) bad = E[k]; });
+      e.preventDefault(); var v = exs(), pl = E.place.value, home = pl === "home", h = H.val(), b = { ex: v, place: pl, name: E.name.value.replace(/\s+/g, " ").trim(), mob: mobOf(E.mob.value), dist: h.dist, tal: h.tal, vil: h.vil, pname: home ? "" : E.pname.value.replace(/\s+/g, " ").trim() };
+      var st = home || E.same.checked ? h : S.val(); b.sdist = st.dist; b.stal = st.tal; b.svil = st.vil;
+      if (b.name.length >= 2 && !b.mob) { msg.textContent = MOBERR(); E.mob.focus(); return; }
+      var bad = b.name.length < 2 ? E.name : H.bad() || (!pl ? E.place : !home && b.pname.length < 2 ? E.pname : !home && !E.same.checked ? S.bad() : null);
       if (bad) { msg.textContent = T("सर्व माहिती भरा.", "Fill in every field."); bad.focus(); return; }
       if (!v.length && !E.none.checked) { msg.textContent = T("किमान एक परीक्षा किंवा “इतर” निवडा.", "Choose at least one exam or “Other”."); f.querySelector("[name=ex]").focus(); return; }
       go.disabled = true; msg.textContent = T("जतन करत आहे…", "Saving…");
@@ -1635,10 +1679,30 @@ html.vg-nologin .lg-only{display:none!important}
     };
     window.scrollTo(0, 0);
   }
+  /* चाचणी देण्यासाठी मोबाईल नंबर सक्तीचा (Ajit, 2027-01-02). नंबर नसलेल्या जुन्या नोंदीला फक्त नंबरच विचारला जातो; पूर्ण फॉर्म पुन्हा नाही. */
+  var needMob = function () { var r = NEED && logged && !root.classList.contains("vg-lock") && getJ("vd-g-reg"); return !!r && !mobOf(r.mob); };
+  function mobForm(quit) {
+    if (shown === "mob") return; var b = document.getElementById("vg"), G = window.__glogin; root.classList.add("vg-edit"); shown = "mob";
+    b.innerHTML = '<form class="vg-box vg-login" role="dialog" aria-modal="true" aria-labelledby="vg-h"><h2 id="vg-h">' + T("चाचणीसाठी मोबाईल नंबर द्या", "Add your mobile number for tests") + '</h2><p class="vg-sub">' + T("चाचणी देण्यासाठी मोबाईल नंबर आवश्यक आहे. तो एकदाच विचारला जातो आणि फक्त शिवदिशाचे प्रशासक पाहू शकतात.", "A mobile number is required to take tests. You are asked only once, and only Shivdisha's administrators can see it.") + '</p><div style="text-align:left">' + mobInp("") + '</div><p class="vg-err" role="alert"></p><div class="vg-go" style="position:static;justify-content:center"><button type="submit" class="p">' + T("जतन करा", "Save") + '</button><button type="button" data-x>' + T("रद्द करा", "Cancel") + "</button></div></form>";
+    var f = b.firstChild, go = f.querySelector(".p"), er = f.querySelector(".vg-err"), I = f.elements.mob; b.scrollTop = 0; I.focus();
+    closer = function () { closer = null; close(); if (quit || document.body.classList.contains("in-exam")) { history.replaceState(null, "", "#home"); location.reload(); } };
+    f.querySelector("[data-x]").onclick = closer;
+    f.onsubmit = function (e) {
+      e.preventDefault(); var m = mobOf(I.value); if (!m) { er.textContent = MOBERR(); I.focus(); return; }
+      go.disabled = true; er.textContent = T("जतन करत आहे…", "Saving…");
+      G.reg({ only: "mob", mob: m }).then(function () { if (needMob()) throw 0; closer = null; close(); }).catch(function () { go.disabled = false; er.textContent = T("जतन झाले नाही. इंटरनेट तपासून पुन्हा प्रयत्न करा.", "Not saved. Check your internet and try again."); });
+    };
+  }
+  var closer = null;
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest(".opt, #lq-join, #lq-new"); if (!t || !needMob()) return;
+    e.preventDefault(); e.stopImmediatePropagation(); mobForm(false);
+  }, true);
+  document.addEventListener("DOMContentLoaded", function () { new MutationObserver(function () { if (document.body.classList.contains("in-exam") && needMob()) mobForm(true); }).observe(document.body, { attributes: true, attributeFilter: ["class"] }); });
   function form() { var b = document.getElementById("vg"); root.classList.add("vg-edit"); shown = "edit"; formHtml(b, true); b.scrollTop = 0; }
   function edit() { var b = document.getElementById("vg"); root.classList.add("vg-edit"); shown = "edit"; pickHtml(b, true); b.scrollTop = 0; b.querySelector("input").focus(); }
   function close() { root.classList.remove("vg-edit"); shown = ""; document.getElementById("vg").innerHTML = ""; }
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && root.classList.contains("vg-edit")) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && root.classList.contains("vg-edit")) (closer || close)(); });
 
   /* ---------- निवडीनुसार मेन्यू, टाइल्स व टॅब ---------- */
   var $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
@@ -2182,6 +2246,8 @@ body.in-exam .mk-bar { bottom: calc(6px + env(safe-area-inset-bottom)); }
   body.fab-off #sm-fab { transform: translateY(80px); opacity: 0; pointer-events: none; }
 }
 @media (prefers-reduced-motion: reduce) { #sm-fab { transition: none; } }
+.rz-sh{margin:12px 0}.rz-sh>b{width:100%;font-size:.95rem}.rz-sh .btn{min-height:42px;padding:8px 18px;text-decoration:none}body.in-exam .rz-sh{display:none}
+.rz-sh .wa,.rz-sh .wa:hover{background:#0f7a3d;border-color:#0f7a3d;color:#fff}.rz-sh .tg,.rz-sh .tg:hover{background:#1f6fa8;border-color:#1f6fa8;color:#fff}
 </style>
 <style id="sm-lg-css">
 .sm-lg{display:inline-block;width:1.4em;height:1.4em;vertical-align:-.34em;background:url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 xmlns:c2pa=%22http://c2pa.org/manifest%22%3E%3Cdefs%3E%3ClinearGradient id=%22o%22 x1=%220%22 y1=%220%22 x2=%220%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffa63d%22/%3E%3Cstop offset=%221%22 stop-color=%22%23e2560c%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%22M128 56C62 56 22 94 22 146c0 30 14 55 37 71l-9 32 42-18c11 3 23 5 36 5 66 0 106-38 106-90S194 56 128 56Z%22 fill=%22url(%23o)%22 stroke=%22%23fff%22 stroke-width=%228%22 stroke-linejoin=%22round%22/%3E%0A%3Crect x=%2250%22 y=%22110%22 width=%22156%22 height=%2290%22 rx=%2245%22 fill=%22%23fff8ec%22/%3E%0A%3Cg fill=%22none%22 stroke=%22%2317305c%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M76 152q14-20 28 0M152 152q14-20 28 0%22 stroke-width=%2211%22/%3E%3Cpath d=%22M108 168q20 20 40 0%22 stroke-width=%229%22/%3E%3C/g%3E%0A%3Cpath d=%22M64 60v40c34-12 94-12 128 0V60Z%22 fill=%22%230f2345%22/%3E%3Cpath d=%22M128 8 236 54 128 100 20 54Z%22 fill=%22%2317305c%22 stroke=%22%23fff%22 stroke-width=%227%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M128 54 214 66V104%22 fill=%22none%22 stroke=%22%23ffd166%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%22214%22 cy=%22112%22 r=%2211%22 fill=%22%23ffd166%22/%3E%3Cmetadata%3E%3Cc2pa:manifest%3EAAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3N2UwYWExZC05NzA0LTRmYmUtOGI4Ni00NzdkY2Q4ODlkN2EAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaO25qNETEGaWZZb5N7350GAAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDozNTUxMGZiNS1hNDQ0LTRiMmYtYTM5ZS04NjljY2MzNmY3MWRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo0Y1UrXVAhjtbqU1YrW6wIgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgghGk1bbE7UaKaxuKsHDM3vnus3/a%2BxFliiyHThPfdsaqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaJkHzs9ew6aWiH6ONKb4568AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIDIST9IUMAlHWtKBWsQTM7wBcwh8CI3jYh5X3ByaHDVeZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQQgZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjc3ZTBhYTFkLTk3MDQtNGZiZS04Yjg2LTQ3N2RjZDg4OWQ3YS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmU2NTQzNzRkLWU3YmEtNDc5MS1hMTA2LWY5NWU4OTMzYTk0M3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCEaTVtsTtRoprG4qwcMze%2Be6zf9r7EWWKLIdOE992xqqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggg4A/tL0WHHTYyjGaihHwKHOhOwOBLpXTPvS/y%2B3kHUuiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggqyYXFaIQWGsy2eAi7SjF5LapPyJ1gFVZQChBLBfPoH10Y2xhaW1fZ2VuZXJhdG9yX2luZm%2BjZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj%2BOPEz5o%2BnMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1%2BUCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9%2B1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQDFAsgATz/471iHdntSV/5h5wSr9/qih7K8JgT7kJRsGqS46F45Zl1ECVdwmVOpzOCLLZluYzLBQsm98lbNAdKA=%3C/c2pa:manifest%3E%3C/metadata%3E%3C/svg%3E') center/contain no-repeat}
@@ -3411,7 +3477,7 @@ window.RZ = (function () {
     wr(P + id, { k: k, n: o.n, h: o.h, x: o.x, T: o.T, a: L.ans, m: L.mark.reduce(function (a, v, i) { if (v) a.push(i); return a; }, []), c: L.f ? L.f() : 0, u: Math.round((Date.now() - L.t0) / 1000), t: Date.now() });
   }
   function saveAll() { Object.keys(live).forEach(save); }
-  function end(k) { delete live[k]; del("e:" + k); setTimeout(ui, 0); }
+  function end(k) { var L = live[k]; if (L) setTimeout(function () { shareRes(L); }, 0); delete live[k]; del("e:" + k); setTimeout(ui, 0); }
   /* एकाच पानावर सर्व प्रश्न असलेल्या चाचण्या: निवडलेली उत्तरे पुन्हा दाखवणे */
   function paint(el, ans, c) {
     var b = $(el); if (!b || !cnt(ans)) return;
@@ -3493,6 +3559,53 @@ window.RZ = (function () {
   window.addEventListener("pagehide", saveAll); setInterval(saveAll, 5000);
   window.addEventListener("hashchange", function () { setTimeout(ui, 30); });
 
+  /* ---------- चाचणी WhatsApp / Telegram वर पाठवणे (Ajit, 2027-01-02). दुवा थेट तीच चाचणी उघडतो; लॉगिन व फॉर्मनंतरही hash टिकतो.
+     मागील पेपर #prashnapatrika/<बँक>/<पेपर>, टॉपिक संच …/<टॉपिक>/<संच>, जिल्हा चाचणी #policebharti/jt/<जिल्हा>/<प्रकार>, इतर = विभागाचा नेहमीचा दुवा ---------- */
+  var SITE = "https://shivdisha.in/#", last = {};
+  function shareRow(h, n, sc) {
+    var u = SITE + h, t = "📝 " + n + "\n" + (sc ? "मला " + sc + " गुण मिळाले. तुम्हीही ही चाचणी मोफत सोडवा:" : "शिवदिशावर ही चाचणी मोफत सोडवा:");
+    return '<div class="share rz-sh"><b>ही चाचणी मित्रांना पाठवा</b><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + esc(encodeURIComponent(t + "\n" + u)) + '">WhatsApp</a><a class="btn tg" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + esc(encodeURIComponent(u) + "&text=" + encodeURIComponent(t)) + '">Telegram</a><button class="chip" type="button" data-rzl="' + esc(u) + '">🔗 लिंक कॉपी करा</button></div>';
+  }
+  function put(el, h, n, sc) { if (el && !(el.nextElementSibling && el.nextElementSibling.classList.contains("rz-sh"))) el.insertAdjacentHTML("afterend", shareRow(h, n, sc)); }
+  function op(k, h, n) { last[k] = h; var b = $(k + "-exam"); if (b) put(b.closest(".mk-row") || b, h, n); }
+  function shareRes(L) {
+    var o = L.o, h = last[L.k] || (L.k === "pjt" ? "policebharti/jt/" + o.x.d + "/" + o.x.m : o.h), s = $(o.h.split("/")[0]); if (!s) return;
+    var m = [].filter.call(s.querySelectorAll(".mk-big"), seen)[0]; if (m) put(m, h, o.n, (m.querySelector("b") || {}).textContent);
+  }
+  /* सुरुवातीचे पान: बटण दिसले की खाली शेअर ओळ */
+  var START = {
+    "sp-go": function () { var x = location.hash.slice(1).split("/"), t = document.querySelector("#sp-box h3.sec"); return x[1] && t ? ["sarav/" + x[1], t.innerText.replace(/\s*\n\s*/g, ": ")] : null; },
+    "mk-go": function () { return ["pariksha", "पूर्ण सराव परीक्षा"]; },
+    "pbd-go": function () { return ["policebharti/dainik", "पोलीस भरती: दैनिक 100 प्रश्नांची चाचणी"]; },
+    "pjt-go": function () { var d = $("pjt-d"), m = $("pjt-m"); return d && d.value ? ["policebharti/jt/" + d.value + "/" + m.value, d.selectedOptions[0].text + " जिल्हा पोलीस भरती चाचणी"] : null; },
+    "ct-sub2": function () { var b = document.querySelector('#ct-modes [aria-pressed="true"]'), m = b && b.dataset.ctm; return m && !$("ct-res") ? ["catest" + (m === "d" ? "" : "/" + m), "चालू घडामोडी टेस्ट (" + b.textContent + ")"] : null; },
+    "tp-go": function () { var x = location.hash.slice(1).split("/"), t = document.querySelector("#tp-main h3.sec"); return x[1] && t ? ["topic/" + x[1] + "/test", t.textContent] : null; }
+  };
+  function starts() { Object.keys(START).forEach(function (id) {
+    var b = $(id), v = b && seen(b) && START[id](), r = b && (b.closest(".mk-row, .mk-set") || b), z = r && r.nextElementSibling; if (!b) return;
+    if (z && z.classList.contains("rz-sh")) { if (v && z.querySelector("[data-rzl]").dataset.rzl === SITE + v[0]) return; z.remove(); }
+    if (v) put(r, v[0], v[1]);
+  }); }
+  var stm; new MutationObserver(function () { clearTimeout(stm); stm = setTimeout(starts, 150); }).observe(document.querySelector("main") || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+  document.addEventListener("change", function (e) { if (e.target.id === "pjt-d" || e.target.id === "pjt-m") starts(); });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-rzl]"); if (!b) return; var u = b.dataset.rzl, ok = function () { b.textContent = "✔ लिंक कॉपी झाली"; setTimeout(function () { b.textContent = "🔗 लिंक कॉपी करा"; }, 2500); };
+    var old = function () { var t = document.createElement("textarea"); t.value = u; t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select(); try { if (document.execCommand("copy")) ok(); } catch (x) {} t.remove(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(ok, old); else old();
+  });
+  /* शेअर केलेल्या दुव्यावरून ती चाचणी उघडणे */
+  var BANK = { rspyq: "rs", pbpyq: "pq", gcpyq: "gq", gbpyq: "gb", mxpyq: "mx", uppyq: "up", cdpyq: "cd", cfpyq: "cf", eppyq: "ep", nvpyq: "nv", bkpyq: "bk", sscpyq: "sc", rrpyq: "rr" }, TSET = { ankpyq: "ag", budpyq: "bu", tpcpyq: "tc", csatutr: "cu" };
+  function deep() {
+    var x = location.hash.slice(1).split("/").map(function (v) { try { return decodeURIComponent(v); } catch (e) { return v; } }), k, r = { v: 1, x: {} };
+    if (x[0] === "prashnapatrika" && x[2] && BANK[x[1]]) { k = BANK[x[1]]; r.x.id = x[2]; }
+    else if (x[0] === "prashnapatrika" && x[2] && +x[3] > 0 && TSET[x[1]]) { k = TSET[x[1]]; r.x.t = x[2]; r.x.s = +x[3] - 1; }
+    else if (x[0] === "policebharti" && x[1] === "jt" && x[2]) { k = "pjt"; r.x.d = x[2]; r.x.m = x[3]; }
+    if (!k || document.documentElement.classList.contains("vg-lock")) return;
+    var h = location.hash, t = document.querySelector('#pp-tabs [data-ppt="' + ({ pq: "pb", gq: "gc" }[k] || k) + '"]');
+    wait(function () { return reg[k]; }).then(function () { if (location.hash !== h) return; if (t && k !== "pjt") t.click(); return reg[k](r, function () {}); }).catch(function () {});
+  }
+  window.addEventListener("hashchange", function () { setTimeout(deep, 60); }); window.addEventListener("load", function () { setTimeout(deep, 60); });
+
   /* ---------- वन-लायनरच्या लांब याद्या: 50-50 ---------- */
   function more(ol, L, li) {
     var n = 0, S = 50, add = function () {
@@ -3512,11 +3625,11 @@ window.RZ = (function () {
     var h = location.hash.slice(1).split("/")[0], s = h && h !== "home" && $(h), nv = document.querySelector("nav.sections"); if (!s || touched || s.hidden || s.tagName !== "SECTION") return;
     window.scrollTo({ top: Math.max(0, s.getBoundingClientRect().top + window.scrollY - (nv ? nv.offsetHeight : 0)), behavior: "instant" }); }, ms); }); });
 
-  var tm, api = { on: on, end: end, paint: paint, prac: prac, wait: wait, more: more, ui: ui, rp: false, reg: function (k, f) { reg[k] = f; clearTimeout(tm); tm = setTimeout(ui, 0); } };
+  var tm, api = { on: on, end: end, paint: paint, prac: prac, wait: wait, more: more, ui: ui, rp: false, op: op, reg: function (k, f) { reg[k] = f; clearTimeout(tm); tm = setTimeout(ui, 0); } };
   return api;
 })();
 </script>
-<script defer src="app/270101a1b2c3.js"></script>
+<script defer src="app/b33b52d69636.js"></script>
 <script defer src="app/0c2c0093f139.js"></script>
 <style id="dsh-css">
 /* विद्यार्थी वैयक्तिक डॅशबोर्ड (Ajit, 2026-12-21) */

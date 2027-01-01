@@ -93,29 +93,33 @@ export class Hub extends DurableObject {
   regInit() {
     if (this._reg) return; this._reg = true;
     this.sql.exec("CREATE TABLE IF NOT EXISTS reg (sub TEXT PRIMARY KEY, name TEXT, vil TEXT, tal TEXT, dist INTEGER, place TEXT, pname TEXT, ex TEXT, ts INTEGER, upd INTEGER); CREATE INDEX IF NOT EXISTS reg_ts ON reg (ts)");
+    for (const c of ["mob TEXT", "sdist INTEGER", "stal TEXT", "svil TEXT"]) try { this.sql.exec("ALTER TABLE reg ADD COLUMN " + c); } catch (e) {}   // 2027-01-02: मोबाईल व अभ्यासाच्या ठिकाणाचा पत्ता
   }
   regOf(sub) {
-    this.regInit(); const r = this.sql.exec("SELECT name, vil, tal, dist, place, pname, ex FROM reg WHERE sub=?", sub).toArray()[0];
+    this.regInit(); const r = this.sql.exec("SELECT name, mob, vil, tal, dist, place, pname, sdist, stal, svil, ex FROM reg WHERE sub=?", sub).toArray()[0];
     return r ? { ...r, ex: r.ex ? r.ex.split(",") : [] } : null;
   }
   regSave(sub, b) {
     const t = (x, n) => String(x == null ? "" : x).replace(/[<>\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
     const o = this.regOf(sub), ex = Array.isArray(b.ex) ? [...new Set(b.ex.map(String))].filter((x) => REG_EX.includes(x)) : null;
     if (b.only === "ex") { if (o && ex) this.sql.exec("UPDATE reg SET ex=?, upd=? WHERE sub=?", ex.join(","), Date.now(), sub); return this.regOf(sub); }
-    const r = { name: t(b.name, 80), vil: t(b.vil, 60), tal: t(b.tal, 60), dist: Number.isInteger(b.dist) ? b.dist : -1, place: String(b.place || ""), pname: t(b.pname, 100) };
-    if (r.name.length < 2 || r.vil.length < 2 || r.tal.length < 2 || r.dist < 0 || r.dist > 35 || !REG_PL.includes(r.place) || r.pname.length < 2 || !ex) return null;
+    const mob = String(b.mob || "").replace(/[०-९]/g, (x) => x.charCodeAt(0) - 2406).replace(/\D/g, "").replace(/^(?:0091|91|0)(?=\d{10}$)/, ""), mok = /^[6-9]\d{9}$/.test(mob) && !/^(\d)\1{9}$/.test(mob);
+    if (b.only === "mob") { if (!o || !mok) return null; this.sql.exec("UPDATE reg SET mob=?, upd=? WHERE sub=?", mob, Date.now(), sub); return this.regOf(sub); }
+    const r = { name: t(b.name, 80), vil: t(b.vil, 60), tal: t(b.tal, 60), dist: Number.isInteger(b.dist) ? b.dist : -1, place: String(b.place || ""), pname: t(b.pname, 100), sdist: Number.isInteger(b.sdist) ? b.sdist : -1, stal: t(b.stal, 60), svil: t(b.svil, 60) };
+    if (r.place === "home") { r.sdist = r.dist; r.stal = r.tal; r.svil = r.vil; r.pname = ""; }
+    if (r.name.length < 2 || r.vil.length < 2 || r.tal.length < 2 || r.dist < 0 || r.dist > 35 || r.sdist < 0 || r.sdist > 35 || r.stal.length < 2 || r.svil.length < 2 || !REG_PL.includes(r.place) || (r.place !== "home" && r.pname.length < 2) || !mok || !ex) return null;
     const now = Date.now();
-    this.sql.exec("INSERT INTO reg (sub, name, vil, tal, dist, place, pname, ex, ts, upd) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(sub) DO UPDATE SET name=excluded.name, vil=excluded.vil, tal=excluded.tal, dist=excluded.dist, place=excluded.place, pname=excluded.pname, ex=excluded.ex, upd=excluded.upd", sub, r.name, r.vil, r.tal, r.dist, r.place, r.pname, ex.join(","), now, now);
+    this.sql.exec("INSERT INTO reg (sub, name, vil, tal, dist, place, pname, ex, ts, upd, mob, sdist, stal, svil) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(sub) DO UPDATE SET name=excluded.name, vil=excluded.vil, tal=excluded.tal, dist=excluded.dist, place=excluded.place, pname=excluded.pname, ex=excluded.ex, upd=excluded.upd, mob=excluded.mob, sdist=excluded.sdist, stal=excluded.stal, svil=excluded.svil", sub, r.name, r.vil, r.tal, r.dist, r.place, r.pname, ex.join(","), now, now, mob, r.sdist, r.stal, r.svil);
     return this.regOf(sub);
   }
   regList(u) {
     this.regInit(); const g = (k) => u.searchParams.get(k) || "", W = [], A = [];
     if (/^\d{1,2}$/.test(g("dist"))) { W.push("dist=?"); A.push(+g("dist")); }
     if (REG_EX.includes(g("ex"))) { W.push("(',' || ex || ',') LIKE ?"); A.push("%," + g("ex") + ",%"); }
-    const q = g("q").trim().slice(0, 40); if (q) { W.push("instr(name || ' ' || vil || ' ' || tal || ' ' || pname, ?) > 0"); A.push(q); }
+    const q = g("q").trim().slice(0, 40); if (q) { W.push("instr(name || ' ' || vil || ' ' || tal || ' ' || pname || ' ' || coalesce(mob, ''), ?) > 0"); A.push(q); }
     const w = W.length ? " WHERE " + W.join(" AND ") : "", off = Math.max(0, +g("off") || 0), lim = Math.min(1000, Math.max(1, +g("lim") || 100));
     const all = (s, ...a) => this.sql.exec(s, ...a).toArray();
-    const o = { ok: true, n: all("SELECT COUNT(*) AS n FROM reg" + w, ...A)[0].n, rows: all("SELECT rowid AS id, name, vil, tal, dist, place, pname, ex, ts FROM reg" + w + " ORDER BY ts DESC, sub LIMIT ? OFFSET ?", ...A, lim, off) };
+    const o = { ok: true, n: all("SELECT COUNT(*) AS n FROM reg" + w, ...A)[0].n, rows: all("SELECT rowid AS id, name, mob, vil, tal, dist, place, pname, sdist, stal, svil, ex, ts FROM reg" + w + " ORDER BY ts DESC, sub LIMIT ? OFFSET ?", ...A, lim, off) };
     if (!off) {
       o.total = all("SELECT COUNT(*) AS n FROM reg")[0].n; o.dists = all("SELECT dist, COUNT(*) AS n FROM reg GROUP BY dist ORDER BY n DESC"); o.places = all("SELECT place, COUNT(*) AS n FROM reg GROUP BY place ORDER BY n DESC");
       const e = {}; for (const r of all("SELECT ex, COUNT(*) AS n FROM reg GROUP BY ex")) for (const k of r.ex ? r.ex.split(",") : ["none"]) e[k] = (e[k] || 0) + r.n;
