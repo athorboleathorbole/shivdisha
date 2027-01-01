@@ -1042,7 +1042,7 @@ img { -webkit-user-drag: none; }
   }
   function qOf(c) {
     var q = (c.querySelector("h3").textContent || "").replace(/^\s*[0-9०-९]+\.\s*/, "").trim();
-    var o = Array.prototype.map.call(c.querySelectorAll(".opts > *"), function (x) { return (x.textContent || "").trim(); }).filter(Boolean).slice(0, 6);
+    var o = Array.prototype.map.call(c.querySelectorAll(".opts > *"), function (x) { return (x.textContent || "").trim().replace(/^[A-F][.)]\s+(?=\S)/, ""); }).filter(Boolean).slice(0, 6);
     return { q: q, o: o };
   }
   function open(c) {
@@ -1240,6 +1240,7 @@ html.en .mini-mr,html:not(.en) .mini-en{display:none!important}
 .mq-c > b, .qcard h3 .mq-c > b { flex: none; margin: 0; color: var(--accent); font-weight: 700; }
 .mq-h { font-weight: 700; background: color-mix(in srgb, var(--accent) 9%, transparent); }
 @media (max-width: 480px) { .mq { font-size: .9em; } .mq-c { padding: 7px 8px; gap: 5px; } }
+b.ul,.qcard h3 b.ul{margin:0;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 </style>
 <script id="mq-js">
   /* जोड्या जुळवा: दोन्ही स्तंभ समोरासमोर. MQ(मजकूर, स्वरूपक) → HTML; जोड्यांची रचना न सापडल्यास मूळ मजकूर जसाच्या तसा. */
@@ -1352,7 +1353,9 @@ html.en .mini-mr,html:not(.en) .mini-en{display:none!important}
       const H = !r.hl && !r.hr ? "" : (r.M ? r.H || [] : [r.hl, r.hr]).map(h).join(D) + "\n";
       return `${f(r.pre.trim())}\n<span class="mq${r.M ? " mq" + (2 + r.M[0].length) : ""}">${H}${o}</span>${r.post ? f(r.post) : ""}`;
     };
-    html.parse = parse; return html;
+    // ठळक/अधोरेखित शब्द (deploy/thalak): data मधील U+2063 खुणा → <b class="ul">
+    const out = (t, f) => html(t, f).replace(/\u2063([^\u2063]*)\u2063/g, '<b class="ul">$1</b>').replace(/\u2063/g, "");
+    out.parse = parse; return out;
   })();
 </script>
 <style id="pb-css">
@@ -1656,13 +1659,6 @@ html.vg-nologin .lg-only{display:none!important}
     var bb = document.getElementById("bbar");
     if (bb) {
       var vis = function () { return $$("#bbar a").filter(function (a) { return !isOff(a) && !a.classList.contains("vg-off"); }); };
-      var add = function (x) { if (!x || vis().length >= 7 || bb.querySelector('[data-bb="' + x[0] + '"]')) return; var a = document.createElement("a"); a.href = "#" + x[0]; a.dataset.bb = x[0]; a.innerHTML = "<span>" + x[1] + "</span>" + x[2]; if (!isOff(a)) bb.insertBefore(a, bb.children[1] || null); };
-      // पट्टीत कमाल 7: जागा नसेल तर "बुकमार्क" च्या जागी निवडलेल्या परीक्षेचे बटण; परीक्षा न निवडल्यास प्रश्नपत्रिका व बुकमार्कच्या जागी करिअर व शिष्यवृत्ती
-      var hide = function (k) { var x = bb.querySelector('[data-bb="' + k + '"]'); if (x) x.classList.add("vg-off"); };
-      var extra = picked.filter(function (p) { return p.bb; });
-      if (!picked.length) { hide("prashnapatrika"); hide("ujalni"); extra = PARTS.filter(function (p) { return p.id === "career" || p.id === "schol"; }); }
-      else if (extra.length && vis().length >= 7) hide("ujalni");
-      extra.slice(0, Math.max(0, 7 - vis().length)).reverse().forEach(function (p) { add(p.bb); });
       bb.classList.add("vgn"); bb.style.setProperty("--n", vis().length || 1);
     }
     var tr = document.querySelector(".toprow"), acct = document.getElementById("acct");

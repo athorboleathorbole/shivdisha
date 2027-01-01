@@ -250,7 +250,7 @@ input.note { font: inherit; font-size: .85rem; padding: 3px 6px; border: 1px sol
       var L = $("rp-list"); if (!r.ok) { L.innerHTML = '<p class="err">मिळाले नाही.</p>'; return; }
       if (!r.rows.length) { L.innerHTML = '<p class="sub">या गटात तक्रार नाही. 👍</p>'; return; }
       L.innerHTML = r.rows.map(function (x) {
-        return '<div class="rep" data-qh="' + esc(x.qh) + '"><div class="q">' + esc(x.q) + "</div>" + (x.o.length ? "<ol type='A'>" + x.o.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ol>" : "") +
+        return '<div class="rep" data-qh="' + esc(x.qh) + '"><div class="q">' + esc(x.q) + "</div>" + (x.o.length ? "<ol type='A'>" + x.o.map(function (o) { return "<li>" + esc(String(o).replace(/^[A-F][.)]\s+(?=\S)/, "")) + "</li>"; }).join("") + "</ol>" : "") +
           '<div><span class="pill p-bad">' + N(x.n) + " तक्रारी</span>" + Object.keys(x.why).map(function (k) { return '<span class="pill p-amb">' + esc(WHY[k] || k) + " × " + N(x.why[k]) + "</span>"; }).join("") +
           '<span class="pill p-mut">विभाग: ' + esc(SECN[(x.sec || "").split("/")[0]] || x.sec || "—") + '</span><span class="pill p-mut">शेवटची: ' + esc(new Date(x.last).toLocaleString("mr-IN")) + "</span>" + (x.st !== "open" ? '<span class="pill p-ok">' + (x.st === "fixed" ? "दुरुस्त" : "दुर्लक्षित") + "</span>" : "") + "</div>" +
           (x.notes.length ? '<div class="notes"><b>विद्यार्थ्यांच्या नोंदी:</b><br>' + x.notes.map(esc).join("<br>") + "</div>" : "") +
