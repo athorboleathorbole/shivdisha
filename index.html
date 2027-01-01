@@ -905,7 +905,7 @@ img { -webkit-user-drag: none; }
   }
   var gisReady = false;
   /* विद्यार्थी माहिती फॉर्म: सर्व्हरवरील नोंद हीच खरी */
-  function setReg(r) { if (r === undefined) return; if (r) put("vd-g-reg", r); else rawDel.call(ls, "vd-g-reg"); }
+  function setReg(r) { if (r === undefined) return; window.__regKnown = true; if (r) put("vd-g-reg", r); else rawDel.call(ls, "vd-g-reg"); }
   function sendReg(b) { return call("/api/me/reg", b).then(function (r) { setReg(r.reg); return r; }); }
   var gisP = null;
   function loadGis() {
@@ -1548,13 +1548,13 @@ html.vg-nologin .lg-only{display:none!important}
   // लॉगिन सक्तीचे असताना माहिती फॉर्म भरल्याशिवाय पोर्टल उघडत नाही; परीक्षा निवड याच फॉर्ममध्ये (Ajit, 2027-01-01)
   var mustForm = function () { return NEED && !getJ("vd-g-reg"); };
   function draw() {
-    var want = !logged ? "login" : mustForm() ? "form" : mustPick() ? "pick" : "";
+    var want = !logged ? "login" : mustForm() ? (window.__regKnown ? "form" : "wait") : mustPick() ? "pick" : "";
     root.classList.toggle("vg-lock", !!want);
     var box = document.getElementById("vg"); if (!box) return;
     if (want) root.classList.remove("vg-edit"); else if (root.classList.contains("vg-edit")) return;
     if (want === shown && box.innerHTML) return;
     shown = want;
-    if (want === "login") loginHtml(box); else if (want === "form") formHtml(box, false); else if (want === "pick") pickHtml(box, false); else box.innerHTML = "";
+    if (want === "login") loginHtml(box); else if (want === "wait") waitHtml(box); else if (want === "form") formHtml(box, false); else if (want === "pick") pickHtml(box, false); else box.innerHTML = "";
   }
   function loginHtml(box) {
     var inapp = /FBAN|FBAV|Instagram|Line\/|Snapchat|; wv\)/.test(navigator.userAgent);
@@ -1592,6 +1592,15 @@ html.vg-nologin .lg-only{display:none!important}
     Promise.all(w).then(done, done);
   }
   var PLACES = [["home", "घरी", "At home"], ["lib", "अभ्यासिका / वाचनालय", "Study room / library"], ["class", "खाजगी क्लास / अकॅडमी", "Coaching class / academy"], ["college", "महाविद्यालय", "College"], ["hostel", "वसतिगृह", "Hostel"], ["inst", "सारथी / बार्टी / महाज्योती किंवा इतर शासकीय संस्था", "SARTHI / BARTI / Mahajyoti or other government institute"], ["other", "इतर", "Other"]];
+  // लॉगिन आहे पण या फोनवर फॉर्मची प्रत नाही: आधी सर्व्हरवर नोंद आहे का ते पाहणे; असेल तर फॉर्म पुन्हा विचारला जात नाही
+  function waitHtml(box) {
+    box.innerHTML = '<div class="vg-box vg-login" role="status"><img src="assets/shivdisha-logo.svg" alt=""><p>' + T("तुमची माहिती तपासत आहे…", "Checking your details…") + "</p></div>";
+    var p = box.querySelector("p"), n = 0, t = setInterval(function () {
+      if (!p.isConnected) { clearInterval(t); return; }
+      if (++n === 2) p.textContent = T("इंटरनेट मंद आहे. पुन्हा प्रयत्न करत आहे…", "The connection is slow. Trying again…");
+      if (window.__glogin) window.__glogin.pull();
+    }, 6000);
+  }
   function formHtml(box, cancel) {
     var r = getJ("vd-g-reg") || {}, u = getJ("vd-g-user") || {}, cur = r.ex || readPick().map(function (p) { return p.id; }), none = !!(r.ex && !r.ex.length);
     var inp = function (k, l, v, ac) { return '<label class="vg-f"><span>' + l + '</span><input name="' + k + '" type="text" required minlength="2" maxlength="' + (k === "pname" ? 100 : k === "name" ? 80 : 60) + '" autocomplete="' + ac + '" value="' + esc(v || "") + '"></label>'; };
