@@ -3617,7 +3617,9 @@
     const rich0 = (t) => tbl(esc(t || "")).replace(/\n/g, "<br>").replace(/\u27e6i:([\w.\/-]+)\u27e7/g, (m, f) => `<img class="rs-img" src="data/${f}" alt="आकृती" loading="lazy">`), rich = (t) => MQ(t, rich0);
     const solo = (q) => q.p === undefined && !/\u27e6i:/.test(q.q + q.o.join("")), opt = (q, k) => rich(`${L[k]}. ${q.o[k]}`);
     const pass = (P, q, prev) => q.p !== undefined && P[q.p] && !(prev && prev.p === q.p) ? `<details class="rs-pass" open><summary>📖 माहिती वाचा</summary><div>${rich(P[q.p])}</div></details>` : "";
-    const card = (P, q, i, prev) => `<div class="qcard" data-i="${i}">${pass(P, q, prev)}<h3><b>${num.format(i + 1)}.</b> ${rich(q.q)}${q.y ? ` <small>(परीक्षा ${esc(q.y)})</small>` : ""}</h3><div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${opt(q, k)}</button>`).join("")}</div></div>`;
+    /* प्रश्न कोणत्या परीक्षेत व वर्षी आला (Ajit, 2027-01-01): फक्त "मागील परीक्षांतील प्रश्न" टॅबमध्ये; चाचणीत नाही. नावे deploy/pariksha-varsh/apply.py */
+    const src = (q) => { const x = q.x || []; if (!x.length) return ""; const r = x.slice(2); return `<div class="tp-src"><span>📄 ${T("परीक्षा", "Exam")}: ${x.slice(0, 2).map(esc).join("<br>")}</span>${r.length ? `<details><summary>${T(`आणखी ${num.format(r.length)} पेपरमध्ये आला`, `In ${r.length} more papers`)}</summary>${r.map(esc).join("<br>")}</details>` : ""}</div>`; };
+    const card = (P, q, i, prev, sh) => `<div class="qcard" data-i="${i}">${pass(P, q, prev)}<h3><b>${num.format(i + 1)}.</b> ${rich(q.q)}${q.y && !(sh && q.x) ? ` <small>(परीक्षा ${esc(q.y)})</small>` : ""}</h3>${sh ? src(q) : ""}<div class="opts">${q.o.map((o, k) => `<button class="opt" type="button" data-k="${k}">${opt(q, k)}</button>`).join("")}</div></div>`;
     const wrong = (q) => { if (solo(q)) srsWrong({ q: q.q, o: q.o, a: q.a, e: q.e || "" }); };
     const X = () => window.GKX || null, okX = (x) => !X() || !X().okX || X().okX(x), lv0 = () => (X() && X().cur ? X().cur().lv : 3) || 3;
     /* परीक्षेनुसार सामान्य ज्ञान (gk-pariksha): त्या परीक्षेला नसलेले विषय व टॉपिक यादीत नकोत. नोट्सची पातळी इथे विद्यार्थी निवडतो (Ajit, 2026-12-30); सुरुवात परीक्षेच्या पातळीने */
@@ -3673,7 +3675,7 @@
     }
 
     /* ---------- 2) मागील परीक्षांतील प्रश्न: सोपे / मध्यम / अवघड ---------- */
-    const bank = (t) => C[t.id] || (C[t.id] = js(`data/${t.b}.json`).then((D) => { const n = D.Q.length; return { P: D.P || [], Q: D.Q.map((q, i) => ({ ...q, l: q.l || Math.min(3, Math.floor(i * 3 / n) + 1) })) }; }).catch((e) => { delete C[t.id]; throw e; }));
+    const bank = (t) => C[t.id] || (C[t.id] = js(`data/${t.b}.json`).then((D) => { const n = D.Q.length; return { P: D.P || [], Q: D.Q.map(({ s, ...q }, i) => ({ ...q, ...(s && D.R ? { x: s.map((k) => D.R[k]) } : {}), l: q.l || Math.min(3, Math.floor(i * 3 / n) + 1) })) }; }).catch((e) => { delete C[t.id]; throw e; }));
     function pyq(s, t, on) {
       if (!cnt(t)) { main.innerHTML = `<h3 class="sec">${esc(t.t)}</h3>${none}`; return; }
       /* t.nw = नव्याने लिहिलेले सराव प्रश्न (ankpyq/c_*.json): चौथे बटण */
@@ -3688,7 +3690,7 @@
     function practice(t, P, Q, l) {
       const el = $("tp-qs"); let n = 0, done = 0, right = 0;
       el.innerHTML = `<p class="sub">उत्तर निवडताच बरोबर की चूक ते आणि स्पष्टीकरण दिसेल.</p><div class="quiz rs-q" id="tp-pq"></div><p class="score" id="tp-ps" role="status"></p><p class="mk-row"><button class="btn" type="button" id="tp-more">आणखी प्रश्न दाखवा</button></p>`;
-      const add = () => { $("tp-pq").insertAdjacentHTML("beforeend", Q.slice(n, n + STEP).map((q, i) => card(P, q, n + i, i ? Q[n + i - 1] : null)).join("")); n = Math.min(Q.length, n + STEP); const m = $("tp-more"); m.hidden = n >= Q.length; m.textContent = `आणखी ${num.format(Math.min(STEP, Q.length - n))} प्रश्न दाखवा (${num.format(Q.length - n)} बाकी)`; };
+      const add = () => { $("tp-pq").insertAdjacentHTML("beforeend", Q.slice(n, n + STEP).map((q, i) => card(P, q, n + i, i ? Q[n + i - 1] : null, 1)).join("")); n = Math.min(Q.length, n + STEP); const m = $("tp-more"); m.hidden = n >= Q.length; m.textContent = `आणखी ${num.format(Math.min(STEP, Q.length - n))} प्रश्न दाखवा (${num.format(Q.length - n)} बाकी)`; };
       add(); $("tp-more").onclick = add;
       $("tp-pq").onclick = (e) => {
         const b = e.target.closest(".opt"); if (!b || b.disabled) return; const c = b.closest(".qcard"), q = Q[+c.dataset.i], ok = +b.dataset.k === q.a, rp = window.RZ && RZ.rp;
@@ -3715,7 +3717,7 @@
       if (!cnt(t)) { main.innerHTML = `<h3 class="sec">${esc(t.t)}</h3>${none}`; return; }
       const n = Math.min(N, tcnt(t)), H = (LS.get("vd-tp-hist", {}) || {})[t.id];
       main.innerHTML = `<h3 class="sec">${esc(t.t)}: ${num.format(n)} प्रश्नांची चाचणी</h3><p class="sub">${num.format(n)} प्रश्न, ${num.format(n)} मिनिटे. सोपे व मध्यम प्रश्न. प्रत्येक वेळी नवे प्रश्न येतात. निकालात बरोबर उत्तरे व स्पष्टीकरण दिसते.</p>${H ? `<p>मागील गुण: <b>${num.format(H.r)} / ${num.format(H.t)}</b> (${esc(H.d)})</p>` : ""}<p class="mk-row"><button class="btn primary" type="button" id="tp-go">चाचणी सुरू करा</button></p>`;
-      $("tp-go").onclick = (e) => { e.currentTarget.disabled = true; bank(t).then((D) => { if (on()) exam(t, D.P, choose(t, D)); }).catch(() => on() && fail()); };
+      $("tp-go").onclick = (e) => { e.currentTarget.disabled = true; bank(t).then((D) => { if (on()) exam(t, D.P, choose(t, D).map(({ x, ...q }) => q)); }).catch(() => on() && fail()); };
     }
     function exam(t, P, qs) {
       clearInterval(timer); const TOT = qs.length * 60, ans = new Array(qs.length).fill(-1), nm = `${t.t}: ${num.format(qs.length)} प्रश्नांची चाचणी`; let armed = false, over = false;
