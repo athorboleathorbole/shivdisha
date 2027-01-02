@@ -71,6 +71,7 @@ input.note { font: inherit; font-size: .85rem; padding: 3px 6px; border: 1px sol
       <button data-t="sam">📨 समस्या <span id="sam-n"></span></button>
       <button data-t="jb">✅ भरती पडताळणी</button>
       <button data-t="xp">⏳ कालबाह्य माहिती</button>
+      <button data-t="sec">🔒 सुरक्षा</button>
       <button class="chip" id="reload" style="margin-left:auto">🔄 ताजे करा</button>
     </nav>
     <section id="t-ov"></section>
@@ -81,6 +82,7 @@ input.note { font: inherit; font-size: .85rem; padding: 3px 6px; border: 1px sol
     <section id="t-sam" class="hide"></section>
     <section id="t-jb" class="hide"></section>
     <section id="t-xp" class="hide"></section>
+    <section id="t-sec" class="hide"></section>
   </div>
 </main>
 <script src="/assets/samasya-list.js?v=0aa084f777"></script>
@@ -167,7 +169,7 @@ input.note { font: inherit; font-size: .85rem; padding: 3px 6px; border: 1px sol
     return meta.then(function () { return Promise.all([api("/api/admin/stats"), api("/api/admin/jobs")]); }).then(function (a) {
       S = a[0]; JB = a[1]; if (!S.ok) { $("t-ov").innerHTML = '<p class="err">आकडेवारी मिळाली नाही.</p>'; return; }
       $("rp-n").textContent = S.repOpen ? "(" + N(S.repOpen) + ")" : "";
-      drawOv(); drawRg(); drawDi(); drawEx(); drawRp("open"); drawJb(); drawXp(); drawSam();
+      drawOv(); drawRg(); drawDi(); drawEx(); drawRp("open"); drawJb(); drawXp(); drawSam(); drawSec();
     });
   }
 
@@ -335,6 +337,31 @@ input.note { font: inherit; font-size: .85rem; padding: 3px 6px; border: 1px sol
     $("op-l").onclick = function (e) { var b = e.target.closest("[data-o]"); if (!b) return; if (b.dataset.o === "rm" && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = "नक्की? पुन्हा दाबा"; return; } api("/api/op/" + b.dataset.o, { mob: b.closest("tr").dataset.m }).then(ops); };
     $("op-f").onsubmit = function (e) { e.preventDefault(); api("/api/op/set", { mob: $("op-m").value, pin: $("op-p").value }).then(function (r) { $("op-e").textContent = r.ok ? "जतन झाले. ऑपरेटर आता लॉगिन करू शकतात." : r.err === "mob" ? "मोबाईल नंबर 10 अंकी हवा. दोन नंबरांमध्ये स्वल्पविराम द्या." : r.err === "pin" ? "पिन 6 ते 12 अंकी हवा." : "जतन झाले नाही. पुन्हा करा."; if (r.ok) { $("op-f").reset(); ops(); } }).catch(function () { $("op-e").textContent = "जतन झाले नाही. इंटरनेट तपासा."; }); };
     ops();
+  }
+
+  /* ---------- ८. सुरक्षा (deploy/suraksha) ---------- */
+  var ACT = { login: "admin ने लॉगिन केले", csv: "विद्यार्थ्यांची पूर्ण यादी वाचली / डाउनलोड केली", regdel: "विद्यार्थ्याची नोंद हटवली", outall: "सर्व डिव्हाइसवरून लॉगआउट", admdel: "admin काढला", opset: "ऑपरेटर जोडला / पिन बदलला", oprm: "ऑपरेटर काढला", samdel: "समस्या हटवली", claim: "नवीन admin नोंद" };
+  function drawSec() {
+    var box = $("t-sec"), dt = function (t) { return t ? new Date(t).toLocaleString("mr-IN") : "—"; };
+    api("/api/admin/sec").then(function (r) {
+      if (!r.ok) throw 0;
+      box.innerHTML = '<div class="card"><h2>📱 माझे लॉगिन</h2><p class="sub">admin पान 12 तासांनी पुन्हा लॉगिन मागते. फोन हरवला किंवा दुसऱ्याच्या संगणकावर लॉगिन राहिले तर हे बटण दाबा; मग Google खात्यावरूनही ते डिव्हाइस काढा.</p><button type="button" class="btn bad" id="sec-out">सर्व डिव्हाइसवरून लॉगआउट करा</button></div>' +
+        '<div class="card"><h2>👤 कोण कोण admin आहे</h2><p class="sub">अनोळखी नाव दिसल्यास लगेच काढा.' + (r.env ? " Cloudflare मधील ADMIN_EMAIL मध्ये ज्यांचा ईमेल आहे ते लॉगिन केल्यावर पुन्हा admin होतात; त्यांना तिथूनही काढा." : "") + '</p><div class="tw"><table><tr><th>नाव</th><th>शेवटचे लॉगिन</th><th>सुरू असलेली लॉगिन</th><th></th></tr>' + r.admins.map(function (a) { return "<tr><td>" + esc(a.name || "नाव नाही") + (a.me ? " (तुम्ही)" : "") + "</td><td>" + esc(dt(a.seen)) + "</td><td>" + N(a.dev) + "</td><td>" + (a.me ? "" : '<button type="button" class="chip sm" data-ad="' + esc(a.h) + '">काढून टाका</button>') + "</td></tr>"; }).join("") + "</table></div></div>" +
+        '<div class="card"><h2>📒 नोंदवही</h2><p class="sub">शेवटच्या 200 महत्त्वाच्या कृती. तुम्ही केलेली नसलेली कृती दिसल्यास वरचे लॉगआउट बटण दाबा.</p>' + (r.log.length ? '<div class="tw"><table><tr><th>वेळ</th><th>कोणी</th><th>काय केले</th></tr>' + r.log.map(function (x) { return "<tr><td>" + esc(dt(x.ts)) + "</td><td>" + esc(x.who) + "</td><td>" + esc((ACT[x.act] || x.act) + (x.det ? ": " + x.det : "")) + "</td></tr>"; }).join("") + "</table></div>" : '<p class="sub">अजून नोंद नाही.</p>') + "</div>" +
+        '<div class="card"><h2>⏪ माहिती मागच्या वेळेवर नेणे</h2><p class="err"><b>फक्त माहिती चुकून हटली किंवा बिघडली तरच वापरा.</b> निवडलेल्या वेळेनंतर झालेली सर्व नोंदणी, प्रगती, समस्या आणि admin/ऑपरेटरमधील बदल जातील.</p><form id="sec-r" style="display:flex;flex-wrap:wrap;gap:8px;align-items:end"><label>कोणत्या वेळेवर (तुमच्या फोनची वेळ)<br><input type="datetime-local" id="sec-t" required></label><label>खात्रीसाठी लिहा: परत आणा<br><input id="sec-k" autocomplete="off" required></label><button class="btn bad">मागे न्या</button></form><p id="sec-e" role="status"></p>' + (r.restores.length ? "<p>" + r.restores.map(function (x) { return esc(dt(x.ts) + ": " + x.who + " यांनी माहिती " + dt(x.to) + " या वेळेवर नेली"); }).join("<br>") + "</p>" : "") + "</div>";
+      var t2 = function (b) { if (b.dataset.sure) return true; b.dataset.sure = 1; b.textContent = "नक्की? पुन्हा दाबा"; return false; };
+      $("sec-out").onclick = function () { if (t2(this)) api("/api/admin/outall", {}).then(function (x) { if (x.ok || x._s === 401) start(); }); };
+      box.querySelectorAll("[data-ad]").forEach(function (b) { b.onclick = function () { if (t2(b)) api("/api/admin/admdel", { h: b.dataset.ad }).then(drawSec); }; });
+      var pad = function (d) { return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); };
+      $("sec-t").min = pad(new Date(Date.now() - 28 * 864e5)); $("sec-t").max = pad(new Date());
+      $("sec-r").onsubmit = function (e) {
+        e.preventDefault(); var b = this.querySelector("button"), m = $("sec-e"); b.disabled = true; m.textContent = "काम सुरू आहे…";
+        api("/api/admin/restore", { t: new Date($("sec-t").value).getTime(), ok: $("sec-k").value.trim() }).then(function (x) {
+          if (x.err === "relogin") { user = null; localStorage.removeItem(UK); who(); return loginBox("माहिती मागे नेण्यापूर्वी खात्रीसाठी पुन्हा लॉगिन करा. मग 15 मिनिटांत हे बटण वापरा."); }
+          m.textContent = x.ok ? "झाले. एका मिनिटाने \"ताजे करा\" दाबून माहिती तपासा." : x.err === "bad" ? "वेळ मागील 28 दिवसांतील हवी आणि खालील शब्द तंतोतंत हवेत: परत आणा" : "झाले नाही. काहीही बदललेले नसण्याची शक्यता आहे; आधी माहिती तपासा."; b.disabled = false;
+        }).catch(function () { m.textContent = "इंटरनेट तुटले. आधी माहिती तपासा, मगच पुन्हा करा."; b.disabled = false; });
+      };
+    }).catch(function () { box.innerHTML = '<p class="err">सुरक्षा माहिती मिळाली नाही. "ताजे करा" दाबा.</p>'; });
   }
 
   document.querySelectorAll("#tabs [data-t]").forEach(function (b) {

@@ -12,7 +12,9 @@
 // एक id नेहमी एकाच s* मध्ये जातो, त्यामुळे वेगवेगळ्या विद्यार्थ्यांची संख्या साध्या बेरजेने मिळते. SHARDS बदलल्यास जुन्या नोंदी हलवाव्या लागतील.
 import { DurableObject } from "cloudflare:workers";
 
-const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
+const J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" } });
+const SESS_MS = 180 * 864e5, ADMIN_MS = 12 * 3600e3;
+const PUSH_OK = /^https:\/\/(?:(?:fcm|android)\.googleapis\.com|[a-z0-9-]+\.google\.com|(?:[a-z0-9-]+\.)*push\.services\.mozilla\.com|(?:[a-z0-9-]+\.)*push\.apple\.com|(?:[a-z0-9-]+\.)*notify\.windows\.com)\//; // ब्राउझरच्या अधिकृत सूचना-सेवाच
 const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const LV = { "10th": 1, "12th": 2, graduate: 3 };
 const istDate = (t = Date.now()) => new Date(t + 5.5 * 3600e3).toISOString().slice(0, 10);
@@ -154,7 +156,7 @@ export class Hub extends DurableObject {
   async who(req) {
     const t = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
     if (!/^[A-Za-z0-9_-]{30,80}$/.test(t)) return null;
-    const r = this.sql.exec("SELECT s.sub AS sub, u.name AS name, u.pic AS pic, u.dts AS dts FROM sess s JOIN users u ON u.sub = s.sub WHERE s.tok=? AND s.exp>?", await sha(t), Date.now()).toArray()[0];
+    const r = this.sql.exec("SELECT s.sub AS sub, u.name AS name, u.pic AS pic, u.dts AS dts, s.exp AS exp FROM sess s JOIN users u ON u.sub = s.sub WHERE s.tok=? AND s.exp>?", await sha(t), Date.now()).toArray()[0];
     return r || null;
   }
   // ---- मित्रांसोबत लाइव्ह क्विझ: खोली (6 अंकी कोड) 12 तास टिकते; फक्त टोपणनाव व गुण ----
@@ -176,6 +178,7 @@ export class Hub extends DurableObject {
       const b = JSON.parse((await req.text()).slice(0, 120000)); const nick = nickOk(b.nick), per = Math.round(+b.per);
       const qs = Array.isArray(b.qs) ? b.qs.slice(0, 30).map((q) => ({ q: String(q.q || "").slice(0, 500), o: (Array.isArray(q.o) ? q.o : []).slice(0, 5).map((x) => String(x).slice(0, 200)), a: Math.floor(+q.a), e: String(q.e || "").slice(0, 400) })) : [];
       if (nick.length < 2 || !(per >= 10 && per <= 60) || qs.length < 3 || qs.some((q) => !q.q || q.o.length < 2 || !(q.a >= 0 && q.a < q.o.length))) return J({ ok: false, err: "bad" }, 400);
+      if (!(await this.ipOk(req, "lq", 20))) return J({ ok: false, err: "busy" }, 429); // प्रत्येक s* घटकात 20, म्हणजे एका जोडणीवरून दिवसाला सुमारे 640
       this.sql.exec("DELETE FROM lq WHERE ts<?", now - 12 * 3600e3);
       if (this.sql.exec("SELECT COUNT(*) AS n FROM lq").toArray()[0].n > 2000) return J({ ok: false, err: "busy" }, 503);
       const sh = +req.headers.get("x-shard") || 0; // कोड % SHARDS = हाच घटक, म्हणजे पुढच्या विनंत्या इथेच येतात
@@ -242,7 +245,7 @@ export class Hub extends DurableObject {
       const r = this.sql.exec("SELECT s.mob AS mob FROM opsess s JOIN ops o ON o.mob = s.mob WHERE s.tok=? AND s.exp>?", await sha(t), Date.now()).toArray()[0];
       return r ? { op: r.mob } : null;
     }
-    const w = await this.who(req); return w && this.isAdmin(w.sub) ? { admin: true } : null;
+    const w = await this.who(req); return this.freshAdmin(w) ? { admin: true, sub: w.sub } : null;
   }
   async samasya(p, m, u, req) {
     this.samInit();
@@ -299,7 +302,7 @@ export class Hub extends DurableObject {
     }
     if (!w.admin) return J({ ok: false, err: "forbidden" }, 403);
     // ---- फक्त admin: ऑपरेटर व समस्या हटवणे ----
-    if (p === "/api/op/del" && m === "POST") { this.sql.exec("DELETE FROM sam WHERE id=?", String(b.id || "")); return J({ ok: true }); }
+    if (p === "/api/op/del" && m === "POST") { this.sql.exec("DELETE FROM sam WHERE id=?", String(b.id || "")); this.alog(w.sub, "samdel", String(b.id || "")); return J({ ok: true }); }
     if (p === "/api/op/ops") return J({ ok: true, ops: this.sql.exec("SELECT mob, lock, created, seen FROM ops ORDER BY created").toArray().map((x) => ({ ...x, lock: x.lock > now })) });
     if (p === "/api/op/set" && m === "POST") {
       const L = [...new Set(String(b.mob || "").split(/[,;\n|]+/).map((x) => x.trim()).filter(Boolean))], M = L.map(mobOf), pin = pinOf(b.pin);
@@ -310,10 +313,60 @@ export class Hub extends DurableObject {
         this.sql.exec("INSERT INTO ops (mob, salt, h, fails, lock, created, seen) VALUES (?, ?, ?, 0, 0, ?, 0) ON CONFLICT(mob) DO UPDATE SET salt=excluded.salt, h=excluded.h, fails=0, lock=0", mob, salt, h, now);
         this.sql.exec("DELETE FROM opsess WHERE mob=?", mob); // पिन बदलल्यास जुने लॉगिन बंद
       }
+      this.alog(w.sub, "opset", M.map((x) => "…" + x.slice(-4)).join(", "));
       return J({ ok: true });
     }
     if (p === "/api/op/unlock" && m === "POST") { this.sql.exec("UPDATE ops SET fails=0, lock=0 WHERE mob=?", mobOf(b.mob)); return J({ ok: true }); }
-    if (p === "/api/op/rm" && m === "POST") { const mob = mobOf(b.mob); this.sql.exec("DELETE FROM opsess WHERE mob=?", mob); this.sql.exec("DELETE FROM ops WHERE mob=?", mob); return J({ ok: true }); }
+    if (p === "/api/op/rm" && m === "POST") { const mob = mobOf(b.mob); this.sql.exec("DELETE FROM opsess WHERE mob=?", mob); this.sql.exec("DELETE FROM ops WHERE mob=?", mob); this.alog(w.sub, "oprm", "…" + mob.slice(-4)); return J({ ok: true }); }
+    return J({ ok: false }, 404);
+  }
+  // ---- सुरक्षा (deploy/suraksha; Ajit, 2027-01-02): admin चे 12 तासांचे लॉगिन, admin यादी, नोंदवही, 30 दिवसांपर्यंत मागे नेणे ----
+  freshAdmin(w, ms = ADMIN_MS) { return !!w && this.isAdmin(w.sub) && w.exp - SESS_MS > Date.now() - ms; } // लॉगिनची वेळ = exp - SESS_MS
+  alog(sub, act, det = "") {
+    this.sql.exec("CREATE TABLE IF NOT EXISTS alog (ts INTEGER, who TEXT, act TEXT, det TEXT)");
+    const u = this.sql.exec("SELECT name FROM users WHERE sub=?", sub).toArray()[0], now = Date.now();
+    this.sql.exec("INSERT INTO alog (ts, who, act, det) VALUES (?, ?, ?, ?)", now, (u && u.name) || "admin", act, String(det).slice(0, 200));
+    this.sql.exec("DELETE FROM alog WHERE ts<?", now - 400 * 864e5);
+  }
+  // मोठी यादी वाचली की नोंद; एकाच डाउनलोडच्या अनेक पानांसाठी 10 मिनिटांत एकदाच
+  logBulk(sub, u) {
+    if (!((+u.searchParams.get("lim") || 0) > 100 || (+u.searchParams.get("off") || 0) >= 500)) return;
+    this._bulk = this._bulk || {}; if (Date.now() - (this._bulk[sub] || 0) < 600e3) return; this._bulk[sub] = Date.now();
+    this.alog(sub, "csv");
+  }
+  // पुनर्स्थापनेची नोंद "agg" मध्ये: "main" मागे नेल्यावर तिथली नोंद पुसली जाते
+  rstLog(add) {
+    const L = JSON.parse(this.kget("restores") || "[]"); if (add) { L.unshift(add); this.kset("restores", JSON.stringify(L.slice(0, 20))); }
+    return L.slice(0, 20);
+  }
+  async secAdmin(p, m, w, req) {
+    const all = (q, ...a) => this.sql.exec(q, ...a).toArray(), hid = async (s) => (await sha("adm|" + s)).slice(0, 16);
+    if (p === "/api/admin/sec") {
+      this.sql.exec("CREATE TABLE IF NOT EXISTS alog (ts INTEGER, who TEXT, act TEXT, det TEXT)");
+      const A = await Promise.all(this.admins().map(async (s) => { const u = all("SELECT name, seen FROM users WHERE sub=?", s)[0] || {}; return { h: await hid(s), name: u.name || "", seen: u.seen || 0, me: s === w.sub, dev: all("SELECT COUNT(*) AS n FROM sess WHERE sub=? AND exp>?", s, Date.now())[0].n }; }));
+      const r = await hubOf(this.env, "agg").fetch(IN + "/rst"); if (!r.ok) throw new Error("rst");
+      return J({ ok: true, admins: A, env: !!this.env.ADMIN_EMAIL, log: all("SELECT ts, who, act, det FROM alog ORDER BY ts DESC LIMIT 200"), restores: (await r.json()).map(({ undo, ...x }) => ({ ...x, undo: !!undo })) });
+    }
+    if (m !== "POST") return J({ ok: false }, 404);
+    const b = JSON.parse((await req.text()).slice(0, 2000) || "{}");
+    if (p === "/api/admin/outall") { this.sql.exec("DELETE FROM sess WHERE sub=?", w.sub); this.alog(w.sub, "outall"); return J({ ok: true }); }
+    if (p === "/api/admin/admdel") {
+      let s = null; for (const x of this.admins()) if ((await hid(x)) === String(b.h || "")) s = x;
+      if (!s || s === w.sub) return J({ ok: false }, 400); // स्वतःला काढता येत नाही, म्हणजे किमान एक admin नेहमी राहतो
+      const u = all("SELECT name FROM users WHERE sub=?", s)[0];
+      this.kset("admins", JSON.stringify(this.admins().filter((x) => x !== s))); this.sql.exec("DELETE FROM sess WHERE sub=?", s);
+      this.alog(w.sub, "admdel", (u && u.name) || ""); return J({ ok: true });
+    }
+    if (p === "/api/admin/restore") {
+      if (!this.freshAdmin(w, 15 * 60e3)) return J({ ok: false, err: "relogin" }, 403);
+      const t = Math.floor(+b.t), now = Date.now(); if (b.ok !== "परत आणा" || !(t > now - 29 * 864e5 && t < now - 60e3)) return J({ ok: false, err: "bad" }, 400);
+      const me = all("SELECT name FROM users WHERE sub=?", w.sub)[0], st = this.ctx.storage;
+      const undo = await st.onNextSessionRestoreBookmark(await st.getBookmarkForTime(t));
+      const r = await hubOf(this.env, "agg").fetch(IN + "/rst", { method: "POST", body: JSON.stringify({ ts: now, to: t, who: (me && me.name) || "admin", undo }) });
+      if (!r.ok) throw new Error("rst");
+      setTimeout(() => this.ctx.abort("restore"), 300); // उत्तर पोहोचल्यावर घटक पुन्हा सुरू होतो आणि माहिती त्या वेळेवर जाते
+      return J({ ok: true });
+    }
     return J({ ok: false }, 404);
   }
   admins() { return JSON.parse(this.kget("admins") || "[]"); }
@@ -364,24 +417,27 @@ export class Hub extends DurableObject {
   async admin(p, m, u, req) {
     const w = await this.who(req);
     if (!w) return J({ ok: false, err: "login" }, 401);
-    if (p === "/api/admin/me") return J({ ok: true, name: w.name, admin: this.isAdmin(w.sub), claimable: !this.kget("adminClaimed") });
+    if (this.isAdmin(w.sub) && !this.freshAdmin(w)) return J({ ok: false, err: "login" }, 401); // admin साठी 12 तासांचे लॉगिन; पोर्टलचे लॉगिन सुरूच राहते
+    if (p === "/api/admin/me") return J({ ok: true, name: w.name, admin: this.isAdmin(w.sub), claimable: !this.kget("adminClaimed") && !this.admins().length });
     if (p === "/api/admin/claim" && m === "POST") {
       // एकदाच वापरता येणारा कोड (फक्त अजित यांना thread मध्ये दिला); hash इथे, कोड नाही
-      if (this.kget("adminClaimed")) return J({ ok: false, err: "used" }, 403);
+      if (this.kget("adminClaimed") || this.admins().length) return J({ ok: false, err: "used" }, 403);
       if (!(await this.ipOk(req, "claim", 10))) return J({ ok: false, err: "limit" }, 429);
       const b = await req.json();
       if ((await sha(String(b.code || "").trim().toUpperCase())) !== ADMIN_CLAIM) return J({ ok: false, err: "code" }, 403);
-      this.addAdmin(w.sub); this.kset("adminClaimed", String(Date.now()));
+      this.addAdmin(w.sub); this.kset("adminClaimed", String(Date.now())); this.alog(w.sub, "claim");
       return J({ ok: true });
     }
     if (!this.isAdmin(w.sub)) return J({ ok: false, err: "forbidden" }, 403);
     const one = (q, ...a) => this.sql.exec(q, ...a).toArray()[0] || {}, all = (q, ...a) => this.sql.exec(q, ...a).toArray();
     const day = istDate();
-    if (p === "/api/admin/regs") return J(this.regList(u));
+    if (["/api/admin/sec", "/api/admin/outall", "/api/admin/admdel", "/api/admin/restore"].includes(p)) return await this.secAdmin(p, m, w, req);
+    if (p === "/api/admin/regs") { this.logBulk(w.sub, u); return J(this.regList(u)); }
     // विद्यार्थी स्वतः माहिती हटवू शकत नाही (Ajit, 2027-01-01); मागणी आल्यास फक्त admin हटवतो
     if (p === "/api/admin/regdel" && m === "POST") {
       this.regInit(); const b = await req.json(), r = all("SELECT sub FROM reg WHERE rowid=? AND ts=?", +b.id || 0, +b.ts || 0)[0]; if (!r) return J({ ok: false }, 404);
       for (const t of ["sess", "users", "reg"]) this.sql.exec(`DELETE FROM ${t} WHERE sub=?`, r.sub);
+      this.alog(w.sub, "regdel");
       return J({ ok: true });
     }
     if (p === "/api/admin/stats") {
@@ -545,12 +601,13 @@ export class Hub extends DurableObject {
         const now = Date.now();
         this.sql.exec("INSERT INTO users (sub, name, pic, data, dts, created, seen) VALUES (?, ?, ?, NULL, 0, ?, ?) ON CONFLICT(sub) DO UPDATE SET name=excluded.name, pic=excluded.pic, seen=excluded.seen", pl.sub, name, pic, now, now);
         const tok = b64u(crypto.getRandomValues(new Uint8Array(32)));
-        this.sql.exec("INSERT INTO sess (tok, sub, exp) VALUES (?, ?, ?)", await sha(tok), pl.sub, now + 180 * 864e5);
+        this.sql.exec("INSERT INTO sess (tok, sub, exp) VALUES (?, ?, ?)", await sha(tok), pl.sub, now + SESS_MS);
         this.sql.exec("DELETE FROM sess WHERE exp<?", now);
         const row = this.sql.exec("SELECT dts FROM users WHERE sub=?", pl.sub).toArray()[0];
         // Admin: Worker secret ADMIN_EMAIL (स्वल्पविरामाने अनेक) शी जुळल्यास फक्त sub admins यादीत; ईमेल साठवला जात नाही
         const ae = String(this.env.ADMIN_EMAIL || "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean);
         if (ae.length && pl.email_verified && ae.includes(String(pl.email || "").toLowerCase())) this.addAdmin(pl.sub);
+        if (this.isAdmin(pl.sub)) this.alog(pl.sub, "login");
         return J({ ok: true, token: tok, name, pic, lbid: await this.lbId(pl.sub), dts: row.dts || 0, reg: this.regOf(pl.sub), admin: this.isAdmin(pl.sub) || undefined });
       }
       if (p === "/api/me") {
@@ -578,6 +635,7 @@ export class Hub extends DurableObject {
         return J({ ok: true });
       }
       if (p.startsWith("/part/")) return await this.part(p, u, req);
+      if (p === "/rst") return J(this.rstLog(m === "POST" ? await req.json() : null)); // फक्त आतून
       if (p === "/agg/lb") return J(await this.aggLb(+u.searchParams.get("wk")));
       if (p === "/agg/pop") return J(await this.aggPop());
       if (p === "/mig") { await this.migrate(); return J({ ok: true }); }
@@ -588,9 +646,10 @@ export class Hub extends DurableObject {
       if (p === "/api/vapid") return J({ key: (await this.vapid()).pub });
       if (p === "/api/sub" && m === "POST") {
         const b = await req.json(); const s = b.sub || {};
-        if (!s.endpoint || !/^https:\/\//.test(s.endpoint) || !s.keys || JSON.stringify(s).length > 2000) return J({ ok: false }, 400);
+        if (!s.endpoint || !PUSH_OK.test(s.endpoint) || !s.keys || JSON.stringify(s).length > 2000) return J({ ok: false }, 400);
         const edu = Math.min(3, Math.max(1, +b.edu || 1)), dist = String(b.dist || "").slice(0, 40);
         const old = this.sql.exec("SELECT topics FROM subs WHERE ep=?", s.endpoint).toArray()[0];
+        if (!old && !(await this.ipOk(req, "sub", 1000))) return J({ ok: false, err: "limit" }, 429);
         const topics = b.topics != null ? String(b.topics).replace(/[^jd]/g, "").slice(0, 2) || "j" : (old && old.topics) || "j";
         this.sql.exec("INSERT OR REPLACE INTO subs (ep, sub, edu, dist, ts, pending, topics) VALUES (?, ?, ?, ?, ?, NULL, ?)", s.endpoint, JSON.stringify(s), edu, dist, Date.now(), topics);
         return J({ ok: true });
@@ -626,7 +685,7 @@ export class Hub extends DurableObject {
       }
       if (p === "/cron") return J(await this.cron(req.headers.get("x-origin") || "https://shivdisha.in"));
       return J({ ok: false }, 404);
-    } catch (e) { return J({ ok: false, err: String(e && e.message || e) }, 500); }
+    } catch (e) { console.error(p, e && e.message || e); return J({ ok: false, err: "server" }, 500); }
   }
 
   async asset(origin, path) {

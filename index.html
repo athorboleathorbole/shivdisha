@@ -857,18 +857,22 @@ img { -webkit-user-drag: none; }
   };
   var snapshot = function () { var d = {}; for (var i = 0; i < ls.length; i++) { var k = ls.key(i); if (mine(k)) d[k] = ls.getItem(k); } return d; };
   var save = function (keep) {
-    clearTimeout(timer); timer = null; if (!user || busy) return;
+    clearTimeout(timer); timer = null; if (!user || busy || wiped || other(user.lbid)) return;
     return call("/api/me", { data: snapshot() }, keep ? { keepalive: true } : null).then(function (r) { put(SK, r.dts); }).catch(function () {});
   };
   /* 45-90 सेकंदांतून एकदाच (प्रत्येक उत्तरानंतर नाही); पान लपले किंवा बंद झाले तर लगेच (visibilitychange) */
+  /* सामायिक डिव्हाइस (2027-01-02): प्रगती कोणत्या खात्याची आहे ते vd-g-own मध्ये; दुसऱ्या खात्याने लॉगिन केल्यास आधीची पुसते */
+  var wiped = false, OWN = "vd-g-own", other = function (id) { var o = ls.getItem(OWN); return !!(o && id && o !== id); };
+  var wipe = function (all) { wiped = true; var K = []; for (var i = 0; i < ls.length; i++) { var k = ls.key(i); if (mine(k) || (all && /^vd-/.test(k))) K.push(k); } K.forEach(function (k) { rawDel.call(ls, k); }); rawDel.call(ls, SK); };
   var dirty = function () { if (user && !busy && !timer) timer = setTimeout(save, 45000 + Math.random() * 45000); };
-  Storage.prototype.setItem = function (k, v) { raw.apply(this, arguments); if (this === ls && mine(k)) dirty(); };
+  Storage.prototype.setItem = function (k, v) { if (wiped && this === ls && /^(vd-|dist$)/.test(k)) return; raw.apply(this, arguments); if (this === ls && mine(k)) dirty(); };
   Storage.prototype.removeItem = function (k) { rawDel.apply(this, arguments); if (this === ls && mine(k)) dirty(); };
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && timer) save(true); });
 
   /* सर्व्हरवरील प्रगती (दुसऱ्या डिव्हाइसवरून नवीन असल्यास) इथे आणते; बदल झाल्यास पान एकदा reload */
   function pull(first) {
     return call("/api/me").then(function (r) {
+      if (wiped) return; if (other(r.lbid)) { wipe(); put(OWN, r.lbid); location.reload(); return; } if (r.lbid) put(OWN, r.lbid);
       user.name = r.name; user.pic = r.pic; put(UK, user); fixLb(r.lbid); setReg(r.reg);
       var local = +(getJ(SK) || 0), changed = false;
       if (r.data && r.dts > local) {
@@ -968,7 +972,9 @@ img { -webkit-user-drag: none; }
     if (!m) return;
     if (e.target.id === "g-sync") { m.remove(); pull(false).then(function () { toast("सिंक झाले ✅"); }); return; }
     if (e.target.id === "g-reg") { m.remove(); if (window.VG) VG.form(); return; }
-    if (e.target.id === "g-out") { m.remove(); var u = user; ((timer && save()) || Promise.resolve()).then(function () { call("/api/logout", {}).catch(function () {}); signedOut(false); }); return; }
+    if (e.target.id === "g-out") { m.remove(); toast("प्रगती जतन करून लॉगआउट होत आहे…");
+      var out = function () { clearTimeout(timer); return call("/api/logout", {}).catch(function () {}).then(function () { wipe(true); try { sessionStorage.clear(); google.accounts.id.disableAutoSelect(); } catch (x) {} location.replace("/"); }); };
+      call("/api/me").then(function (r) { return r.data && r.dts > +(getJ(SK) || 0) ? 0 : call("/api/me", { data: snapshot() }); }).then(out, function () { if (confirm("प्रगती जतन झाली नाही. इंटरनेट तपासून पुन्हा लॉगआउट करणे चांगले.\n\nतरीही आत्ता लॉगआउट करायचे? या डिव्हाइसवरील न जतन झालेली प्रगती जाईल.")) out(); }); return; }
     if (!e.target.closest("#g-menu")) m.remove();
   });
   document.addEventListener("DOMContentLoaded", function () { draw(); if (user) pull(false); });
